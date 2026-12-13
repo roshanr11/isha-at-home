@@ -39,12 +39,13 @@ The [small source extract](../data/osm-sample.json) contains exactly the two pol
 
 ## Connections and confidence
 
-The [route data](../data/routes.json) represent a contemporary walk study. The western pedestrian path follows a secondary representation of [way 1532382010](https://www.openstreetmap.org/way/1532382010) and the south promenade follows [way 553623269](https://www.openstreetmap.org/way/553623269). Widths, the road crossing at Sarpa Vasal and connections within the precinct are illustrative. No way has been independently checked for current access, detours or legal visitor use. Do not use the study to navigate the physical site.
+The [route data](../data/routes.json) represent a contemporary walk study. The two pedestrian paths follow secondary representations of [way 1532382010](https://www.openstreetmap.org/way/1532382010) and [way 1532382011](https://www.openstreetmap.org/way/1532382011). The south promenade follows [way 553623269](https://www.openstreetmap.org/way/553623269). See the [survey and map](survey.md) for the inferred fork, land cover and unsupported earlier ground conditions. Widths, the road crossing at Sarpa Vasal and connections within the precinct are illustrative. No way has been independently checked for current access, detours or legal visitor use. Do not use the study to navigate the physical site.
 
 | Centerline | Modeled length |
 | --- | ---: |
-| Sarpa Vasal to the Adiyogi plaza edge | 721 m |
-| Sarpa Vasal to the Nandi court | 232 m |
+| Sarpa Vasal to the Adiyogi plaza edge by the west branch | 723 m |
+| Eastern branch between the two junctions | 434 m |
+| Sarpa Vasal to the Nandi court | 231 m |
 | Southern branch to Linga Bhairavi | 102 m |
 | Nandi court across the ponds to Suryakund | 90 m |
 | Nandi court toward Spanda Hall | 201 m |
@@ -52,7 +53,7 @@ The [route data](../data/routes.json) represent a contemporary walk study. The w
 | Northern branch toward Bhiksha Hall | 257 m |
 | South promenade along the grounds | 415 m |
 
-These are lengths of polylines rounded to the nearest metre. They do not include walking within courtyards. Points shared by different lines form the 56 nodes of a single connected graph. Only the endpoints and bends of each line are represented. The context test checked 20,624 centerline samples at intervals no larger than 10 cm against the eight context structures. A separate integrated navigation test checked the same positions against the full world collision and height functions. The largest step in the modeled ground height was 6 cm. Neither check verifies real-world access, path edges, foliage clearance or conditions on the ground.
+These are lengths of polylines rounded to the nearest metre. They do not include walking within courtyards. Points shared by different lines form the 64 nodes of a single connected graph. Only the endpoints and bends of each line are represented. The context test checked 24,989 centerline samples at intervals no larger than 10 cm against the eight context structures. A separate integrated navigation test checked the same positions against the full world collision and height functions. The largest step in the modeled ground height was 6 cm. The [branch study](survey.md) also checks the four-metre-wide corridor at five lateral offsets. None of these checks verifies real-world access or conditions.
 
 ## Exterior studies
 
@@ -90,7 +91,7 @@ node scripts/test-campus.mjs
 node scripts/test-navigation.mjs
 ```
 
-The first command regenerates the inventory and route data from the listed control points, offsets, selected shape notes and current event metadata. The second checks 625 projection round trips, source identifiers, axis relationships, rounded offsets and graph connectivity. The third starts a temporary Vite server, renders seven views to `.cache/review-*.png`, tests the bridge height and checks route clearance. It also samples a water location and a gate pier to verify that the collision tests can reject a position. The fourth command checked 20 cameras across 15 dates, 72 before/after collision probes, five raised surface points and both banks. Fly views are checked for altitude and valid framing only. Walk views must have a clear position and eye level between 1.4 and 2 m above the rendered surface height.
+The first command regenerates the inventory and route data from the listed control points, offsets, selected shape notes and current event metadata. The second checks 625 projection round trips, source identifiers, axis relationships, rounded offsets and graph connectivity. The third starts a temporary Vite server, renders seven views to `.cache/review-*.png`, tests the bridge height and checks route clearance. It also samples a water location and a gate pier to verify that the collision tests can reject a position. The fourth command checked 29 cameras across 29 dates, 72 before/after collision probes, five raised surface points and both banks. Fly views are checked for altitude and valid framing only. Walk views must have a clear position and eye level between 1.4 and 2 m above the rendered surface height.
 
 To verify against current OSM data when the platform allows the required destination, request a small extract once. The optional parser was tested on synthetic XML only.
 
@@ -106,7 +107,7 @@ The parser reports named candidates, offsets of bounding-box centers, edit times
 
 ## Attribution and reuse
 
-Map information © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), available under the [Open Database License 1.0](https://opendatacommons.org/licenses/odbl/1-0/). The OSM-derived geographic database in `data/osm-sample.json`, `data/landmarks.json` and `data/routes.json`, including its regeneration inputs, is provided under ODbL 1.0. Keep the attribution visible with maps and make the derived database available on redistribution under those terms. Geographic offsets were consulted via sadhgurum's Isha Yoga Center 3D Virtual Tour, © 2026 sadhgurum. The [MIT notice](isha-tour-MIT.txt) is included. No source imagery, tour mesh, application logic or externally rendered tile is packaged here.
+Map information © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), available under the [Open Database License 1.0](https://opendatacommons.org/licenses/odbl/1-0/). The OSM-derived geographic database in `data/osm-sample.json`, `data/landmarks.json`, `data/plan.json` and `data/routes.json`, including its regeneration inputs, is provided under ODbL 1.0. Keep the attribution visible with maps and make the derived database available on redistribution under those terms. Geographic offsets were consulted via sadhgurum's Isha Yoga Center 3D Virtual Tour, © 2026 sadhgurum. The [MIT notice](isha-tour-MIT.txt) is included. No source imagery, tour mesh, application logic or externally rendered tile is packaged here.
 
 ## Lotus ponds
 

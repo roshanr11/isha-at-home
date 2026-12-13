@@ -2,14 +2,16 @@ import * as T from 'three'
 import routes from '../data/routes.json'
 import { Forms, surface, random, pavers, PI, texture } from './forms'
 import { grove } from './grove'
+import { clearOfEasternApproach, lawn, parking } from './planting'
+import { footpath, openGround } from './parcel-surfaces'
 import { forecourtBlocked } from './forecourt'
 import { local } from './views'
 // Decorrelate periodic ground detail while preserving continuous UVs.
-export function groundMaterial(m: T.MeshStandardMaterial) {
+export function groundMaterial(m: T.MeshStandardMaterial, wear = false) {
   const meadow = m.map === texture('meadow')
-  m.customProgramCacheKey = () => (meadow ? 'meadow' : 'path')
+  m.customProgramCacheKey = () => (meadow ? 'meadow' : wear ? 'approach' : 'path')
   m.onBeforeCompile = (shader) => {
-    if (meadow) shader.uniforms.mulch = { value: texture('tilth') }
+    if (meadow || wear) shader.uniforms.mulch = { value: texture('tilth') }
     shader.vertexShader =
       'varying vec2 groundPos;\n' +
       shader.vertexShader.replace(
@@ -17,7 +19,7 @@ export function groundMaterial(m: T.MeshStandardMaterial) {
         '#include <begin_vertex>\ngroundPos=(modelMatrix*vec4(position,1.)).xz;',
       )
     shader.fragmentShader =
-      (meadow ? 'uniform sampler2D mulch;\n' : '') +
+      (meadow || wear ? 'uniform sampler2D mulch;\n' : '') +
       'varying vec2 groundPos;\n' +
       shader.fragmentShader.replace(
         '#include <map_fragment>',
@@ -48,6 +50,20 @@ export function groundMaterial(m: T.MeshStandardMaterial) {
    }
   `,
       )
+    if (wear) {
+      // Break up the grass margin on both approaches and recover a finer
+      // grain at walking height. Leave the mapped strip width unchanged.
+      shader.fragmentShader = shader.fragmentShader.replace(
+        '#include <color_fragment>',
+        `#include <color_fragment>
+        float nearPath = 1.0 - smoothstep(8., 64., length(groundPos - cameraPosition.xz));
+        vec3 grain = texture2D(mulch, mat2(.66,.49,-.49,.66)*groundPos).rgb;
+        float grit = clamp((grain.r-.177)*2.75, -.37, .55);
+        float edge = 4. * diffuseColor.a * (1. - diffuseColor.a);
+        diffuseColor.a = clamp(diffuseColor.a + edge*nearPath*(grit + detail.r*.47 - .14),0.,1.);
+        diffuseColor.rgb *= 1. + nearPath*grit*.56;`,
+      )
+    }
   }
   return m
 }
@@ -55,7 +71,12 @@ export function paths() {
   const f = new Forms(),
     rand = random(713),
     g = new T.Group()
+  g.add(
+    openGround('nalanda-ground', lawn, groundMaterial(surface('meadow', 0xbfdc9b))),
+    openGround('parking', parking, groundMaterial(surface('tilth', 0xffedd7))),
+  )
   const path = groundMaterial(surface('loam', 0xffedd4)),
+    approach = groundMaterial(surface('loam', 0xc9e5ff), true),
     gravel = surface('granite', 0xffefcb)
   for (const { points, width, id } of [
     ...routes,
@@ -68,6 +89,8 @@ export function paths() {
       width: 7,
     },
   ]) {
+    const paired = id === 'sarpa-adiyogi' || id === 'east-approach'
+    if (paired) g.add(footpath(id, points, width, approach))
     for (let i = 1; i < points.length; i++) {
       const [x, z] = points[i - 1],
         [X, Z] = points[i],
@@ -76,19 +99,21 @@ export function paths() {
       // curved geometry. Do not lay a flat path through the central opening.
       if (id === 'nandi-suryakund' && x >= 115 && X <= 156) continue
       const a = Math.atan2(X - x, Z - z)
-      const m = id === 'sarpa-adiyogi' || id === 'promenade' || id === 'link' ? path : pavers
-      f.box(m, (x + X) / 2, -0.028 + i * 0.00012, (z + Z) / 2, width, 0.073, d + 0.42, 3.6).rotation.y = a
-      for (const s of [-1, 1])
-        f.box(
-          gravel,
-          (x + X) / 2 + ((s * width) / 2) * Math.cos(a),
-          -0.04,
-          (z + Z) / 2 - ((s * width) / 2) * Math.sin(a),
-          0.13,
-          0.125,
-          d,
-          2.5,
-        ).rotation.y = a
+      if (!paired) {
+        const m = id === 'promenade' || id === 'link' ? path : pavers
+        f.box(m, (x + X) / 2, -0.028 + i * 0.00012, (z + Z) / 2, width, 0.073, d + 0.42, 3.6).rotation.y = a
+        for (const s of [-1, 1])
+          f.box(
+            gravel,
+            (x + X) / 2 + ((s * width) / 2) * Math.cos(a),
+            -0.04,
+            (z + Z) / 2 - ((s * width) / 2) * Math.sin(a),
+            0.13,
+            0.125,
+            d,
+            2.5,
+          ).rotation.y = a
+      }
       if (!['sarpa-adiyogi', 'sarpa-nandi', 'promenade', 'link', 'nandi-devi', 'nandi-spanda'].includes(id))
         continue
       const plants: number[][] = []
@@ -110,6 +135,7 @@ export function paths() {
             // seeded values so the following stretches keep their planting.
             const plant = [px, pz, 8 + rand() * 5, rand() < 0.87 ? 1 : 0]
             if (id === 'nandi-devi' && forecourtBlocked(...local('nandi', px, pz))) continue
+            if (!clearOfEasternApproach(px, pz, 1.4)) continue
             plants.push(plant)
           }
         }

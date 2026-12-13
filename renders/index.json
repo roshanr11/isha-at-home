@@ -2015,6 +2015,81 @@
     "type": "WebGL reconstruction"
   },
   {
+    "path": "renders/survey/earlier-after.jpg",
+    "sha256": "0d3b50192d872c1c8cae1e25ad0d79272dc71202cfc4a041bfac2d3336a1ddcf",
+    "type": "WebGL reconstruction"
+  },
+  {
+    "path": "renders/survey/earlier-before.jpg",
+    "sha256": "eed43b83f18a62d4f72db38d9ac4527807434f5ffab5abdd664764cb3217b5ce",
+    "type": "WebGL reconstruction"
+  },
+  {
+    "path": "renders/survey/east-after.jpg",
+    "sha256": "b9be61dd6f9f0f48e67e2035a076b9f3144561eb0e952cda0ef36098a0ade3c3",
+    "type": "WebGL reconstruction"
+  },
+  {
+    "path": "renders/survey/east-before.jpg",
+    "sha256": "5aff388bbc5f7e1aff5010cd7a528cdf58bf5710dab8ac48ad730cc6da2e1504",
+    "type": "WebGL reconstruction"
+  },
+  {
+    "path": "renders/survey/east-trial.jpg",
+    "sha256": "04698071ecd7f50a993a5b8d3217fc7e6867b2e06de219574577c2fa6fd314a5",
+    "type": "WebGL reconstruction"
+  },
+  {
+    "path": "renders/survey/fork-after.jpg",
+    "sha256": "8139967f8a0d5449b4cbec11ee96a6ef65da08d905e65c15ca23629ff1366388",
+    "type": "WebGL reconstruction"
+  },
+  {
+    "path": "renders/survey/junction-after.jpg",
+    "sha256": "0c021be42bbf932af3b64f854fa48abc646dd0e2620e7ee50c3bb193df860ce6",
+    "type": "WebGL reconstruction"
+  },
+  {
+    "path": "renders/survey/lawn-after.jpg",
+    "sha256": "b1858022a02ec908b34a3ab0c917747f42879e74c8b59625309476a993287321",
+    "type": "WebGL reconstruction"
+  },
+  {
+    "path": "renders/survey/lawn-before.jpg",
+    "sha256": "6bec18512f9a1934354b7a73b9443438aec94635b26aef0d920c3b6949fff890",
+    "type": "WebGL reconstruction"
+  },
+  {
+    "path": "renders/survey/orchard-after.jpg",
+    "sha256": "7b28e96dd10c09b54a623b8b019ce803a9c3f571f0573cd32765c72e167ab193",
+    "type": "WebGL reconstruction"
+  },
+  {
+    "path": "renders/survey/orchard-before.jpg",
+    "sha256": "755e720197a23cf3075cd99dc95d22dbe2b749f8aa6e3046254b5044b9bba799",
+    "type": "WebGL reconstruction"
+  },
+  {
+    "path": "renders/survey/road-after.jpg",
+    "sha256": "9581b34e6253a05c5efd7edbef0cf8abfbc5ba3bd3c1f6b66058537a1627fa0d",
+    "type": "WebGL reconstruction"
+  },
+  {
+    "path": "renders/survey/road-before.jpg",
+    "sha256": "5fe728cf0ab927ab64a1229e3d839676103aa5a1754c612b122d82c08f386029",
+    "type": "WebGL reconstruction"
+  },
+  {
+    "path": "renders/survey/walk-after.jpg",
+    "sha256": "f5cf6d40acdfa2ec46a30980eb18c667f7c46774a666f39fcb05f85139b63ee9",
+    "type": "WebGL reconstruction"
+  },
+  {
+    "path": "renders/survey/walk-pass2.jpg",
+    "sha256": "444f0d7d15d67152b37e785ea38e689172d882f4447e1cf5b440a8562559d55c",
+    "type": "WebGL reconstruction"
+  },
+  {
     "path": "renders/tanks/chandra-after.jpg",
     "sha256": "51f36931e94d1c380142985014516004acfad7748b00a787b20eb63a544ca90b",
     "type": "WebGL reconstruction"

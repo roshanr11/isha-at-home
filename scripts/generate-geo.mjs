@@ -474,10 +474,32 @@ route(
   ],
   'Walk north beside Spanda Hall. The final approach to the dining hall porch is inferred.',
 )
+// OSM 1532382011 terminates on the road centreline. Use the existing
+// approach crossing instead. The first 43.8 m is an inferred link only.
+// scripts/check-survey.py verifies all nine subsequent OSM control points.
+route(
+  'east-approach',
+  4,
+  [
+    [196, -196],
+    [232, -221],
+    [254, -229],
+    [288, -248],
+    [324, -271],
+    [375, -311],
+    [411, -345],
+    [453, -390],
+    [509, -472],
+    [510, -482],
+  ],
+  'Eastern branch of the approach to Adiyogi. First segment inferred to share the Sarpa crossing. Access and width unverified.',
+  [1532382011],
+)
 for (const [file, records] of [
   ['landmarks', inventory],
   ['routes', routes],
 ]) {
+  if (file === 'landmarks' && process.argv.includes('--routes-only')) continue
   writeFileSync(
     new URL('../data/' + file + '.json', import.meta.url),
     JSON.stringify(records, null, 2) + '\n',

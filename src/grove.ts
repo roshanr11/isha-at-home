@@ -351,9 +351,9 @@ export function gardens() {
   return grove(82, plants, beds)
 }
 export function woodland() {
-  const r = random(361),
-    detail = random(309),
-    g = new T.Group()
+  let r = random(361),
+    detail = random(309)
+  const g = new T.Group()
   const material = foliage('woodland', 0.36, true)
   // Assign trees to an era when they are generated. A single seeded stream
   // keeps positions fixed as dates change. Foliage and both shadow passes are
@@ -427,18 +427,18 @@ export function woodland() {
           (0.79 + 0.28 * Math.sin(z * 0.034) + 0.19 * Math.sin(z * 0.165)),
     )
   }
-  // The undated aerial overview suggests cultivated rows. Nothing dates
-  // these three illustrative blocks to the 1990s. Keep them in the same
-  // present-only group as the plantings around the later campus.
-  for (const [x, z, cols, rows] of [
-    [363, -307, 26, 20],
-    [54, 245, 12, 28],
-    [785, 134, 15, 51],
-  ])
-    for (let i = 0; i < cols; i++)
-      for (let j = 0; j < rows; j++) {
-        if (r() > 0.1) plant(current, x + i * 10 + r(), z + j * 11 + r(), 8 + 5 * r(), true)
-      }
+  // Keep the west grove, the only old rectangular study area with
+  // consistent tree coverage. planting() supplies the mapped north orchard.
+  // These are the exact prior generator states at the western and scrub
+  // sections. Preserve the earlier woodland byte-for-byte as later crops
+  // change. See scripts/test-survey-plants.mjs and research/survey.md.
+  r = random(304735450)
+  detail = random(3329687317)
+  for (let i = 0; i < 12; i++)
+    for (let j = 0; j < 28; j++)
+      if (r() > 0.1) plant(current, 54 + i * 10 + r(), 245 + j * 11 + r(), 8 + 5 * r(), true)
+  r = random(1355384200)
+  detail = random(3680465223)
   // Transitional scrub below the main canopy breaks up the hard line of trunks.
   for (let i = 0; i < 320; i++) {
     const z = r() * 465 - 245

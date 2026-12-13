@@ -414,5 +414,66 @@
     "widthConfidence": "illustrative",
     "period": "modern",
     "constructionDate": null
+  },
+  {
+    "id": "east-approach",
+    "width": 4,
+    "points": [
+      [
+        219.5,
+        166.5
+      ],
+      [
+        255.5,
+        191.5
+      ],
+      [
+        277.5,
+        199.5
+      ],
+      [
+        311.5,
+        218.5
+      ],
+      [
+        347.5,
+        241.5
+      ],
+      [
+        398.5,
+        281.5
+      ],
+      [
+        434.5,
+        315.5
+      ],
+      [
+        476.5,
+        360.5
+      ],
+      [
+        532.5,
+        442.5
+      ],
+      [
+        533.5,
+        452.5
+      ]
+    ],
+    "description": "Eastern branch of the approach to Adiyogi. First segment inferred to share the Sarpa crossing. Access and width unverified.",
+    "lengthMetres": 434.1,
+    "source": "osm-campus",
+    "sources": [
+      "osm-campus",
+      "osm-anchor",
+      "osm"
+    ],
+    "osmWays": [
+      1532382011
+    ],
+    "confidence": "inferred from geometry",
+    "widthConfidence": "illustrative",
+    "period": "modern",
+    "constructionDate": null
   }
 ]

@@ -153,9 +153,10 @@ for (const [file, refs] of Object.entries({
   shore: ['osm-ponds'],
   forecourt: ['pond-court-photo','osm-nandi'],
   chamber: ['dh-inner-wide'],
-  grounds: ['osm-campus'],
-  grove: [],
-  planting: ['dh-campus-aerial'],
+  grounds: ['osm-campus','survey-ways'],
+  'parcel-surfaces': ['osm-campus','survey-ways','survey-lulc'],
+  grove: ['survey-ways','survey-coconut'],
+  planting: ['dh-campus-aerial','survey-lulc','survey-coconut'],
   sky: [],
   terrain: ['dem-velliangiri','srtm-n10e076','srtm-n11e076','nga-geoid-pair'],
   'canopy-relief': ['pond-court-photo','kovai-front','ridge-holdout'],
@@ -181,6 +182,12 @@ for (const path of ['src/terrain.b64', 'src/terrain-motion.b64', 'data/terrain-h
     sources.get('dem-velliangiri').rights + ' SRTM data courtesy of the U.S. Geological Survey.',
     ['dem-velliangiri','srtm-n10e076','srtm-n11e076','nga-geoid-pair'],
   )
+entry('data/plan.json','Contemporary mapped parcels','node scripts/generate-geo.mjs',
+  '© OpenStreetMap contributors, ODbL 1.0. See research/survey.md.',
+  ['osm-campus','osm-anchor','osm','survey-ways'])
+entry('research/survey-plan.svg','Derived parcel and route diagram','.venv/bin/python scripts/plot-survey.py',
+  '© OpenStreetMap contributors, ODbL 1.0. See research/survey.md.',
+  ['osm-campus','osm-anchor','osm','survey-ways'])
 entry('data/osm-sample.json','Derived geographic database','python3 scripts/extract-osm.py',
   '© OpenStreetMap contributors, ODbL 1.0. See research/geo.md.',
   ['osm-ponds','osm-nandi','osm-shrines'])

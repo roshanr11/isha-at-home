@@ -12,6 +12,7 @@ export default defineConfig({
             .map((n) => 'research/' + n),
           ...[
             'routes',
+            'plan',
             'landmarks',
             'geo-sources',
             'osm-sample',

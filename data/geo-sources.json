@@ -34,11 +34,12 @@
     "eventDate": null,
     "captureDate": null,
     "location": "Isha Yoga Center, Coimbatore, Tamil Nadu, India",
-    "locator": "src/tour.js lines 146–207 and 237–461 for relative axes and routes, 4843–9898 for dimension notes, 10432–10980 for relative placement metadata. See README credits.",
+    "locator": "src/tour.js lines 146–461 for relative axes and routes, 1162–1180 for the northern planting, 1409–1426 and 1444–1459 for the named ground and parking, 4843–9898 for dimension notes, 10432–10980 for relative placement metadata. See README credits.",
     "claims": [
       "The tour describes east and north offsets from Dhyanalinga. The modeled axis through Nandi and the ponds is approximately 7 degrees south of east.",
       "Secondary reference for orientation, exterior massing estimates and materials. Individual landmark offsets are interpretive and may include hand positioning.",
-      "Identifies pedestrian promenade OSM way 553623269 and western path OSM way 1532382010. The remaining campus walk follows approximate relative placements."
+      "Identifies promenade OSM way 553623269 and the western and eastern pedestrian paths 1532382010 and 1532382011. The remaining campus walk follows approximate relative placements.",
+      "Labels Nalanda Ground 639660570, the parking area at Sarpa Vasal 640475151 and a north orchard 1532382029. Widths, surfacing, species and access status are unresolved."
     ],
     "rights": "MIT © 2026 sadhgurum. Map data © OpenStreetMap contributors, Open Database License 1.0.",
     "status": "read",

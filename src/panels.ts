@@ -1,4 +1,5 @@
 import inventory from '../data/landmarks.json'
+import plan from '../data/plan.json'
 import routes from '../data/routes.json'
 import versions from '../data/versions.json'
 import { events, end, iso, siteLayers, sitePhase, visible, start, label as eraName } from './years'
@@ -46,7 +47,7 @@ function cite(ids: string[]) {
 }
 const titles: Record<string, string> = {
   dhyanalinga:
-    'The colonnade frames a shallow stone arch beneath a hood of seven serpents. The apparent width of each bay and the dome profile were checked against a night photograph. A provisional 76 ft span sets the scale. The six reliefs follow a Tamil account of the gallery. Their poses and the granite surface are AI-generated studies. The exact carvings and lamp positions remain unverified.',
+    'The colonnade frames a shallow stone arch beneath a hood of seven serpents. The apparent width of each bay and the dome profile were checked against a night photograph. A published 76 ft diameter sets the scale. The six reliefs follow a Tamil account of the gallery. The relief poses are AI-generated illustrations. Surface samples come from the Poly Haven library. The exact carvings and lamp positions remain unverified.',
   adiyogi:
     'The steel face rises about 34.14 m. The front silhouette and the ridge behind it were compared with photographs. The profile, hair and pavilion are less certain. The date records the unveiling, not the first appearance of the steelwork.',
   devi: 'An annotated overhead view shows a pale roof around a darker triangle. A campus overview helps place the adjoining forehall. The precise opening and entrance remain uncertain. The sanctum remains closed in this study.',
@@ -134,6 +135,8 @@ export function credits() {
  <p>Produced using Copernicus WorldDEM-30 © DLR e.V. 2010–2014 and © Airbus Defence and Space GmbH 2014–2018 provided under COPERNICUS by the European Union and ESA. All rights reserved. SRTM data courtesy of the U.S. Geological Survey.</p>
  <a target="_blank" href="data/source-index.json">Complete source register</a>
  <a target="_blank" href="data/assets.json">Asset credits and checksums</a>
+ <p>Selected rock, paving, split stone and weathering samples are CC0 assets from Poly Haven. They illustrate material response. No surface scans were made at the center.</p>
+ <a target="_blank" href="research/scan-survey.md">Material artists, licences and processing</a>
  <a target="_blank" href="research/terrain.md">Terrain and skyline checks</a>
  <a target="_blank" href="research/history.md">Historical research</a>
  <a target="_blank" href="research/daily.md">The daily timetable</a>
@@ -148,6 +151,10 @@ export function mapSVG(date: string, x: number, z: number, heading: number, wide
   return `<svg viewBox="${-ox} ${-oz} ${w} ${w * 0.89}" role="img" aria-label="Campus map, true north up" class="carto">
  <rect x="${-ox}" y="${-oz}" width="${w}" height="${w}" fill="#253d33"/>
  <g stroke="#52614b" fill="none" stroke-width="${w * 0.0022}">${Array.from({ length: 18 }, (_, i) => `<path d="M${-355 + 12 * i} -490 Q${-74 + i * 16} -211 ${-184 + i * 12} -38 T${-210 + i * 17} 760"/>`).join('')}</g>
+ ${date === end ? Object.entries(plan.polygons).map(([id,ring]) => {
+   const fill=id==='640475151'?'#897356':id==='1532382029'?'#365641':'#546b49'
+   return `<polygon data-parcel="${id}" points="${path(ring)}" fill="${fill}"/>`
+ }).join('') : ''}
  ${date === end ? pondRings.map((r) => `<polygon points="${path(r)}" fill="#43787b"/>`).join('') : ''}
  ${date === end ? routes.map((r) => `<polyline points="${path(r.points)}" fill="none" stroke="#b09b76" stroke-width="${Math.max(w / 240, r.width)}" stroke-linecap="round"/>`).join('') : ''}
  ${inventory.map((l) => (l.x === null || !visible(date, l.id) || !views.find((v) => v.id === l.id) ? '' : `<circle cx="${l.x}" cy="${l.z}" r="${w / 107}" fill="#f7d193"/>`)).join('')}

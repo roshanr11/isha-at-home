@@ -78,7 +78,8 @@ try {
     assert.equal(shown.includes('Suryakund'), d >= '2013-09-04', d)
     assert.equal(shown.includes('Stone tank'), d >= '2009-09-06' && d<'2013-09-04', d)
     assert.equal(await page.locator('#fallback polyline').count(), d === end ? routes.length : 0, d)
-    assert.equal(await page.locator('#fallback polygon').count(), d === end ? ponds.length : 0, d)
+    assert.equal(await page.locator('#fallback polygon:not([data-parcel])').count(), d === end ? ponds.length : 0, d)
+    assert.equal(await page.locator('#fallback polygon[data-parcel]').count(), d === end ? Object.keys(data('plan').polygons).length : 0, d)
     if (d === '1999-11-23') {
       assert.equal(await text('#then'), '24 Jun 1999')
       assert.equal(await text('#now'), '23 Nov 1999')

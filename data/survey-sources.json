@@ -1,0 +1,295 @@
+[
+  {
+    "id": "survey-origin",
+    "title": "Campus basemap implementation",
+    "publisher": "srikanth-karamala on GitHub",
+    "url": "https://github.com/srikanth-karamala/isha-sahayata/blob/ad0f0c4f98068b5f01fe4752cc68ed7bbe107bce/app/api/map-basemap/route.ts",
+    "accessed": "2026-12-14",
+    "publicationDate": null,
+    "eventDate": null,
+    "captureDate": null,
+    "observedBy": "2026-09-23",
+    "location": "Isha Yoga Center and surroundings, Coimbatore district, Tamil Nadu, India",
+    "locator": "app/api/map-basemap/route.ts lines 35–101 and README basemap notes.",
+    "claims": [
+      "The project pairs its local campus.jpg with an Esri World Imagery fallback at 1280 × 1480. Its README attributes the basemap to Esri."
+    ],
+    "conflicts": [
+      "This identifies a likely source for dh-campus-aerial. The image lacks an independently established acquisition date and exact provenance. The code also offers a Google alternative."
+    ],
+    "rights": "Map provider rights apply. No imagery licence established for reuse.",
+    "permittedUse": "External provenance check only. No map pixels, digitizing or measurements.",
+    "status": "inspected",
+    "sha256": "50a0fed3cf3ca8ea3608d383ff435f6eccb7ca158a5e807021425ceabaef4ac4",
+    "files": [
+      {
+        "file": "app/api/map-basemap/route.ts",
+        "sha256": "50a0fed3cf3ca8ea3608d383ff435f6eccb7ca158a5e807021425ceabaef4ac4"
+      },
+      {
+        "file": "README.md",
+        "sha256": "23bd2dbf64e84ee2a7c2b0855eb33babb73e745ad9d9b6dab77e20f5f7f52a97"
+      }
+    ],
+    "attribution": "srikanth-karamala on GitHub"
+  },
+  {
+    "id": "survey-ways",
+    "title": "Roadside outlines identified by OpenStreetMap way number",
+    "publisher": "sadhgurum on GitHub",
+    "url": "https://github.com/sadhgurum/isha-tour/blob/8bebdcdd4e1d4c55d083ce67f398fefa4ab0f937/src/building-footprints.js",
+    "accessed": "2026-12-14",
+    "publicationDate": null,
+    "eventDate": null,
+    "captureDate": null,
+    "observedBy": "2026-11-24",
+    "location": "Isha Yoga Center and surroundings, Coimbatore district, Tamil Nadu, India",
+    "locator": "src/building-footprints.js lines 5–241. Only the opening section expressly attributed to OpenStreetMap.",
+    "claims": [
+      "Six small building outlines near the road and eastern grounds have individual OpenStreetMap way numbers. The model provides integer offsets relative to the dome."
+    ],
+    "conflicts": [
+      "This shares its source with osm-campus. The map features have no recovered survey date or confirmed use. The quoted heights and finishes are estimates."
+    ],
+    "rights": "© OpenStreetMap contributors, ODbL 1.0 via sadhgurum, MIT.",
+    "permittedUse": "Only explicitly attributed OSM geometry with attribution. Excludes the later Esri-based sections.",
+    "status": "inspected",
+    "sha256": "79820177db02c4aebc7e5f12690e1e34f937af3cd784787d0312adbfe35d39fd",
+    "files": [
+      {
+        "file": "src/building-footprints.js",
+        "sha256": "79820177db02c4aebc7e5f12690e1e34f937af3cd784787d0312adbfe35d39fd"
+      }
+    ],
+    "attribution": "© OpenStreetMap contributors via sadhgurum"
+  },
+  {
+    "id": "survey-coconut",
+    "title": "Tamil Nadu coconut labels, Coimbatore layer",
+    "publisher": "Athithiyan on GitHub, citing Descals et al.",
+    "url": "https://github.com/Athithiyanmr/coconut_verification_tool/blob/b776277773cd98a276b42c85acbd8bf2642cf1e0/data/coimbatore.geojson",
+    "accessed": "2026-12-14",
+    "publicationDate": null,
+    "eventDate": null,
+    "captureDate": null,
+    "observedBy": "2026-04-30",
+    "location": "Isha Yoga Center and surroundings, Coimbatore district, Tamil Nadu, India",
+    "locator": "data/coimbatore.geojson, polygon identifiers in the study. README lines 1–25 describe the source, resolution and CRS.",
+    "claims": [
+      "The source describes a roughly 20 m Sentinel-2 label raster from 2020, converted to WGS84 polygons. Several patches lie west of the Adiyogi approach."
+    ],
+    "conflicts": [
+      "The tool requests verification. The underlying labels can contain omissions or errors. No crowd edits or third-party basemaps were accessed."
+    ],
+    "rights": "Application README states MIT. Underlying raster and boundary licence chain unconfirmed.",
+    "permittedUse": "External scientific reference and aggregate comparisons only. No label geometry redistributed.",
+    "status": "inspected",
+    "sha256": "5a7cf8a612be87bd46f8f863bfc2c8ad72737b6bb0ebf9698a0522d4840e8ec8",
+    "files": [
+      {
+        "file": "data/coimbatore.geojson",
+        "sha256": "5a7cf8a612be87bd46f8f863bfc2c8ad72737b6bb0ebf9698a0522d4840e8ec8"
+      },
+      {
+        "file": "README.md",
+        "sha256": "11860d6eb63ad60ad9e9c3944b162cc3460b8d150c0c347ee4715c11336f854e"
+      }
+    ],
+    "attribution": "Athithiyan on GitHub, citing Descals et al."
+  },
+  {
+    "id": "survey-lulc",
+    "title": "Coimbatore annual land-cover classifications, 2019–2026",
+    "publisher": "Sathyavelalar on GitHub",
+    "url": "https://github.com/Sathyavelalar/LCLU-Classification/blob/b9b3bd7fe94f09966217bd1bca6ebec048ba3e6d/Coimbatore_LULC/Code.txt",
+    "accessed": "2026-12-14",
+    "publicationDate": null,
+    "eventDate": null,
+    "captureDate": null,
+    "observedBy": "2026-09-19",
+    "location": "Isha Yoga Center and surroundings, Coimbatore district, Tamil Nadu, India",
+    "locator": "Coimbatore_LULC/Code.txt sections 1–14 and eight matching yearly georeferenced GeoTIFFs.",
+    "claims": [
+      "The analysis combines Sentinel-1, Sentinel-2, SRTM and Dynamic World training labels. The nominal 50 m outputs distinguish six classes."
+    ],
+    "conflicts": [
+      "Each year uses a separately trained classifier. The 2026 interval ends before September. Coarse and mixed pixels cannot resolve the shrine and hall boundaries."
+    ],
+    "rights": "No licence identified for redistributing these outputs. Copernicus Sentinel, SRTM and Dynamic World inputs credited in the study.",
+    "permittedUse": "External research only. Compare thematic counts and broad areas. Do not ship rasters or use them as textures.",
+    "status": "inspected",
+    "sha256": "31c9f3175dc838abbf897b825d4c88d394ff3ccc88df040ad9c4e13b6d8219af",
+    "files": [
+      {
+        "file": "Coimbatore_LULC/Code.txt",
+        "sha256": "31c9f3175dc838abbf897b825d4c88d394ff3ccc88df040ad9c4e13b6d8219af"
+      },
+      {
+        "file": "Coimbatore_LULC/TIF_Files/Coimbatore_LCO_LULC_50_2019.tif",
+        "sha256": "7447af8bd77ebf04268612904f8ffef08c415f2724d0b4b55445dced5dc0cf9c"
+      },
+      {
+        "file": "Coimbatore_LULC/TIF_Files/Coimbatore_LCO_LULC_50_2020.tif",
+        "sha256": "287ef4c561983520579fa71875817112ad1309cd392093a2312f41af9b3ff9dd"
+      },
+      {
+        "file": "Coimbatore_LULC/TIF_Files/Coimbatore_LCO_LULC_50_2021.tif",
+        "sha256": "97841725e61c2fa02d28cf63d740fc91993db4e3bdedaa164b287ae92c9c3a18"
+      },
+      {
+        "file": "Coimbatore_LULC/TIF_Files/Coimbatore_LCO_LULC_50_2022.tif",
+        "sha256": "9d0227c7f0324d373e1966e70dd753256f737da57cb35f87085a97803ec488e4"
+      },
+      {
+        "file": "Coimbatore_LULC/TIF_Files/Coimbatore_LCO_LULC_50_2023.tif",
+        "sha256": "82692f8adc77b7a7cebfda2497ec1e559f1d89c7742ecd0190485af82eaca58d"
+      },
+      {
+        "file": "Coimbatore_LULC/TIF_Files/Coimbatore_LCO_LULC_50_2024.tif",
+        "sha256": "619a95e6ee318b2342ccbea0ba9642601ebe0f0abe8de5b745d0b906b125c582"
+      },
+      {
+        "file": "Coimbatore_LULC/TIF_Files/Coimbatore_LCO_LULC_50_2025.tif",
+        "sha256": "06a73d9ce7423af87b990349b7167d0f6afe1c4ad675e58a4eeae5ff40486d66"
+      },
+      {
+        "file": "Coimbatore_LULC/TIF_Files/Coimbatore_LCO_LULC_50_2026.tif",
+        "sha256": "d446167b289b18a59636d75c79c13b5a96bb91fd869ed6951d0eefe402f11a2e"
+      }
+    ],
+    "attribution": "Sathyavelalar on GitHub"
+  },
+  {
+    "id": "survey-hex",
+    "title": "India Under Hexagon, built-up and forest shares",
+    "publisher": "India Under Hexagon, citing GHSL and Hansen Global Forest Change",
+    "url": "https://github.com/india-hex/India_Hex/blob/b097dc23b8ea047dc1e532c2c046d471adefc92c/config.json",
+    "accessed": "2026-12-14",
+    "publicationDate": null,
+    "eventDate": null,
+    "captureDate": null,
+    "observedBy": "2026-12-13",
+    "location": "Isha Yoga Center and surroundings, Coimbatore district, Tamil Nadu, India",
+    "locator": "H3 resolution 8, chunk 1580. config.json variable labels and scaling, data/hex/h8/manifest.json and public byte ranges in this record.",
+    "claims": [
+      "The southern approach cell has a small modeled built share in 2015 and an increase by 2020. The reported forest share is low throughout."
+    ],
+    "conflicts": [
+      "A cell here covers roughly 75 ha. The modeled Adiyogi and Yogeshwar pivots are on different sides of a boundary. No cell resolves an individual building, a route, a particular farm or a programme date."
+    ],
+    "rights": "Underlying GHSL and Hansen products remain credited to their publishers. No redistribution of map layers or source files.",
+    "permittedUse": "External, published statistics only. Hashes of ranged files cover the inclusive byte ranges listed, not full files.",
+    "status": "inspected",
+    "sha256": "8dcd88dd722a6b2cdebada3010ea32b2ca747ae8b6589e10dfa5096b47b019e8",
+    "files": [
+      {
+        "file": "config.json",
+        "sha256": "8dcd88dd722a6b2cdebada3010ea32b2ca747ae8b6589e10dfa5096b47b019e8"
+      },
+      {
+        "file": "data/hex/h8/manifest.json",
+        "sha256": "ab3c587cf2a4480ec3fb8c181d69f076fe5619be4369ec584f74f2d69f08c242"
+      },
+      {
+        "file": "data/hex/h8/index.bin",
+        "sha256": "41524c845e4b61d9d38fd20e200d620f21d9989a37ca2731b2c3a671a383062e",
+        "bytes": [
+          33317920,
+          33341929
+        ],
+        "size": 43749440
+      },
+      {
+        "file": "data/hex/h8/v/built_share_total_2015.bin",
+        "sha256": "ca573aa35cc81bef0efadba03bd36ef1b529e6b22c11deacc85709604535920c",
+        "bytes": [
+          3331792,
+          3334192
+        ],
+        "size": 4374944
+      },
+      {
+        "file": "data/hex/h8/v/built_share_total_2020.bin",
+        "sha256": "f2e3793691d8b51a921213bf0fe2d3d084747ee665316a2486ed362ccb5d4d22",
+        "bytes": [
+          3331792,
+          3334192
+        ],
+        "size": 4374944
+      },
+      {
+        "file": "data/hex/h8/v/built_share_total_2025.bin",
+        "sha256": "b6a86a0a084573cc01bce93afbd649a04182bc04dceed904eb7c21bd296fc9bd",
+        "bytes": [
+          3331792,
+          3334192
+        ],
+        "size": 4374944
+      },
+      {
+        "file": "data/hex/h8/v/forest_cover_share_canopy10_2012.bin",
+        "sha256": "2f8729e5134ce3a3d505ccec35ef263541d27100a58f7f61b6834665b50f241a",
+        "bytes": [
+          3331792,
+          3334192
+        ],
+        "size": 4374944
+      },
+      {
+        "file": "data/hex/h8/v/forest_cover_share_canopy10_2015.bin",
+        "sha256": "cd14a617e9348c83e4473a0576ea574444457486df493495f6b275f2df54fe11",
+        "bytes": [
+          3331792,
+          3334192
+        ],
+        "size": 4374944
+      },
+      {
+        "file": "data/hex/h8/v/forest_cover_share_canopy10_2016.bin",
+        "sha256": "67882a6bbcd293fbd7548612b3728e8265b08e0f85fedc35d8c15a2905bbdff9",
+        "bytes": [
+          3331792,
+          3334192
+        ],
+        "size": 4374944
+      },
+      {
+        "file": "data/hex/h8/v/forest_cover_share_canopy10_2017.bin",
+        "sha256": "c84c2b48e378149211e0cdc704de979490ed970125325e495a8af7195ce58a4c",
+        "bytes": [
+          3331792,
+          3334192
+        ],
+        "size": 4374944
+      },
+      {
+        "file": "data/hex/h8/v/forest_cover_share_canopy10_2018.bin",
+        "sha256": "5b31087625a275db59f9f4655943db7715314f9d494d1598340624d2b70b4e3b",
+        "bytes": [
+          3331792,
+          3334192
+        ],
+        "size": 4374944
+      },
+      {
+        "file": "data/hex/h8/v/forest_cover_share_canopy10_2020.bin",
+        "sha256": "c1e9004d051f8f93814393530c65cb3ed58e3a8b3d5e459d885c6e7036f54d07",
+        "bytes": [
+          3331792,
+          3334192
+        ],
+        "size": 4374944
+      },
+      {
+        "file": "data/hex/h8/v/forest_cover_share_canopy10_2025.bin",
+        "sha256": "ebabe8a172ca441bb046fa40f7069ad92f4492ae942f5df820c35ab2d5142db9",
+        "bytes": [
+          3331792,
+          3334192
+        ],
+        "size": 4374944
+      }
+    ],
+    "attribution": "India Under Hexagon, citing GHSL and Hansen Global Forest Change"
+  }
+]

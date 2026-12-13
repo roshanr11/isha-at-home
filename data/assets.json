@@ -725,32 +725,51 @@
   {
     "path": "src/grounds.ts",
     "kind": "Procedural scene source",
-    "bytes": 13469,
-    "sha256": "5f452b2272f02043e09baef08afc469eb198aabdff352cb9f05f3d904f6c4a1a",
+    "bytes": 14863,
+    "sha256": "d0e39730bd4d1d4451dbc8a6f74929a820f3f32bb43f5036aa20ba9e75a0e48a",
     "generate": "npm run build",
     "rights": "Original project work, supplied as editable source and assets. No third-party image pixels or audio recordings included. No separate public licence granted here.",
     "sources": [
-      "osm-campus"
+      "osm-campus",
+      "survey-ways"
+    ]
+  },
+  {
+    "path": "src/parcel-surfaces.ts",
+    "kind": "Procedural scene source",
+    "bytes": 4301,
+    "sha256": "c2ecbcc160145010bbacbd91ab82b69caf4346ae63e515d8ab7b01ed69567da5",
+    "generate": "npm run build",
+    "rights": "Original project work, supplied as editable source and assets. No third-party image pixels or audio recordings included. No separate public licence granted here.",
+    "sources": [
+      "osm-campus",
+      "survey-ways",
+      "survey-lulc"
     ]
   },
   {
     "path": "src/grove.ts",
     "kind": "Procedural scene source",
-    "bytes": 19558,
-    "sha256": "234cda0a46483410b4a2cc5059889b8c31e46dab0ee74ac3631fb09cd08b2e32",
+    "bytes": 19688,
+    "sha256": "08993547b53120835c98232096cc01cf7e66171376e5a49532c4ea77c036d695",
     "generate": "npm run build",
     "rights": "Original project work, supplied as editable source and assets. No third-party image pixels or audio recordings included. No separate public licence granted here.",
-    "sources": []
+    "sources": [
+      "survey-ways",
+      "survey-coconut"
+    ]
   },
   {
     "path": "src/planting.ts",
     "kind": "Procedural scene source",
-    "bytes": 2402,
-    "sha256": "70a81a357b7faaa9ec63993b606be709610b4193f07c600807db9cf989c14f3b",
+    "bytes": 4918,
+    "sha256": "a2431bd52e1e01588bedc9749f5f300e4c24079384454c4f3f215f4c764c75ac",
     "generate": "npm run build",
     "rights": "Original project work, supplied as editable source and assets. No third-party image pixels or audio recordings included. No separate public licence granted here.",
     "sources": [
-      "dh-campus-aerial"
+      "dh-campus-aerial",
+      "survey-lulc",
+      "survey-coconut"
     ]
   },
   {
@@ -883,6 +902,34 @@
     ]
   },
   {
+    "path": "data/plan.json",
+    "kind": "Contemporary mapped parcels",
+    "bytes": 2047,
+    "sha256": "28690609200f6623bbd45b32250e504d93b19dc63013fa9f4c55a8776270819e",
+    "generate": "node scripts/generate-geo.mjs",
+    "rights": "© OpenStreetMap contributors, ODbL 1.0. See research/survey.md.",
+    "sources": [
+      "osm-campus",
+      "osm-anchor",
+      "osm",
+      "survey-ways"
+    ]
+  },
+  {
+    "path": "research/survey-plan.svg",
+    "kind": "Derived parcel and route diagram",
+    "bytes": 26189,
+    "sha256": "b334cae21837d0f24ba1ff4bbae0729a4abb72e433c73a8576fe477c5225d7eb",
+    "generate": ".venv/bin/python scripts/plot-survey.py",
+    "rights": "© OpenStreetMap contributors, ODbL 1.0. See research/survey.md.",
+    "sources": [
+      "osm-campus",
+      "osm-anchor",
+      "osm",
+      "survey-ways"
+    ]
+  },
+  {
     "path": "data/osm-sample.json",
     "kind": "Derived geographic database",
     "bytes": 2767,
@@ -910,8 +957,8 @@
   {
     "path": "data/routes.json",
     "kind": "Derived geographic database",
-    "bytes": 6771,
-    "sha256": "b94cb435c6c39ecf2d359729eb9c85cb09f9c7237a987270ef407a751073e5e7",
+    "bytes": 7759,
+    "sha256": "66dff0619584766341515f7db3075c44e462c7fe4fc5e2cb60cb140c7fc7a42f",
     "generate": "node scripts/generate-geo.mjs",
     "rights": "© OpenStreetMap contributors, ODbL 1.0. See research/geo.md and research/isha-tour-MIT.txt.",
     "sources": [
