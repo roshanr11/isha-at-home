@@ -910,6 +910,101 @@
     "type": "WebGL reconstruction"
   },
   {
+    "path": "renders/landscape-depth/adiyogi-after.png",
+    "sha256": "8b918c6454ad8774e4c7e204c2bc1a63e579a2760e29b320ee4174f779833d66",
+    "type": "WebGL reconstruction"
+  },
+  {
+    "path": "renders/landscape-depth/adiyogi-before.png",
+    "sha256": "04d4eeb60c7a2b51cbca8cd558e3421903adf7ce3c0d58c57f646fdd267c326b",
+    "type": "WebGL reconstruction"
+  },
+  {
+    "path": "renders/landscape-depth/dusk.png",
+    "sha256": "8c556881f599ccfcf6af22d5db0f1a63e59e016326d16c245aca8993d57c17bb",
+    "type": "WebGL reconstruction"
+  },
+  {
+    "path": "renders/landscape-depth/early-after.png",
+    "sha256": "81d4fe7bcbe76c79c0d2c3e077ede68337505c9c9b89be8eed5767868a8a5691",
+    "type": "WebGL reconstruction"
+  },
+  {
+    "path": "renders/landscape-depth/early-before.png",
+    "sha256": "bdb68bf33ba05fc7633f77c627bcd019dcec932fdea043f6f2593c5850131acc",
+    "type": "WebGL reconstruction"
+  },
+  {
+    "path": "renders/landscape-depth/fit.png",
+    "sha256": "674ee1e544825aa40ad819bd9c7a5756be3098f142ff8c721f96dd4e1910e68d",
+    "type": "WebGL reconstruction"
+  },
+  {
+    "path": "renders/landscape-depth/hill-after.png",
+    "sha256": "2a0d4c780bc6f42c4ca8ecfdc1497e06ec5b2fd369cd434ecaae38be0dca7d7f",
+    "type": "WebGL reconstruction"
+  },
+  {
+    "path": "renders/landscape-depth/hill-before.png",
+    "sha256": "56a6715e121b88b8444c9d571ef1d7aeff56d442e2256b29ca266a5bb7b4c4cb",
+    "type": "WebGL reconstruction"
+  },
+  {
+    "path": "renders/landscape-depth/mist.png",
+    "sha256": "728ffb5284de8236c4aa0e77623064b8f72052c9536d28796fdeecf3c7e6f4ad",
+    "type": "WebGL reconstruction"
+  },
+  {
+    "path": "renders/landscape-depth/nandi-after.png",
+    "sha256": "607ce68f205fab8f40b045ac1bdd68e228709b057c26dea1eb4612fad1ef40a0",
+    "type": "WebGL reconstruction"
+  },
+  {
+    "path": "renders/landscape-depth/nandi-before.png",
+    "sha256": "89d720a30013a17ca70f06df922302b7df22b40acf5e2acfca66dbb9b4f705b6",
+    "type": "WebGL reconstruction"
+  },
+  {
+    "path": "renders/landscape-depth/night-after.png",
+    "sha256": "5d0f6a37064ca7981c45c655f9e7e169c62cef151d04617d6ce2edd2a1d02939",
+    "type": "WebGL reconstruction"
+  },
+  {
+    "path": "renders/landscape-depth/night-before.png",
+    "sha256": "61234d55fc5452f6c560c54aada8c7ed0fbce8a859406944b42a0e2627fd8a19",
+    "type": "WebGL reconstruction"
+  },
+  {
+    "path": "renders/landscape-depth/pond-after.png",
+    "sha256": "3d1f38e8b76d1ccbe6a4986e18feb696cde40d127e229c1ee19ebab8f50d67ef",
+    "type": "WebGL reconstruction"
+  },
+  {
+    "path": "renders/landscape-depth/pond-before.png",
+    "sha256": "525e32f2a30d368c45296d782c67d84537fd13b6fca80680eadc0ac90ac255a2",
+    "type": "WebGL reconstruction"
+  },
+  {
+    "path": "renders/landscape-depth/pond-contrast.png",
+    "sha256": "71831d7d310868c14f3864af5af67c6995d6b5b0afe59a55774d2a1ab20f1441",
+    "type": "WebGL reconstruction"
+  },
+  {
+    "path": "renders/landscape-depth/rain.png",
+    "sha256": "f6efaaf3446f75f4c68581fea07f8960a72e2616fefd7d5176369a364bd4a302",
+    "type": "WebGL reconstruction"
+  },
+  {
+    "path": "renders/landscape-depth/southwest-after.png",
+    "sha256": "b53c210a9e8f48adef7e32a0b116f17bdeb8691b2137044aa6d37c40ade06ccf",
+    "type": "WebGL reconstruction"
+  },
+  {
+    "path": "renders/landscape-depth/southwest-before.png",
+    "sha256": "1fab4e9bc75b3051d2297cd3a07d391b1e46e76e4636ec88481819c42d70b8b1",
+    "type": "WebGL reconstruction"
+  },
+  {
     "path": "renders/mobile/01-portrait.jpg",
     "sha256": "6dea6b3cbd12f100916d2a8f08b32023d5f104ae1c59493416778f9e546b0710",
     "type": "WebGL reconstruction"

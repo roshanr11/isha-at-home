@@ -1,0 +1,154 @@
+{
+  "night": {
+    "date": "2026-12-14",
+    "hour": 20,
+    "width": 1000,
+    "height": 600,
+    "mist": false,
+    "rain": false,
+    "pose": [
+      54.84805195008552,
+      1.85,
+      -25.51758378183049,
+      -0.004426193016629734,
+      1.401107191069917,
+      53
+    ],
+    "triangles": 943619,
+    "calls": 155,
+    "sha256": "61234d55fc5452f6c560c54aada8c7ed0fbce8a859406944b42a0e2627fd8a19"
+  },
+  "pond": {
+    "date": "2026-12-14",
+    "hour": 10,
+    "width": 1000,
+    "height": 570,
+    "mist": false,
+    "rain": false,
+    "pose": [
+      158,
+      10,
+      -12,
+      0.089,
+      1.486,
+      44
+    ],
+    "triangles": 748595,
+    "calls": 212,
+    "sha256": "525e32f2a30d368c45296d782c67d84537fd13b6fca80680eadc0ac90ac255a2"
+  },
+  "early": {
+    "date": "1995-01-01",
+    "hour": 9,
+    "width": 1000,
+    "height": 600,
+    "mist": false,
+    "rain": false,
+    "pose": [
+      54.84805195008552,
+      1.85,
+      -25.51758378183049,
+      -0.004426193016629734,
+      1.401107191069917,
+      53
+    ],
+    "triangles": 292027,
+    "calls": 17,
+    "sha256": "bdb68bf33ba05fc7633f77c627bcd019dcec932fdea043f6f2593c5850131acc"
+  },
+  "adiyogi": {
+    "date": "2026-12-14",
+    "hour": 10,
+    "width": 1000,
+    "height": 600,
+    "mist": false,
+    "rain": false,
+    "pose": [
+      585.5,
+      1.65,
+      648.6,
+      0.24621822547253355,
+      -0.00712818883953279,
+      44.41
+    ],
+    "triangles": 614369,
+    "calls": 52,
+    "sha256": "04d4eeb60c7a2b51cbca8cd558e3421903adf7ce3c0d58c57f646fdd267c326b"
+  },
+  "nandi": {
+    "date": "2026-12-14",
+    "hour": 10,
+    "width": 1000,
+    "height": 600,
+    "mist": false,
+    "rain": false,
+    "pose": [
+      87.03154845696336,
+      1.68,
+      -14.834122363903528,
+      0.04466314385467754,
+      -1.197811442959156,
+      48
+    ],
+    "triangles": 435213,
+    "calls": 108,
+    "sha256": "89d720a30013a17ca70f06df922302b7df22b40acf5e2acfca66dbb9b4f705b6"
+  },
+  "hill": {
+    "date": "2026-12-14",
+    "hour": 8,
+    "width": 1000,
+    "height": 600,
+    "mist": false,
+    "rain": false,
+    "pose": [
+      367.720587184443,
+      87,
+      -41.212700730287,
+      -0.047946640991647346,
+      1.5423347966889691,
+      56
+    ],
+    "triangles": 708859,
+    "calls": 188,
+    "sha256": "56a6715e121b88b8444c9d571ef1d7aeff56d442e2256b29ca266a5bb7b4c4cb"
+  },
+  "southwest": {
+    "date": "2026-12-14",
+    "hour": 11,
+    "width": 1000,
+    "height": 600,
+    "mist": false,
+    "rain": false,
+    "pose": [
+      585.5,
+      2,
+      645,
+      0.109,
+      1.82,
+      39
+    ],
+    "triangles": 442151,
+    "calls": 38,
+    "sha256": "1fab4e9bc75b3051d2297cd3a07d391b1e46e76e4636ec88481819c42d70b8b1"
+  },
+  "repeat": {
+    "date": "1995-01-01",
+    "hour": 9,
+    "width": 1000,
+    "height": 600,
+    "mist": false,
+    "rain": false,
+    "pose": [
+      54.84805195008552,
+      1.85,
+      -25.51758378183049,
+      -0.004426193016629734,
+      1.401107191069917,
+      53
+    ],
+    "triangles": 292027,
+    "calls": 17,
+    "sha256": "bdb68bf33ba05fc7633f77c627bcd019dcec932fdea043f6f2593c5850131acc"
+  }
+}

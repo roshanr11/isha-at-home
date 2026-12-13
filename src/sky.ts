@@ -1,5 +1,6 @@
 import * as T from 'three'
 import { V, PI } from './forms'
+import { daylight } from './daylight'
 export function atmosphere(scene: T.Scene) {
   const hemi = new T.HemisphereLight(0xfff7ef, 0xbaa18e, 1.4),
     sun = new T.DirectionalLight(0xffebcb, 2.95)
@@ -37,6 +38,9 @@ export function atmosphere(scene: T.Scene) {
  }`,
     }),
   )
+  const moonlight = sky.material
+  const overcast = { value: 0 }
+  let daytime: T.ShaderMaterial | undefined
   sky.renderOrder = -100
   sky.frustumCulled = false
   scene.add(sky)
@@ -57,6 +61,11 @@ export function atmosphere(scene: T.Scene) {
     )
     const night = dir.y < -0.09
     if (night) dir.multiplyScalar(-1)
+    // Draw a daytime sky at far depth after opaque geometry, before transparent
+    // leaves and reflections. The sky march never runs behind a solid roof.
+    sky.material = night ? moonlight : (daytime ??= daylight(uniforms.light, overcast))
+    sky.renderOrder = night ? -100 : 950
+    overcast.value = wet ? 1 : mist ? 0.37 : 0
     const high = T.MathUtils.clamp(dir.y * 1.6, 0, 1)
     uniforms.rim.value.set(night ? 0x19131d : 0xffdfbc).lerp(new T.Color(0xdbe8e8), night ? 0 : high * 0.85)
     if (wet && !night) uniforms.rim.value.set(0xacaead)

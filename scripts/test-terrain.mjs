@@ -18,7 +18,8 @@ try {
       const { atmosphere } = await import('/src/sky.ts')
       const scene = new T.Scene(),
         ground = terrain(),
-        relief = ground.children[0]
+        relief = ground.children[0],
+        crown = ground.children[1].geometry
       scene.add(ground)
       const sun = atmosphere(scene)
       const renderer = new T.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true })
@@ -29,6 +30,24 @@ try {
       const positions = relief.geometry.getAttribute('position'),
         indices = relief.geometry.index.array
       let reversed = 0
+      const border = new Set()
+      for (let i = 0; i < indices.length; i++) {
+        const a = indices[i],
+          b = indices[i % 3 === 2 ? i - 2 : i + 1]
+        if (!border.delete(b * positions.count + a)) border.add(a * positions.count + b)
+      }
+      // There must be no internal holes where the district raster ended.
+      let gaps = 0
+      for (const edge of border) {
+        const a = Math.floor(edge / positions.count),
+          b = edge % positions.count
+        const sameLimit = (a, b) => a === b && Math.abs(a) === 12000
+        if (
+          !sameLimit(positions.getX(a), positions.getX(b)) &&
+          !sameLimit(positions.getZ(a), positions.getZ(b))
+        )
+          gaps++
+      }
       const a = new T.Vector3(),
         b = new T.Vector3(),
         c = new T.Vector3()
@@ -47,18 +66,20 @@ try {
       }
       // Project each edge to the camera's bearing plane and retain its top intercept.
       // Geometry triangles are planar, so a skyline extremum lies on an edge.
-      function silhouette([x, y, z], az) {
+      function silhouette([x, y, z], az, mesh) {
+        const positions = mesh.getAttribute('position'),
+          indices = mesh.index.array
         const sin = Math.sin((az * Math.PI) / 180),
           cos = Math.cos((az * Math.PI) / 180)
-        const side = [],
-          depth = [],
-          rise = []
+        const side = new Float64Array(positions.count),
+          depth = new Float64Array(positions.count),
+          rise = new Float64Array(positions.count)
         for (let i = 0; i < positions.count; i++) {
           const dx = positions.getX(i) - x,
             dz = positions.getZ(i) - z
-          side.push(dx * cos + dz * sin)
-          depth.push(dx * sin - dz * cos)
-          rise.push(positions.getY(i) - y)
+          side[i] = dx * cos + dz * sin
+          depth[i] = dx * sin - dz * cos
+          rise[i] = positions.getY(i) - y
         }
         let slope = -Infinity
         for (let i = 0; i < indices.length; i++) {
@@ -71,16 +92,27 @@ try {
         }
         return (Math.atan(slope) * 180) / Math.PI
       }
-      const errors = []
+      const errors = [],
+        fringe = [],
+        combined = []
       for (const camera of Object.values(checks)) {
         for (const [az, elevation] of camera.profile.filter(([az]) => az % 2 === 0)) {
-          const delta = silhouette(camera.xyz, az) - elevation
-          errors.push(Math.abs(delta))
+          const ground = silhouette(camera.xyz, az, relief.geometry)
+          const height = Math.max(ground, silhouette(camera.xyz, az, crown))
+          fringe.push(height - ground)
+          combined.push(Math.abs(height - elevation))
+          errors.push(Math.abs(ground - elevation))
         }
       }
       return {
         triangles: indices.length / 3,
         reversed,
+        gaps,
+        crownTriangles: crown.index.array.length / 3,
+        meanCrownRise: fringe.reduce((a, b) => a + b, 0) / fringe.length,
+        maxCrownRise: Math.max(...fringe),
+        meanCombinedError: combined.reduce((a, b) => a + b, 0) / combined.length,
+        maxCombinedError: Math.max(...combined),
         samples: errors.length,
         meanError: errors.reduce((a, b) => a + b, 0) / errors.length,
         maxError: Math.max(...errors),
@@ -100,6 +132,9 @@ try {
   }
   assert.equal(checks.reversed, 0)
   assert.equal(checks.samples, 360)
+  assert.equal(checks.gaps, 0)
+  assert.ok(checks.maxCrownRise < 0.3)
+  assert.ok(checks.maxCombinedError < 0.5)
   assert.ok(checks.meanError < 0.1)
   assert.ok(checks.maxError < 0.5)
   assert.deepEqual(errors, [])

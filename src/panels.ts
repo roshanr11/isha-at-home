@@ -129,9 +129,9 @@ export function eventPanel(e: (typeof events)[number], d: string) {
 }
 export function credits() {
   return `<div class="kicker">Research record</div><h2>Sources & rights</h2><p>Independent reconstruction, Coimbatore. Project endpoint 14 December 2026 IST. Latest dated historical report in this study is 25 November 2026. Present-day context is a composite.</p>
- <p>Coordinates use WGS84 with an origin at 10.9778° N, 76.7351° E, a level campus and a Copernicus surface beyond it. Walks are approximate. This is not an on-site navigation aid.</p>
+ <p>Coordinates use WGS84 with an origin at 10.9778° N, 76.7351° E, a level campus and a Copernicus surface with SRTM gap filling beyond it. Walks are approximate. This is not an on-site navigation aid.</p>
  <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors · ODbL</a><a href="research/geo.md" target="_blank">Map provenance & licensing</a>
- <p>Produced using Copernicus WorldDEM-30 © DLR e.V. 2010–2014 and © Airbus Defence and Space GmbH 2014–2018 provided under COPERNICUS by the European Union and ESA. All rights reserved.</p>
+ <p>Produced using Copernicus WorldDEM-30 © DLR e.V. 2010–2014 and © Airbus Defence and Space GmbH 2014–2018 provided under COPERNICUS by the European Union and ESA. All rights reserved. SRTM data courtesy of the U.S. Geological Survey.</p>
  <a target="_blank" href="data/source-index.json">Complete source register</a>
  <a target="_blank" href="data/assets.json">Asset credits and checksums</a>
  <a target="_blank" href="research/terrain.md">Terrain and skyline checks</a>

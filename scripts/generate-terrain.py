@@ -1,9 +1,12 @@
-"""Generate the Velliangiri triangulated surface from a Copernicus GLO-30 extract.
+"""Generate the Velliangiri triangulated surface from GLO-30 and SRTM.
 
 Produced using Copernicus WorldDEM-30 © DLR e.V. 2010–2014 and
 © Airbus Defence and Space GmbH 2014–2018 provided under COPERNICUS
-by the European Union and ESA. All rights reserved. See research/terrain.md.
+by the European Union and ESA. All rights reserved.
+SRTM data courtesy of the U.S. Geological Survey. Public domain geoid grids
+from US NGA via PROJ-data. See research/terrain.md for coverage and assumptions.
 """
+from argparse import ArgumentParser
 from base64 import b64encode
 from hashlib import sha256
 import json
@@ -16,7 +19,7 @@ import numpy as np
 from pydelatin import Delatin
 from pyproj import Transformer
 import rasterio
-from scipy.ndimage import distance_transform_edt, gaussian_filter, map_coordinates
+from scipy.ndimage import gaussian_filter, map_coordinates
 
 ROOT = Path(__file__).resolve().parent.parent
 CACHE = ROOT / ".cache" / "terrain"
@@ -27,14 +30,93 @@ LAT, LON = 10.9778, 76.7351
 STEP, HALF = 30, 400
 
 
-def project_dsm():
+SRTM = {
+    "N10": ("f433276f01849b19020eedec1f14987dbde16afe",
+            "3a67f7d47f491c3a98fa6fcd8b492be8d01ef66cb402d84b3a8bc02fb77dadaa"),
+    "N11": ("a5c38fd60e8d537d7216c691836c7f39be6ed451",
+            "9b5b860519d337f1b694c6acf534c34bd9f9cd6ff69b90bcb07531b993fedb11")
+}
+NGA = ("https://raw.githubusercontent.com/OSGeo/PROJ-data/"
+       "47c9e3aab6c25ad7bd397aa715e5ced0118e57f5/us_nga/")
+
+# Public-domain NGA EGM96 and EGM2008 undulations, mm, north to south.
+# Keep the tiny windows here to avoid an 83 MB worldwide grid dependency.
+# --verify-geoid re-extracts both windows and checks every entry.
+GEOIDS = [
+    ("us_nga_egm96_15.tif", 4, 1026, 315,
+     "db493027562c9b004d7220fa881f5603adada4e1c5029b933fa7de4547b0e78d",
+     [
+         [-91540, -91476, -92006],
+         [-92288, -92837, -93514],
+         [-93295, -94141, -94583],
+     ]),
+    ("us_nga_egm08_25.tif", 24, 6158, 1893,
+     "4191d471eefebf24091b56dbc604353cb3b8cf8cc70e448bb9ae56a272bef17a",
+     [
+         [-90895, -90937, -91023, -91152, -91307, -91487, -91712, -91979],
+         [-91496, -91446, -91454, -91525, -91640, -91793, -91999, -92247],
+         [-92007, -91869, -91834, -91902, -92028, -92182, -92363, -92568],
+         [-92468, -92264, -92203, -92278, -92420, -92571, -92723, -92877],
+         [-92923, -92692, -92607, -92661, -92780, -92904, -93022, -93140],
+         [-93379, -93173, -93078, -93089, -93149, -93221, -93303, -93397],
+         [-93818, -93675, -93591, -93560, -93557, -93576, -93625, -93693],
+         [-94211, -94126, -94058, -94001, -93957, -93940, -93961, -93998],
+     ]),
+]
+
+
+def checked(name, url, checksum):
     CACHE.mkdir(exist_ok=True, parents=True)
-    path = CACHE / "cbe.tif"
-    raw = path.read_bytes() if path.exists() else urlopen(URL, timeout=90).read()
-    if sha256(raw).hexdigest() != CHECKSUM:
-        raise ValueError("Unexpected GeoTIFF checksum")
+    path = CACHE / name
+    raw = path.read_bytes() if path.exists() else urlopen(url, timeout=120).read()
+    if sha256(raw).hexdigest() != checksum:
+        raise ValueError(f"Unexpected GeoTIFF checksum for {name}")
     if not path.exists():
         path.write_bytes(raw)
+    return path
+
+
+def geoid_offsets(lon, lat, verify):
+    undulations = []
+    for name, scale, x, y, checksum, samples in GEOIDS:
+        grid = np.asarray(samples, dtype=float)
+        if verify:
+            with rasterio.open(checked(name, NGA + name, checksum)) as tif:
+                assert np.isclose(tif.transform.a, 1 / scale)
+                assert np.allclose(tif.transform * (0.5, 0.5), (-180, 90))
+                win = rasterio.windows.Window(x, y, grid.shape[1], grid.shape[0])
+                np.testing.assert_array_equal(
+                    np.rint(tif.read(1, window=win).astype(float) * 1000), grid)
+        u, v = (lon + 180) * scale - x, (90 - lat) * scale - y
+        undulations.append(map_coordinates(grid / 1000, [v, u], order=1, cval=np.nan))
+    # h_ellipsoid = H96 + N96 = H08 + N08
+    return undulations[0] - undulations[1]
+
+
+def project_srtm(lon, lat, verify):
+    tiles = {}
+    for key, (commit, checksum) in SRTM.items():
+        url = (f"https://raw.githubusercontent.com/fafa1899/SRTM/{commit}/"
+               f"SRTM-GL1/Eurasia/{key}E076.tif")
+        with rasterio.open(checked(f"{key}.tif", url, checksum)) as tif:
+            assert tif.shape == (3601, 3601)
+            tiles[key] = tif.read(1)
+    # Pixel-is-point nodes on WGS84 at exact arc seconds. The mirror's TIFF
+    # transforms describe pixel corners instead of nodes. The repeated 11°N
+    # row and the in-district residual test independently check registration.
+    np.testing.assert_array_equal(tiles["N11"][-1], tiles["N10"][0])
+    raw = np.concatenate((tiles["N11"][:-1], tiles["N10"]))
+    v, u = (12 - lat) * 3600, (lon - 76) * 3600
+    h = map_coordinates(raw, [v, u], order=1, output=float, cval=np.nan)
+    assert np.all((100 < h) & (h < 2700))
+    shift = geoid_offsets(lon, lat, verify)
+    print("EGM96 to EGM2008, min/max and centre, m:",
+          np.round([shift.min(), shift.max(), shift[HALF, HALF]], 3))
+    return h + shift
+
+
+def project_dsm(verify=False):
+    path = checked("cbe.tif", URL, CHECKSUM)
     # Match src/geo.ts. Array rows increase south, columns east.
     f = 1 / 298.257223563
     e2 = f * (2 - f)
@@ -56,9 +138,15 @@ def project_dsm():
     valid = np.isfinite(h)
     assert valid[HALF, HALF] and 460 < h[HALF, HALF] < 495
     base = float(h[HALF, HALF])
-    # Fill the outside only to compute filters stably. Discard out-of-bounds faces.
-    h = h[tuple(distance_transform_edt(~valid, return_distances=False,
-                                       return_indices=True))] - base
+    supplement = project_srtm(lon, lat, verify)
+    residual = (supplement - h)[valid]
+    print("GLO-30 cells, SRTM cells:", valid.sum(), (~valid).sum())
+    print("Overlap SRTM minus GLO-30 p5/p50/p95, std, m:",
+          np.percentile(residual, [5, 50, 95]).round(3), round(residual.std(), 3))
+    assert abs(np.median(residual)) < 2 and residual.std() < 6
+    # Keep GLO-30 exactly on every valid observation. SRTM covers the rest.
+    h = np.where(valid, h, supplement) - base
+    assert np.isfinite(h).all()
     radius = np.hypot(np.maximum(0, np.abs(x - 330) - 690),
                       np.maximum(0, np.abs(z - 260) - 1260))
     t = np.clip(radius / 330, 0, 1)
@@ -71,7 +159,7 @@ def project_dsm():
 
 
 def skyline(grid, valid, x, y, z, step=1):
-    """First line-of-sight maximum per azimuth. Missing district data is excluded."""
+    """First line-of-sight maximum per azimuth. Masked samples are excluded."""
     bearings = np.arange(0, 360, step)
     dist = np.arange(315, 14500, 12.0)[:, None]
     row = HALF + (z - np.cos(np.radians(bearings)) * dist) / STEP
@@ -119,7 +207,12 @@ def triangulate(grid, valid):
 
 
 def main():
-    valid, source, model, base = project_dsm()
+    parser = ArgumentParser(description=__doc__)
+    parser.add_argument("--verify-geoid", action="store_true",
+                        help="Download NGA source grids and verify embedded windows")
+    args = parser.parse_args()
+    district, source, model, base = project_dsm(args.verify_geoid)
+    valid = np.isfinite(source)
     body = triangulate(model, valid)
     print(f'Origin elevation {base:.2f} m, vertices and index count {struct.unpack("<II", body[:8])}')
     path = ROOT / 'src' / 'terrain.b64'
@@ -131,6 +224,9 @@ def main():
     ], 'cameras': {}}
     for name, camera in checks.items():
         az = skyline(model, valid, *camera)
+        delta = az[:, 1] - skyline(model, district, *camera)[:, 1]
+        print(name, "bearings raised >0.5°:", (delta > .5).sum(),
+              "largest change (degrees)", round(delta.max(), 3), "at", delta.argmax())
         report['cameras'][name] = {'xyz': camera, 'profile': az.round(3).tolist()}
         print(name, 'max at', az[np.argmax(az[:, 1])], 'north through west')
         print(az[::30].round(2))

@@ -17,7 +17,7 @@
       "An early terrain layer in the project README is superseded by the GLO-30 dataset in its manifest and feature metadata."
     ],
     "conflicts": [
-      "Partial coverage at the district boundary. Northern gaps can hide a more distant ridge. A 30 m surface cannot establish entrance levels, canopy history or individual site slopes."
+      "Partial coverage at the district boundary. SRTM now supplies missing cells. A 30 m surface cannot establish entrance levels, canopy history or individual site slopes."
     ],
     "sha256": "1b1ccc9d682e7657cfb8e27131ee32e51dc1b3a7eeb4a74e1239f1a4952016e3",
     "rights": "Copernicus GLO-30 Public. Produced using Copernicus WorldDEM-30 © DLR e.V. 2010–2014 and © Airbus Defence and Space GmbH 2014–2018 provided under COPERNICUS by the European Union and ESA. All rights reserved.",
@@ -67,5 +67,75 @@
     "rights": "Isha watermark. Photographer and licence unknown.",
     "attribution": "Isha, mirrored by ashoksumaniya",
     "permittedUse": "External reference only. No photo bundled or used as a texture."
+  },
+  {
+    "id": "srtm-n10e076",
+    "publisher": "NASA/NGA, distributed by USGS, TIFF mirror by fafa1899",
+    "title": "Shuttle Radar Topography Mission GL1 · N10E076",
+    "url": "https://github.com/fafa1899/SRTM/blob/f433276f01849b19020eedec1f14987dbde16afe/SRTM-GL1/Eurasia/N10E076.tif",
+    "accessed": "2026-12-14",
+    "publicationDate": null,
+    "eventDate": null,
+    "captureDate": null,
+    "location": "10–11° N, 76–77° E",
+    "locator": "Band 1, 3601 × 3601 radar elevation nodes at one arc second. Mission flown February 2000. Exact per-cell acquisition and later gap filling unconfirmed.",
+    "status": "read",
+    "claims": [
+      "Both tiles share identical nodes at 11° N. The two files supply missing cells beyond the GLO-30 district clip.",
+      "The pooled overlap with GLO-30 has median height residual +0.30 m after approximate vertical datum conversion."
+    ],
+    "conflicts": [
+      "No CRS embedded in the mirror. Registration and datum follow SRTM conventions, checked against the district grid. This surface cannot date the vegetation."
+    ],
+    "sha256": "3a67f7d47f491c3a98fa6fcd8b492be8d01ef66cb402d84b3a8bc02fb77dadaa",
+    "rights": "SRTM elevation samples in the public domain. No mirror code or other assets reused.",
+    "attribution": "SRTM data courtesy of the U.S. Geological Survey.",
+    "permittedUse": "Resampled terrain data with attribution. See the Tilezen SRTM attribution reference linked in research/terrain.md."
+  },
+  {
+    "id": "srtm-n11e076",
+    "publisher": "NASA/NGA, distributed by USGS, TIFF mirror by fafa1899",
+    "title": "Shuttle Radar Topography Mission GL1 · N11E076",
+    "url": "https://github.com/fafa1899/SRTM/blob/a5c38fd60e8d537d7216c691836c7f39be6ed451/SRTM-GL1/Eurasia/N11E076.tif",
+    "accessed": "2026-12-14",
+    "publicationDate": null,
+    "eventDate": null,
+    "captureDate": null,
+    "location": "11–12° N, 76–77° E",
+    "locator": "Band 1, 3601 × 3601 radar elevation nodes at one arc second. Mission flown February 2000. Exact per-cell acquisition and later gap filling unconfirmed.",
+    "status": "read",
+    "claims": [
+      "Both tiles share identical nodes at 11° N. The two files supply missing cells beyond the GLO-30 district clip.",
+      "The pooled overlap with GLO-30 has median height residual +0.30 m after approximate vertical datum conversion."
+    ],
+    "conflicts": [
+      "No CRS embedded in the mirror. Registration and datum follow SRTM conventions, checked against the district grid. This surface cannot date the vegetation."
+    ],
+    "sha256": "9b5b860519d337f1b694c6acf534c34bd9f9cd6ff69b90bcb07531b993fedb11",
+    "rights": "SRTM elevation samples in the public domain. No mirror code or other assets reused.",
+    "attribution": "SRTM data courtesy of the U.S. Geological Survey.",
+    "permittedUse": "Resampled terrain data with attribution. See the Tilezen SRTM attribution reference linked in research/terrain.md."
+  },
+  {
+    "id": "nga-geoid-pair",
+    "publisher": "US National Geospatial-Intelligence Agency via OSGeo PROJ-data",
+    "title": "EGM96 and EGM2008 geoid undulation grids",
+    "url": "https://github.com/OSGeo/PROJ-data/tree/47c9e3aab6c25ad7bd397aa715e5ced0118e57f5/us_nga",
+    "accessed": "2026-12-14",
+    "publicationDate": null,
+    "eventDate": null,
+    "captureDate": null,
+    "location": "Global, sampled over the Velliangiri foothills",
+    "locator": "us_nga_README.txt and GeoTIFFs us_nga_egm96_15 and us_nga_egm08_25. Exact windows, checksums and verification in scripts/generate-terrain.py.",
+    "status": "read",
+    "claims": [
+      "H08 = H96 + N96 − N08 for a common ellipsoidal height. The gridded correction ranges from −0.831 to +0.569 m within the 24 km square."
+    ],
+    "conflicts": [
+      "The GeoTIFFs used for elevation do not themselves document their vertical datums. The conversion assumes the standard product conventions."
+    ],
+    "rights": "Public domain per US NGA and OSGeo PROJ-data metadata.",
+    "attribution": "US NGA via OSGeo PROJ-data. EGM2008 grid prepared by GeographicLib.",
+    "permittedUse": "Extracted undulation values and conversion of heights."
   }
 ]

@@ -428,8 +428,8 @@
   {
     "path": "src/sky.ts",
     "kind": "Procedural scene source",
-    "bytes": 3739,
-    "sha256": "59985ff06f777bdc4d597854378ee7b2730633dac4046db7f9a08e368da2f2f9",
+    "bytes": 4220,
+    "sha256": "d69324f102dd91a16571115466e690cecf698ec93dcef7eec6c8080ee0075238",
     "generate": "npm run build",
     "rights": "Original project work, supplied as editable source and assets. No third-party image pixels or audio recordings included. No separate public licence granted here.",
     "sources": []
@@ -437,8 +437,8 @@
   {
     "path": "src/terrain.ts",
     "kind": "Procedural scene source",
-    "bytes": 8421,
-    "sha256": "9d0f111786d6ddd20fd41a0606b3311bdd2319b1f2657fc9423a4e667e0ad2b4",
+    "bytes": 4117,
+    "sha256": "9c539954a89877ecf54863e82de2ff08a69ea45d3df6c6b179b6fb4e7c555a4a",
     "generate": "npm run build",
     "rights": "Original project work, supplied as editable source and assets. No third-party image pixels or audio recordings included. No separate public licence granted here.",
     "sources": [
@@ -477,8 +477,8 @@
   {
     "path": "src/terrain.b64",
     "kind": "Modified elevation data",
-    "bytes": 826473,
-    "sha256": "590c0c81f3a0e5134b2ce087c979bda1c2362d2d28ade7f514926ad11180c570",
+    "bytes": 1652689,
+    "sha256": "7fb74f208597a1528b13f5f9f6443be3555fa0946e0641c8369e40b79431aaa2",
     "generate": ".venv/bin/python scripts/generate-terrain.py",
     "rights": "Copernicus GLO-30 Public. Produced using Copernicus WorldDEM-30 © DLR e.V. 2010–2014 and © Airbus Defence and Space GmbH 2014–2018 provided under COPERNICUS by the European Union and ESA. All rights reserved.",
     "sources": [
@@ -488,8 +488,8 @@
   {
     "path": "data/terrain-horizon.json",
     "kind": "Modified elevation data",
-    "bytes": 21027,
-    "sha256": "abf91ba543772c2280afc9af0433624cd673736c3cfcd6110d8aef4082f13e6d",
+    "bytes": 21050,
+    "sha256": "92247c34679d4e0fc82d38da86c93544e8b12f669f72d02db33ca3eb32fc7479",
     "generate": ".venv/bin/python scripts/generate-terrain.py",
     "rights": "Copernicus GLO-30 Public. Produced using Copernicus WorldDEM-30 © DLR e.V. 2010–2014 and © Airbus Defence and Space GmbH 2014–2018 provided under COPERNICUS by the European Union and ESA. All rights reserved.",
     "sources": [
