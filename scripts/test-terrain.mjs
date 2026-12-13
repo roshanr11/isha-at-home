@@ -14,7 +14,8 @@ try {
     async ({ width, height }) => {
       const deps = await (await fetch('/src/terrain.ts')).text()
       const T = await import(deps.match(/from ["'](.*?three\.js[^"']*)["']/)[1])
-      const { terrain } = await import('/src/terrain.ts')
+      const { terrain, selectTerrain } = await import('/src/terrain.ts')
+      const { rotationPreview } = await import('/src/rotation-preview.ts')
       const { atmosphere } = await import('/src/sky.ts')
       const scene = new T.Scene(),
         ground = terrain(),
@@ -29,6 +30,19 @@ try {
       const checks = JSON.parse(await (await fetch('/data/terrain-horizon.json')).text()).cameras
       const positions = relief.geometry.getAttribute('position'),
         indices = relief.geometry.index.array
+      const index = relief.geometry.index
+      cam.fov = 56
+      cam.updateProjectionMatrix()
+      if (!selectTerrain(ground, true, cam, 288)) throw Error('Expected a movement index')
+      const motionTriangles = relief.geometry.index.count / 3
+      if (selectTerrain(ground, false, cam, 288) || relief.geometry.index !== index)
+        throw Error('Still frame retained the movement index')
+      if (selectTerrain(ground, true, cam, 1440)) throw Error('Excessive projected terrain error')
+      cam.fov = 30
+      cam.updateProjectionMatrix()
+      if (selectTerrain(ground, true, cam, 144)) throw Error('Narrow lens used the movement index')
+      cam.fov = 44.42
+      cam.updateProjectionMatrix()
       let reversed = 0
       const border = new Set()
       for (let i = 0; i < indices.length; i++) {
@@ -104,8 +118,44 @@ try {
           errors.push(Math.abs(ground - elevation))
         }
       }
+      // Exercise coverage, invalidation and translation with a tiny scene.
+      // A stable centre colour must change when the era changes. A cache hit
+      // should draw only the two triangles of the reprojected image.
+      const preview = rotationPreview(renderer)
+      const toy = new T.Scene()
+      const marker = new T.Mesh(new T.BoxGeometry(14, 14, 1), new T.MeshBasicMaterial({ color: 0xff0000 }))
+      marker.position.z = -5
+      toy.add(marker)
+      const eye = new T.PerspectiveCamera(53, width / height, 0.092, 50)
+      const accelerated =
+        renderer.capabilities.maxSamples > 1 && renderer.extensions.has('EXT_color_buffer_float')
+      function inspect(key, expectedHit) {
+        preview(toy, eye, key)
+        const hit = renderer.info.render.triangles === 2
+        if (hit !== (accelerated && expectedHit)) throw Error('Unexpected rotation preview cache state')
+        const gl = renderer.getContext()
+        const pixel = new Uint8Array(4)
+        gl.readPixels(width >> 1, height >> 1, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, pixel)
+        if (pixel[key === 'early' ? 0 : 1] < 225 || pixel[key === 'early' ? 1 : 0] > 15)
+          throw Error('Stale era colour')
+      }
+      inspect('early', false)
+      eye.rotation.y = 0.03
+      inspect('early', true)
+      marker.material.color.setHex(0x00ff00)
+      inspect('today', false)
+      eye.position.x = 0.35
+      inspect('today', false)
+      inspect('today', false)
+      inspect('today', true)
+      eye.rotation.y = 0.42
+      inspect('today', false)
+      preview.clear()
+      inspect('today', false)
       return {
         triangles: indices.length / 3,
+        motionTriangles,
+        accelerated,
         reversed,
         gaps,
         crownTriangles: crown.index.array.length / 3,
@@ -131,6 +181,7 @@ try {
     await page.screenshot({ path: '.cache/terrain/' + name + '-' + az + '.png' })
   }
   assert.equal(checks.reversed, 0)
+  assert.ok(checks.motionTriangles < checks.triangles / 4)
   assert.equal(checks.samples, 360)
   assert.equal(checks.gaps, 0)
   assert.ok(checks.maxCrownRise < 0.3)

@@ -30,7 +30,7 @@ try {
     const state=await page.evaluate(()=>window.stats)
     assert.equal(state.chamberLamps,date===end)
     assert.equal(state.paths,date===end)
-    assert.equal(state.gallery,date>='2018-03-01')
+    assert.equal(state.gallery,date>='2013-09-04')
     assert.equal(state.dedication,date==='2017-12-31')
     assert.equal(url('cam'),camera)
     assert.equal((await frame())===first,date===end)

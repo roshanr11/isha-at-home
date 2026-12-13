@@ -3,7 +3,12 @@
  * The bridge and pools use the same local frame for walking and rendering.
  */
 import * as T from 'three'
-import { Reflector } from 'three/addons/objects/Reflector.js'
+export { tankOpenings } from './tank-openings'
+import { suryaOpening } from './tank-openings'
+import { tankInterior } from './tanks'
+import { sarpa, sarpaBlocked } from './sarpa'
+import { pondWater, waterline } from './pond-water'
+import { aquatic, clippedHedge } from './pond-plants'
 import sites from '../data/landmarks.json'
 import { grove } from './grove'
 import { toYaw } from './geo'
@@ -15,7 +20,6 @@ import {
   dark,
   black,
   bronze,
-  gold,
   brick,
   surface,
   pavers,
@@ -73,18 +77,26 @@ export function hallBlocked(x: number, z: number) {
     [r, s] = alayam.local(x, z)
   return (abs(p) < 34 && abs(q) < 29) || (abs(r) < 44 && abs(s) < 44)
 }
+// Shared between the first documentary appearance of both tanks and the
+// contemporary campus. The 2013 account gives no reliable lily pond outline.
+export function tanksBlocked(x: number, z: number) {
+  return suryakundBlocked(x, z) || chandrakundBlocked(x, z)
+}
+export function suryakundBlocked(x: number, z: number) {
+  const [u, v] = bath.local(x, z)
+  return abs(u) < 36.8 && abs(v) < 36.8
+}
+export function chandrakundBlocked(x: number, z: number) {
+  const [f, g] = chandra.local(x, z)
+  return (abs(f) < 10.5 && g > -12.5 && g < 3.64) || (abs(abs(f) - 5.24) < 1.24 && g > 3.5 && g < 16.5)
+}
 export function campusBlocked(x: number, z: number) {
   const [t, d] = pond.local(x, z)
   if (abs(t) < 2.42 && abs(d) < 11.22 && (abs(t) < 0.55 || abs(t) > 1.84)) return true
   if (abs(t) < 42 && abs(d) < 32 && waterDistance(x, z) < 0.61) return true
   const [a, b] = gate.local(x, z)
-  if (abs(a) > 2.85 && abs(a) < 16.5 && abs(b) < 1.45) return true
-  const [u, v] = bath.local(x, z)
-  if (abs(u) < 36.8 && abs(v) < 36.8) return true
-  if (hallBlocked(x, z)) return true
-  const [f, g] = chandra.local(x, z)
-  if ((abs(f) < 10.5 && g > -12.5 && g < 3.64) || (abs(abs(f) - 5.24) < 1.24 && g > 3.5 && g < 16.5))
-    return true
+  if (sarpaBlocked(a,b)) return true
+  if (hallBlocked(x, z) || tanksBlocked(x, z)) return true
   const [h, j] = sadhana.local(x, z)
   if (abs(h) < 32.4 && abs(j) < 8.5) return true
   const [k, l] = bhiksha.local(x, z)
@@ -95,99 +107,11 @@ const white = surface('granite', 0xf2ffff),
   rust = surface('brick', 0xb78b70)
 white.color.multiplyScalar(3.82)
 const deep = surface('basalt', 0x7e7773)
-const pad = surface('', 0x546d30),
-  padLight = surface('', 0x7c8b42),
-  lotus = surface('', 0xe8a09b)
 const stonePool = surface('basalt'),
   metal = surface('', 0x546787, 0.67, 0.19)
 const sienna = surface('plaster', 0xd88e4a),
   pale = surface('granite', 0xffb697)
 pale.color.multiplyScalar(3.5)
-function waterSurface() {
-  // Deterministic shallow-wave normals, weak enough to retain the bank silhouettes.
-  const n = 128,
-    pixels = new Uint8Array(n * n * 4)
-  for (let j = 0; j < n; j++)
-    for (let i = 0; i < n; i++) {
-      const x = (2 * PI * i) / n,
-        z = (2 * PI * j) / n,
-        k = 4 * (i + j * n)
-      pixels[k] = 128 + 12 * sin(3 * x + 12 * z + sin(5 * x)) + 8 * cos(8 * x + 4 * z)
-      pixels[k + 1] = 128 + 18 * cos(6 * x + 14 * z + 1.4 * sin(x * 3 - z)) + 16 * cos(4 * x - 9 * z)
-      pixels[k + 2] = 252
-      pixels[k + 3] = 255
-    }
-  const nrm = new T.DataTexture(pixels, n, n)
-  nrm.wrapS = nrm.wrapT = T.RepeatWrapping
-  nrm.magFilter = T.LinearFilter
-  nrm.minFilter = T.LinearMipMapLinearFilter
-  nrm.generateMipmaps = true
-  nrm.needsUpdate = true
-  return new T.MeshStandardMaterial({
-    color: 0x405e55,
-    normalMap: nrm,
-    normalScale: new T.Vector2(0.6, 0.6),
-    roughness: 0.48,
-  })
-}
-const water = waterSurface()
-
-// A local reflected camera allows the hall, palms and bridge to move in
-// parallax. A second normal scale breaks up the reflection near the shore.
-function reflectedPond(geometry: T.BufferGeometry) {
-  const mirror = new Reflector(geometry, {
-    textureWidth: 512,
-    textureHeight: 288,
-    multisample: 0,
-    clipBias: 0.0006,
-    shader: {
-      name: 'Pond',
-      uniforms: {
-        color: { value: null },
-        tDiffuse: { value: null },
-        textureMatrix: { value: null },
-        waves: { value: water.normalMap },
-      },
-      vertexShader: `
-       uniform mat4 textureMatrix;
-       varying vec4 reflection;
-       varying vec3 point;
-       void main(){
-         reflection=textureMatrix*vec4(position,1.);
-         point=(modelMatrix*vec4(position,1.)).xyz;
-         gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);
-       }`,
-      fragmentShader: `
-       uniform sampler2D tDiffuse;
-       uniform sampler2D waves;
-       varying vec4 reflection;
-       varying vec3 point;
-       void main(){
-         vec3 eye=normalize(cameraPosition-point);
-         vec2 p=point.xz;
-         vec2 wave=texture2D(waves,p*.157).xy-.5;
-         wave+=(texture2D(waves,mat2(.31,-.14,.14,.31)*p).yx-.5)*.67;
-         float grazing=clamp(eye.y+wave.y*.16,.0,1.);
-         float reflectance=.046+.75*pow(1.-grazing,4.);
-         vec2 st=reflection.xy/reflection.w;
-         st+=wave*vec2(.04,.108)*smoothstep(.0,4.,reflection.w);
-         vec3 tint=vec3(.028,.078,.072)*(.83+.5*wave.x);
-         vec3 reflectionColor=texture2D(tDiffuse,clamp(st,.002,.998)).rgb;
-         gl_FragColor=vec4(mix(tint,reflectionColor,reflectance),1.);
-         #include <tonemapping_fragment>
-         #include <colorspace_fragment>
-       }`,
-    },
-  })
-  mirror.getRenderTarget().texture.type = T.UnsignedByteType
-  const waterLevel = new T.LOD()
-  const plain = new T.Mesh(geometry, water)
-  waterLevel.addLevel(mirror, 0).addLevel(plain, 69, 0.075)
-  waterLevel.position.y = 0.09
-  waterLevel.rotation.x = -PI / 2
-  return waterLevel
-}
-
 // Sweep the deck and rails along the very same profile used by walking.
 // Sharing vertices in the longitudinal direction smooths the arch while
 // retaining sharp breaks at the bevels. Texture coordinates are in metres.
@@ -246,8 +170,8 @@ function bridgeSection(x: number, level: number, w: number, h: number, bevel: nu
 // The bridge material receives less skylight near the decks and joints.
 // Soft wear near the bases is illustrative and follows the curved deck.
 function bridgeStone() {
-  const mat = surface('granite', 0xededda)
-  mat.color.multiplyScalar(3.52)
+  const mat = surface('granite', 0xe8ecff)
+  mat.color.multiplyScalar(3.24)
   mat.onBeforeCompile = (shader) => {
     shader.vertexShader =
       'varying vec3 bridgePoint;\n' +
@@ -263,10 +187,79 @@ function bridgeStone() {
       #include <map_fragment>
       float t=bridgePoint.z/11.;
       float y=bridgePoint.y-1.36*max(0.,1.-t*t);
-      float light=smoothstep(-.21,.55,y);
-      float wear=texture2D(map,bridgePoint.zy*.32).r;
-      diffuseColor.rgb *= mix(vec3(.40,.39,.29),vec3(1.12),light)*(.88+wear*.54);
+      float light=smoothstep(-.30,.17,y);
+      float wear=texture2D(map,bridgePoint.zy*vec2(.71,.24)).r;
+      float splash=1.-smoothstep(.055,.29,bridgePoint.y+wear*.29);
+      float inner=1.-smoothstep(.38,.64,abs(bridgePoint.x));
+      float joint=1.-smoothstep(.004,.119,length(vec2(abs(bridgePoint.x)-2.02,
+         mod(bridgePoint.z+.9167,1.83333)-.9167)));
+      diffuseColor.rgb *= mix(vec3(.17,.145,.107),vec3(1.13),light)*(.77+wear*.83);
+      diffuseColor.rgb *= mix(vec3(1.),vec3(.44,.50,.34),splash)*(.98-.42*inner-.45*joint);
     `,
+      )
+  }
+  return mat
+}
+
+// In the elevated photograph the two strips are pale and low in contrast.
+// Offset their masonry phase. Ground in the approaches wears differently
+// from the exposed outer edge and the shaded inner lip above the slot.
+function bridgePaving() {
+  const paving = surface('pavers', 0xffffff, 0.82)
+  paving.color.setRGB(1.41, 1.72, 2.11)
+  paving.bumpMap = paving.map
+  paving.bumpScale = 0.0072
+  paving.onBeforeCompile = (shader) => {
+    shader.uniforms.aggregate = { value: texture('granite') }
+    shader.vertexShader =
+      'varying vec3 deckPoint;\n' +
+      shader.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\ndeckPoint=position;')
+    shader.fragmentShader =
+      'varying vec3 deckPoint; uniform sampler2D aggregate;\n' +
+      shader.fragmentShader.replace(
+        '#include <map_fragment>',
+        `
+      vec2 p=deckPoint.xz;
+      float x=abs(p.x);
+      bool span=abs(p.y)<11.001;
+      vec2 phase=span ? vec2(sign(p.x)*.261,.156*sign(p.x)) : vec2(.0);
+      vec3 block=texture2D(map,vMapUv+phase).rgb;
+      vec3 grain=texture2D(aggregate,p*.62).rgb;
+      float damp=texture2D(aggregate,p.yx*.188).r;
+      float outer=x-1.97;
+      float edge=span ? min(-outer,x-.35) : 2.08-x;
+      float joint=1.-smoothstep(.008,.17,edge+.1*(damp-.2));
+      float wear=span ? 1.-smoothstep(.05,.78,abs(x-1.225)) : .4;
+      float landing=1.-smoothstep(.03,.96,abs(abs(p.y)-11.));
+      vec3 patina=mix(vec3(1.),vec3(.55,.59,.54),joint)*(.96+.056*wear-.17*landing);
+      diffuseColor.rgb*=mix(block,grain*1.43,.34)*patina;
+      `,
+      )
+  }
+  return paving
+}
+
+// Approximate darkening at the waterline using the same physical height as
+// the surface. Local variation breaks up a perfectly straight stain.
+function bankStone() {
+  const mat = surface('basalt', 0xada99a, 0.81)
+  mat.bumpMap = mat.map
+  mat.bumpScale = 0.008
+  mat.onBeforeCompile = (shader) => {
+    shader.uniforms.line = { value: waterline }
+    shader.vertexShader =
+      'varying vec3 edgePoint;\n' +
+      shader.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nedgePoint=position;')
+    shader.fragmentShader =
+      'uniform float line; varying vec3 edgePoint;\n' +
+      shader.fragmentShader.replace(
+        '#include <map_fragment>',
+        `
+      #include <map_fragment>
+      float w=texture2D(map,edgePoint.xz*.92).r;
+      float dry=smoothstep(.005,.075,edgePoint.y-line+.12*(w-.188));
+      diffuseColor.rgb*=mix(vec3(.24,.34,.29),vec3(.87,.87,.74),dry)*(.78+.87*w);
+      `,
       )
   }
   return mat
@@ -370,10 +363,10 @@ function nandiCourt() {
 function buildPond() {
   const f = new Forms(),
     rand = random(821)
-  const grass: number[][] = [],
-    bushes: number[][] = []
+  const bank = bankStone()
   const rings = pondRings.map((ring) => ring.map(([x, z]) => pond.local(x, z)))
-  const outlines = rings.map((ring) => new T.Shape(ring.map(([x, z]) => new T.Vector2(x, -z))))
+  const { group: hedge, grass } = clippedHedge(rings)
+  const { group: plantsOnWater, pads } = aquatic(rings, pond.world)
   // Both rings have the same winding. Work outward from the bank, leaving
   // the gap for the bridge. The original vertices also drive collisions.
   for (const ring of rings) {
@@ -383,72 +376,28 @@ function buildPond() {
       const dx = c - a,
         dz = d - b,
         length = Math.hypot(dx, dz)
-      const nx = -dz / length,
-        nz = dx / length
       const count = Math.ceil(length / 1.12)
       for (let k = 0; k < count; k++) {
         const t = (k + 0.5) / count,
           x = a + dx * t,
           z = b + dz * t
         f.box(
-          rand() > 0.32 ? stonePool : dark,
+          bank,
           x,
-          0.074,
+          0.047,
           z,
-          length / count + 0.016,
-          0.245 + 0.067 * rand(),
+          length / count + 0.011,
+          0.222 + 0.037 * rand(),
           0.29 + 0.04 * rand(),
         ).rotation.y = -Math.atan2(dz, dx)
-        if (abs(x) < 3.29) continue
-        const clearance = 0.45 + rand() * 0.22
-        bushes.push([x + nx * clearance, z + nz * clearance, 0.72 + rand() * 0.21])
-        for (let h = 0; h < 3; h++) {
-          const margin = 0.22 + rand() * 0.57
-          grass.push([
-            x + nx * margin + (rand() - 0.5) * 0.49,
-            z + nz * margin + (rand() - 0.5) * 0.49,
-            0.21 + rand() ** 2 * 0.31,
-          ])
-        }
-      }
-    }
-    // Clusters grow inside each polygon. Avoid single continuous mats of
-    // floating leaves, so reflections remain visible between them.
-    const center = [0, 1].map((i) => ring.slice(1).reduce((s, p) => s + p[i], 0) / (ring.length - 1))
-    for (let k = 0; k < 41; k++) {
-      const i = 1 + Math.floor(rand() * (ring.length - 1))
-      const mix = rand(),
-        reach = 0.34 + 0.62 * Math.sqrt(rand())
-      const [a, b] = center.map(
-        (v, j) => v * (1 - reach) + reach * (ring[i][j] * mix + ring[i - 1][j] * (1 - mix)),
-      )
-      for (let j = 0; j < 13; j++) {
-        const x = a + (rand() - 0.5) * 4.5,
-          z = b + (rand() - 0.5) * 3.72
-        const [wx, wz] = pond.world(x, z)
-        if (waterDistance(wx, wz) > -0.48) continue
-        const size = 0.105 + 0.22 * rand()
-        const leaf = tile(new T.CircleGeometry(size, 8, 0.27, PI * 1.86), 1, 1)
-        leaf.rotateX(-PI / 2).scale(1, 1, 0.79)
-        f.add(leaf, rand() < 0.46 ? pad : padLight, x, 0.108 + rand() * 0.033, z).rotation.y =
-          PI * 2 * rand()
-        if (rand() > 0.065) continue
-        const height = 0.21 + 0.13 * rand()
-        f.rod(pad, [x, 0.09, z], [x, height, z], 0.009, 0.009, 5)
-        for (let k = 0; k < 6; k++) {
-          const a = (k * PI) / 3
-          f.ball(lotus, x + 0.053 * cos(a), height, z + 0.053 * sin(a), 0.052, 0.066, 0.052, 5)
-        }
-        f.ball(gold, x, height + 0.048, z, 0.033, 0.033, 0.033, 5)
       }
     }
   }
   // Share one reflection pass between the two disjoint surfaces.
-  const surfaceLevel = reflectedPond(tile(new T.ShapeGeometry(outlines), 0.12, 0.12))
+  const surfaceLevel = pondWater(rings, pads)
   const lime = bridgeStone()
-  const rail = surface('', 0x33332f, 0.63, 0.18)
-  const paving = surface('pavers', 0xfffafa)
-  paving.color.multiplyScalar(1.46)
+  const rail = surface('', 0x383530, 0.5, 0.26)
+  const paving = bridgePaving()
   for (const s of [-1, 1]) {
     f.box(paving, 0, 0.009, s * 15.5, 4.28, 0.102, 9.02, 4.41)
     for (const side of [-1, 1]) {
@@ -461,7 +410,7 @@ function buildPond() {
     f.add(bridgeSection(1.225 * s, -0.164, 1.73, 0.424, 0.047, 3.42), lime)
     f.add(bridgeSection(1.225 * s, 0.035, 1.752, 0.07, 0.013, 4.28), paving)
     f.add(bridgeSection(2.023 * s, 0.084, 0.12, 0.135, 0.018, 2.8), lime)
-    f.add(bridgeSection(2.023 * s, 1.013, 0.065, 0.067, 0.016, 3), rail)
+    f.add(bridgeSection(2.023 * s, 1.013, 0.06, 0.06, 0.021, 3), rail)
     f.add(bridgeSection(2.023 * s, 0.55, 0.027, 0.025, 0.008, 3), rail)
     for (let i = 0; i <= 12; i++) {
       const z = (22 * i) / 12 - 11
@@ -469,157 +418,38 @@ function buildPond() {
       f.post(rail, 2.023 * s, rise(z) + 0.15, z, 0.057, 0.076, 0.046, 7)
     }
   }
-  f.box(dark, 0, 0.011, 0, 0.717, 0.015, 22)
+  // Deep shade under the open slot. Keep this physically between the mapped
+  // rings. The photographic crop does not resolve a hydraulic connection.
+  f.box(surface('basalt', 0x3c3e40), 0, 0.011, 0, 4.29, 0.015, 21.986)
+  // Trunks beside the far bank are shorter than the nearest framing palms.
+  // The elevated view gives an approximate row, not surveyed positions.
   const plants = [
-    [-17.8, -18.3, 10.5, 1],
-    [-28, -16.3, 13, 1],
-    [9.1, -17.46, 7.1, 1],
-    [16.3, -17.5, 12.5, 1],
-    [27.8, -12.9, 13.5, 1],
-    [33.6, 7.2, 12, 1],
+    [-21.6, -16.35, 6.65, 1],
+    [-26.2, -15.75, 8.1, 1],
+    [-32.7, -8.6, 8.7, 1],
+    [-36.5, -3.5, 9.4, 1],
+    [9.8, -17.65, 6.1, 1],
+    [16.3, -17.5, 9.45, 1],
+    [23.6, -14.72, 6.9, 1],
+    [27.8, -12.9, 9.5, 1],
+    [32.5, -4, 10.2, 1],
+    [33.6, 7.2, 10.7, 1],
     [-34, 27.8, 10, 1],
-    [-18, 28.6, 11.7, 1],
-    [22, 29, 14.1, 1],
+    [-11.2, 27.1, 7.9, 1],
+    [3.83, 24.2, 9.25, 1],
+    [22, 29, 12.1, 1],
   ]
   const group = f.finish()
-  group.add(grove(372, plants, bushes), surfaceLevel, plantingMargin(grass))
+  group.add(grove(372, plants), surfaceLevel, hedge, plantsOnWater, plantingMargin(grass))
   for (const s of [-1, 1]) group.add(shade(0, s * 10.82, 6.19, 1.94, 0.39, 0.078))
-  return pond.place(group)
-}
-
-// Longitudinal masonry vault. Slightly oversized extrados tiles cover each seam.
-function vault(f: Forms, spring: number, radius: number, depth: number, skin: T.Material, n = 40) {
-  for (let i = 0; i < n; i++) {
-    const a = ((i + 0.5) * PI) / n
-    f.box(
-      skin,
-      radius * sin(a - PI / 2),
-      spring + radius * sin(a),
-      0,
-      (PI * radius) / n + 0.03,
-      0.27,
-      depth,
-      3.8,
-    ).rotation.z = PI / 2 - a
-  }
-}
-function buildGate() {
-  const f = new Forms(),
-    rand = random(742)
-  f.box(pavers, 0, 0.018, 0, 8, 0.078, 8)
-  for (const s of [-1, 1]) {
-    for (let i = 0; i < 6; i++) {
-      const h = 1.76 + 0.084 * (6 - i) ** 2
-      const x = s * (5.52 + 1.89 * i)
-      f.box(stonePool, x, h / 2, 0, 1.9, h, 1.25, 2.5)
-      f.box(black, x, h + 0.069, 0, 1.96, 0.14, 1.41)
-      f.box(brick, x, h + 0.24, 0, 1.88, 0.2, 1.32)
-      f.box(dark, x, h + 0.38, 0, 1.92, 0.11, 1.42)
-      // Thin stepped borders and recessed rubble infill, with the leaf face
-      // of the wall offset from the arch jambs to preserve contact shadows.
-      for (const edge of [-1, 1]) {
-        f.box(stone, x + edge * 0.833, h * 0.5, 0.656, 0.187, h, 0.19, 2.6)
-        f.box(dark, x + edge * 0.699, h * 0.5, 0.645, 0.063, h, 0.112)
-      }
-      f.box(stone, x, h - 0.174, 0.68, 1.779, 0.321, 0.208)
-      f.box(dark, x, 0.31, 0.68, 1.84, 0.46, 0.278)
-      f.box(stone, x, 0.61, 0.705, 1.86, 0.118, 0.242)
-    }
-    const x = s * 3.9
-    f.box(dark, x, 1.57, 0, 1.52, 3.14, 2.03)
-    for (const [h, w, t] of [
-      [0.19, 1.93, 0.38],
-      [0.5, 1.72, 0.2],
-      [2.77, 1.77, 0.18],
-      [2.99, 1.92, 0.22],
-    ]) {
-      f.box(stone, x, h, 0, w, t, 2.27)
-    }
-    f.box(black, s * 3.26, 1.66, 0, 0.17, 1.99, 2.08)
-    f.box(stonePool, x, 1.694, 1.037, 0.92, 1.78, 0.11, 1.5)
-    for (const edge of [-1, 1]) f.box(stone, x + edge * 0.566, 1.694, 1.05, 0.105, 2.04, 0.146)
-    for (const y of [0.757, 2.628]) f.box(stone, x, y, 1.064, 1.194, 0.104, 0.16)
-    for (let j = 0; j < 30; j++) {
-      const a = ((j + 0.5) * PI) / 30,
-        r = 3.51
-      f.box(
-        rand() > 0.56 ? brick : rust,
-        r * cos(a),
-        3 + r * sin(a),
-        s * 1.035,
-        0.377,
-        0.75,
-        0.26,
-      ).rotation.z = a - PI / 2
-      for (const r of [3.1, 3.96]) {
-        f.box(dark, r * cos(a), 3 + r * sin(a), s * 1.03, 0.014 + (PI * r) / 30, 0.13, 0.31).rotation.z =
-          a - PI / 2
-      }
-    }
-  }
-  vault(f, 3, 3.35, 2.02, brick)
-  // Black hooded serpent suspended beneath the centre of the barrel.
-  f.post(black, 0, 5.64, 0, 0.12, 1.24)
-  f.ball(black, 0, 5.37, 0, 0.72, 0.68, 0.18)
-  for (const s of [-1, 1]) {
-    f.rope(
-      black,
-      [
-        [0, 4.15, 0],
-        [s * 0.3, 4.68, 0],
-        [s * 0.68, 5.35, 0],
-        [s * 0.43, 5.95, 0],
-        [0, 6.09, 0],
-      ],
-      0.095,
-    )
-    f.ball(black, 0, 5.95, s * 0.19, 0.36, 0.18, 0.275)
-    for (const i of [-1, 1]) {
-      f.ball(gold, i * 0.225, 6, s * 0.39, 0.044)
-      f.rope(
-        bronze,
-        [
-          [i * 0.12, 4.61, s * 0.15],
-          [i * 0.48, 5.14, s * 0.18],
-          [i * 0.5, 5.61, s * 0.15],
-          [i * 0.21, 5.82, s * 0.18],
-        ],
-        0.022,
-      )
-    }
-    for (let i = 0; i < 7; i++) {
-      const y = 4.48 + i * 0.18
-      f.rod(dark, [-0.1 - i * 0.027, y, s * 0.165], [0.1 + i * 0.027, y, s * 0.165], 0.026)
-    }
-  }
-  for (let i = 0; i < 8; i++) {
-    const w = 0.162 + 0.046 * i
-    f.ball(black, 0, 4.36 + i * 0.172, 0, w, 0.17, 0.167)
-  }
-  const group = f.finish()
-  group.add(
-    grove(
-      758,
-      [
-        [10, -4, 14, 1],
-        [-14, -6, 15, 1],
-        [-18, -3, 12],
-        [17, -4, 12],
-      ],
-      Array.from({ length: 50 }, (_, i) => [
-        (i % 2 ? 1 : -1) * (5 + 10 * rand()),
-        1.6 + rand() * 1.3,
-        0.65 + 1.18 * rand(),
-      ]),
-    ),
+  const foot = shade(0, 0, 1, 1, 0.61)
+  const shadows = new T.InstancedMesh(foot.geometry.rotateX(-PI / 2), foot.material, plants.length)
+  const transform = new T.Matrix4()
+  plants.forEach(([x, z, h], i) =>
+    shadows.setMatrixAt(i, transform.makeScale(0.14 * h, 1, 0.125 * h).setPosition(x, 0.033, z)),
   )
-  const edge: number[][] = []
-  for (let i = 0; i < 150; i++) {
-    const s = i % 2 ? -1 : 1
-    edge.push([s * (4.46 + rand() * 11.27), 1.6 + rand() * 1.91, 0.09 + rand() ** 2 * 0.51])
-  }
-  group.add(plantingMargin(edge), shade(0, 0, 11.5, 5.49, 0.62, 0.061))
-  return gate.place(group)
+  group.add(shadows)
+  return pond.place(group)
 }
 
 function squarePillar(f: Forms, x: number, z: number, h: number, w: number) {
@@ -703,9 +533,12 @@ function bathVault(f: Forms) {
 }
 
 function buildBath() {
-  // Exterior only. The interior floor and stair below the campus datum are omitted.
+  // Four apron slabs leave the photographed sunken room open below grade.
   const f = new Forms()
-  f.box(stonePool, 0, 0.18, 0, 73, 0.36, 73, 4)
+  const {y:half,z:wall,w:lip}=suryaOpening.edges
+  for(const s of [-1,1])f.box(stonePool,s*(36.5+half)*.5,.18,0,36.5-half,.36,73,4)
+  f.box(stonePool,0,.18,(wall-36.5)*.5,half*2,.36,36.5+wall,4)
+  f.box(stonePool,0,.18,(lip+36.5)*.5,half*2,.36,36.5-lip,4)
   // The closest northern shoreline is at local Z 44.98 m. Stop the
   // inferred paving short so it clears the bank and bordering shrubs.
   f.box(pavers, 0, 0.003, 39.5, 70, 0.048, 7, 4)
@@ -736,32 +569,18 @@ function buildBath() {
   const barrel = new Forms()
   bathVault(barrel)
   for (const s of [-1, 1]) {
-    barrel.box(brick, s * 6.6, 4.64, 0, 1, 4.28, 44.4)
+    barrel.box(brick, s * 6.6, 6.37, 0, 0.7, 0.88, 44.4)
     for (let i = 0; i < 28; i++) {
       const a = ((i + 0.5) * PI) / 28
       barrel.box(brick, 6.48 * cos(a), 6.5 + 6.48 * sin(a), s * 21.6, 0.77, 0.87, 0.68).rotation.z =
         a - PI / 2
     }
   }
-  // A suggestion of the bronze sun under the raised vault, partly occluded by eaves.
-  barrel.rod(bronze, [0, 10.3, 0], [0, 13, 0], 0.145)
-  barrel.post(bronze, 0, 7.68, 0, 2.53, 0.26, 2.53, 40).rotation.x = PI / 2
-  for (let i = 0; i < 32; i++) {
-    const a = (i * 2 * PI) / 32
-    barrel.rod(
-      bronze,
-      [2.46 * cos(a), 7.68 + 2.46 * sin(a), 0],
-      [3.04 * cos(a), 7.68 + 3.04 * sin(a), 0],
-      0.16,
-      0.014,
-      4,
-    )
-  }
   const g = f.finish(),
     bg = barrel.finish()
   bg.rotation.y = PI / 2
   bg.position.z = 5
-  g.add(bg)
+  g.add(bg, tankInterior(true))
   return bath.place(g)
 }
 
@@ -983,7 +802,7 @@ function buildChandra() {
     f.box(i % 2 ? brick : rust, 3.68 * cos(a), 2.44 + 1.72 * sin(a), 3.64, 0.5, 0.49, 0.46).rotation.z =
       a - PI / 2
   }
-  return chandra.place(f.finish())
+  return chandra.place(f.finish().add(tankInterior(false)))
 }
 
 function buildSadhana() {
@@ -1045,7 +864,7 @@ export function campus(): T.Group {
   context.add(
     nandiCourt(),
     buildPond(),
-    buildGate(),
+    gate.place(sarpa()),
     buildBath(),
     buildSpanda(),
     spandaGarden(),

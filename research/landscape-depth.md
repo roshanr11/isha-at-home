@@ -60,3 +60,25 @@ The [pond calibration](../scripts/fit-pond-ridge.py) adds a third camera with it
 | [Crest and Nandi](../renders/landscape-depth/fit.png) | 0.06462, 1.47150 | 40.56508° | 10.66 px | 9.59 px | 49.39 px | −7.68 px |
 
 The adjusted study is a separate view. The original camera remains in the before and after pair. The model shows a high distant ridge through the far left of the frame where the foreground spur continues down toward the corner in the photograph. Visibility, lens pose, differences in ground levels, trees and the accuracy of the photograph remain plausible contributors. No ridge was moved to force the fit.
+
+## Integrated inspection
+
+The baseline is Git revision `a26948a`. The paired captures came from a separate checkout of that revision with only the landscape modules and terrain data exchanged. This isolates the sky, canopy, elevation and haze from parallel edits to the gallery, pools, sculpture and other architecture. Every pair uses the same camera and hour. The full app's scene, shadows, materials, still-frame lens and date selection run in Chromium with WebGL 2 on SwiftShader. The [baseline log](../renders/landscape-depth/baseline.json) and [review log](../renders/landscape-depth/review.json) record poses, dates, image hashes and render counts.
+
+| View and IST | Baseline | Revised |
+| --- | --- | --- |
+| 1995 approach at 09:00 | [Before](../renders/landscape-depth/early-before.png) | [After](../renders/landscape-depth/early-after.png) |
+| West from the ponds at 10:00 | [Before](../renders/landscape-depth/pond-before.png) | [After](../renders/landscape-depth/pond-after.png) |
+| Nandi at 10:00 | [Before](../renders/landscape-depth/nandi-before.png) | [After](../renders/landscape-depth/nandi-after.png) |
+| North from Adiyogi at 10:00 | [Before](../renders/landscape-depth/adiyogi-before.png) | [After](../renders/landscape-depth/adiyogi-after.png) |
+| Southwest from the plaza at 11:00 | [Before](../renders/landscape-depth/southwest-before.png) | [After](../renders/landscape-depth/southwest-after.png) |
+| Above campus at 08:00 | [Before](../renders/landscape-depth/hill-before.png) | [After](../renders/landscape-depth/hill-after.png) |
+| Gallery at 20:00 | [Before](../renders/landscape-depth/night-before.png) | [After](../renders/landscape-depth/night-after.png) |
+
+The southwest view shows the extra ridge in the formerly empty notch. The initial [overly contrasty trial](../renders/landscape-depth/pond-contrast.png) made neighbouring crowns read as isolated blobs. In the final material a second projection uses height to break up streaks on steep slopes. In the sky, regular sample planes made low cloud edges look combed. Slightly staggered samples replaced the regular bands with fine grain. The same horizon appears under [mist](../renders/landscape-depth/mist.png), [rain](../renders/landscape-depth/rain.png) and [evening light](../renders/landscape-depth/dusk.png). Early mist tests obscured all hillside detail. Lowering the height of the dense fog bank exposed the ridge above it.
+
+### Measuring the result
+
+The first child of the terrain group is the triangulated surface with 56,494 vertices and 112,428 triangles. A second 22,570-triangle mesh represents crown outlines. The [browser test](../scripts/test-terrain.mjs) found no reversed surface triangles or internal boundary edges. At 360 sampled bearings across two eye points the surface alone differs from the height grid by 0.01064° mean and 0.06153° maximum. Additional crown height changes the silhouette by 0.00597° mean and 0.13058° maximum. The combined silhouette differs from the grid by 0.01508° mean and 0.16108° maximum. These are sampling and illustration errors relative to the input grid. They do not measure survey accuracy.
+
+The [image check](../scripts/measure-landscape.py) reads unmodified local reference files and rendered frames. It reports median display RGB and the standard deviation of horizontal differences in display luma, weighted 0.213 R + 0.715 G + 0.072 B. Larger differences suggest stronger small-scale detail, but noise and sharpening also raise this number. The west photograph and render use identical rectangles. The northern references use separately chosen patches on the visible ridge because the crop and resolution differ. The two views have different lighting. The values guide the appearance of the two distance bands, without implying a surface reflectance measurement.

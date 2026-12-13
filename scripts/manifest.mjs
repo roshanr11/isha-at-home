@@ -65,6 +65,12 @@ entry(
   original,
 )
 for (const file of fs.readdirSync('public/materials').sort()) {
+  if(file==='devicourt.webp') {
+    entry('public/materials/'+file,'Static courtyard transport and occlusion',
+        'node scripts/devicourt.mjs geometry && .venv/bin/python scripts/bake-devicourt.py',original,
+        ['devi-roof','dh-campus-aerial'])
+    continue
+  }
   const atlas = file === 'arcade.webp'
   const transport = ['court.webp', 'bounce.webp'].includes(file)
   const authored = ['gneiss.webp', 'figures.webp'].includes(file)
@@ -104,12 +110,22 @@ entry(
 )
 for (const [file, refs] of Object.entries({
   dhyanalinga: ['dh-inner-wide', 'dh-night-axial', 'dh-portal-close', 'ta-dhyanalinga'],
+  portal: ['dh-night-axial','dh-portal-close'],
   masonry: ['dh-night-axial', 'ta-dhyanalinga'],
   'gallery-profile': ['dh-night-axial'],
   arcade: ['dh-night-axial','dh-portal-close','dh-inner-wide'],
   lens: [],
   floor: [],
-  nandi: ['dh-tour-2026','osm-nandi','pond-court-photo'],
+  nandi: ['prem-nandi','osm-nandi','pond-court-photo'],
+  'nandi-form': ['prem-nandi','osm-nandi'],
+  'nandi-grove': ['prem-nandi','osm-nandi','osm-ponds','osm-campus'],
+  sarpa: ['sojourn-sarpa','osm-campus'],
+  steel: ['kovai-walk','pm-2017','kovai-front','sojourn-adiyogi','kovai-angle'],
+  'pond-plants': ['pond-court-photo','pond-bridge-photo','osm-ponds'],
+  'pond-water': ['pond-court-photo','pond-bridge-photo','osm-ponds'],
+  tanks: ['prem-surya','prem-chandra','sojourn-surya','prem-2013'],
+  'tank-water': ['prem-surya','prem-chandra','sojourn-surya'],
+  'tank-openings': ['osm-campus','prem-surya','prem-chandra'],
   workshop: ['ta-construction'],
   devi: ['devi-roof','devi-ritual', 'osm-campus'],
   adiyogi: ['kovai-walk','pm-2017', 'kovai-front', 'guru-2019', 'kovai-angle'],
@@ -121,7 +137,10 @@ for (const [file, refs] of Object.entries({
   grove: [],
   planting: ['dh-campus-aerial'],
   sky: [],
-  terrain: ['dem-velliangiri'],
+  terrain: ['dem-velliangiri','srtm-n10e076','srtm-n11e076','nga-geoid-pair'],
+  'canopy-relief': ['pond-court-photo','kovai-front','ridge-holdout'],
+  daylight: ['pond-court-photo','kovai-front','ridge-holdout'],
+  'rotation-preview': [],
   sound: [],
   forms: [],
 })) {
@@ -134,13 +153,13 @@ for (const [file, refs] of Object.entries({
   )
 }
 entry('src/spanda-pillars.ts', 'Isolated source-based architectural detail', 'node scripts/spanda-study.mjs', original, ['spanda-garden-photo'])
-for (const path of ['src/terrain.b64', 'data/terrain-horizon.json'])
+for (const path of ['src/terrain.b64', 'src/terrain-motion.b64', 'data/terrain-horizon.json'])
   entry(
     path,
     'Modified elevation data',
     '.venv/bin/python scripts/generate-terrain.py',
-    sources.get('dem-velliangiri').rights,
-    ['dem-velliangiri'],
+    sources.get('dem-velliangiri').rights + ' SRTM data courtesy of the U.S. Geological Survey.',
+    ['dem-velliangiri','srtm-n10e076','srtm-n11e076','nga-geoid-pair'],
   )
 entry('data/osm-sample.json','Derived geographic database','python3 scripts/extract-osm.py',
   '© OpenStreetMap contributors, ODbL 1.0. See research/geo.md.',

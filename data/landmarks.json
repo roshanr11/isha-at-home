@@ -19,7 +19,13 @@
     "events": [
       "stone",
       "dhyanalinga",
-      "opening"
+      "opening",
+      "chamber-09",
+      "pillar-11",
+      "approach-13",
+      "msr-2016",
+      "halls",
+      "anniversary-19"
     ],
     "sources": [
       "brief",
@@ -32,11 +38,27 @@
       "dh-garden",
       "dh-tour-2026",
       "dh-span-lead",
+      "prem-inner",
+      "sojourn-side",
+      "dh-seated",
+      "dh-ritual",
+      "dh-post19",
       "ta-corpus",
       "dh-campus-aerial",
       "ta-biography",
       "ta-construction",
-      "ta-dhyanalinga"
+      "ta-dhyanalinga",
+      "isha-tw-2019",
+      "dh-reverse09",
+      "byte-2009",
+      "prem-pillar",
+      "prem-2013",
+      "prem-chandra",
+      "prem-surya",
+      "prem-nandi",
+      "hindu-2016-yaksha",
+      "hindu-2016-gathering",
+      "ta-foundation"
     ]
   },
   {
@@ -58,6 +80,8 @@
     "dimensionBasis": "Approximate secondary model scale, no survey",
     "events": [
       "devi",
+      "approach-13",
+      "msr-2018",
       "devi-arati"
     ],
     "sources": [
@@ -73,6 +97,12 @@
       "ta-corpus",
       "dh-campus-aerial",
       "ta-biography",
+      "prem-2013",
+      "prem-chandra",
+      "prem-surya",
+      "prem-pillar",
+      "prem-nandi",
+      "toi-2018-procession",
       "yt-devi"
     ]
   },
@@ -94,7 +124,9 @@
     "bearingConfidence": "illustrative",
     "dimensionBasis": "112 ft height documented, width and depth approximate",
     "events": [
-      "adiyogi"
+      "adiyogi",
+      "msr-2018",
+      "plaza-24"
     ],
     "sources": [
       "brief",
@@ -107,13 +139,16 @@
       "news-adiyogi",
       "guru-2019",
       "kovai-square",
+      "sojourn-adiyogi",
+      "toi-2017-structure",
       "ta-corpus",
       "dh-campus-aerial",
       "ta-adiyogi",
       "news-2017",
       "ta-construction",
       "ta-festival",
-      "ta-two-sites"
+      "ta-two-sites",
+      "toi-2018-procession"
     ]
   },
   {
@@ -129,11 +164,15 @@
     "materials": null,
     "locationConfidence": "documented",
     "geometryConfidence": "illustrative",
-    "dateConfidence": "unknown",
+    "dateConfidence": "inferred from metadata",
     "locationBasis": "OSM node 6027054256. The position is mapped but unsurveyed in this study.",
     "bearingConfidence": "illustrative",
     "dimensionBasis": "Approximate secondary model scale, no survey",
-    "events": [],
+    "events": [
+      "bull-12",
+      "approach-13",
+      "retreat-17"
+    ],
     "sources": [
       "brief",
       "osm-anchor",
@@ -141,7 +180,13 @@
       "osm-nandi",
       "pond-court-photo",
       "osm-campus",
-      "dh-tour-2026"
+      "dh-tour-2026",
+      "prem-nandi",
+      "retreat-2017",
+      "prem-2013",
+      "prem-chandra",
+      "prem-surya",
+      "prem-pillar"
     ]
   },
   {
@@ -152,7 +197,7 @@
     "x": 585.5,
     "z": 624.5,
     "bearing": null,
-    "description": "The 2017 speech places the linga here by the unveiling. Three frontal photographs suggest a position roughly 25 m south of the sculpture. The date of the surrounding pavilion remains unresolved.",
+    "description": "The 2017 speech places the linga here by the unveiling. Three frontal photographs suggest a position roughly 25 m south of the sculpture. A January 2024 camera record supports its pavilion and seven figures. Actual installation dates remain unresolved.",
     "dimensions": null,
     "materials": null,
     "locationConfidence": "inferred from geometry",
@@ -162,7 +207,8 @@
     "bearingConfidence": "unknown",
     "dimensionBasis": null,
     "events": [
-      "adiyogi"
+      "adiyogi",
+      "plaza-24"
     ],
     "sources": [
       "brief",
@@ -180,7 +226,9 @@
       "news-2017",
       "ta-construction",
       "ta-festival",
-      "ta-two-sites"
+      "ta-two-sites",
+      "toi-2017-structure",
+      "sojourn-adiyogi"
     ]
   },
   {
@@ -191,21 +239,22 @@
     "x": 213.5,
     "z": 145.5,
     "bearing": 137.4,
-    "description": "The serpent gateway sits near the road between the temple precinct and Adiyogi.",
-    "dimensions": null,
+    "description": "The serpent gateway has two openings divided by a carved pier. Its position and orientation are provisional.",
+    "dimensions": "Outer width about 14.1 m with two 4 m openings and a lintel near 6 m. Estimated assuming a 1.60 m lens height.",
     "materials": "Granite, brick and terracotta",
     "locationConfidence": "inferred from geometry",
-    "geometryConfidence": "illustrative",
+    "geometryConfidence": "inferred from geometry",
     "dateConfidence": "unknown",
     "locationBasis": "Secondary plan offset from Dhyanalinga",
     "bearingConfidence": "illustrative",
-    "dimensionBasis": null,
+    "dimensionBasis": "Single-image fit with a 1.60 m camera height assumption",
     "events": [],
     "sources": [
       "brief",
       "osm-anchor",
       "osm",
       "osm-campus",
+      "sojourn-sarpa",
       "tour-locales"
     ]
   },
@@ -222,19 +271,28 @@
     "materials": "Stone and brick with a copper-coloured sun",
     "locationConfidence": "inferred from geometry",
     "geometryConfidence": "illustrative",
-    "dateConfidence": "unknown",
+    "dateConfidence": "inferred from metadata",
     "locationBasis": "Plan centre. OSM node 6027054255 lies near the west side of the hall.",
     "bearingConfidence": "illustrative",
     "dimensionBasis": "Approximate secondary model scale, no survey",
-    "events": [],
+    "events": [
+      "tank-13",
+      "approach-13"
+    ],
     "sources": [
       "brief",
       "osm-anchor",
       "osm",
       "osm-shrines",
       "osm-campus",
+      "prem-surya",
+      "sojourn-surya",
       "dh-campus-aerial",
-      "tour-locales"
+      "tour-locales",
+      "prem-2013",
+      "prem-chandra",
+      "prem-pillar",
+      "prem-nandi"
     ]
   },
   {
@@ -250,18 +308,26 @@
     "materials": "Brick, steel and stone",
     "locationConfidence": "inferred from geometry",
     "geometryConfidence": "illustrative",
-    "dateConfidence": "unknown",
+    "dateConfidence": "inferred from metadata",
     "locationBasis": "Secondary architectural pivot, about 2 m from OSM node 6027054273.",
     "bearingConfidence": "illustrative",
     "dimensionBasis": "Approximate secondary model scale, no survey",
-    "events": [],
+    "events": [
+      "tank-09",
+      "approach-13"
+    ],
     "sources": [
       "brief",
       "osm-anchor",
       "osm",
       "osm-shrines",
       "osm-campus",
-      "tour-locales"
+      "prem-chandra",
+      "tour-locales",
+      "prem-2013",
+      "prem-surya",
+      "prem-pillar",
+      "prem-nandi"
     ]
   },
   {
@@ -608,11 +674,16 @@
     "dimensionBasis": null,
     "events": [
       "msr-1995",
+      "msr-2016",
+      "msr-2018",
       "msr-2026"
     ],
     "sources": [
       "brief",
       "yt-msr",
+      "hindu-2016-yaksha",
+      "hindu-2016-gathering",
+      "toi-2018-procession",
       "yt-2026"
     ]
   },

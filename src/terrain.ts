@@ -4,8 +4,47 @@
  */
 import * as THREE from 'three'
 import packed from './terrain.b64?raw'
+import motion from './terrain-motion.b64?raw'
 import { cloudVolume } from './daylight'
 import { canopyRelief, crestFringe, valleyAir, woodland } from './canopy-relief'
+
+const detail = new WeakMap<
+  THREE.Group,
+  {
+    geometry: THREE.BufferGeometry
+    full: THREE.BufferAttribute
+    coarse?: THREE.BufferAttribute
+  }
+>()
+
+/**
+ * Reuse measured vertices and the same crown outline. Reduce interior
+ * tessellation only for low-resolution moving frames. The angular allowance
+ * includes margin above the sampled silhouette differences. Larger projected
+ * errors, narrow lenses and high flights retain the original index.
+ */
+export function selectTerrain(
+  group: THREE.Group,
+  moving: boolean,
+  camera: THREE.PerspectiveCamera,
+  pixelHeight: number,
+) {
+  const state = detail.get(group)
+  if (!state) return false
+  const projection = camera.projectionMatrix.elements
+  const focalPixels = pixelHeight * Math.abs(projection[5]) * 0.5
+  const edgeScale = Math.hypot(1, 1 / projection[0])
+  const error = focalPixels * edgeScale * Math.tan(THREE.MathUtils.degToRad(0.12))
+  const reduce =
+    moving && pixelHeight > 0 && camera.position.y <= 150 && camera.getEffectiveFOV() >= 42 && error < 1
+  if (reduce && !state.coarse) {
+    const bytes = Uint8Array.from(atob(motion.trim()), (c) => c.charCodeAt(0))
+    state.coarse = new THREE.BufferAttribute(new Uint16Array(bytes.buffer), 1)
+  }
+  const index = reduce ? state.coarse! : state.full
+  if (state.geometry.index !== index) state.geometry.setIndex(index)
+  return reduce
+}
 
 export function terrain(): THREE.Group {
   const bytes = Uint8Array.from(atob(packed.trim()), (c) => c.charCodeAt(0))
@@ -85,5 +124,6 @@ export function terrain(): THREE.Group {
   const fringeMesh = new THREE.Mesh(crestFringe(geometry), material)
   fringeMesh.name = 'Illustrative crown edges'
   group.add(hills, fringeMesh)
+  detail.set(group, { geometry, full: geometry.index! })
   return group
 }

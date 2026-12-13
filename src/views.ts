@@ -32,7 +32,7 @@ export const views = [
   view('adiyogi', 'In profile', [57, 6, 4], [0, 14, 0], 49, 8, true),
   view('nandi', 'Facing the dome', [6, 1.68, 11], [0, 2.24, 0], 48, 10),
   view('ponds', 'Lotus ponds', [-22.66, 1.7, -4.11], [0.154, 1.2, -1.215], 55, 8),
-  view('sarpa', 'Sarpa Vasal', [0, 1.7, 23], [0, 3, 0]),
+  view('sarpa', 'Sarpa Vasal', [-.095, 1.60, 12.348], [-.118, 4.167, 1.67],52.175),
   view('suryakund', 'Suryakund', [5, 22, 65], [0, 2, 0], 50, 10, true),
   view('spanda', 'Spanda Hall', [20, 14, 78], [0, 5, 0], 54, 10, true),
   view('alayam', 'Adiyogi Alayam', [36, 22, 100], [0, 5, 0], 55, 9, true),
@@ -43,4 +43,7 @@ export const views = [
   // Archive study inside the ordinary walk boundary. Fly mode never
   // changes the visitor path or implies access to the photo position.
   view('dhyanalinga', 'Chamber lamps', [0, 1.25533712, 11.07878651], [0, 4.7347103, 0], 64.00345087, 20, true),
+  view('dhyanalinga','Above the water', [0,6.2884584,8.96175],[0,1.6112731266,0],55.07318,20,true),
+  view('dhyanalinga','Copper coils',[-5.56873,1.27939,0],[0,2.49452826,0],60.37015,20,true),
+  view('nandi','From the palm grove',[-10.15,1.554,13.536],[.917,2.326,0],24.81480851,11.36556),
 ]

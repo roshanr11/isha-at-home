@@ -54,8 +54,14 @@ try {
     ['1999-11-23', /Dome/],
     ['2010-01-29', /Dome/],
     ['2010-01-30', /Dome/],
-    ['2017-02-24', /Dome/],
-    ['2018-02-28', /Dome/],
+    ['2011-06-29', /entrance pillar/],
+    ['2012-08-01', /entrance pillar/],
+    ['2012-08-02', /entrance pillar/],
+    ['2013-04-02', /entrance pillar/],
+    ['2013-09-03', /entrance pillar/],
+    ['2013-09-04', /Axial approach/],
+    ['2017-02-24', /Axial approach/],
+    ['2018-02-28', /Axial approach/],
     ['2018-03-01', /Axial approach/],
     ['2026-12-13', /Axial approach/],
     [end, /Axial approach/],
@@ -67,7 +73,10 @@ try {
     assert.equal(shown.includes('Dhyanalinga'), d >= '1999-06-24', d)
     assert.equal(shown.includes('Linga Bhairavi'), d >= '2010-01-30', d)
     assert.equal(shown.includes('Spanda Hall'), d >= '2018-03-01', d)
-    assert.equal(shown.includes('Nandi'), d === end, d)
+    assert.equal(shown.includes('Nandi'), d >= '2012-08-02', d)
+    assert.equal(shown.includes('Chandrakund'), d >= '2013-09-04', d)
+    assert.equal(shown.includes('Suryakund'), d >= '2013-09-04', d)
+    assert.equal(shown.includes('Stone tank'), d >= '2009-09-06' && d<'2013-09-04', d)
     assert.equal(await page.locator('#fallback polyline').count(), d === end ? routes.length : 0, d)
     assert.equal(await page.locator('#fallback polygon').count(), d === end ? ponds.length : 0, d)
     if (d === '1999-11-23') {
@@ -77,7 +86,7 @@ try {
     if (d === '2017-02-24') {
       await page.click('#tag')
       assert.equal(await text('#content h2'), 'Dhyanalinga')
-      assert.match(await text('#content aside'), /dome/i)
+      assert.match(await text('#content aside'), /reliefs on the approach/i)
       assert.equal(await page.locator('#content [data-date="2018-03-01"]').count(), 1)
       await close()
     }

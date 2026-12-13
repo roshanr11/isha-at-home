@@ -880,6 +880,166 @@
     "type": "WebGL reconstruction"
   },
   {
+    "path": "renders/devicourt/before.jpg",
+    "sha256": "dfbcde3c087d0c76e988156b7a286f2c37b893f724ba4a7e74ca8a47f3ebaf50",
+    "type": "WebGL reconstruction"
+  },
+  {
+    "path": "renders/devicourt/dusk-baseline.jpg",
+    "sha256": "905b6229b2c49338f699e582c4dfbfd3210f6e684027a2ec990b98d27648459b",
+    "type": "WebGL reconstruction"
+  },
+  {
+    "path": "renders/devicourt/dusk.jpg",
+    "sha256": "ca5a8332841ea8441873c1d0444673f17ecb3d18531b62c93eeea53639bb9bd1",
+    "type": "WebGL reconstruction"
+  },
+  {
+    "path": "renders/devicourt/front-baseline.jpg",
+    "sha256": "26b2e0c1d25725662806462e182734334f1b2d0e7c2a3d786595d13dac39d903",
+    "type": "WebGL reconstruction"
+  },
+  {
+    "path": "renders/devicourt/front.jpg",
+    "sha256": "2b19c78617297946b79353e0a78af31f685ce21d3e451faea691a1895094c28e",
+    "type": "WebGL reconstruction"
+  },
+  {
+    "path": "renders/devicourt/lamp-baseline.jpg",
+    "sha256": "75b4e01ca16d147a88b981ec4049e8002949098dbb32120c46d1469ac46af7fe",
+    "type": "WebGL reconstruction"
+  },
+  {
+    "path": "renders/devicourt/lamp-first.jpg",
+    "sha256": "cd30327e9dc2f81f275cdc6469ba04714704171f7bca611cd5ff69681070b124",
+    "type": "WebGL reconstruction"
+  },
+  {
+    "path": "renders/devicourt/lamp.jpg",
+    "sha256": "be860cbcc858a4133a0c6d6268cde4fcab576edcd9668d103087c5feee8b8ad6",
+    "type": "WebGL reconstruction"
+  },
+  {
+    "path": "renders/devicourt/nandi-angle-baseline.jpg",
+    "sha256": "b367d2d614aaef6ca97747e110f265913bbfacc8f7443d192cef1662c26a0667",
+    "type": "WebGL reconstruction"
+  },
+  {
+    "path": "renders/devicourt/nandi-angle-first.jpg",
+    "sha256": "ff39f2e8c7901bab015b2c9b08ac2b0dc49f07a0e41bd308cd3211f2123c082c",
+    "type": "WebGL reconstruction"
+  },
+  {
+    "path": "renders/devicourt/nandi-angle.jpg",
+    "sha256": "4fe337087a1bb70ce95b843e1fcc0c5a7d2f7e23c441952f5e5fb1550b26c1b0",
+    "type": "WebGL reconstruction"
+  },
+  {
+    "path": "renders/devicourt/nandi-archive.jpg",
+    "sha256": "2aae1231f2d6f06664ef2bde994c5fb932de1fad340e2d1b7ed3f14d3fe585cc",
+    "type": "WebGL reconstruction"
+  },
+  {
+    "path": "renders/devicourt/nandi-baseline.jpg",
+    "sha256": "7e85253c72d0513fbf743a5bbcb71a946e047452b4c6e9d9c0e3a6470cc221df",
+    "type": "WebGL reconstruction"
+  },
+  {
+    "path": "renders/devicourt/nandi-edge.jpg",
+    "sha256": "65f28151a14873c14687edb857c137e0bdb53c432496f33598cf409b3e670175",
+    "type": "WebGL reconstruction"
+  },
+  {
+    "path": "renders/devicourt/nandi-first.jpg",
+    "sha256": "2f35d5a72f5c3c6f1dee7c76377f6a046cebf9f94e140ea2d4ee078944e06281",
+    "type": "WebGL reconstruction"
+  },
+  {
+    "path": "renders/devicourt/nandi-grove-study.jpg",
+    "sha256": "26b75578b2401dda86a2ae1ff0c743dcad8b604fda0ef23dfeda1d8651a241c6",
+    "type": "WebGL reconstruction"
+  },
+  {
+    "path": "renders/devicourt/nandi-light-study.jpg",
+    "sha256": "91931d15a64b10fb049f89abff5f361bb442f1a916ac4d5ebf16577604cb0a61",
+    "type": "WebGL reconstruction"
+  },
+  {
+    "path": "renders/devicourt/nandi-no-grove.jpg",
+    "sha256": "040e24b67c43d9656699c95fa1f4cf75038e9113e9a8831c67ea56f3f14480bb",
+    "type": "WebGL reconstruction"
+  },
+  {
+    "path": "renders/devicourt/nandi-overview.jpg",
+    "sha256": "c6b0809ffbe639917b0d99e3e87405215d00a25fc76ac7a7903d931dd32648dc",
+    "type": "WebGL reconstruction"
+  },
+  {
+    "path": "renders/devicourt/nandi-prior.jpg",
+    "sha256": "4acb97bbda947e5d42bb4f7b7ea9bcfdd13d86b871d068d99d8847281a736621",
+    "type": "WebGL reconstruction"
+  },
+  {
+    "path": "renders/devicourt/nandi-today.jpg",
+    "sha256": "7e43be1ad0d9b9f2929d6c39726a7dddd6daa30012cd92f498f9e93f093265a0",
+    "type": "WebGL reconstruction"
+  },
+  {
+    "path": "renders/devicourt/opening.jpg",
+    "sha256": "0cafd293dff3e1e02d0b84782c64f3b61ad4c04aa5689572dede08044b3f1614",
+    "type": "WebGL reconstruction"
+  },
+  {
+    "path": "renders/devicourt/overhead-baseline.jpg",
+    "sha256": "990fa6411bb999e4c3e5dfd0da6464b1b0321e43403ffe665aee71e44fc5dc9f",
+    "type": "WebGL reconstruction"
+  },
+  {
+    "path": "renders/devicourt/overhead.jpg",
+    "sha256": "6db8aa472fcd67197f57c71ee26022b540c6529de01d0a7944f4e56a68438309",
+    "type": "WebGL reconstruction"
+  },
+  {
+    "path": "renders/devicourt/portico-baseline.jpg",
+    "sha256": "89eef916fd901443b736023bc95c24ca71df5bf9547b9c2051130cb8bc72a38f",
+    "type": "WebGL reconstruction"
+  },
+  {
+    "path": "renders/devicourt/portico-first.jpg",
+    "sha256": "8ba855323a46c0802b4e36938d8fca5428041190a810b566e5dccee84b39a4f7",
+    "type": "WebGL reconstruction"
+  },
+  {
+    "path": "renders/devicourt/portico.jpg",
+    "sha256": "5d03407762499a8e645ed421581c875049f9c65da9a5c1e0c39a6c4c0658e12e",
+    "type": "WebGL reconstruction"
+  },
+  {
+    "path": "renders/devicourt/side-baseline.jpg",
+    "sha256": "2b3347a2743dec2ab78306490b3445273351c992c00c5648f7938a8086a5c01d",
+    "type": "WebGL reconstruction"
+  },
+  {
+    "path": "renders/devicourt/side-first.jpg",
+    "sha256": "ba301abd601ab66b83eb7de6dd609d936eb0c4ac3d91b28e3301031fbadcd641",
+    "type": "WebGL reconstruction"
+  },
+  {
+    "path": "renders/devicourt/side.jpg",
+    "sha256": "634459e77c47389825a9da9b2d9ca4b893de6a96d086df09e7fa0b22ac102a4e",
+    "type": "WebGL reconstruction"
+  },
+  {
+    "path": "renders/devicourt/step-baseline.jpg",
+    "sha256": "644ea9d7c91c6172d5f569d90776dc3c803c34f9d33adea351d06a81e78023a2",
+    "type": "WebGL reconstruction"
+  },
+  {
+    "path": "renders/devicourt/step.jpg",
+    "sha256": "d87548529c576e4a410f918e73bee19d42efcd0be84cd0168d19647232124298",
+    "type": "WebGL reconstruction"
+  },
+  {
     "path": "renders/forecourt/2026-12-14-pond-after.jpg",
     "sha256": "31fc8be8e97c15479fe90d0626d52e77e39f92ed453b8be4add54b58cce612f5",
     "type": "WebGL reconstruction"
@@ -911,7 +1071,7 @@
   },
   {
     "path": "renders/landscape-depth/adiyogi-after.png",
-    "sha256": "8b918c6454ad8774e4c7e204c2bc1a63e579a2760e29b320ee4174f779833d66",
+    "sha256": "737b8458b3994c2d7659e6a52f13253c97a22796e53a4748df6022f563012306",
     "type": "WebGL reconstruction"
   },
   {
@@ -921,12 +1081,12 @@
   },
   {
     "path": "renders/landscape-depth/dusk.png",
-    "sha256": "8c556881f599ccfcf6af22d5db0f1a63e59e016326d16c245aca8993d57c17bb",
+    "sha256": "70457d24be3026362ae43f97ecac0e9635beb8e76268a4012b618a7d2da94575",
     "type": "WebGL reconstruction"
   },
   {
     "path": "renders/landscape-depth/early-after.png",
-    "sha256": "81d4fe7bcbe76c79c0d2c3e077ede68337505c9c9b89be8eed5767868a8a5691",
+    "sha256": "996645489ccdd2e6f48190e956c563ab54ec2ace38940ac5791ef10b1d030c94",
     "type": "WebGL reconstruction"
   },
   {
@@ -936,12 +1096,12 @@
   },
   {
     "path": "renders/landscape-depth/fit.png",
-    "sha256": "674ee1e544825aa40ad819bd9c7a5756be3098f142ff8c721f96dd4e1910e68d",
+    "sha256": "7219c90c7e77cf73e83d7f28f7ec6c90b228fe105eef3a9fcb30cdcbcfeeb286",
     "type": "WebGL reconstruction"
   },
   {
     "path": "renders/landscape-depth/hill-after.png",
-    "sha256": "2a0d4c780bc6f42c4ca8ecfdc1497e06ec5b2fd369cd434ecaae38be0dca7d7f",
+    "sha256": "c4f4c8b6d9566fa4f12a39fb1e6b5b91981bfbe3f99c659f4b12363d99fcd978",
     "type": "WebGL reconstruction"
   },
   {
@@ -951,12 +1111,12 @@
   },
   {
     "path": "renders/landscape-depth/mist.png",
-    "sha256": "728ffb5284de8236c4aa0e77623064b8f72052c9536d28796fdeecf3c7e6f4ad",
+    "sha256": "de32bc24d57a9af33ae9acc2765a8b21c779622832285293982e1321e6c4d6d5",
     "type": "WebGL reconstruction"
   },
   {
     "path": "renders/landscape-depth/nandi-after.png",
-    "sha256": "607ce68f205fab8f40b045ac1bdd68e228709b057c26dea1eb4612fad1ef40a0",
+    "sha256": "ed1b29bb57b265d97c175abcf15034d5cbc0b88c9055119df0e0a6996368a85e",
     "type": "WebGL reconstruction"
   },
   {
@@ -966,7 +1126,7 @@
   },
   {
     "path": "renders/landscape-depth/night-after.png",
-    "sha256": "5d0f6a37064ca7981c45c655f9e7e169c62cef151d04617d6ce2edd2a1d02939",
+    "sha256": "aefeb85e3f00e00521680f2e6b00f6ba8ef45acee196c3ad9a9d65b293337a55",
     "type": "WebGL reconstruction"
   },
   {
@@ -976,7 +1136,7 @@
   },
   {
     "path": "renders/landscape-depth/pond-after.png",
-    "sha256": "3d1f38e8b76d1ccbe6a4986e18feb696cde40d127e229c1ee19ebab8f50d67ef",
+    "sha256": "73294f23d38c34b638fbe385fce8f0718b634b87503b25850313d9ad4c7c08f8",
     "type": "WebGL reconstruction"
   },
   {
@@ -991,12 +1151,12 @@
   },
   {
     "path": "renders/landscape-depth/rain.png",
-    "sha256": "f6efaaf3446f75f4c68581fea07f8960a72e2616fefd7d5176369a364bd4a302",
+    "sha256": "76ac3230c02663bf3d0eb341a441613ba4d49cc6b3891863cb391a9bddd4c0d9",
     "type": "WebGL reconstruction"
   },
   {
     "path": "renders/landscape-depth/southwest-after.png",
-    "sha256": "b53c210a9e8f48adef7e32a0b116f17bdeb8691b2137044aa6d37c40ade06ccf",
+    "sha256": "441910dc0d0929ad3ce0b61a7ae9c9a1f43d823cb4269e44bd4bd6b5019d4486",
     "type": "WebGL reconstruction"
   },
   {
@@ -1022,6 +1182,121 @@
   {
     "path": "renders/mobile/08-fallback.jpg",
     "sha256": "23a9fd882be9a4d07d5ff82b9060008a7b06854bbbfc9ab13020e1b15718e323",
+    "type": "WebGL reconstruction"
+  },
+  {
+    "path": "renders/pond/bank-after.jpg",
+    "sha256": "b29c78168e9aef28373a94ebb20368a0a0500e4e783d34d5ac3d7c464b474b21",
+    "type": "WebGL reconstruction"
+  },
+  {
+    "path": "renders/pond/bank-before.jpg",
+    "sha256": "42e26b43b025f6f08545fba98fb139e5af3834feb6b73e02e46eace0fddf2041",
+    "type": "WebGL reconstruction"
+  },
+  {
+    "path": "renders/pond/bank-hedge.jpg",
+    "sha256": "c0d89d8a95b7a862cd843ce1aa2a22f74c68058de232611bcf222139b372e2cd",
+    "type": "WebGL reconstruction"
+  },
+  {
+    "path": "renders/pond/court-after.jpg",
+    "sha256": "3a63041d50e77bba1f28418d54f3798206dd56104497ef56b51c5bd3d375f2e6",
+    "type": "WebGL reconstruction"
+  },
+  {
+    "path": "renders/pond/court-before.jpg",
+    "sha256": "e5caf1f62c2c9b394ac2be636cfe34ba9a4dc7d54759bf6663bfbe54c37304e8",
+    "type": "WebGL reconstruction"
+  },
+  {
+    "path": "renders/pond/court-leaves.jpg",
+    "sha256": "840c9ab806ba5368444bc0b62cbc4d91cadcb95f848c9da3d6ea7c8e2fd6bfdd",
+    "type": "WebGL reconstruction"
+  },
+  {
+    "path": "renders/pond/crossing-after.jpg",
+    "sha256": "a5f3f76783c5da6b3e093cf5a5bc965030845283705e09d709fa8e81b355941d",
+    "type": "WebGL reconstruction"
+  },
+  {
+    "path": "renders/pond/crossing-before.jpg",
+    "sha256": "542a1d298ac7be0e33553f0da84dd662fa296ef88e4c419ec2f593e898df6c4f",
+    "type": "WebGL reconstruction"
+  },
+  {
+    "path": "renders/pond/earlier-after.jpg",
+    "sha256": "b7a7c236b61d639e23ee93ee1c9fc4b1be343d9dd00587fd8cb284c6c69a928e",
+    "type": "WebGL reconstruction"
+  },
+  {
+    "path": "renders/pond/earlier-before.jpg",
+    "sha256": "b7a7c236b61d639e23ee93ee1c9fc4b1be343d9dd00587fd8cb284c6c69a928e",
+    "type": "WebGL reconstruction"
+  },
+  {
+    "path": "renders/pond/leaf-after.jpg",
+    "sha256": "cc02ad7fd4bddd465812bea8c4e0b31403c643ef7388e041c38a28c031698bbd",
+    "type": "WebGL reconstruction"
+  },
+  {
+    "path": "renders/pond/leaf-before.jpg",
+    "sha256": "c5049d3e266ca0e48d488f894f6bcb07b0ff74c616d71e21e58ba5036ae4bc86",
+    "type": "WebGL reconstruction"
+  },
+  {
+    "path": "renders/pond/leaf-water.jpg",
+    "sha256": "e8c6cf6471af49ad9e1baec3afbd93010cd6522563a17bf417b036c81f1458ba",
+    "type": "WebGL reconstruction"
+  },
+  {
+    "path": "renders/pond/low-after.jpg",
+    "sha256": "0ca7f3831b237326ca2d8ef86813bcc997edb2f4ac1742a499549a91f39ea253",
+    "type": "WebGL reconstruction"
+  },
+  {
+    "path": "renders/pond/low-before.jpg",
+    "sha256": "92c7ac7cc0dfd12baadc072beda08e125e5a5e3495f1da9294e929b5a1a7bfff",
+    "type": "WebGL reconstruction"
+  },
+  {
+    "path": "renders/pond/night-after.jpg",
+    "sha256": "8e24305e7abd27a5ffdecc19f85b626c116bed2d97a9ac64da113b1626fabb7b",
+    "type": "WebGL reconstruction"
+  },
+  {
+    "path": "renders/pond/night-before.jpg",
+    "sha256": "5c33377ae42e9372aef00809fce3a3b0ce82a13f98e4268c04ee2ad474b58dfc",
+    "type": "WebGL reconstruction"
+  },
+  {
+    "path": "renders/pond/plan-after.jpg",
+    "sha256": "6cd69b49122b50cdc46d8a0834cdba9ba42b033fc4ba3b8f2989503e3005bae9",
+    "type": "WebGL reconstruction"
+  },
+  {
+    "path": "renders/pond/plan-before.jpg",
+    "sha256": "006698024a679587db7a6ced1b46edc9743679a549463e34724cf35d7ac01691",
+    "type": "WebGL reconstruction"
+  },
+  {
+    "path": "renders/pond/split-after.jpg",
+    "sha256": "20fec95a0238964455054dde599825734f25b325fd8f0416bc8bbdf8e301d1cc",
+    "type": "WebGL reconstruction"
+  },
+  {
+    "path": "renders/pond/split-before.jpg",
+    "sha256": "0532ab7fa2dbd71382eedc8b00a256edc42a7c1f0688f5450aa9d1876148f516",
+    "type": "WebGL reconstruction"
+  },
+  {
+    "path": "renders/pond/wet-after.jpg",
+    "sha256": "6670c3388f86956ee8540d961f859c2b6e66d9d8942fa1cec9d689ba7cb1984b",
+    "type": "WebGL reconstruction"
+  },
+  {
+    "path": "renders/pond/wet-before.jpg",
+    "sha256": "8bfca060c0a5b473b098d3bb9480dec07b71fed61ea6cb033d283adae418d69a",
     "type": "WebGL reconstruction"
   },
   {
@@ -1222,6 +1497,201 @@
   {
     "path": "renders/registration/taper-pass.png",
     "sha256": "583b1127b08521c249f4bb636bfe2af7fc42311ed9d90a091e5e404760137254",
+    "type": "WebGL reconstruction"
+  },
+  {
+    "path": "renders/serpent-gate/adorned.jpg",
+    "sha256": "e97104f2185b13ac9e571baf85de0e153b6d3781da38129294ff81a0b93bdcab",
+    "type": "WebGL reconstruction"
+  },
+  {
+    "path": "renders/serpent-gate/campus.jpg",
+    "sha256": "5d4054e5521fa8b3dc8cfac0e5abd8fe57e967bb6ae49207cd407de98015ad09",
+    "type": "WebGL reconstruction"
+  },
+  {
+    "path": "renders/serpent-gate/carving.jpg",
+    "sha256": "51963b6caf6181d7e39a5ca5c59f68ff4200f3d24122f49345cc4e97c6b05194",
+    "type": "WebGL reconstruction"
+  },
+  {
+    "path": "renders/serpent-gate/front-before.jpg",
+    "sha256": "695f396b1cf9fe2b2e6022b7e2d9a4e17e6864e6f0a59185de18b17feb29ca84",
+    "type": "WebGL reconstruction"
+  },
+  {
+    "path": "renders/serpent-gate/front.jpg",
+    "sha256": "fc6545bc21ad0e3bfa88cbb83c96979145c87e3b21d9aaccf27adf29f8a99c3a",
+    "type": "WebGL reconstruction"
+  },
+  {
+    "path": "renders/serpent-gate/side-before.jpg",
+    "sha256": "123453091c7bd89bfa6037430e27787de17cefa06fa251a6683261a3bb9bdbb3",
+    "type": "WebGL reconstruction"
+  },
+  {
+    "path": "renders/serpent-gate/side.jpg",
+    "sha256": "c5a098257cebf2bdfec91015a1f8bb6683bf74df42eb63bb32633eef6bc7cc82",
+    "type": "WebGL reconstruction"
+  },
+  {
+    "path": "renders/serpent-gate/walk.jpg",
+    "sha256": "889bd6e58f3dde9f3dc80c11b961074716c45e58540e50fb3068123ce9999c16",
+    "type": "WebGL reconstruction"
+  },
+  {
+    "path": "renders/steel/after-afternoon.png",
+    "sha256": "1bfd9192b05d0bd3ea1b023a082a3f9612bd53a7185c04dc544dd862b5e2915b",
+    "type": "WebGL reconstruction"
+  },
+  {
+    "path": "renders/steel/after-court.png",
+    "sha256": "ddb9d8211cf7cadcb9eea51dfe73e43680287c328e16ac8e32394c4612d26926",
+    "type": "WebGL reconstruction"
+  },
+  {
+    "path": "renders/steel/after-dusk.png",
+    "sha256": "d4056549e5ca730177244bfccf4496585057fa3af6e7e354539f0114e9b524c5",
+    "type": "WebGL reconstruction"
+  },
+  {
+    "path": "renders/steel/after-east.png",
+    "sha256": "123d6d3d321ac46cf97e11c05e30e078240082ff3d1cb96d1252005d06a3118b",
+    "type": "WebGL reconstruction"
+  },
+  {
+    "path": "renders/steel/after-eastWide.png",
+    "sha256": "464a610c0015d01df1cb79d4878354d3be248faa7a548e6dca5f1efa89aebfe9",
+    "type": "WebGL reconstruction"
+  },
+  {
+    "path": "renders/steel/after-equinox.png",
+    "sha256": "23803a58c5fa5bbdd1e3a31cf9fe0394ac5922cabec9c255e18dce9a59a550a5",
+    "type": "WebGL reconstruction"
+  },
+  {
+    "path": "renders/steel/after-front.png",
+    "sha256": "afd18b4849e26f485bf95b32b5a81a78a999f710f0c95646e1d5eb0d28e6f99a",
+    "type": "WebGL reconstruction"
+  },
+  {
+    "path": "renders/steel/after-lamps.png",
+    "sha256": "503d65dc49fcf90e9b51d06143a88a525f7d5400f0d0078d4048d67fdf1ea3e3",
+    "type": "WebGL reconstruction"
+  },
+  {
+    "path": "renders/steel/after-live-2017.png",
+    "sha256": "046fb35846224d6967e3f2101c15d1145c153eccc5789ff38625c1de6cea6943",
+    "type": "WebGL reconstruction"
+  },
+  {
+    "path": "renders/steel/after-live-2024-prior.png",
+    "sha256": "046fb35846224d6967e3f2101c15d1145c153eccc5789ff38625c1de6cea6943",
+    "type": "WebGL reconstruction"
+  },
+  {
+    "path": "renders/steel/after-live-2024.png",
+    "sha256": "b3728b93f5bc25f0eb6fc41bacf33c8e485d50b5a18f8274f01e56f2b0d121b5",
+    "type": "WebGL reconstruction"
+  },
+  {
+    "path": "renders/steel/after-live-dusk.png",
+    "sha256": "99f17f349b0efb54d89a70fa6d5c845da3ea5823452deaf31a74d970b7f36184",
+    "type": "WebGL reconstruction"
+  },
+  {
+    "path": "renders/steel/after-live-early.png",
+    "sha256": "0518d48f99a37b128ac5280641816862f34b85d1e1b1bb3dec9e635fb8ad9dbb",
+    "type": "WebGL reconstruction"
+  },
+  {
+    "path": "renders/steel/after-live-front.png",
+    "sha256": "6694814f6cbf173be02116493030b71f1604a23c514f549f41c76fd9db4b8dc3",
+    "type": "WebGL reconstruction"
+  },
+  {
+    "path": "renders/steel/after-live-plinth.png",
+    "sha256": "4438eaa4ea1739fda9cf2b68ccadd6e1510a8678540259558e51e88740c0e8eb",
+    "type": "WebGL reconstruction"
+  },
+  {
+    "path": "renders/steel/after-live-quarter.png",
+    "sha256": "5199615e7857715691cb686335e5e708e19a8fb4acc893fae59b821be0117a24",
+    "type": "WebGL reconstruction"
+  },
+  {
+    "path": "renders/steel/after-live-shrine.png",
+    "sha256": "aa6e3a9bf9c77bb04e37e483068ea184fb307e4befdaa8682077ab34ef150a05",
+    "type": "WebGL reconstruction"
+  },
+  {
+    "path": "renders/steel/after-quarter.png",
+    "sha256": "c9a2fa127d07b4bbaa69c55e3faa878b070e6d1cf9a591768ca8a3009215d339",
+    "type": "WebGL reconstruction"
+  },
+  {
+    "path": "renders/steel/after-side.png",
+    "sha256": "b508637f32228b5007474feae4c2bb684bf7213a16f04b3224d8edbb723380e9",
+    "type": "WebGL reconstruction"
+  },
+  {
+    "path": "renders/steel/after-sojourn.png",
+    "sha256": "8bf108d4d4f227310d7d064a1a80bfcb5f53b5ac2e1dd5742de297754196e10b",
+    "type": "WebGL reconstruction"
+  },
+  {
+    "path": "renders/steel/after-west.png",
+    "sha256": "2b96b2e58b24893c425ad56d8a4948cd0649f41ffb0a47fb622d1211397a9c81",
+    "type": "WebGL reconstruction"
+  },
+  {
+    "path": "renders/steel/before-afternoon.png",
+    "sha256": "5a759e324ec6ce44e78538df2debfe9b661a1a25fdf8d44e93dba175185a9fcd",
+    "type": "WebGL reconstruction"
+  },
+  {
+    "path": "renders/steel/before-court.png",
+    "sha256": "92738157a146823e5e27897e6d50e2095bd391acbe11086780c6f5682998dab0",
+    "type": "WebGL reconstruction"
+  },
+  {
+    "path": "renders/steel/before-east.png",
+    "sha256": "e658ff3f38ac8e5b992bf0db29cdf26f8953c7b60744aec4619a077d5a437fa3",
+    "type": "WebGL reconstruction"
+  },
+  {
+    "path": "renders/steel/before-eastWide.png",
+    "sha256": "d81add7400745f6d7a50d5f9eb85d71e781d4bc3b94583784148d0a9648822e6",
+    "type": "WebGL reconstruction"
+  },
+  {
+    "path": "renders/steel/before-equinox.png",
+    "sha256": "d3de0309345984d1bdaf30284b5a8fce245e7db5531f2b0ff6a61167bad575cf",
+    "type": "WebGL reconstruction"
+  },
+  {
+    "path": "renders/steel/before-front.png",
+    "sha256": "dc14befae9ac0bf936e81d9a0a17fd4cfe8a287668a2de6960b6f41d3237f852",
+    "type": "WebGL reconstruction"
+  },
+  {
+    "path": "renders/steel/before-lamps.png",
+    "sha256": "f13f7b684a9ef6d45c90b4cacb52d7a814296166a6f82d0b3329e3fc496ae573",
+    "type": "WebGL reconstruction"
+  },
+  {
+    "path": "renders/steel/before-quarter.png",
+    "sha256": "1db48f190e4d2216b1b1e69da4889cb4b3777ff1eaee5259ec939e3ef5fba7aa",
+    "type": "WebGL reconstruction"
+  },
+  {
+    "path": "renders/steel/before-sojourn.png",
+    "sha256": "1bbfe4406e0e71669a34f74070b3873c7361a407204bbe0ab4e1f3b70fbbfb96",
+    "type": "WebGL reconstruction"
+  },
+  {
+    "path": "renders/steel/before-west.png",
+    "sha256": "88a8a05fdf1e99e96054fec87dd8476a31b1449a0e584870b02b0a3b4b9a13d2",
     "type": "WebGL reconstruction"
   },
   {

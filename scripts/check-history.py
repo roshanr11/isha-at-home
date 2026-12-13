@@ -138,7 +138,11 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--archives", type=Path, help="Folder with the five source files listed in research/history.md")
     args = parser.parse_args()
-    sources = index("sources.json")
+    sources = {}
+    for path in sorted((ROOT / "data").glob("*sources.json")):
+        group = index(path.name)
+        require(not sources.keys() & group.keys(), f"Duplicate source in {path.name}")
+        sources.update(group)
     events = index("timeline.json")
     check_links()
     if args.archives:

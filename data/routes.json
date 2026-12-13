@@ -4,12 +4,12 @@
     "width": 4,
     "points": [
       [
-        213.5,
-        145.5
+        215.708,
+        143.469
       ],
       [
-        216.5,
-        148.8
+        218.727,
+        146.752
       ],
       [
         219.5,
@@ -57,12 +57,13 @@
       ]
     ],
     "description": "Approximate western pedestrian path to the southern edge of the plaza. The road crossing at Sarpa is inferred.",
-    "lengthMetres": 721,
+    "lengthMetres": 722.8,
     "source": "osm-campus",
     "sources": [
       "osm-campus",
       "osm-anchor",
-      "osm"
+      "osm",
+      "sojourn-sarpa"
     ],
     "osmWays": [
       1532382010
@@ -118,12 +119,12 @@
     "width": 5,
     "points": [
       [
-        213.5,
-        145.5
+        215.708,
+        143.469
       ],
       [
-        210.5,
-        142.2
+        212.689,
+        140.186
       ],
       [
         191.5,
@@ -163,12 +164,13 @@
       ]
     ],
     "description": "From Sarpa Vasal around the south edge of the ponds to the west side of Nandi.",
-    "lengthMetres": 232.1,
+    "lengthMetres": 231.2,
     "source": "osm-campus",
     "sources": [
       "osm-campus",
       "osm-anchor",
       "osm",
+      "sojourn-sarpa",
       "osm-ponds",
       "osm-nandi",
       "pond-court-photo"

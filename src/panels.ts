@@ -1,7 +1,7 @@
 import inventory from '../data/landmarks.json'
 import routes from '../data/routes.json'
 import versions from '../data/versions.json'
-import { events, end, iso, siteLayers, sitePhase, visible, start } from './years'
+import { events, end, iso, siteLayers, sitePhase, visible, start, label as eraName } from './years'
 import { views, site } from './views'
 import { toGeo } from './geo'
 import { pondRings } from './shore'
@@ -51,20 +51,20 @@ const titles: Record<string, string> = {
     'The steel face rises about 34.14 m. The front silhouette and the ridge behind it were compared with photographs. The profile, hair and pavilion are less certain. The date records the unveiling, not the first appearance of the steelwork.',
   devi: 'An annotated overhead view shows a pale roof around a darker triangle. A campus overview helps place the adjoining forehall. The precise opening and entrance remain uncertain. The sanctum remains closed in this study.',
   nandi:
-    'This reclining form looks along the temple axis. Its dimensions, bells and silhouette are a study from written accounts and the secondary plan.',
+    'The reclining bull faces the temple axis. Its raised foreleg, curved horns and bells follow a photograph with an August 2012 camera date. The opposite flank and overall scale are inferred.',
 }
 const extra: Record<string, string[]> = {
   dhyanalinga: [
     'dh-night-axial',
     'dh-portal-close',
-    'dh-inner-wide',
+    'dh-inner-wide', 'dh-reverse09', 'dh-seated', 'prem-inner', 'sojourn-side', 'prem-2013', 'prem-pillar',
     'ta-corpus',
     'ta-dhyanalinga',
     'dh-tour-2026',
   ],
   adiyogi: ['kovai-front', 'kovai-angle', 'kovai-walk', 'pm-2017', 'guru-2019', 'ridge-holdout'],
   devi: ['devi-roof', 'dh-campus-aerial', 'devi-ritual', 'devi-sanctum', 'ta-biography'],
-  nandi: ['osm-nandi', 'pond-court-photo', 'dh-tour-2026'],
+  nandi: ['osm-nandi', 'pond-court-photo', 'dh-tour-2026', 'prem-nandi', 'retreat-2017'],
 }
 const section = `<figure><svg viewBox="0 0 320 148" fill="none" stroke="currentColor" stroke-width="1"><path d="M14 116H306 M36 116V96 A124 86 0 0 1 284 96 V116 M40 116V96 A120 82 0 0 1 280 96V116 M157 9v-6h6v6"/><path stroke-dasharray="3 4" d="M36 92H284M160 10V120 M22 10H160 M22 10V116"/><path d="M36 122v12m248-12v12M36 127h248M146 116v-9h9V78q5-8 10 0v29h9v9"/><g font-size="10" text-anchor="middle" fill="currentColor" stroke="none"><text x="160" y="142">76 ft · 23.16 m</text><text x="16" y="62" transform="rotate(-90 16 62)">≈ 10 m</text></g></svg><figcaption>Illustrative section · elliptic profile and stone base. Wall thickness is schematic.</figcaption></figure>`
 function photoViews() {
@@ -88,7 +88,7 @@ export function record(id: string, d: string) {
   const layer = sitePhase(d, id)
   const linkedEvents = new Set([...l.events, ...siteLayers(id).map((v) => v.event)])
   const history = events.filter((e) => e.id !== 'present' && linkedEvents.has(e.id))
-  const heading = layer?.id === 'workshop' ? 'Stone carving' : layer ? l.name : 'Site only'
+  const heading = layer?.id === 'workshop' ? 'Stone carving' : layer ? eraName(d,id,l.name) : 'Site only'
   const note =
     layer?.note ?? 'We lack a model of this place on the selected date. The layout here is unknown.'
   return `<div class="kicker">Field notes · ${human(d)}</div><h2>${heading}</h2>
@@ -153,12 +153,12 @@ export function mapSVG(date: string, x: number, z: number, heading: number, wide
  ${inventory.map((l) => (l.x === null || !visible(date, l.id) || !views.find((v) => v.id === l.id) ? '' : `<circle cx="${l.x}" cy="${l.z}" r="${w / 107}" fill="#f7d193"/>`)).join('')}
  ${(wide
    ? ['adiyogi', 'dhyanalinga', 'sarpa', 'spanda']
-   : ['devi', 'dhyanalinga', 'nandi', 'sarpa', 'suryakund', 'spanda', 'alayam']
+   : ['devi', 'dhyanalinga', 'nandi', 'sarpa', 'suryakund', 'spanda', 'alayam','chandrakund']
  )
    .map((id) => {
      const l = site(id)
      return visible(date, id)
-       ? `<text text-anchor="${id === 'alayam' ? 'end' : 'start'}" x="${l.x! + ((id === 'alayam' ? -1 : 1) * w) / 66}" y="${l.z! + (id === 'nandi' ? 20 : id === 'devi' ? 17 : -6)}" fill="#fff1d8" font-size="${w / 33}">${l.name}</text>`
+       ? `<text text-anchor="${id === 'alayam' ? 'end' : 'start'}" x="${l.x! + ((id === 'alayam' ? -1 : 1) * w) / 66}" y="${l.z! + (id === 'nandi' ? 20 : id === 'devi' ? 17 : -6)}" fill="#fff1d8" font-size="${w / 33}">${eraName(date,id,l.name)}</text>`
        : ''
    })
    .join('')}
@@ -175,8 +175,9 @@ export function directory(d: string, x: number, z: number, heading: number, wide
     const shown = visible(d, l.id)
     const label = i < 0 ? 'Notes' : shown ? '' : sitePhase(d, l.id) ? 'Carving study' : 'Site only'
     const list = shown ? here : other
+    const name = shown ? eraName(d,l.id,l.name) : l.name
     list.push(
-      `<button class="line" data-name="${l.name.toLowerCase()}" ${i >= 0 ? 'data-go="' + i + '"' : 'data-record="' + l.id + '"'}>${icon(MapPin)}<span>${l.name}</span><small>${label}</small>${icon(ChevronRight)}</button>`,
+      `<button class="line" data-name="${name.toLowerCase()}" ${i >= 0 ? 'data-go="' + i + '"' : 'data-record="' + l.id + '"'}>${icon(MapPin)}<span>${name}</span><small>${label}</small>${icon(ChevronRight)}</button>`,
     )
   }
   return `<div class="kicker">Coimbatore · ${human(d)}</div><h2>Explore the campus</h2>

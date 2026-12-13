@@ -2,6 +2,7 @@
  * All coordinates in metres with +z out from the face. No downloaded mesh or textures.
  */
 import * as T from 'three'
+import { coatSteel } from './steel'
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js'
 import { Forms, surface, shade, dark, black, gold } from './forms'
 
@@ -43,11 +44,12 @@ function exposure(geo: T.BufferGeometry, blocker: T.BufferGeometry) {
     v = new Float32Array(points),
     z = new Float32Array(points)
   const blocked = new Float32Array(count),
+    moment = new Float32Array(count * 3),
     total = new Float32Array(count)
-  const side = 184,
+  const side = 224,
     scale = (side - 2) / 58
   const depth = new Float32Array(side * side)
-  const samples = 22
+  const samples = 34
   for (let ray = 0; ray < samples; ray++) {
     const az = 2.399963229728653 * ray
     const y = (2 * ray + 1) / samples - 1
@@ -98,40 +100,53 @@ function exposure(geo: T.BufferGeometry, blocker: T.BufferGeometry) {
     for (let i = 0, j = 0; i < count; i++, j += 3) {
       const angle = (n[j] * a + n[j + 2] * b) * r + n[j + 1] * y
       if (angle <= 0) continue
-      const weight = angle * (1 + 0.34 * y)
+      const weight = angle
       const fwd = a * p[j] + b * p[j + 2]
       const h = p[j + 1] - 15
       const ux = Math.round((b * p[j] - a * p[j + 2]) * scale + side / 2)
       const vy = Math.round((r * h - y * fwd) * scale + side / 2)
       const gap = depth[vy * side + ux] - (r * fwd + y * h)
-      blocked[i] += weight * sat((gap * angle - 0.166) / 0.226)
+      const hidden = weight * sat((gap * angle - 0.115) / 0.219)
+      blocked[i] += hidden
+      moment[j] += a * r * hidden
+      moment[j + 1] += y * hidden
+      moment[j + 2] += b * r * hidden
       total[i] += weight
     }
   }
-  // Smooth the finite directional samples along the mesh connectivity only.
-  // This keeps the chin, neck and nearby strands independent.
-  for (let i = 0; i < count; i++) blocked[i] /= max(0.001, total[i])
+  // The full cosine hemisphere's first moment is 2/3 n. Subtract
+  // obstructed directions before filtering, keeping the normal of flat,
+  // unoccluded planes exact even with few angular quadrature samples.
+  const cone = new Float32Array(count * 4)
+  for (let i = 0; i < count; ++i) {
+    const scale = 1 / max(0.001, total[i])
+    for (let c = 0; c < 3; c++) cone[4 * i + c] = moment[3 * i + c] * scale
+    cone[4 * i + 3] = blocked[i] * scale
+  }
+  // Filter moments along edges only, never between neck, chin and hair.
   const incident = new Float32Array(count)
   const faces = geo.index!.array
   for (let pass = 0; pass < 2; pass++) {
-    total.fill(0)
+    const sum = new Float32Array(count * 4)
     for (let i = 0; i < faces.length; i += 3) {
-      const a = faces[i],
-        b = faces[i + 1],
-        c = faces[i + 2]
-      const mean = (blocked[a] + blocked[b] + blocked[c]) / 3
-      total[a] += mean
-      total[b] += mean
-      total[c] += mean
+      const a = faces[i] * 4,
+        b = faces[i + 1] * 4,
+        c = faces[i + 2] * 4
+      for (let k = 0; k < 4; k++) {
+        const mean = (cone[a + k] + cone[b + k] + cone[c + k]) / 3
+        sum[a + k] += mean
+        sum[b + k] += mean
+        sum[c + k] += mean
+      }
       if (pass === 0) {
-        incident[a]++
-        incident[b]++
-        incident[c]++
+        incident[a / 4]++
+        incident[b / 4]++
+        incident[c / 4]++
       }
     }
-    for (let i = 0; i < count; i++) blocked[i] = total[i] / max(1, incident[i])
+    for (let i = 0; i < count * 4; i++) cone[i] = sum[i] / max(1, incident[i >> 2])
   }
-  return new T.BufferAttribute(blocked, 1)
+  return new T.BufferAttribute(cone, 4)
 }
 
 type SurfacePoint = [number, number, number, number?] // xyz, optional ambient occlusion
@@ -193,8 +208,8 @@ class Batch {
         a = frames.normals[i],
         c = centers[i]
       const groove = flutes ? pow((cos(TAU * u * flutes + 2.5 * v + 0.41 * sin(12 * v)) + 1) * 0.5, 2) : 0
-      const r = (typeof radius === 'number' ? radius : radius(v)) * (1 - 0.126 * groove)
-      const width = flutes ? min(0.76, 1 - 0.6 * sat((c.y - 28.9) / 3)) : 1,
+      const r = (typeof radius === 'number' ? radius : radius(v)) * (1 - 0.061 * groove)
+      const width = flutes ? 0.531 + 0.092 * sin(4.87 * v) : 1,
         ca = cos(TAU * u),
         sa = sin(TAU * u)
       const p = Math.sign(ca) * pow(abs(ca), width) * r,
@@ -233,68 +248,72 @@ const head: Section[] = [
   [31.29, 3.42, 4, -2.25],
   [31.98, 0.09, 0.88, 0.81],
 ]
-const eyeHeight = (x: number) => 21.52 - 0.145 * (x - 2.76) ** 2 - 0.038 * (x - 2.76)
-const browHeight = (x: number) => 24.49 - 0.127 * (x - 2.78) ** 2
-const mouthHeight = (x: number) =>
-  16.368 - 0.482 * sat((x - 1.34) / 1.32) ** 1.03 + 0.215 * bell(x - 2.96, 0.29)
+const eyeHeight = (x: number) => 21.42 - 0.132 * (x - 2.93) ** 2 - 0.041 * (x - 2.93)
+const browHeight = (x: number) => 24.47 - 0.139 * (x - 2.95) ** 2
+const mouthHeight = (x: number) => {
+  const t = sat((x - 1.13) / 1.66)
+  return 16.538 - 0.608 * t * t * (3 - 2 * t) + 0.086 * bell(x - 2.97, 0.333)
+}
+const bridge = [
+  [17.16, 0],
+  [17.38, 0.44],
+  [17.68, 1.89],
+  [18.19, 2.19],
+  [18.94, 1.95],
+  [21.13, 1.24],
+  [22.97, 0.64],
+  [24.3, 0.18],
+  [25.98, 0],
+]
 
 // A single continuous surface covers the nose, eyelids, lips and the face.
 function face(x: number, y: number) {
   const a = abs(x),
-    nasalY = y - 0.453 * bell(y - 18.1, 2.32),
+    nasalY = y - 0.492 * bell(y - 18.1, 2.12),
     e = y - eyeHeight(a),
     b = y - browHeight(a),
     l = y - mouthHeight(a)
-  const mouth = bell(a, 3.57) * sat((3.35 - a) / 0.55)
-  const orbital = bell(a - 3, 2.62),
-    eye = bell(a - 3.01, 2.43) * sat((2.36 - abs(a - 2.96)) / 0.72)
-  const noseWidth = 0.876 + 0.115 * bell(y - 18, 1.36) + 0.24 * sat((y - 20) / 3)
-  const noseH = sample(
-    [
-      [17.17, 0],
-      [17.5, 0.61],
-      [17.78, 2.13],
-      [18.41, 2.16],
-      [19.16, 1.87],
-      [21, 1.21],
-      [22.9, 0.57],
-      [24.24, 0.13],
-      [26, 0],
-    ],
-    nasalY,
-    1,
-  )
-  const nostril = bell(a - 0.955, 0.443) * bell(nasalY - 17.84 + 0.13 * bell(a - 1.31, 0.44), 0.229)
+  const mouth = bell(a, 3.71) * sat((3.191 - a) / 0.65)
+  const orbital = bell(a - 3.04, 2.75),
+    eye = bell(a - 3.17, 2.67) * sat((2.53 - abs(a - 3.07)) / 0.82)
+  const noseWidth = 0.803 + 0.257 * bell(y - 18.61, 1.3) + 0.28 * sat((y - 20) / 3)
+  const noseH = sample(bridge, nasalY, 1)
+  // The wing folds over the opening. Its rounded sill turns upward
+  // where the underside of the nose meets the outer plane.
+  const arch = nasalY - 17.795 - 0.041 * (a - 0.85) - 0.04 * bell(a - 1.18, 0.276)
+  const ellipse = ((a - 0.895) / 0.421) ** 2 + (arch / 0.148) ** 2
+  const nostril = bell(ellipse, 0.809)
+  const rim = bell(ellipse - 1.13, 0.676)
   let z = 0
-  z += orbital * (-1.35 * bell(e - 0.85, 1.57) + 0.145 * bell(e + 1.08, 0.76)) // orbit
-  z += eye * 1.69 * bell(e - 0.56, 0.81) + 0.086 * bell(e + 0.34, 0.28) * orbital
-  z -= eye * (0.185 * bell(e, 0.132) + 0.053 * bell(e - 1.31, 0.129))
-  z += bell(a - 2.79, 2.68) * 0.59 * bell(b, 1.16) // brow ridge
-  z += bell(a - 4.12, 2.01) * 0.51 * bell(y - 18.76, 1.96) // zygoma
-  z -= bell(a - 4.32, 1.66) * 0.12 * bell(y - 16.48, 1.78)
-  z += noseH * bell(a, noseWidth) + 1.25 * bell(a - 1.29, 0.593) * bell(nasalY - 18.21, 0.65)
-  z -= 0.24 * bell(a - 1.797, 0.199) * bell(nasalY - 18.25, 0.58)
-  z -= 0.588 * nostril
-  // Fold beneath each nasal wing and the raised edge around its recess.
-  const rim = bell(nasalY - 17.52 + 0.093 * bell(a - 1.312, 0.39), 0.143) * bell(a - 1.03, 0.667)
-  z += 0.18 * rim - 0.207 * bell(nasalY - 17.292, 0.129) * bell(a - 0.69, 0.91)
-  z += 0.31 * bell(a, 2.27) * bell(y - 16.23, 1.76)
-  z += 0.087 * bell(a - 0.47, 0.22) * bell(y - 17.29, 0.45) // philtrum
-  z += mouth * (1.09 * bell(l - 0.42, 0.51) - 0.32 * bell(l, 0.123))
-  z += 1.19 * bell(a * a, 4.92) * sat((2.33 - a) / 1.08) * bell(l + 0.49, 0.379)
-  z -= 0.22 * bell(a - 2.92, 0.23) * bell(l, 0.33)
-  z -= 0.33 * bell(l + 0.99, 0.267) * bell(a, 1.83)
-  z += 0.32 * bell(y - 12.92, 1.03) * bell(a, 2.63)
+  z += orbital * (-1.12 * bell(e - 0.88, 1.54) + 0.113 * bell(e + 1.04, 0.91))
+  z += eye * 1.47 * bell(e - 0.54, 0.819) + 0.045 * bell(e + 0.333, 0.24) * orbital
+  z -= eye * (0.19 * bell(e, 0.138) + 0.084 * bell(e - 1.29, 0.116))
+  z += bell(a - 2.97, 2.85) * 0.533 * bell(b, 1.26)
+  z += bell(a - 4.23, 2.31) * 0.483 * bell(y - 18.68, 2.04)
+  z -= bell(a - 4.64, 1.69) * 0.11 * bell(y - 16.26, 1.93)
+  const rounded = 1 + 0.263 * bell(nasalY - 18.18, 0.616)
+  z +=
+    0.909 * noseH * bell((a / noseWidth) ** rounded, 1) +
+    1.015 * bell(a - 1.214, 0.575) * bell(nasalY - 18.081, 0.617)
+  z -= 0.15 * bell(a - 1.739, 0.205) * bell(nasalY - 18.18, 0.571)
+  z -= 0.246 * nostril
+  z += 0.137 * rim - 0.079 * bell(nasalY - 17.297, 0.124) * bell(a - 0.71, 0.913)
+  z += 0.289 * bell(a, 2.31) * bell(y - 16.25, 1.79)
+  z += 0.067 * bell(a - 0.464, 0.21) * bell(y - 17.31, 0.37)
+  z += mouth * (0.84 * bell(l - 0.314, 0.423) - 0.152 * bell(l, 0.165))
+  z += 0.861 * bell(a * a, 3.04) * bell(l + 0.341, 0.362)
+  z -= 0.129 * bell(a - 2.919, 0.24) * bell(l, 0.294)
+  z -= 0.212 * bell(l + 0.877, 0.278) * bell(a, 1.691)
+  z += 0.246 * bell(y - 13.06, 1.207) * bell(a, 2.66)
   const shade =
-    (1 - 0.83 * eye * bell(e, 0.15)) *
-    (1 - 0.28 * orbital * bell(e - 0.89, 1.96)) *
-    (1 - 0.61 * sat(mouth * 2) * bell(l - 0.28, 0.492)) *
-    (1 - 0.863 * nostril) *
-    (1 + 0.98 * rim) *
-    (1 - 0.26 * bell(l + 1.07, 0.4) * bell(a, 2.1)) *
-    (1 + 1.42 * bell(l + 0.414, 0.273) * bell(a * a, 3.9)) *
-    (1 + 0.51 * eye * bell(e - 0.61, 0.47)) *
-    (1 + 0.48 * bell(a - 0.67, 0.43) * bell(y - 19.63, 1.5))
+    (1 - 0.78 * eye * bell(e, 0.136)) *
+    (1 - 0.17 * orbital * bell(e - 0.89, 1.96)) *
+    (1 - 0.669 * sat(mouth * 2) * bell(l - 0.247, 0.489)) *
+    (1 - 0.87 * nostril) *
+    (1 + 1.11 * rim) *
+    (1 - 0.26 * bell(l + 1.036, 0.43) * bell(a, 2.12)) *
+    (1 + 1.99 * bell(l + 0.336, 0.312) * bell(a * a, 3.37)) *
+    (1 + 0.394 * eye * bell(e - 0.64, 0.51))
   return [z, shade]
 }
 
@@ -306,7 +325,7 @@ function headPoint(phi: number, y: number): SurfacePoint {
     c = cos(phi),
     front = c > 0
   const [dz, shade] = front ? face(x, y) : [0, 1]
-  const p = front ? pow(c, 0.73) : c
+  const p = front ? pow(c, 0.661) : c
   const z = interp(back, f, (p + 1) * 0.5) + dz * sat(c * 2)
   return [x, y, z, shade * (0.41 + 0.59 * sat((y - 11.83) / 1.34))]
 }
@@ -317,89 +336,104 @@ function maskDepth(x: number, y: number) {
 function mask(s: Batch) {
   s.color(0x2b3340)
   // Allocate most samples to the front-facing features.
-  s.surface(186, 172, (u, v) => {
-    const phi = u < 0.8 ? (u / 0.8 - 0.5) * PI : (0.5 + (u - 0.8) * 5) * PI
-    const y = 11.45 + (v < 0.8 ? v * 16.4 : 13.12 + 37.05 * (v - 0.8))
+  s.surface(214, 185, (u, v) => {
+    const t = u / 0.844 - 0.5
+    const phi = u < 0.844 ? PI * t * (0.853 + 0.588 * t * t) : PI * (0.5 + (u - 0.844) / 0.156)
+    // More contour rings around the nasal sill, eyelids and lip seam.
+    const y =
+      v < 0.129
+        ? interp(11.45, 14.38, v / 0.129)
+        : v < 0.787
+          ? interp(14.38, 23.41, (v - 0.129) / 0.658)
+          : interp(23.41, 31.98, (v - 0.787) / 0.213)
     return headPoint(phi, y)
   })
   for (const d of [-1, 1]) {
     s.color(0x11131b)
     const line: P[] = []
     for (let i = 0; i <= 16; i++) {
-      const x = 1 + i * 0.26,
+      const x = 1.06 + i * 0.277,
         y = eyeHeight(x)
-      line.push([x * d, y, maskDepth(x, y) + 0.154])
+      line.push([x * d, y, maskDepth(x, y) + 0.169])
     }
-    s.sweep(line, (t) => 0.016 + 0.113 * pow(sin(PI * t), 0.63) * (1.15 - 0.4 * t), 7, 26)
+    s.sweep(line, (t) => 0.014 + 0.087 * pow(sin(PI * t), 0.63) * (1.15 - 0.4 * t), 7, 26)
     s.color(0x2b3340)
-    s.ellipsoid([7.66 * d, 19.84, 3.12], [1.35, 3.01, 0.94], 22, 22, -0.29 * d)
-    s.color(0x18191f)
-    s.ellipsoid([7.77 * d, 20.13, 3.81], [0.85, 1.88, 0.28], 18, 18, -0.29 * d)
-    s.color(0x2b3340)
-    s.sweep(
-      [
-        [6.68 * d, 21.99, 3.49],
-        [8.35 * d, 22.61, 3.68],
-        [8.59 * d, 21.11, 3.63],
-        [7.47 * d, 17.69, 3.81],
-        [6.83 * d, 17.19, 3.83],
-      ],
-      0.29,
-      10,
-      26,
-    )
-    s.sweep(
-      [
-        [7.85 * d, 21.59, 3.88],
-        [7.37 * d, 21.76, 4.01],
-        [7.84 * d, 20.61, 4.11],
-        [7.33 * d, 19.36, 4.11],
-        [7.24 * d, 18.32, 4.03],
-      ],
-      (t) => 0.014 + 0.19 * pow(sin(PI * t), 0.55),
-      9,
-      24,
-    )
-    s.ellipsoid([7.09 * d, 16.71, 4.09], [0.8, 1.62, 0.72])
+    // Continuous auricle, with turned helix, recessed bowl,
+    // raised antihelix, narrowing lower lobe and copper attachment.
+    const ear = [
+      [15.49, 7.2, 0.04, 4.64, 4.39],
+      [15.97, 7.2, 0.35, 4.88, 3.83],
+      [16.72, 7.23, 0.68, 4.56, 3.1],
+      [17.81, 7.48, 0.851, 4.33, 2.65],
+      [19.3, 7.77, 1.087, 4.1, 2.47],
+      [20.42, 7.92, 0.944, 3.97, 2.62],
+      [20.96, 7.95, 0.65, 3.72, 2.81],
+      [21.23, 7.9, 0.07, 3.38, 3.18],
+    ]
+    s.surface(40, 47, (u, v) => {
+      const y = interp(15.49, 21.23, v)
+      const outer = sin(TAU * u),
+        r = outer * d,
+        f = cos(TAU * u)
+      const x = sample(ear, y, 1) + r * sample(ear, y, 2)
+      const z = interp(sample(ear, y, 4), sample(ear, y, 3), 0.5 * (1 + f))
+      const bowl = bell((r / 0.756) ** 2 + ((y - 19.11) / 1.637) ** 2, 0.795)
+      const lip = bell((r / 0.76) ** 2 + ((y - 19.18) / 1.718) ** 2 - 1, 0.441)
+      const arc = bell(r - 0.128 + 0.219 * bell(y - 19.51, 0.767), 0.297) * bell(y - 18.9, 1.23)
+      const forward = sat(f * 3)
+      return [
+        d * (x + 0.042),
+        y - 0.171 - 0.389 * bell(y - 15.54, 1.341),
+        z - 0.829 + forward * (0.371 * lip - 0.561 * bowl + 0.488 * arc),
+        1 + forward * (0.512 * lip - 0.45 * bowl + 0.361 * arc),
+      ]
+    })
   }
   for (let i = 0; i < s.pos.length; i += 3) {
     const y = s.pos[i + 1]
     // Lift the corners at the mandibular angle, leaving the chin low.
-    const lift = 0.425 * sat((abs(s.pos[i]) - 2.12) / 3.24) * bell(y - 12.41, 1.22)
-    s.pos[i] *= 0.752
+    const lift = 0.467 * sat((abs(s.pos[i]) - 2.12) / 3.24) * bell(y - 12.41, 1.22)
+    s.pos[i] *= 0.752 * (1 + 0.042 * bell(y - 16.97, 6.53))
     s.pos[i + 1] = 14.16 + (y - 11.45) * 0.856 - 0.49 * sat((20.2 - y) / 7.1) + lift
     s.pos[i + 2] *= 0.804
   }
 }
 
+const form: Section[] = [
+  [0.02, 22.5, 11.2, -10.11],
+  [1.8, 21.61, 10.82, -10.26],
+  [4.2, 19.084, 10.12, -10.26],
+  [5.59, 15.261, 9.57, -9.91],
+  [6.46, 10.344, 8.03, -8.74],
+  [7.23, 7.42, 6.77, -6.73],
+  [9.28, 5.88, 5.46, -5.62],
+  [11.27, 5.46, 5.19, -5.37],
+  [13.45, 5.53, 5.28, -5.37],
+  [15.38, 5.32, 5.23, -5.11],
+  [18, 4.96, 5.59, -4.98],
+]
+function torsoPoint(angle: number, y: number): SurfacePoint {
+  const x = sin(angle) * sample(form, y, 1),
+    c = cos(angle),
+    a = abs(x)
+  const z = interp(sample(form, y, 3), sample(form, y, 2), 0.5 * (c + 1))
+  // The throat flares into a broad clavicular shelf. Deltoid insertion
+  // and sternum catch separate glints on either side of the midline.
+  const neck =
+    bell(a - y * 0.305, 1.43) * 0.309 * bell(y - 11.58, 4.49) +
+    0.165 * bell(x, 1.18) * bell(y - 11.63, 2.72) -
+    0.197 * bell(x, 0.92) * bell(y - 6.58, 1.03)
+  const collar = 0.19 * bell(y - 0.071 * a - 5.38, 0.78) * bell(a - 6.28, 4.87)
+  const chest =
+    0.714 * bell(a - 7.81, 4.46) * bell(y - 2.59, 3.36) - 0.207 * bell(x, 1.58) * bell(y - 2.16, 2.99)
+  const shoulder =
+    0.96 * bell(a - 16.81, 3.27) * bell(y - 3.382, 2.39) -
+    0.367 * bell(a - 13.44 + 0.26 * y, 1.48) * bell(y - 2.69, 2.67)
+  return [x, y, z + sat(c * 2) * (neck + collar + chest + shoulder), 1 - 0.19 * sat((y - 9) / 6)]
+}
 function torso(s: Batch) {
-  const form: Section[] = [
-    [0.02, 22.5, 11.2, -10.11],
-    [1.8, 21.61, 10.82, -10.26],
-    [4.2, 19.42, 10.12, -10.26],
-    [5.59, 16.23, 9.57, -9.91],
-    [6.55, 10.82, 8.18, -8.74],
-    [7.34, 6.66, 6.52, -6.48],
-    [9.41, 5.1, 5.16, -5.15],
-    [13.41, 4.93, 4.88, -5.16],
-    [15.4, 4.63, 4.93, -5.06],
-    [18, 4.88, 5.61, -4.89],
-  ]
   s.color(0x262d39)
-  s.surface(132, 61, (u, v) => {
-    const y = interp(0.02, 18, v),
-      x = sin(TAU * u) * sample(form, y, 1),
-      c = cos(TAU * u)
-    const z = interp(sample(form, y, 3), sample(form, y, 2), (c + 1) / 2)
-    const neck =
-      bell(abs(x) - y * 0.281, 1.09) * 0.41 * bell(y - 11.02, 4.45) +
-      0.18 * bell(x, 1.03) * bell(y - 12.4, 2.54) -
-      0.25 * bell(x, 1.04) * bell(y - 6.72, 1.21)
-    const collar = 0.24 * bell(y - 0.117 * abs(x) - 5.12, 0.72) * bell(abs(x) - 5.51, 4.28)
-    const chest = 0.62 * bell(abs(x) - 7.51, 4.27) * bell(y - 2.26, 2.98)
-    const shoulder = 0.81 * bell(abs(x) - 16, 3.51) * bell(y - 3.75, 1.96)
-    return [x, y, z + sat(c * 2) * (neck + collar + chest + shoulder), 1 - 0.32 * sat((y - 9) / 6)]
-  })
+  s.surface(162, 74, (u, v) => torsoPoint(TAU * u, interp(0.02, 18, v)))
   s.color(0x1e1f25)
   // Steel plinth.
   s.surface(96, 3, (u, v) => {
@@ -408,88 +442,143 @@ function torso(s: Batch) {
   })
 }
 
+// The broad crest turns edge-on above each temple, unlike cylindrical
+// tubes. Keep a transverse reference axis through the crown and bend each
+// flattened arch back into one of the long locks at the nape.
+function crest(s: Batch) {
+  for (let index = -3; index <= 3; index++) {
+    const d = Math.sign(index),
+      i = abs(index)
+    const x = d * [0, 2.16, 4.12, 5.59][i]
+    const w = [1.013, 1.229, 1.275, 1.373][i]
+    const front = [3.98, 3.89, 3.317, 3.051][i]
+    const high = [33.438, 32.652, 30.384, 26.624][i] + d * 0.128
+    const back = [11.38, 10.94, 9.51, 7.02][i]
+    const strand: P[] = [
+      [x * 0.77, high - 4.61, front - 0.81],
+      [x * 0.87, high - 2.66, front],
+      [x * 0.971, high - 0.62, front - 0.68],
+      [x, high, front - 2.57],
+      [x * 0.97, high - 0.27, -1.437],
+      [x * 1.06, high - 1.68, -0.603 * back],
+      [x * 1.088, 24.8 - i * 1.43, -0.926 * back],
+      [x * 1.272, 13.85, -1.048 * back],
+      [x * 1.449, 7.38, -1.072 * back],
+      [x * 1.565, 0.81, -0.792 * back],
+    ]
+    const curve = new T.CatmullRomCurve3(strand.map((p) => new T.Vector3(...p)))
+    const rows = 72
+    const segments = s.fine ? rows : Math.round(rows * 0.33)
+    const points = curve.getPoints(segments)
+    const frames = points.map((_, j) => {
+      const t = curve.getTangent(j / segments)
+      const a = new T.Vector3(1, 0, 0).projectOnPlane(t).normalize()
+      const b = new T.Vector3().crossVectors(t, a)
+      return { a, b }
+    })
+    s.color([0x222a35, 0x252e39, 0x252b35, 0x212936][i])
+    s.surface(20, rows, (u, v) => {
+      const offset = Math.round(segments * v)
+      const { a, b } = frames[offset],
+        c = points[offset]
+      const angle = TAU * u
+      const groove = pow(0.5 + 0.5 * cos(4 * angle + 1.54 * v + 0.37 * sin(13 * v + i)), 3)
+      const widen = (0.62 + 0.38 * sat(v * 8)) * (1 - 0.052 * groove)
+      const power = 0.492 + 0.086 * min(1, i) + 0.151 * sat((v - 0.35) * 7)
+      const across =
+        widen *
+        w *
+        Math.sign(cos(angle)) *
+        pow(abs(cos(angle)), power) *
+        (1 + 0.323 * sat((v - 0.27) * 3.84))
+      const depth =
+        widen * Math.sign(sin(angle)) * pow(abs(sin(angle)), power) * (1.014 + 0.31 * sat((v - 0.42) * 4.2))
+      const temple = bell(v - 0.24, 0.192)
+      const rake = d * across * [0, 0.231, 0.426, 0.516][i]
+      const arch = across * across * [0.109, 0.219, 0.235, 0.11][i]
+      return [
+        c.x + a.x * across + b.x * depth + d * 0.177 * temple,
+        c.y + a.y * across + b.y * depth - temple * (rake + arch),
+        c.z + a.z * across + b.z * depth,
+        1 - 0.204 * groove,
+      ]
+    })
+  }
+}
+
 function hair(s: Batch) {
   s.color(0x232a34)
-  s.ellipsoid([0, 22.58, -1.94], [6.88, 9.94, 7.21], 47, 28)
+  s.ellipsoid([0, 22.67, -2.19], [6.76, 10.02, 7.09], 49, 28)
+  s.ellipsoid([0, 10.3, -3.68], [8.64, 10.19, 8.02], 35, 22)
+  crest(s)
   for (const d of [-1, 1]) {
     s.sweep(
       [
-        [3.86 * d, 27.57, 0.54],
-        [5.55 * d, 25.03, 1.45],
-        [6.11 * d, 23.81, 0.29],
-        [6.3 * d, 19.98, -0.82],
-        [6.98 * d, 16.88, -1.74],
-        [7.27 * d, 12.2, -2.51],
+        [4.48 * d, 26.35, 2.58],
+        [5.71 * d, 25.52, 2.47],
+        [6.25 * d, 24.91, 1.91],
+        [6.51 * d, 23.18, 0.56],
+        [6.11 * d, 19.16, -0.84],
+        [7.31 * d, 13.82, -2.71],
       ],
-      (t) => 0.66 + 1.17 * sin(PI * t),
-      14,
-      32,
+      (t) => 0.498 + 1.13 * pow(sin(PI * t), 0.58),
+      18,
+      38,
       3,
     )
-    s.sweep(
-      [
-        [5.05 * d, 22.35, -0.03],
-        [6.83 * d, 19.68, 0.57],
-        [6.39 * d, 17.34, 1.43],
-        [6.88 * d, 15.52, 2.87],
-        [6.37 * d, 12.82, 4.18],
-        [7.16 * d, 9.59, 4.89],
-        [8.1 * d, 7.51, 5.02],
-        [12.48 * d, 5.9, 4.76],
-      ],
-      (t) => 0.38 + 0.63 * sin(PI * t),
-      15,
-      34,
-      2,
-    )
-  }
-  s.ellipsoid([0, 10.3, -3.68], [8.64, 10.19, 8.02], 30, 22)
-  for (const d of [-1, 1]) {
-    // Locks sweep back and flare at the shoulders.
-    for (let i = 0; i < 5; i++) {
-      const k = (i + 0.042) / 4.46,
-        a = d * (6.03 * k),
-        b = sqrt(1 - k * k),
-        w = 1.09 + 0.203 * sin(7.8 * i + d),
-        crest = [0.4, 0.08, -0.56, -1.42, -1.02][i] + 0.09 * d
-      const strand: P[] = [
-        [a * 0.69, 28.73 - 5.82 * k * k, 3.96 * b - 0.32],
-        [a * 0.97, 29.43 - 5.62 * k * k, 5.12 * b - 0.52],
-        [a * 1.17, 31.46 + crest - 5.53 * k * k, 4.58 * b - 0.38],
-        [a * 1.12, 32.77 + crest - 5.77 * k * k, 2.21 * b - 0.27],
-        [a * 1.07, 32.66 - 5.74 * k * k, -1.23],
-        [a * 1.09, 31.27 - 6.23 * k * k, -5.19 * b - 2],
-        [a * 1.05, 25 - 4 * k, -8.91 * b - 1.62],
-        [a * 1.28, 14, -9.81 * b - 1.6],
-        [a * 1.52, 7, -10.97 * b - 1],
-        [a * 1.66, 0.19, -9.23 * b - 0.05],
-      ]
-      s.color([0x222c36, 0x252e3a, 0x212833][i % 3])
-      s.sweep(strand, (t) => w * (0.29 + 0.79 * sat(t * 19)), 16, 64, 3)
-    }
-    for (let i = 0; i < 7; i++) {
-      const k = i / 6 + 0.025 * sin(i * 1.386 + d),
-        wave = 0.51 * sin(1.63 * i + d * 0.76)
-      const strand: P[] = [
-        [4.67 * d, 26.3 - 3 * k, 0.26 - 6.23 * k],
-        [(5.7 + 0.07 * i) * d, 24.25 - 6.8 * k, 1.09 - 8 * k],
-        [(6.62 + 0.41 * i + 0.31 * wave) * d, 18.39 - 4.5 * k, 0.67 - 7 * k],
-        [(7.58 + 0.34 * i - wave) * d, 15.63 - 3.2 * k, 2.16 - 7 * k],
-        [(7.38 + 0.49 * i + wave) * d, 12.24 - 3.3 * k, 2.94 - 6.5 * k],
-        [(7.96 + 0.61 * i - wave) * d, 9.21 - 2.95 * k, 4.47 - 6.65 * k],
-        [(9.76 + 0.73 * i) * d, 7.27 - 2.85 * k, 4.84 - 7.07 * k],
-        [(11.21 + 0.82 * i) * d, 6.03 - 3 * k, 4.72 - 7 * k],
-        [(14.03 + 0.55 * i) * d, 3.44 - 2 * k, 1.49 - 5.36 * k],
-        [(14.36 + 0.37 * i) * d, 1.66, -1.89 - 0.71 * k],
-      ]
-      s.sweep(
-        strand,
-        (t) => 0.18 + (1.39 + 0.264 * sin(i * 6.8 + t * 6)) * pow(sin(PI * t), 0.38),
-        16,
-        41,
-        3,
-      )
-    }
+    // One fluted mantle per side. Common cross-sections remove the
+    // intersections that appeared where independent tubes hit the shoulder.
+    // Height, inner x, outer x, front z, back z, outward lean of the ridge.
+    const locks = [
+      [0.71, 6.23, 10.75, 1.61, -4.71, 1.19],
+      [3.19, 8.14, 12.77, 4.06, -5.12, 1.42],
+      [5.44, 8.71, 14.12, 5.79, -5.31, 1.93],
+      [6.47, 7.31, 13.45, 6.31, -6.02, 1.96],
+      [7.2, 6.51, 12.17, 6.24, -6.73, 1.86],
+      [8.95, 5.66, 10.399, 5.78, -7.63, 1.79],
+      [11.47, 5.12, 9.83, 5.207, -8.47, 1.661],
+      [13.64, 5.14, 9.36, 4.57, -9.32, 1.38],
+      [15.63, 5.28, 9.52, 3.365, -8.99, 0.86],
+      [18.36, 5.27, 9.236, 2.311, -8.42, 0.72],
+      [20.63, 4.93, 8.54, 1.828, -7.69, 0.594],
+      [22.7, 4.43, 7.751, 1.62, -7.03, 0.4],
+      [25.13, 3.68, 6.55, 1.44, -5.77, 0.346],
+      [27.57, 3.26, 5.74, 0.96, -4.92, 0.25],
+      [29.8, 3.14, 4.23, -0.15, -2.56, 0.19],
+    ]
+    s.color(0x252c37)
+    s.surface(112, 69, (u, v) => {
+      const angle = d * TAU * u
+      const y = interp(0.71, 29.8, v)
+      const f = cos(angle),
+        side = sin(angle)
+      const front = sample(locks, y, 3),
+        back = sample(locks, y, 4)
+      const right = sample(locks, y, 2),
+        left = sample(locks, y, 1)
+      const phase =
+        13 * angle +
+        0.123 * y +
+        1.356 * sin(0.416 * y + 0.736 * d + 2 * angle) +
+        0.521 * sin(0.7 * y + 3 * angle)
+      const groove = pow(0.5 + 0.5 * cos(phase), 2)
+      const sideStrength = 1 + 0.863 * bell(side - 0.968, 0.356)
+      const relief =
+        sideStrength *
+        (0.174 - 0.326 * groove + 0.089 * sin(8 * angle + 0.092 * y + 0.224 * d)) *
+        sat(y / 3.4) *
+        sat((27.21 - y) / 4.1)
+      const width = 0.5 * (right - left)
+      const lean = sample(locks, y, 5)
+      const x =
+        left +
+        width +
+        (width + relief) * Math.sign(side) * pow(abs(side), 0.684) +
+        lean * (0.172 - 0.671 * f - 0.749 * sat(-f)) +
+        0.497 * bell(y - 8.8, 1.91) * bell(side - 0.86, 0.25)
+      const z = 0.5 * (front + back) + (0.5 * (front - back) + relief) * Math.sign(f) * pow(abs(f), 0.91)
+      return [x * d, y, z, 1 - 0.287 * groove]
+    })
   }
 }
 
@@ -500,7 +589,7 @@ function ornaments(s: Batch, metal: Batch) {
     15,
     18,
     (u, v) => {
-      const y = 25.85 + 2.27 * v,
+      const y = 25.693 + 2.27 * v,
         x = (u * 2 - 1) * 0.62 * pow(1 - v, 0.76) * sqrt(sat(1 - ((0.23 - min(v, 0.23)) / 0.23) ** 2))
       const z = maskDepth(x / 0.752, 11.45 + (y - 14.16) / 0.856) * 0.804
       return [x, y, z + 0.043 + 0.034 * sin(PI * u)]
@@ -513,84 +602,128 @@ function ornaments(s: Batch, metal: Batch) {
   metal.surface(12, 40, (u, v) => {
     const a = PI * (0.872 + 0.81 * v),
       w = pow(sin(v * PI), 1.18),
-      r = 3.41 + 0.421 * w * cos(TAU * u)
-    return [7.62 + r * cos(a), 30.32 + r * sin(a), 4.75 + 0.26 * w * sin(TAU * u)]
+      r = 3.41 + 0.426 * w * cos(TAU * u)
+    // The two horns sit at different depths. Splay the middle of
+    // the arc forward so it clears the lock over the temple.
+    return [
+      8.108 - 0.102 * v + r * cos(a),
+      31.26 - 1.169 * v - 0.737 * sin(v * PI) + r * sin(a),
+      3.754 + 0.206 * v + 0.51 * sin(v * PI) + 0.224 * w * sin(TAU * u),
+    ]
   })
   s.color(0x202430)
   s.sweep(
     [
-      [4.63, 28.97, 4.75],
-      [4.64, 28.95, 3.7],
-      [4.55, 28.63, 2.36],
+      [4.9, 29.287, 4.193],
+      [4.735, 29.718, 3.561],
+      [4.513, 29.413, 2.374],
     ],
     0.119,
     8,
     8,
   )
-  metal.color(0x927051)
+  metal.color(0x916343)
   for (const d of [-1, 1]) {
-    metal.surface(12, 36, (u, v) => {
+    metal.surface(14, 48, (u, v) => {
       const a = TAU * v,
-        r = 0.604 + (0.147 - 0.088 * cos(a)) * cos(TAU * u)
+        r = 0.604 + (0.136 - 0.082 * cos(a)) * cos(TAU * u)
       return [
-        d * (5.39 + r * sin(a)),
-        16.46 + r * cos(a) * 1.16,
-        3.98 + (0.154 - 0.095 * cos(a)) * sin(TAU * u) - 0.15 * cos(a),
+        d * (5.66 + r * sin(a)),
+        16.549 + r * cos(a) * 1.1,
+        3.437 + (0.132 - 0.084 * cos(a)) * sin(TAU * u) - 0.15 * cos(a),
+        1 + 0.48 * bell(v - 0.5, 0.076),
       ]
     })
-    metal.ellipsoid([d * 5.39, 17.15, 3.65], [0.175, 0.25, 0.29])
+    metal.ellipsoid([d * 5.66, 17.248, 3.231], [0.112, 0.19, 0.213])
+    // Narrow binding across the lower arc, visible in the west-side view.
+    if (s.fine) {
+      metal.color(0xa57a42)
+      for (const k of [-1, 1]) {
+        metal.surface(12, 4, (u, v) => {
+          const a = PI + k * 0.423 + (v - 0.5) * 0.074
+          const tube = 0.22 + 0.011 * sin(v * PI)
+          const r = 0.604 + tube * cos(TAU * u)
+          return [
+            d * (5.66 + r * sin(a)),
+            16.549 + r * cos(a) * 1.1,
+            3.437 + tube * sin(TAU * u) - 0.15 * cos(a),
+          ]
+        })
+      }
+      metal.color(0x916343)
+    }
   }
-  s.color(0x42251e)
+  s.color(0x49281b)
   for (const d of [-1, 1]) {
-    const necklace: P[] = [
-      [d * 6.41, 6.94, 5.02],
-      [d * 5.51, 5.95, 9.19],
-      [d * 3.4, 4.17, 10.39],
-      [0, 2.56, 10.76],
-    ]
+    const necklace: P[] = []
+    // Sample the draped chain against the actual shoulder surface.
+    for (let j = 0; j <= 20; j++) {
+      const t = j / 20,
+        x = 7.169 * t
+      const y = 1.958 + 4.812 * pow(t, 1.58)
+      const angle = Math.asin(x / sample(form, y, 1))
+      const z = torsoPoint(angle, y)[2]
+      necklace.push([d * x, y + 0.066, z + 0.115])
+    }
     if (s.fine) {
       const curve = new T.CatmullRomCurve3(necklace.map((p) => new T.Vector3(...p)))
-      for (const p of curve.getSpacedPoints(39)) s.ellipsoid([p.x, p.y, p.z], [0.13, 0.13, 0.13], 6, 4)
+      for (const p of curve.getSpacedPoints(53)) s.ellipsoid([p.x, p.y, p.z], [0.109, 0.109, 0.103], 6, 4)
     }
-    s.sweep(necklace, 0.071, 6, 24)
+    s.sweep(necklace, 0.066, 6, 37)
   }
+  const pendantZ = torsoPoint(0, 1.71)[2] + 0.15
+  s.color(0x827358)
+  s.surface(10, 9, (u, v) => {
+    const r = 0.019 + 0.126 * pow(v, 0.72)
+    return [r * sin(TAU * u), 2.062 - 0.622 * v, pendantZ + r * cos(TAU * u)]
+  })
 }
 
 function cobra(s: Batch) {
   s.color(0x242b35)
-  const first = s.pos.length
   s.sweep(
     [
-      [-7.71, 9.23, 5.4],
-      [-7.04, 7.03, 6.39],
-      [-9.52, 6.54, 5.65],
-      [-11.72, 6.13, 5.42],
-      [-13.68, 5.46, 4.93],
-      [-11.72, 5.48, 1.73],
+      [-7.93, 8.83, 5.97],
+      [-8.33, 7.02, 5.9],
+      [-9.74, 6.93, 5.79],
+      [-11.51, 6.612, 5.53],
+      [-13.38, 5.997, 4.81],
+      [-14.42, 5.07, 4.21],
+      [-13.31, 4.93, 2.11],
     ],
-    (t) => 0.57 + 0.12 * cos(PI * t),
-    11,
-    36,
+    (t) => 0.522 + 0.081 * cos(PI * t) + 0.215 * bell(t - 0.735, 0.214),
+    16,
+    41,
   )
   const hood: Section[] = [
-    [6.74, 0.72, 6.81, 4.56],
-    [8.55, 0.92, 6.65, 4.81],
-    [10.33, 1.21, 6.61, 4.86],
-    [12.36, 2.21, 7.63, 5.67],
-    [13.21, 2.27, 7.91, 6.35],
-    [13.72, 1.76, 8.24, 6.71],
-    [14.04, 0.42, 7.91, 7.21],
+    [4.86, 0.167, 6.39, 5.41],
+    [5.59, 0.511, 7.72, 5.32],
+    [6.19, 0.611, 7.89, 5.37],
+    [7.48, 0.836, 7.44, 5.04],
+    [8.95, 0.928, 6.73, 4.41],
+    [10.13, 1.351, 6.75, 4.39],
+    [11.64, 2.08, 6.86, 5.18],
+    [12.92, 2.336, 7.44, 5.72],
+    [13.65, 2.139, 7.81, 6.08],
+    [14.037, 1.514, 7.72, 6.37],
+    [14.15, 0.041, 7.208, 6.922],
   ]
-  s.surface(36, 32, (u, v) => {
-    const y = 6.74 + 7.3 * v,
-      x = sin(TAU * u) * sample(hood, y, 1),
-      z = interp(sample(hood, y, 3), sample(hood, y, 2), (1 + cos(TAU * u)) * 0.5)
-    return [x - 7.43, y, z + 0.007 * sin(TAU * 12 * v) * sat(cos(TAU * u)), 1 - 0.28 * abs(x * 0.49)]
+  s.surface(44, 43, (u, v) => {
+    const y = interp(4.86, 14.15, v)
+    const w = sample(hood, y, 1),
+      c = cos(TAU * u)
+    const x = sin(TAU * u) * w
+    const z = interp(sample(hood, y, 3), sample(hood, y, 2), (1 + c) * 0.5)
+    const roll = 0.316 * bell(y - 13.4, 1.478) * pow(abs(x) / 2.29, 2)
+    const tongue = 0.111 * bell(y - 13.92, 0.171) * bell(x, 0.777)
+    const lip = 0.048 * bell(y - 13.44, 0.08) * bell(x, 0.84)
+    return [
+      x - 8.132 + 0.129 * bell(y - 10.68, 2.67),
+      y + 0.216 * v * v,
+      z - 0.179 * v + roll + (tongue - lip) * sat(c * 2),
+      1 - 0.174 * abs(x / 2.32),
+    ]
   })
-  s.ellipsoid([-7.52, 13.58, 7.81], [0.63, 0.285, 0.69])
-  s.color(0x141518)
-  for (const d of [-1, 1]) s.ellipsoid([-7.52 + d * 0.443, 13.722, 8.203], [0.073, 0.069, 0.087], 9, 6)
-  for (let i = first; i < s.pos.length; i += 3) s.pos[i + 2] += 1.33 * sat((12 - s.pos[i + 1]) / 3)
 }
 
 // Three frontal camera studies give a front lip about 9.5 m across.
@@ -602,7 +735,8 @@ const pavilionZ = 25,
   rise = 0.103,
   treads = 6
 /** Collision and standing height share the same local axes and stair dimensions. */
-export function adiyogiHeight(x: number, z: number) {
+export function adiyogiHeight(x: number, z: number, detailed = true) {
+  if (!detailed) return 0
   if (abs(x) > 40 || z < -16 || z > apronEnd) return 0
   for (let i = treads - 1; i >= 0; i--) {
     if (
@@ -614,8 +748,9 @@ export function adiyogiHeight(x: number, z: number) {
   return 0.046
 }
 
-export function adiyogiBlocked(x: number, z: number) {
+export function adiyogiBlocked(x: number, z: number, detailed = true) {
   if ((x / 23.2) ** 2 + (z / 13.2) ** 2 <= 1) return true
+  if (!detailed) return Math.hypot(x, z - pavilionZ) < 1.44
   const dx = abs(x) / planScale,
     dz = (z - pavilionZ) / planScale
   if (dx < 5.41 && abs(dz) < 3.78) return true
@@ -798,6 +933,11 @@ function forecourt(fine: boolean) {
   dressed(bronze, 0, top + 1.742, z, 5.94, 0.046, 3.69)
   dressed(roof, 0, top + 1.785, z, 6.3, 0.06, 3.96)
   if (fine) {
+    // Recessed downlights on the lower beam, visible in sojourn-adiyogi.
+    for (let i = -6; i <= 6; i++) {
+      f.post(bronze, 0.411 * i, top + 1.57, z + 1.511, 0.047, 0.019, 0.047, 12)
+      f.post(gold, 0.411 * i, top + 1.557, z + 1.511, 0.033, 0.011, 0.033, 10)
+    }
     // The fascia splays out from the stone beam to the outer metal lip.
     for (const d of [-1, 1]) {
       f.box(dark, 0, top + 1.683, z + 1.82 * d, 5.95, 0.047, 0.375).rotation.x = -0.34 * d
@@ -858,8 +998,7 @@ function forecourt(fine: boolean) {
     ],
     15,
   ).scale.y = 1.34
-  // The low screen has a curved crest in the twilight photograph. Only
-  // its silhouette and an understated central relief are modeled here.
+  // The low screen rises slightly over the central figure in sojourn-adiyogi.
   const contour = new T.Shape()
   contour.moveTo(-1.89, 0)
   contour.lineTo(1.89, 0)
@@ -877,7 +1016,7 @@ function forecourt(fine: boolean) {
     bevelSegments: 1,
     curveSegments: 8,
   })
-  f.add(screen, dark, 0, top + 0.046, z - 1.261)
+  f.add(screen, surface('granite', 0xb3956d, 0.48, 0.39), 0, top + 0.046, z - 1.261)
   if (fine) {
     const crown = contour.getPoints(9).slice(2, -1)
     for (let k = 1; k < crown.length; k++) {
@@ -935,15 +1074,107 @@ function forecourt(fine: boolean) {
   )
   f.post(bronze, 0, top + 0.481, z, 0.319, 0.028, 0.319, 32)
   slim(lingaStart, 0, z, 0.77)
-  if (fine)
-    for (let i = -2; i <= 2; i++) {
-      const x = i * 0.702
-      // Low-contrast recessed panels stand in for unresolved reliefs.
-      f.ball(roof, x, top + 0.633, z - 1.026, 0.188, 0.216, 0.032, 12)
-      f.ball(bronze, x, top + 0.633, z - 1.019, 0.144, 0.173, 0.031, 12)
-      f.ball(dark, x, top + 0.633, z - 1.003, 0.127, 0.156, 0.04, 14)
-      f.ball(roof, x, top + 0.633, z - 0.981, 0.064, 0.082, 0.027, 10)
+  if (fine) {
+    // Seven low-relief figures across the back. Only count, placement
+    // and the broad seated forms are resolved in the 2024 photograph.
+    const patina = surface('', 0x3f3223, 0.52, 0.61)
+    const robe = new T.Shape()
+    robe.moveTo(-0.032, 0.393)
+    robe.bezierCurveTo(-0.071, 0.374, -0.118, 0.375, -0.108, 0.324)
+    robe.bezierCurveTo(-0.103, 0.267, -0.056, 0.23, -0.062, 0.163)
+    robe.bezierCurveTo(-0.07, 0.101, -0.191, 0.159, -0.216, 0.081)
+    robe.bezierCurveTo(-0.231, 0.015, -0.108, 0.001, 0, 0.019)
+    robe.bezierCurveTo(0.108, 0.001, 0.231, 0.015, 0.216, 0.081)
+    robe.bezierCurveTo(0.191, 0.159, 0.07, 0.101, 0.062, 0.163)
+    robe.bezierCurveTo(0.056, 0.23, 0.103, 0.267, 0.108, 0.324)
+    robe.bezierCurveTo(0.118, 0.375, 0.071, 0.374, 0.032, 0.393)
+    robe.closePath()
+    const casting = new T.ExtrudeGeometry(robe, {
+      depth: 0.027,
+      bevelThickness: 0.008,
+      bevelSize: 0.007,
+      bevelSegments: 2,
+      curveSegments: 4,
+    })
+    for (let i = -3; i <= 3; ++i) {
+      const x = 0.489 * i,
+        base = top + 0.253,
+        plane = z - 1.009
+      f.add(casting.clone(), patina, x, base, plane)
+      f.ball(patina, x, base + 0.439, plane + 0.011, 0.053, 0.087, 0.036, 9)
+      f.ball(patina, x + 0.011, base + 0.517, plane + 0.009, 0.035, 0.032, 0.024, 8)
+      for (const d of [-1, 1]) {
+        const trace = (coordinates: number[][], r: number, m: T.Material) => {
+          const points = coordinates.map(([u, v]) => new T.Vector3(x + d * u, base + v, plane + 0.026))
+          f.add(new T.TubeGeometry(new T.CatmullRomCurve3(points), 9, r, 6), m)
+        }
+        const arm =
+          i === 0
+            ? [
+                [0.069, 0.337],
+                [0.142, 0.523],
+                [0.122, 0.644],
+                [0, 0.702],
+              ]
+            : [
+                [0.089, 0.341],
+                [0.115, 0.261],
+                [0.143, 0.162],
+                [0.181, 0.108],
+              ]
+        trace(arm, 0.018, patina)
+        trace(
+          [
+            [0.164, 0.103],
+            [0.107, 0.073],
+            [0.028, 0.046],
+            [-0.057, 0.072],
+          ],
+          0.014,
+          bronze,
+        )
+      }
     }
+    dressed(bronze, 0, top + 0.236, z - 0.941, 3.63, 0.054, 0.185)
+    dressed(dark, 0, top + 0.165, z - 0.933, 3.691, 0.091, 0.216)
+    // The open offering bowl sits on a stepped foot in front of the posts.
+    f.lathe(
+      bronze,
+      0,
+      top + 0.03,
+      z + 2.64,
+      [
+        [0.238, 0],
+        [0.25, 0.019],
+        [0.221, 0.043],
+        [0.172, 0.049],
+        [0.179, 0.068],
+        [0.386, 0.128],
+        [0.404, 0.148],
+        [0.395, 0.164],
+        [0.352, 0.165],
+      ],
+      32,
+    )
+    f.lathe(
+      bronze,
+      0,
+      top + 0.117,
+      z + 2.64,
+      [
+        [0.095, 0],
+        [0.142, 0.032],
+        [0.144, 0.048],
+        [0.104, 0.062],
+        [0.046, 0.102],
+        [0.023, 0.228],
+        [0.039, 0.245],
+        [0.034, 0.253],
+        [0, 0.276],
+      ],
+      18,
+    )
+  }
   // Apply the fit before merging so the painted foot shadows and the
   // traversable steps use identical world coordinates. Keep stone risers
   // and the column clearances independent of the horizontal estimate.
@@ -970,7 +1201,7 @@ function forecourt(fine: boolean) {
     shade(0, 0, 64, 35, 0.62, 0.053),
     shade(0, z, planScale * 10, planScale * 6, 0.59, top + 0.062),
   )
-  result.name = 'Yogeshwar Linga • approximate pavilion and approach'
+  result.name = detailedName
   return result
 }
 
@@ -998,14 +1229,14 @@ function model(fine: boolean, proxy?: T.BufferGeometry) {
   for (const batch of [sculpture, metal]) {
     for (let i = 1; i < batch.pos.length; i += 3) batch.pos[i] *= height / maxY
   }
-  const adornment = metal.mesh('Adiyogi • ornaments', 0.437, 0.637)
-  const bust = sculpture.mesh('Adiyogi • steel', 0.659, 0.126)
+  const adornment = metal.mesh('Adiyogi • ornaments', 0.323, 0.83)
+  const bust = sculpture.mesh('Adiyogi • steel', 0.364, 0)
   // The far tier is also the depth proxy. Sample both sets of normals
   // against it to keep the shading in agreement across the LOD boundary.
-  bust.geometry.setAttribute('occluded', exposure(bust.geometry, proxy ?? bust.geometry))
+  bust.geometry.setAttribute('steelCone', exposure(bust.geometry, proxy ?? bust.geometry))
   adornment.geometry.setAttribute(
-    'occluded',
-    new T.BufferAttribute(new Float32Array(metal.pos.length / 3), 1),
+    'steelCone',
+    new T.BufferAttribute(new Float32Array((metal.pos.length / 3) * 4), 4),
   )
   group.add(adornment, bust)
   group.add(forecourt(fine))
@@ -1019,73 +1250,17 @@ function lighting(root: T.Group, intensity: { value: number }) {
     if (!(mesh instanceof T.Mesh) || !(mesh.material instanceof T.MeshStandardMaterial)) return
     const material = (mesh.material = mesh.material.clone())
     const steel = mesh.name.startsWith('Adiyogi')
-    material.customProgramCacheKey = () => (steel ? 'bust-wash' : 'pavilion-wash')
+    material.customProgramCacheKey = () => (steel ? 'coated-steel' : 'pavilion-wash')
     material.onBeforeCompile = (shader: T.WebGLProgramParametersWithUniforms) => {
       shader.uniforms.bustLamp = intensity
+      if (steel) return coatSteel(shader)
       shader.vertexShader =
-        (steel ? 'attribute float occluded; varying float bustShade; ' : '') +
         'varying vec3 plazaP; varying vec3 plazaN;\n' +
         shader.vertexShader.replace(
           '#include <begin_vertex>',
-          '#include <begin_vertex>\n plazaP=position; plazaN=normal;' +
-            (steel ? ' bustShade=occluded;' : ''),
+          '#include <begin_vertex>\n plazaP=position; plazaN=normal;',
         )
-      const wash = steel
-        ? `
-        vec3 N=normalize(plazaN);
-        float leftFill=max(0.,dot(N,vec3(-.74,.51,.44)));
-        float rightFill=max(0.,dot(N,vec3(.76,.05,.63)));
-        float spot=exp(-1.49*length(vec3(q.x-5.3,q.y-17.8,q.z-3.6)));
-        vec3 p=plazaP;
-        vec3 V=normalize(vViewPosition);
-        float fresnel=pow(1.-clamp(dot(normal,V),0.,1.),3.);
-        vec3 R=inverseTransformDirection(reflect(-V,normal),viewMatrix);
-        float horizon=smoothstep(-.45,.52,R.y);
-        float canopy=dot(normalize(vec3(-.68,.38,.61)),N)*.5+.5;
-        float bounce=.51+.49*max(N.y,.0);
-        vec3 skyIrradiance=vec3(.677,.85,1.06)*(.61+.65*canopy)*bounce;
-        vec3 skyReflection=vec3(.61,.77,1.)*(.17+.83*horizon)*(.008+.08*fresnel);
-        // Slight differences between adjacent sheets of painted steel.
-        float grain=.56*steelNoise(p*3.)+.44*mix(steelNoise(p*vec3(17.,4.,20.)),.5,smoothstep(40.,120.,length(vViewPosition)));
-        float breakUp=1.+.17*(grain-.5)+.125*(steelNoise(p*.9)-.5);
-        float rain=steelNoise(p*vec3(6.4,.42,5.7));
-        // Slight waviness of curved steel sheets. Disturb the reflected light,
-        // never the silhouettes or the datum of the 112-foot casting.
-        float finish=steelNoise(p*vec3(.85,.64,.61));
-        float sheet=steelNoise(p*vec3(1.73,2.23,1.36));
-        skyReflection*=.78+.29*finish+.15*sheet;
-        breakUp+=.10*(rain-.5)+.142*(finish-.5);
-        float contact=mix(.27,1.,smoothstep(.10,1.32,p.y));
-        float backlight=pow(max(0.,dot(N,normalize(vec3(-.83,.41,-.15)))),3.);
-        float coldRim=pow(max(0.,dot(N,normalize(vec3(.91,.19,-.36)))),3.);
-        float lowerMask=smoothstep(5.,14.,p.y)*(1.-smoothstep(16.,21.,p.y));
-        float throat=smoothstep(6.2,10.4,p.y)*(1.-smoothstep(13.46,15.75,p.y))*smoothstep(2.,4.23,p.z);
-        float narrowBounce=exp(-1.68*abs(p.x))*max(0.,N.z);
-        skyIrradiance+=backlight*vec3(.51,.69,1.03)+vec3(.38,.36,.34)*lowerMask;
-        vec3 sky=(skyIrradiance*diffuseColor.rgb+skyReflection)*(.83+.57*coldRim);
-        float glint=pow(max(0.,dot(normalize(vec3(.73,.15,.667)),N)),9.);
-        sky+=vec3(.018,.021,.026)*glint*smoothstep(5.,16.,p.y);
-        // Soft reflection of the low, bright horizon along the temporal
-        // plane, edges of the nose, and the shoulder-facing tresses.
-        float glancing=pow(max(0.,1.-abs(dot(normal,V))),1.71);
-        sky+=vec3(.033,.044,.059)*glancing*smoothstep(-.55,.3,N.y)*(.35+.65*abs(N.x));
-        // The coating responds with broad sky reflections. Suppress hard
-        // specular glints from the direct light on this very dark paint.
-        float coating=1.-smoothstep(.07,.16,diffuseColor.r);
-        float daylight=(1.-night)*coating;
-        outgoingLight=mix(outgoingLight,outgoingLight*vec3(.58,.64,.7)+sky,daylight);
-        // A bronze finish picks up reflected sky on its shaded side.
-        outgoingLight+=daylight*vec3(.014,.017,.021)*backlight;
-        outgoingLight+=(1.-night)*metalness*sqrt(max(diffuseColor.rgb, vec3(0.)))*(.108+.11*horizon)*smoothstep(.25,.48,metalness);
-        outgoingLight+=throat*(.27+.73*narrowBounce)*vec3(.014,.016,.02)*(1.-night*.39);
-        outgoingLight*=breakUp*contact;
-        vec3 reflected=vec3(.28,.47,.86)*(.12+leftFill*1.58+rightFill*.51);
-        reflected+=vec3(.43,.72,.91)*pow(leftFill,8.)*2.55;
-        vec3 aureole=vec3(1.,.57,.22)*spot;
-        outgoingLight+=night*(diffuseColor.rgb*reflected+sqrt(max(diffuseColor.rgb, vec3(0.)))*aureole*1.68);
-        outgoingLight*=mix(1.,.26,pow(clamp(bustShade,0.,1.),.74));
-      `
-        : `
+      const wash = `
         float dz=(q.z-${pavilionZ.toFixed(1)})/${planScale};
         q.x/=${planScale};
         vec2 p=vec2(q.x,dz);
@@ -1097,6 +1272,19 @@ function lighting(root: T.Group, intensity: { value: number }) {
         pool*=1.-smoothstep(2.25,2.56,q.y);
         vec3 blue=vec3(.051,.098,.23)*(.51+.49*abs(plazaN.y));
         vec3 amber=vec3(1.,.52,.18)*(indirect+pool);
+        float dx=q.x-.411*min(6.,floor(q.x/.411+.5));
+        float spotDistance=length(vec2(dx,dz-1.511));
+        float recessed=exp(-18.*abs(q.y-2.219));
+        float lampBank=exp(-6.*abs(dz-1.511))*smoothstep(1.84,2.213,q.y);
+        lampBank*=1.-smoothstep(2.25,2.39,q.y);
+        amber+=vec3(1.,.442,.089)*(lampBank*1.31+recessed*exp(-14.*spotDistance)*3.7);
+        // Reflected lamp pool on the bronze screen and at the central bowl.
+        float screen=exp(-8.4*abs(dz+1.018))*smoothstep(.837,1.216,q.y)*(1.-smoothstep(1.61,1.86,q.y));
+        float wick=exp(-26.*length(vec3(q.x,q.y-1.055,dz-2.64)));
+        wick+=exp(-34.*length(vec3(q.x-1.34,q.y-1.174,dz-1.42)));
+        amber+=vec3(1.,.51,.072)*screen*(1.89+2.07*exp(-2.27*q.x));
+        outgoingLight+=night*vec3(2.61,1.19,.293)*wick;
+        outgoingLight+=night*vec3(2.4,1.41,.61)*recessed*(1.-smoothstep(.019,.046,spotDistance));
         // Diffuse sky and indirect earth bounce soften the canopy shadow.
         float inside=exp(-.157*dot(p,p));
         float occlusion=1.-.54*inside*(1.-smoothstep(.69,.86,q.y));
@@ -1157,34 +1345,21 @@ function lighting(root: T.Group, intensity: { value: number }) {
         outgoingLight*=mix(vec3(1.),vec3(1.42,1.46,1.51)*(1.-.48*inlay),apron);
         outgoingLight+=(1.-night)*(.059+.14*inside)*pow(diffuseColor.rgb,vec3(.72))*vec3(.91,.77,.62)*
           (1.-smoothstep(2.29,2.42,q.y))*smoothstep(.64,.86,q.y)*smoothstep(-7.,-4.,dz);
-        outgoingLight+=night*(blue*diffuseColor.rgb+amber*pow(diffuseColor.rgb,vec3(.71))*(.64+.48*abs(plazaN.y)));
+        // Bronze lamp bodies mirror the brighter openings and wick.
+        // Separate these highlights from the diffuse pool on stone.
+        float lampMetal=smoothstep(.44,.68,metalness);
+        float warmEdge=exp(-9.6*abs(R.y-.115));
+        float streak=pow(max(0.,dot(R,normalize(vec3(.76,.48,.33)))),11.);
+        vec3 copper=amber*lampMetal*(.144*warmEdge+.246*streak+.073*edge);
+        vec3 indirectWarm=pow(diffuseColor.rgb,vec3(.71))*amber*(.64+.48*abs(plazaN.y));
+        outgoingLight+=night*(blue*diffuseColor.rgb+indirectWarm*(1.-.836*lampMetal)+copper);
       `
       shader.fragmentShader =
-        (steel
-          ? `
-        varying float bustShade;
-        float steelHash(vec3 p){
-          p=fract(p*.1031);
-          p+=dot(p,p.zyx+31.7);
-          return fract((p.x+p.y)*p.z);
-        }
-        float steelNoise(vec3 p) {
-          vec3 a=floor(p),u=fract(p);
-          u=u*u*(3.-2.*u);
-          vec3 d=vec3(1.,0.,0.);
-          return mix(
-            mix(mix(steelHash(a),steelHash(a+d.xyz),u.x),mix(steelHash(a+d.yxz),steelHash(a+d.xxy),u.x),u.y),
-            mix(mix(steelHash(a+d.yzx),steelHash(a+d.xyx),u.x),mix(steelHash(a+d.yxx),steelHash(a+d.xxx),u.x),u.y),u.z);
-        }
-      `
-          : '') +
         'uniform float bustLamp; varying vec3 plazaP; varying vec3 plazaN;\n' +
         shader.fragmentShader
           .replace(
             '#include <map_fragment>',
-            steel
-              ? '#include <map_fragment>'
-              : `
+            `
           #include <map_fragment>
           #ifdef USE_MAP
             // A second, differently oriented sample breaks up the stamped
@@ -1216,6 +1391,52 @@ function lighting(root: T.Group, intensity: { value: number }) {
   })
 }
 
+// An offering at Yogeshwar Linga is recorded in 2017. An EXIF-dated view
+// resolves the dressed approach and lamps in 2024. These are observation
+// gates. Neither an earlier open site nor later construction is established.
+const detailedName = 'Yogeshwar Linga • approximate pavilion and approach'
+const earlyName = 'Yogeshwar Linga • 2017 accounts, support inferred'
+
+function earlyLinga() {
+  const f = new Forms()
+  const darkStone = surface('granite', 0x454750, 0.29)
+  // Use a plain central support at the same estimated center. The support,
+  // height and outline are schematic and imply no surrounding footprint.
+  f.post(dark, 0, 0.076, pavilionZ, 1.042, 0.242, 1.004, 40)
+  f.lathe(darkStone, 0, 0.16, pavilionZ, [
+    [0.956, 0],
+    [0.952, 0.041],
+    [0.791, 0.086],
+    [0.732, 0.142],
+    [0.698, 0.218],
+    [0.691, 0.323],
+    [0.719, 0.374],
+    [0.688, 0.402],
+    [0.511, 0.426],
+    [0.402, 0.473],
+    [0.374, 0.54],
+    [0.363, 0.832],
+    [0.349, 0.968],
+    [0.313, 1.101],
+    [0.256, 1.189],
+    [0.183, 1.25],
+    [0.099, 1.293],
+    [0, 1.308],
+  ])
+  const group = f.finish()
+  group.add(shade(0, 0, 64, 35, 0.61, 0.006), shade(0, pavilionZ, 3.6, 3.6, 0.71, 0.006))
+  group.name = earlyName
+  group.visible = false
+  return group
+}
+
+/** Switch both detail tiers together. Pass the same flag to height and collision. */
+export function setAdiyogiCourt(bust: T.Object3D, detailed: boolean) {
+  for (const court of bust.getObjectsByProperty('name', detailedName)) court.visible = detailed
+  const support = bust.getObjectByName(earlyName)
+  if (support) support.visible = !detailed
+}
+
 export function adiyogi(intensity = { value: 0.16 }): T.Group {
   const group = new T.Group()
   const lod = new T.LOD()
@@ -1224,6 +1445,8 @@ export function adiyogi(intensity = { value: 0.16 }): T.Group {
   lod.addLevel(far.group, 108, 0.08)
   group.add(lod)
   lighting(group, intensity)
+  // Outside the pavilion shader so no later fixtures illuminate the support.
+  group.add(earlyLinga())
   return group
 }
 

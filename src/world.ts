@@ -4,7 +4,8 @@ import { reflection } from './floor'
 import { lens } from './lens'
 import * as T from 'three'
 import { workshop, workshopBlocked } from './workshop'
-import { terrain } from './terrain'
+import { terrain, selectTerrain } from './terrain'
+import { rotationPreview } from './rotation-preview'
 import { Forms, surface, V, random } from './forms'
 import { bays, halfSpan, aisleEdge } from './gallery-profile'
 import { illumination, sanctuary, stambha, core, dome } from './dhyanalinga'
@@ -12,9 +13,9 @@ import { gardens, woodland } from './grove'
 import { atmosphere } from './sky'
 import { field, paths, groundMaterial } from './grounds'
 import { devi, deviHeight, deviBlocked } from './devi'
-import { unveiling, adiyogi, adiyogiHeight, adiyogiBlocked } from './adiyogi'
-import { campus, hallBlocked, campusBlocked, campusHeight } from './campus'
-import { nandi } from './nandi'
+import { unveiling, setAdiyogiCourt, adiyogi, adiyogiHeight, adiyogiBlocked } from './adiyogi'
+import { campus, hallBlocked, campusBlocked, campusHeight, tankOpenings, suryakundBlocked, chandrakundBlocked } from './campus'
+import { nandi, nandiBlocked } from './nandi'
 import { toYaw } from './geo'
 import { site, local } from './views'
 import { active, phase } from './years'
@@ -34,21 +35,26 @@ export function blocked(d: string, x: number, z: number) {
   if (active(d, 'workshop') && workshopBlocked(a, b)) return true
   if (active(d, 'halls') && hallBlocked(x, z)) return true
   if (active(d, 'temple') && a * a + b * b < 12 ** 2) return true
+  if (active(d, 'pillar') && u < 2.1 && Math.abs(b - 36.6) < 2.1) return true
   if (active(d, 'gallery')) {
     if (u < 8.89 && b >= 9.6 && b <= 14.1) return true
     if (u > 8.06 && u < 9.38 && b > 10 && b < 32.5) return true
     if (u > 9.22 && u < 10.53 && b > 27.8 && b < 48.2) return true
     if (bays.some((p) => Math.abs(u - halfSpan(p)) < .45 && Math.abs(b - p) < .48)) return true
     if (Math.hypot(a + 4.79, b - 25.06) < 0.67 || Math.hypot(a - 7.26, b - 23.53) < 0.842) return true
-    if ((u < 2.1 && Math.abs(b - 36.6) < 2.1) || (Math.abs(u - 7.4) < 0.61 && Math.abs(b - 39.15) < 0.66))
+    if (Math.abs(u - 7.4) < 0.61 && Math.abs(b - 39.15) < 0.66)
       return true
   } else if (active(d, 'core') && u * u + b * b < 0.85) return true
   if (active(d, 'devi') && deviBlocked(...local('devi', x, z), active(d, 'context'))) return true
-  if (active(d, 'adiyogi') && adiyogiBlocked(...local('adiyogi', x, z))) return true
-  if (active(d, 'context')) {
-    const [nx, nz] = local('nandi', x, z)
-    if ((Math.abs(nx) < 2.3 && Math.abs(nz) < 3.8) || forecourtBlocked(nx, nz) || campusBlocked(x, z)) return true
+  if (active(d, 'adiyogi') && adiyogiBlocked(...local('adiyogi', x, z),active(d,'shrine'))) return true
+  const modern = active(d, 'context')
+  if (active(d, 'nandi')) {
+    const [nx,nz] = local('nandi', x, z)
+    if (nandiBlocked(nx,nz,!modern) || (modern && forecourtBlocked(nx,nz))) return true
   }
+  if (modern) return campusBlocked(x,z)
+  if (active(d, 'chandrakund') && chandrakundBlocked(x,z)) return true
+  if (active(d, 'suryakund') && suryakundBlocked(x,z)) return true
   return false
 }
 export function height(d: string, x: number, z: number) {
@@ -56,7 +62,7 @@ export function height(d: string, x: number, z: number) {
   if (active(d, 'gallery') && Math.abs(a) > aisleEdge(b) && Math.abs(a) < 8.95 && b > 10.3 && b < 33) return 0.26
   return Math.max(
     active(d, 'devi') ? deviHeight(...local('devi', x, z)) : 0,
-    active(d, 'adiyogi') ? adiyogiHeight(...local('adiyogi', x, z)) : 0,
+    active(d, 'adiyogi') ? adiyogiHeight(...local('adiyogi', x, z),active(d,'shrine')) : 0,
     active(d, 'context') ? campusHeight(x, z) : 0,
   )
 }
@@ -77,7 +83,8 @@ export function create(canvas: HTMLCanvasElement) {
   const light = atmosphere(scene),
     base = new Forms()
   base.box(groundMaterial(surface('meadow', 0xabc399)), 200, -0.14, 200, 2570, 0.23, 2570, 8)
-  const temple = place('dhyanalinga', sanctuary(), stambha()),
+  const temple = place('dhyanalinga', sanctuary()),
+    pillar = place('dhyanalinga', stambha()),
     first = place('dhyanalinga', core()),
     dedication = place('dhyanalinga', dome())
   const lamps = perimeterLamps()
@@ -88,17 +95,21 @@ export function create(canvas: HTMLCanvasElement) {
     mountains = terrain()
   const carving = place('dhyanalinga', workshop())
   carving.name = 'Carving study'
-  scene.add(carving, temple, first, dedication, trees, base.group, remote, canopy, mountains, early)
+  scene.add(carving, temple, pillar, first, dedication, trees, base.group, remote, canopy, mountains, early)
   const context = campus(),
     routes = paths(),
-    bull = place('nandi', nandi(), forecourt()),
+    bull = place('nandi', nandi()),
+    oldRail = bull.getObjectByName('nandi-rail'),
+    oldGrove = bull.getObjectByName('nandi-grove'),
+    court = place('nandi', forecourt()),
+    setTanks = tankOpenings(base.group, mountains),
     deity = place('devi', devi(illumination)),
     bust = place('adiyogi', adiyogi(illumination))
   const deviPlants = deity.getObjectByName('devi-planting')
   const garland = place('adiyogi', unveiling())
-  scene.add(routes, context, deity, bust, bull, garland)
+  scene.add(routes, context, deity, bust, bull, court, garland)
   // The enclosed arcade occludes the rest of the campus for its westward views.
-  const outer = [remote, canopy, context, routes, bull, deity, bust, garland]
+  const outer = [remote, canopy, context, routes, bull, court, deity, bust, garland]
   for (const o of outer) o.traverse((m) => m.layers.set(1))
   const shower = rain()
   scene.add(shower)
@@ -107,6 +118,7 @@ export function create(canvas: HTMLCanvasElement) {
   const gpu = dbg ? hardware.getParameter(dbg.UNMASKED_RENDERER_WEBGL) : 'unknown'
   const low = /swiftshader|llvmpipe/i.test(gpu)
   const film = lens(renderer)
+  const drag = rotationPreview(renderer)
   const reflect = reflection(renderer, scene, temple, cam)
   let shadow = '',
     scale = 1
@@ -127,7 +139,7 @@ export function create(canvas: HTMLCanvasElement) {
     return {
       mask: cam.layers.mask,
       date,
-      targets: [temple, first, dedication, bull, deity, bust, ...context.children].filter((o) => o.visible),
+      targets: [temple, pillar, first, dedication, bull, court, deity, bust, ...context.children].filter((o) => o.visible),
     }
   }
   function pick(x: number, y: number) {
@@ -182,6 +194,7 @@ export function create(canvas: HTMLCanvasElement) {
       Math.hypot(x - o.position.x, z - o.position.z) < r || y > 45
     const tick =
       wet && !matchMedia('(prefers-reduced-motion: reduce)').matches ? performance.now() * 0.001 : 0
+    const coarse = selectTerrain(mountains, moving && low && !compare, cam, renderer.domElement.height)
     function paint(d: string) {
       const modern = active(d, 'context'),
         arcade = active(d, 'gallery')
@@ -195,15 +208,30 @@ export function create(canvas: HTMLCanvasElement) {
       base.group.visible = !early.visible
       trees.visible = modern && nearby(trees, 230)
       if (deviPlants) deviPlants.visible = modern
-      bull.visible = modern && nearby(bull, 300)
+      pillar.visible = active(d, 'pillar') && nearby(pillar, 500)
+      bull.visible = active(d, 'nandi') && nearby(bull, 300)
+      if (oldRail) oldRail.visible = !modern && bull.visible
+      if (oldGrove) oldGrove.visible = !modern && bull.visible
+      court.visible = modern && nearby(court, 300)
       deity.visible = active(d, 'devi') && nearby(deity, 440)
       bust.visible = active(d, 'adiyogi')
+      setAdiyogiCourt(bust,active(d,'shrine'))
       garland.visible = festival && d === '2017-02-24'
-      context.visible = active(d, 'halls')
+      const halls = active(d, 'halls')
+      const chandra = active(d, 'chandrakund')
+      const surya = active(d, 'suryakund')
+      context.visible = modern || halls || chandra || surya
       routes.visible = modern
       canopy.visible = modern
-      for (const c of context.children)
-        c.visible = (modern || (context.visible && ['spanda', 'alayam'].includes(c.name))) && nearby(c, 420)
+      let openNorth = false, openEast = false
+      for (const c of context.children) {
+        const present = modern || (halls && ['spanda','alayam'].includes(c.name))
+          || (chandra && c.name==='chandrakund') || (surya && c.name==='suryakund')
+        c.visible = present && nearby(c, 420)
+        if (c.name === 'chandrakund') openNorth = c.visible
+        if (c.name === 'suryakund') openEast = c.visible
+      }
+      setTanks(openNorth,openEast)
       for (const c of routes.children) {
         const p = c.userData.center
         c.visible = !p || Math.hypot(x - p[0], z - p[1]) < (low ? 104 : 166)
@@ -232,10 +260,13 @@ export function create(canvas: HTMLCanvasElement) {
           [dedication, 'temple'],
           [first, 'core'],
           [carving, 'workshop'],
-          [bull, 'context'],
+          [pillar, 'pillar'],
+          [bull, 'nandi'],
+          [court, 'context'],
           [deity, 'devi'],
           [bust, 'adiyogi'],
-          [context, 'context'],
+          ...context.children.map(c => [c, ['chandrakund','suryakund'].includes(c.name)
+            ? c.name : ['spanda','alayam'].includes(c.name) ? 'halls' : 'context'] as const),
         ] as const) {
           if (o.visible && !active(past, id)) {
             const outline = new T.BoxHelper(o, 0xffbe4a)
@@ -248,8 +279,13 @@ export function create(canvas: HTMLCanvasElement) {
         arcade && !(low && moving) && Math.abs(u) < 8.71 && v > 15.1 && v < 42 && y < 6 && facing > 0.46,
         wet,
       )
-      if (film && !(low && moving)) film(scene, cam, day)
-      else renderer.render(scene, cam)
+      if (low && moving && !compare && !wet && !highlight) {
+        drag(scene, cam, [key,d,mist,lampStudy,festival,coarse].join('/'))
+      } else {
+        drag.clear()
+        if (film && !(low && moving)) film(scene, cam, day)
+        else renderer.render(scene, cam)
+      }
       renderer.info.render.calls += extra.calls
       renderer.info.render.triangles += extra.triangles
       for (const obj of [...scene.children])
@@ -279,6 +315,12 @@ export function create(canvas: HTMLCanvasElement) {
         garland: garland.visible,
         gallery: temple.visible,
         chamberLamps: lamps.visible,
+        pillar: pillar.visible,
+        rail: !!oldRail?.visible,
+        grove: !!oldGrove?.visible,
+        shrine: active(split ? past : date, 'shrine'),
+        forecourt: court.visible,
+        context: context.children.filter(c=>c.visible).map(c=>c.name),
         dedication: dedication.visible,
         paths: routes.visible,
         active: scene.children.filter((s) => s.visible && s.name).map((s) => s.name),

@@ -25,13 +25,14 @@
     "precision": "year",
     "title": "The 90-day Wholeness program",
     "type": "program",
-    "description": "Tamil accounts place the centre’s first class in 1994. An indexed Wholeness retrospective describes a thatched shed at Isha Yoga Center that year.",
+    "description": "Tamil accounts place the centre’s first class in 1994. An indexed Wholeness retrospective describes a thatched shed at Isha Yoga Center that year. A volunteer recalled preparing food for the first program.",
     "uncertainty": "The video description gives no location, size or removal date for the shed. The Foundation itself is dated to 1992.",
     "sources": [
       "ta-biography",
       "ta-foundation",
       "brief",
-      "yt-1994"
+      "yt-1994",
+      "isha-tw-1994"
     ],
     "leads": [
       "isha-retro",
@@ -84,11 +85,12 @@
     "title": "Dhyanalinga consecration",
     "type": "consecration",
     "description": "The Dhyanalinga entry in Tamil Wikipedia places the end of a three-year consecration process on 24 June 1999. A biography gives 23 June.",
-    "uncertainty": "The timeline uses 24 June, consistent with the site-specific article and brief. The one-day conflict remains open. The dome completion date is unknown.",
+    "uncertainty": "The Foundation advertised the twentieth anniversary on 24 June 2019. This supports the observed date. The one-day conflict and the date of dome completion remain open.",
     "sources": [
       "ta-dhyanalinga",
       "ta-biography",
-      "brief"
+      "brief",
+      "isha-tw-2019"
     ],
     "leads": [
       "isha-encounter",
@@ -119,6 +121,37 @@
     "confidence": "documented"
   },
   {
+    "id": "chamber-09",
+    "date": "2009-09-04",
+    "precision": "day",
+    "title": "A low view inside the dome",
+    "type": "camera record",
+    "description": "A photograph credited to Swami Chitranga shows the banded stone, pale cloth, projecting coils, a standing lamp and a rectangular water surround in deep shadow. A visitor account the following month also describes a dim chamber.",
+    "uncertainty": "The camera clock on this long exposure supplies a provisional date. Lighting and decorations vary. The image cannot date construction.",
+    "sources": [
+      "dh-reverse09",
+      "byte-2009"
+    ],
+    "leads": [],
+    "confidence": "inferred from metadata",
+    "status": "documented"
+  },
+  {
+    "id": "tank-09",
+    "date": "2009-09-06",
+    "precision": "day",
+    "title": "Steps below the water",
+    "type": "camera record",
+    "description": "The camera date on a photograph of the tank later identified as Chandra Kund places a submerged form and broad steps beside rough stone walls.",
+    "uncertainty": "A 2017 edit survives. The original name, opening date, use and full extent are unresolved.",
+    "sources": [
+      "prem-chandra"
+    ],
+    "leads": [],
+    "confidence": "inferred from metadata",
+    "status": "documented"
+  },
+  {
     "id": "devi",
     "date": "2010-01-30",
     "precision": "day",
@@ -140,13 +173,93 @@
     "status": "documented"
   },
   {
+    "id": "pillar-11",
+    "date": "2011-06-29",
+    "precision": "day",
+    "title": "The Sarva Dharma pillar",
+    "type": "camera record",
+    "description": "A photograph shows the standing stone with sacred symbols, gray paving, a drain and partly open doors in a stepped surround.",
+    "uncertainty": "The file was edited in 2013. The original camera clock indicates June 2011. Its angle cannot establish the extent of the inner hall.",
+    "sources": [
+      "prem-pillar"
+    ],
+    "leads": [],
+    "confidence": "inferred from metadata",
+    "status": "documented"
+  },
+  {
+    "id": "bull-12",
+    "date": "2012-08-02",
+    "precision": "day",
+    "title": "Nandi among palms",
+    "type": "camera record",
+    "description": "The camera date on a Nandi photograph records the raised foreleg, curved horns, bells and a rope on short posts. Tall palm trunks and green shade cloth are visible behind.",
+    "uncertainty": "The photograph locates the planting along one line of sight. It leaves the wider grove, pond edges and construction date open.",
+    "sources": [
+      "prem-nandi"
+    ],
+    "leads": [],
+    "confidence": "inferred from metadata",
+    "status": "documented"
+  },
+  {
+    "id": "tank-13",
+    "date": "2013-04-02",
+    "precision": "day",
+    "title": "A waterfall and broad steps",
+    "type": "camera record",
+    "description": "A view of the tank later identified as Surya Kund shows a stone wall, a red-wrapped column, falling water and light on submerged steps.",
+    "uncertainty": "The edited file retains its original camera date. The first use and complete perimeter are uncertain.",
+    "sources": [
+      "prem-surya"
+    ],
+    "leads": [],
+    "confidence": "inferred from metadata",
+    "status": "documented"
+  },
+  {
+    "id": "approach-13",
+    "date": "2013-09-04",
+    "precision": "day",
+    "title": "A visitor describes the approach",
+    "type": "visitor account",
+    "description": "An account dated September 2013 names both bathing tanks and describes the black Nandi, a lily pond, the pillar of religious symbols, stone scenes along the approach and 27 meditation enclosures.",
+    "uncertainty": "This is the date on the post. The visit and the photographs it credits to other sites may predate it. The text does not establish the number of columns, exact relief layout or pond outline.",
+    "sources": [
+      "prem-2013",
+      "prem-chandra",
+      "prem-surya",
+      "prem-pillar",
+      "prem-nandi"
+    ],
+    "leads": [],
+    "confidence": "documented",
+    "status": "documented"
+  },
+  {
+    "id": "msr-2016",
+    "date": "2016-03-07",
+    "precision": "day",
+    "title": "A night at the centre",
+    "type": "festival program",
+    "description": "The published program lists Pancha Bhuta Aradhana and Guru Puja at Dhyanalinga, with chanting and a midnight meditation. A second report places a gathering at the centre.",
+    "uncertainty": "The announced schedule and the report give no reliable footprint for the gathering.",
+    "sources": [
+      "hindu-2016-yaksha",
+      "hindu-2016-gathering"
+    ],
+    "leads": [],
+    "confidence": "documented",
+    "status": "documented"
+  },
+  {
     "id": "adiyogi",
     "date": "2017-02-24",
     "precision": "day",
     "title": "Unveiling of Adiyogi",
     "type": "unveiling",
-    "description": "On Mahashivratri, Narendra Modi unveiled the 112-foot face of Adiyogi in Coimbatore. His speech also places Yogeshwar Linga here. A Tamil account describes singing and dancing through the night.",
-    "uncertainty": "An advance report already describes visitors at the face. This is the unveiling date. The completion date, stage and festival layout remain unknown.",
+    "description": "On Mahashivratri, Narendra Modi unveiled the 112-foot face of Adiyogi in Coimbatore. His speech also places Yogeshwar Linga here. A Tamil account describes singing and dancing through the night. A contemporary report quotes the designer giving two and a half years for design and eight months for construction.",
+    "uncertainty": "An advance report already describes visitors at the face. This is the unveiling date. The completion date, stage and festival layout remain unknown. The durations supply no exact start date or intermediate silhouette.",
     "sources": [
       "pm-2017",
       "ta-adiyogi",
@@ -154,13 +267,44 @@
       "news-2017",
       "ta-construction",
       "ta-festival",
-      "ta-two-sites"
+      "ta-two-sites",
+      "toi-2017-structure"
     ],
     "leads": [
       "isha-adiyogi",
       "isha-msr"
     ],
     "confidence": "corroborated",
+    "status": "documented"
+  },
+  {
+    "id": "retreat-17",
+    "date": "2017-03-29",
+    "precision": "day",
+    "title": "A camera direction near Nandi",
+    "type": "archive",
+    "description": "A retreat newsletter links a panorama looking west near Nandi. A July 2016 testimonial in it mentions the chamber, cottage accommodation and meals.",
+    "uncertainty": "The archive commit dates the link. The panorama could not be inspected. Its parameters supply a viewing direction only.",
+    "sources": [
+      "retreat-2017"
+    ],
+    "leads": [],
+    "confidence": "documented",
+    "status": "documented"
+  },
+  {
+    "id": "msr-2018",
+    "date": "2018-02-14",
+    "precision": "day",
+    "title": "From Devi to Adiyogi",
+    "type": "publication",
+    "description": "A report describes a festival procession from Linga Bhairavi to Adiyogi, with music, drums and arati. It also describes rudraksha beads distributed after adorning the sculpture.",
+    "uncertainty": "The date is the report date. The route, stage arrangement and precise timing remain open.",
+    "sources": [
+      "toi-2018-procession"
+    ],
+    "leads": [],
+    "confidence": "documented",
     "status": "documented"
   },
   {
@@ -180,6 +324,21 @@
     "status": "documented"
   },
   {
+    "id": "anniversary-19",
+    "date": "2019-06-24",
+    "precision": "day",
+    "title": "The twentieth anniversary",
+    "type": "anniversary",
+    "description": "An announcement invited listeners to morning chants and songs from different religions at the centre at 06:00 IST.",
+    "uncertainty": "The post archive preserves the announced date without a posting timestamp or a photograph of the gathering.",
+    "sources": [
+      "isha-tw-2019"
+    ],
+    "leads": [],
+    "confidence": "documented",
+    "status": "documented"
+  },
+  {
     "id": "closure-report",
     "date": "2020-03-21",
     "precision": "day",
@@ -192,6 +351,36 @@
     ],
     "leads": [],
     "confidence": "documented",
+    "status": "documented"
+  },
+  {
+    "id": "court-22",
+    "date": "2022-09-29",
+    "precision": "day",
+    "title": "Gardens and walkways in the record",
+    "type": "publication",
+    "description": "A Tamil editorial refers to bathing tanks, halls, a walkway, an ornamental garden, a playing field and parking.",
+    "uncertainty": "The references give no surveyed boundary or construction sequence. They do not establish the layout of present-day paths.",
+    "sources": [
+      "ta-court-2022"
+    ],
+    "leads": [],
+    "confidence": "documented",
+    "status": "documented"
+  },
+  {
+    "id": "plaza-24",
+    "date": "2024-01-05",
+    "precision": "day",
+    "title": "Adiyogi at dusk",
+    "type": "camera record",
+    "description": "An evening photograph includes the pavilion in front of Adiyogi and a row of figures across the back of the shelter.",
+    "uncertainty": "The date is from the image metadata. It leaves the construction date of the shelter unresolved.",
+    "sources": [
+      "sojourn-adiyogi"
+    ],
+    "leads": [],
+    "confidence": "inferred from metadata",
     "status": "documented"
   },
   {

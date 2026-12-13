@@ -25,18 +25,18 @@ try {
       ['core', 'dhyanalinga', 0, 0],
       ['workshop', 'dhyanalinga', -0.8, 19.6],
       ['temple', 'dhyanalinga', 0, 6],
-      ['gallery', 'dhyanalinga', 0, 36.6],
+      ['pillar', 'dhyanalinga', 0, 36.6],
       ['gallery', 'dhyanalinga', 3.04, 20.86],
       ['devi', 'devi', 0, -5],
       ['devi', 'devi', 0, 20.5],
       ['adiyogi', 'adiyogi', 0, 0],
       ['adiyogi', 'adiyogi', 0, 25],
-      ['context', 'nandi', 0, 0],
-      ['context', 'sarpa', 4, 0],
+      ['nandi', 'nandi', 0, 0],
+      ['context', 'sarpa', 0, 0],
       ['context', 'ponds', 0, 10],
-      ['context', 'suryakund', 0, 0],
+      ['suryakund', 'suryakund', 0, 0],
       ['halls', 'spanda', 0, 0],
-      ['context', 'chandrakund', 0, 0],
+      ['chandrakund', 'chandrakund', 0, 0],
       ['context', 'bhiksha', 0, 0],
       ['halls', 'alayam', 0, 0],
       ['context', 'sadhana', 0, 0],
@@ -87,6 +87,8 @@ try {
               ...details,
               problem: 'archive camera outside entrance channel',
             })
+          } else if (view.name === 'Copper coils') {
+            check(Math.hypot(u,v)>4 && Math.hypot(u,v)<10 && y>1, {...details,problem:'lateral chamber camera'})
           } else check(y > h + 3, { ...details, problem: 'fly altitude' })
           flightChecks++
         } else {
@@ -106,7 +108,7 @@ try {
     const levels = [
       ['gallery', 'dhyanalinga', 5, 16, 0.26],
       ['devi', 'devi', 0, 16, 0.6],
-      ['adiyogi', 'adiyogi', 0, 47, 0.046],
+      ['shrine', 'adiyogi', 0, 47, 0.046],
       ['context', 'ponds', northX, northZ, 1.43],
       ['context', 'ponds', -northX, -northZ, 1.43],
     ]

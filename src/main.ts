@@ -38,7 +38,7 @@ import {
 } from 'lucide'
 import { views, site } from './views'
 import { create, height, blocked } from './world'
-import { events, iso, start, end, milestone, sitePhase, phase, asYear } from './years'
+import { events, iso, start, end, milestone, sitePhase, phase, asYear, label } from './years'
 import { record, directory, book, eventPanel, dateFields, human, credits, icon, mapSVG } from './panels'
 const $ = <E extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id)! as E
 const clamp = T.MathUtils.clamp
@@ -237,12 +237,15 @@ function caption() {
   const layer = sitePhase(date, selected)
   if (!layer) return ['Velliangiri foothills', 'Illustrative · Layout unknown']
   if (layer.id === 'workshop') return ['Stone carving', 'Illustrative · Location unknown']
-  const name = site(selected).name
+  const name = label(date, selected, site(selected).name)
   if (layer.id === 'core') return [name, 'Central form · Illustrative']
   if (layer.id === 'temple') return [name, 'Dome · Illustrative']
+  if (layer.id === 'basin') return [name, 'Dome and water surround · Illustrative']
+  if (layer.id === 'pillar') return [name, 'Dome and entrance pillar · Illustrative']
   if (idx === 19) return [name, (date === end ? v.name : 'Inside the dome') + ' · Illustrative']
   const view = v.name === 'The unveiling' && date !== '2017-02-24' ? 'Front view' : v.name
-  const study = layer.id === 'devi' || layer.id === 'halls' || (layer.id === 'gallery' && date !== end)
+  if (['suryakund','chandrakund'].includes(selected) && date < '2013-09-04') return [name, 'Camera record · Name uncertain']
+  const study = layer.id === 'devi' || layer.id === 'halls' || date !== end
   return [name, view + (study ? ' · Illustrative' : ' · Reconstruction')]
 }
 function update() {

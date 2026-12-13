@@ -1,0 +1,705 @@
+{
+  "referenceRevision": "a26948a",
+  "units": "Metres in Adiyogi frame, native pixels from upper left, vertical angle in degrees",
+  "reflectedHorizon": {
+    "mean": 0.096697,
+    "sinCos": [
+      [
+        -0.073264,
+        0.012209
+      ],
+      [
+        -0.001896,
+        0.015459
+      ],
+      [
+        0.007614,
+        -0.004072
+      ],
+      [
+        0.017268,
+        -0.010979
+      ]
+    ]
+  },
+  "displayLumaP90": {
+    "before-front": {
+      "left": 56.5,
+      "right": 82.9
+    },
+    "before-afternoon": {
+      "left": 67.2,
+      "right": 56.7
+    },
+    "after-front": {
+      "left": 48.9,
+      "right": 180.5
+    },
+    "after-afternoon": {
+      "left": 164.8,
+      "right": 48.0
+    }
+  },
+  "views": {
+    "west": {
+      "size": [
+        2048,
+        1536
+      ],
+      "eyeX_Z_aimX_Y_vFov": [
+        -19.35,
+        48.763,
+        1.193,
+        15.702,
+        56.275
+      ],
+      "manual": {
+        "forehead": [
+          1064,
+          383
+        ],
+        "leftRing": [
+          865,
+          683
+        ],
+        "rightRing": [
+          1178,
+          707
+        ],
+        "upperMoon": [
+          1138,
+          330
+        ],
+        "rightMoon": [
+          1262,
+          444
+        ],
+        "nose": [
+          1085,
+          530
+        ],
+        "hood": [
+          793,
+          712
+        ],
+        "finial": [
+          1566,
+          1049
+        ],
+        "leftLip": [
+          1169,
+          1145
+        ],
+        "crest": [
+          null,
+          299
+        ],
+        "foot": [
+          350,
+          1191
+        ]
+      },
+      "before": {
+        "bustRmsPx": 27.58,
+        "frameRmsPx": 36.05,
+        "projected": {
+          "forehead": [
+            1060.8,
+            389.0
+          ],
+          "leftRing": [
+            891.0,
+            670.8
+          ],
+          "rightRing": [
+            1168.6,
+            707.1
+          ],
+          "upperMoon": [
+            1149.2,
+            346.0
+          ],
+          "rightMoon": [
+            1262.7,
+            443.9
+          ],
+          "nose": [
+            1096.6,
+            534.8
+          ],
+          "hood": [
+            863.5,
+            701.7
+          ],
+          "finial": [
+            1451.5,
+            1051.8
+          ],
+          "leftLip": [
+            1171.5,
+            1110.0
+          ],
+          "crest": [
+            1012.3,
+            291.3
+          ],
+          "foot": [
+            272.6,
+            1208.4
+          ]
+        }
+      },
+      "after": {
+        "bustRmsPx": 23.78,
+        "frameRmsPx": 33.79,
+        "projected": {
+          "forehead": [
+            1061.5,
+            388.4
+          ],
+          "leftRing": [
+            879.6,
+            668.3
+          ],
+          "rightRing": [
+            1168.9,
+            706.2
+          ],
+          "upperMoon": [
+            1148.1,
+            345.0
+          ],
+          "rightMoon": [
+            1260.5,
+            456.0
+          ],
+          "nose": [
+            1091.9,
+            532.6
+          ],
+          "hood": [
+            837.1,
+            694.8
+          ],
+          "finial": [
+            1451.5,
+            1051.8
+          ],
+          "leftLip": [
+            1171.5,
+            1110.0
+          ],
+          "crest": [
+            1019.3,
+            296.4
+          ],
+          "foot": [
+            272.6,
+            1208.1
+          ]
+        }
+      }
+    },
+    "east": {
+      "size": [
+        900,
+        600
+      ],
+      "eyeX_Z_aimX_Y_vFov": [
+        44.75,
+        97.721,
+        -12.011,
+        16.874,
+        28.997
+      ],
+      "manual": {
+        "forehead": [
+          525,
+          161
+        ],
+        "leftRing": [
+          479,
+          282
+        ],
+        "rightRing": [
+          603,
+          271
+        ],
+        "upperMoon": [
+          601,
+          111
+        ],
+        "rightMoon": [
+          655,
+          149
+        ],
+        "nose": [
+          518,
+          224
+        ],
+        "hood": [
+          449,
+          303
+        ],
+        "finial": [
+          402,
+          431
+        ],
+        "rightLip": [
+          500,
+          453
+        ],
+        "crest": [
+          null,
+          120
+        ],
+        "foot": [
+          813,
+          473
+        ]
+      },
+      "before": {
+        "bustRmsPx": 8.46,
+        "frameRmsPx": 8.77,
+        "projected": {
+          "forehead": [
+            530.6,
+            157.7
+          ],
+          "leftRing": [
+            490.8,
+            283.4
+          ],
+          "rightRing": [
+            598.8,
+            274.3
+          ],
+          "upperMoon": [
+            582.8,
+            115.2
+          ],
+          "rightMoon": [
+            636.2,
+            142.4
+          ],
+          "nose": [
+            516.3,
+            227.8
+          ],
+          "hood": [
+            449.2,
+            307.3
+          ],
+          "finial": [
+            420.3,
+            430.1
+          ],
+          "rightLip": [
+            497.5,
+            445.5
+          ],
+          "crest": [
+            559.1,
+            106.1
+          ],
+          "foot": [
+            816.5,
+            476.9
+          ]
+        }
+      },
+      "after": {
+        "bustRmsPx": 6.12,
+        "frameRmsPx": 7.02,
+        "projected": {
+          "forehead": [
+            530.3,
+            157.6
+          ],
+          "leftRing": [
+            490.6,
+            282.1
+          ],
+          "rightRing": [
+            603.7,
+            272.5
+          ],
+          "upperMoon": [
+            592.1,
+            109.5
+          ],
+          "rightMoon": [
+            643.7,
+            144.8
+          ],
+          "nose": [
+            516.8,
+            226.4
+          ],
+          "hood": [
+            448.1,
+            304.4
+          ],
+          "finial": [
+            420.3,
+            430.1
+          ],
+          "rightLip": [
+            497.5,
+            445.5
+          ],
+          "crest": [
+            552.5,
+            105.9
+          ],
+          "foot": [
+            816.5,
+            476.9
+          ]
+        }
+      }
+    },
+    "eastWide": {
+      "size": [
+        1000,
+        600
+      ],
+      "eyeX_Z_aimX_Y_vFov": [
+        51.29,
+        111.081,
+        -17.291,
+        17.072,
+        25.58
+      ],
+      "manual": {
+        "forehead": [
+          620,
+          161
+        ],
+        "leftRing": [
+          576,
+          282
+        ],
+        "rightRing": [
+          700,
+          271
+        ],
+        "upperMoon": [
+          697,
+          111
+        ],
+        "rightMoon": [
+          754,
+          149
+        ],
+        "nose": [
+          615,
+          224
+        ],
+        "hood": [
+          546,
+          303
+        ],
+        "finial": [
+          498,
+          431
+        ],
+        "rightLip": [
+          599,
+          453
+        ],
+        "crest": [
+          null,
+          120
+        ],
+        "foot": [
+          909,
+          473
+        ]
+      },
+      "before": {
+        "bustRmsPx": 8.85,
+        "frameRmsPx": 9.56,
+        "projected": {
+          "forehead": [
+            627.4,
+            157.5
+          ],
+          "leftRing": [
+            587.7,
+            283.0
+          ],
+          "rightRing": [
+            696.0,
+            274.6
+          ],
+          "upperMoon": [
+            679.8,
+            114.7
+          ],
+          "rightMoon": [
+            733.3,
+            142.8
+          ],
+          "nose": [
+            613.3,
+            228.8
+          ],
+          "hood": [
+            546.2,
+            307.5
+          ],
+          "finial": [
+            520.9,
+            430.8
+          ],
+          "rightLip": [
+            595.9,
+            445.7
+          ],
+          "crest": [
+            656.0,
+            104.2
+          ],
+          "foot": [
+            912.2,
+            476.5
+          ]
+        }
+      },
+      "after": {
+        "bustRmsPx": 6.63,
+        "frameRmsPx": 7.98,
+        "projected": {
+          "forehead": [
+            627.1,
+            157.5
+          ],
+          "leftRing": [
+            587.4,
+            281.6
+          ],
+          "rightRing": [
+            700.9,
+            272.8
+          ],
+          "upperMoon": [
+            689.3,
+            108.6
+          ],
+          "rightMoon": [
+            740.9,
+            144.9
+          ],
+          "nose": [
+            613.8,
+            227.4
+          ],
+          "hood": [
+            545.0,
+            304.4
+          ],
+          "finial": [
+            520.9,
+            430.8
+          ],
+          "rightLip": [
+            595.9,
+            445.7
+          ],
+          "crest": [
+            650.9,
+            103.9
+          ],
+          "foot": [
+            912.2,
+            476.5
+          ]
+        }
+      }
+    },
+    "sojourn": {
+      "size": [
+        3200,
+        2135
+      ],
+      "eyeX_Z_aimX_Y_vFov": [
+        0.0,
+        65.336,
+        -0.665,
+        19.472,
+        38.88
+      ],
+      "manual": {
+        "forehead": [
+          1621,
+          586
+        ],
+        "leftRing": [
+          1356,
+          1104
+        ],
+        "rightRing": [
+          1886,
+          1101
+        ],
+        "upperMoon": [
+          1846,
+          476
+        ],
+        "rightMoon": [
+          2062,
+          646
+        ],
+        "nose": [
+          1618,
+          824
+        ],
+        "hood": [
+          1224,
+          1159
+        ],
+        "finial": [
+          1608,
+          1692
+        ],
+        "leftLip": [
+          1008,
+          1809
+        ],
+        "rightLip": [
+          2201,
+          1809
+        ],
+        "crest": [
+          null,
+          454
+        ],
+        "foot": [
+          2789,
+          1946
+        ]
+      },
+      "before": {
+        "bustRmsPx": 23.14,
+        "frameRmsPx": 62.95,
+        "projected": {
+          "forehead": [
+            1628.4,
+            590.2
+          ],
+          "leftRing": [
+            1373.2,
+            1109.0
+          ],
+          "rightRing": [
+            1886.9,
+            1107.7
+          ],
+          "upperMoon": [
+            1832.4,
+            464.4
+          ],
+          "rightMoon": [
+            2065.7,
+            597.7
+          ],
+          "nose": [
+            1626.9,
+            853.6
+          ],
+          "hood": [
+            1245.3,
+            1183.7
+          ],
+          "finial": [
+            1631.5,
+            1741.5
+          ],
+          "leftLip": [
+            1232.0,
+            1824.9
+          ],
+          "rightLip": [
+            2032.5,
+            1824.7
+          ],
+          "crest": [
+            1590.6,
+            417.9
+          ],
+          "foot": [
+            2747.5,
+            1976.9
+          ]
+        }
+      },
+      "after": {
+        "bustRmsPx": 19.64,
+        "frameRmsPx": 62.07,
+        "projected": {
+          "forehead": [
+            1628.4,
+            589.3
+          ],
+          "leftRing": [
+            1362.4,
+            1105.3
+          ],
+          "rightRing": [
+            1897.6,
+            1103.9
+          ],
+          "upperMoon": [
+            1850.8,
+            455.4
+          ],
+          "rightMoon": [
+            2078.5,
+            615.8
+          ],
+          "nose": [
+            1623.7,
+            849.5
+          ],
+          "hood": [
+            1220.4,
+            1173.9
+          ],
+          "finial": [
+            1631.5,
+            1741.5
+          ],
+          "leftLip": [
+            1232.0,
+            1824.9
+          ],
+          "rightLip": [
+            2032.5,
+            1824.7
+          ],
+          "crest": [
+            1628.0,
+            421.2
+          ],
+          "foot": [
+            2747.8,
+            1977.3
+          ]
+        }
+      },
+      "freeLensSensitivity": {
+        "eyeX_Z_aimX_Y_vFov": [
+          0.0,
+          51.61,
+          -0.652,
+          19.506,
+          48.568
+        ],
+        "equivalentMm": 26.6,
+        "bustRmsPx": 15.63,
+        "roofWidthPx": 1005.47
+      }
+    }
+  }
+}

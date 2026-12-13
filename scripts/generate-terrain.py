@@ -20,6 +20,7 @@ from pydelatin import Delatin
 from pyproj import Transformer
 import rasterio
 from scipy.ndimage import gaussian_filter, map_coordinates
+from scipy.spatial import Delaunay
 
 ROOT = Path(__file__).resolve().parent.parent
 CACHE = ROOT / ".cache" / "terrain"
@@ -206,6 +207,38 @@ def triangulate(grid, valid):
     return body
 
 
+def motion_indices(full):
+    """Preserve near-horizon samples while thinning the interiors of ridges.
+
+    This is a second index into the same packed terrain. Retain the earliest
+    high-error Delatin refinements, then protect silhouettes and their neighbours
+    from a range of eye points. All coordinates in metres, y up.
+    """
+    count, _ = struct.unpack_from("<II", full)
+    vertices = np.frombuffer(full, dtype="<i2", offset=8, count=count * 5)
+    xyz = vertices.reshape(-1, 5)[:, :3] * np.array([1, .1, 1])
+    triangles = np.frombuffer(full, dtype="<u2", offset=8 + count * 10).reshape(-1, 3)
+    eyes = [(52, 1.65, -25), (585.5, 1.65, 645), (368, 87, -41), (158, 10, -12),
+            (110, 1.68, -15), (0, 2, 0), (400, 1.65, 1140), (300, 130, -240),
+            (0, 5, -500), (600, 20, 0)]
+    keep = np.zeros(count, dtype=bool)
+    for eye in eyes:
+        x, y, z = (xyz - eye).T
+        bins = np.floor((np.arctan2(x, z) + np.pi) * 360 / np.pi).astype(int) % 720
+        radius = np.hypot(x, z)
+        slope = y / np.maximum(1, radius)
+        skyline = np.zeros(720)
+        np.maximum.at(skyline, bins, slope)
+        keep |= (slope > skyline[bins] - .0025) & (radius > 300)
+    keep[triangles[keep[triangles].any(axis=1)].ravel()] = True
+    keep[:3700] = True
+    keep |= (np.abs(xyz[:, 0] - 330) < 1030) & (np.abs(xyz[:, 2] - 260) < 1600)
+    selected = np.flatnonzero(keep)
+    tin = Delaunay(xyz[selected][:, [0, 2]])
+    coarse = selected[tin.simplices[:, [0, 2, 1]]]
+    return coarse.astype("<u2").tobytes()
+
+
 def main():
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("--verify-geoid", action="store_true",
@@ -218,6 +251,11 @@ def main():
     path = ROOT / 'src' / 'terrain.b64'
     path.write_bytes(b64encode(body) + b'\n')
     print(f'{path.name} SHA-256: {sha256(path.read_bytes()).hexdigest()}')
+    index = motion_indices(body)
+    motion = ROOT / 'src' / 'terrain-motion.b64'
+    motion.write_bytes(b64encode(index) + b'\n')
+    print(f'{motion.name}, {len(index)//6} triangles, SHA-256: '
+          f'{sha256(motion.read_bytes()).hexdigest()}')
     checks = {'dhyanalinga': (52, 1.65, -25), 'adiyogi': (585.5, 1.65, 645)}
     report = {'origin': [LAT, LON, round(base, 2)], 'columns': [
         'azimuthTrueDeg', 'elevationDeg', 'distanceM', 'heightAboveOriginM'

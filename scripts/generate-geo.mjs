@@ -58,7 +58,12 @@ function place(
   if (id === 'devi') sources.push('devi-puzzle', 'devi-ritual', 'devi-sanctum')
   if (id === 'dhyanalinga')
     sources.push('dh-night-axial', 'dh-portal-close', 'dh-garden', 'dh-tour-2026', 'dh-span-lead')
-  if (id === 'nandi') sources.push('dh-tour-2026')
+  if (id === 'nandi') sources.push('dh-tour-2026', 'prem-nandi', 'retreat-2017')
+  if (id === 'sarpa') sources.push('sojourn-sarpa')
+  if (id === 'suryakund') sources.push('prem-surya','sojourn-surya')
+  if (id === 'chandrakund') sources.push('prem-chandra')
+  if (id === 'adiyogi') sources.push('sojourn-adiyogi','toi-2017-structure')
+  if (id === 'dhyanalinga') sources.push('prem-inner','sojourn-side','dh-seated','dh-ritual','dh-post19')
   if (['dhyanalinga', 'devi', 'adiyogi', 'spanda', 'alayam', 'rejuvenation'].includes(id))
     sources.push('ta-corpus')
   if (['dhyanalinga', 'devi', 'adiyogi', 'ponds', 'suryakund', 'spanda', 'alayam', 'sadhana'].includes(id))
@@ -66,12 +71,17 @@ function place(
   if (['sadhana', 'bhiksha', 'sarpa', 'spanda', 'alayam', 'suryakund', 'chandrakund', 'ponds'].includes(id))
     sources.push('tour-locales')
   const otherEvents = {
-    dhyanalinga: ['stone', 'opening'],
-    devi: ['devi-arati'],
+    dhyanalinga: ['stone', 'opening', 'chamber-09', 'pillar-11', 'approach-13','msr-2016','halls','anniversary-19'],
+    nandi: ['bull-12','approach-13','retreat-17'],
+    chandrakund: ['tank-09','approach-13'],
+    suryakund: ['tank-13','approach-13'],
+    adiyogi: ['msr-2018','plaza-24'],
+    yogeshwar: ['plaza-24'],
+    devi: ['devi-arati','approach-13','msr-2018'],
     kalabhairava: ['kala-hours'],
     spanda: ['halls'],
     alayam: ['halls'],
-    festival: ['msr-1995', 'msr-2026'],
+    festival: ['msr-1995','msr-2016','msr-2018', 'msr-2026'],
   }
   const linked = timeline.filter((t) => t.id === event || otherEvents[id]?.includes(t.id))
   for (const e of linked) for (const ref of e.sources) if (!sources.includes(ref)) sources.push(ref)
@@ -87,11 +97,11 @@ function place(
     geometryConfidence:
       !position || id === 'reception'
         ? 'unknown'
-        : id === 'ponds'
+        : ['ponds','sarpa'].includes(id)
           ? 'inferred from geometry'
           : 'illustrative',
     dateConfidence:
-      id === 'yogeshwar' ? 'documented' : (linked.find((t) => t.id === event)?.confidence ?? 'unknown'),
+      id === 'yogeshwar' ? 'documented' : ['nandi','suryakund','chandrakund'].includes(id) ? 'inferred from metadata' : (linked.find((t) => t.id === event)?.confidence ?? 'unknown'),
     locationBasis:
       bases[id] ??
       (!position
@@ -103,7 +113,7 @@ function place(
             : 'Secondary plan offset from Dhyanalinga'),
     bearingConfidence: bearing == null ? 'unknown' : 'illustrative',
     dimensionBasis:
-      id === 'ponds'
+      id === 'sarpa' ? 'Single-image fit with a 1.60 m camera height assumption' : id === 'ponds'
         ? 'OpenStreetMap polygon areas in local metres. The bridge profile and widths are illustrative.'
         : id === 'adiyogi'
           ? '112 ft height documented, width and depth approximate'
@@ -157,7 +167,7 @@ place(
   'Yogeshwar Linga',
   offset(562, -654),
   null,
-  'The 2017 speech places the linga here by the unveiling. Three frontal photographs suggest a position roughly 25 m south of the sculpture. The date of the surrounding pavilion remains unresolved.',
+  'The 2017 speech places the linga here by the unveiling. Three frontal photographs suggest a position roughly 25 m south of the sculpture. A January 2024 camera record supports its pavilion and seven figures. Actual installation dates remain unresolved.',
   null,
   null,
   'adiyogi',
@@ -167,8 +177,8 @@ place(
   'Sarpa Vasal',
   offset(190, -175),
   137.4,
-  'The serpent gateway sits near the road between the temple precinct and Adiyogi.',
-  null,
+  'The serpent gateway has two openings divided by a carved pier. Its position and orientation are provisional.',
+  'Outer width about 14.1 m with two 4 m openings and a lintel near 6 m. Estimated assuming a 1.60 m lens height.',
   'Granite, brick and terracotta',
 )
 place(
@@ -311,6 +321,12 @@ function route(id, width, coordinates, description, ways = []) {
     const { x, z } = offset(e, n)
     return [x, z]
   })
+  // Start on the axis of the right-hand light of the two-opening gate.
+  // Centroid and outer frame are withheld from the movement corridor.
+  if (id.startsWith('sarpa-')) {
+    points[0] = [215.708,143.469]
+    points[1] = id==='sarpa-nandi' ? [212.689,140.186] : [218.727,146.752]
+  }
   const length = points
     .slice(1)
     .reduce((sum, [x, z], i) => sum + Math.hypot(x - points[i][0], z - points[i][1]), 0)
@@ -325,6 +341,7 @@ function route(id, width, coordinates, description, ways = []) {
       'osm-campus',
       'osm-anchor',
       'osm',
+      ...(id.startsWith('sarpa-') ? ['sojourn-sarpa'] : []),
       ...(['sarpa-nandi', 'nandi-suryakund'].includes(id)
         ? ['osm-ponds', 'osm-nandi', 'pond-court-photo']
         : []),

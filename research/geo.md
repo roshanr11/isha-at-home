@@ -153,3 +153,7 @@ node scripts/test-navigation.mjs
 node scripts/test-campus.mjs
 node scripts/capture-ponds.mjs review
 ```
+
+## Revisions from the dated views
+
+The [dual opening study](sarpa.md) supersedes the single-opening gateway in the earlier overview and the earlier statement that no ground photograph was known. Both modern walks now begin 3 m off the centre of the gate in the same clear passage. The estimated opening width reflects a human-height camera assumption. The OSM road observations are unchanged. The [pond review](pond.md) separates the wet bank, reflected surface and the pale crossing. Both inventories remain tied to the contemporary context layer.

@@ -31,12 +31,15 @@ export const asYear = (date: string) => Number(date.slice(0, 4))
 // A milestone elsewhere on campus must not relabel a place. Read the latest
 // represented layer for this site independently of the global timeline.
 const layers: Record<string, string[]> = {
-  dhyanalinga: ['workshop', 'core', 'temple', 'gallery'],
-  adiyogi: ['adiyogi'],
-  yogeshwar: ['adiyogi'],
+  dhyanalinga: ['workshop', 'core', 'temple', 'basin', 'pillar', 'gallery'],
+  adiyogi: ['adiyogi','shrine'],
+  yogeshwar: ['adiyogi','shrine'],
   alayam: ['halls'],
   spanda: ['halls'],
   devi: ['devi'],
+  nandi: ['nandi'],
+  chandrakund: ['chandrakund'],
+  suryakund: ['suryakund'],
 }
 export function siteLayers(id: string) {
   const ids = layers[id] ?? ['context']
@@ -50,6 +53,13 @@ export function sitePhase(date: string, id: string) {
 export function visible(date: string, id: string) {
   const layer = sitePhase(date, id)
   return !!layer && layer.id !== 'workshop'
+}
+// A later caption identifies the 2009 tank. Both modern names occur in
+// the dated visitor's account. Avoid retroactive labels on the earlier views.
+export function label(date: string, id: string, name: string) {
+  if (date < '2013-09-04' && id === 'chandrakund') return 'Stone tank'
+  if (date < '2013-09-04' && id === 'suryakund') return 'Eastern tank'
+  return name
 }
 export function phase(date: string) {
   return versions.filter((v) => inPeriod(date, v)).at(-1) ?? versions[0]

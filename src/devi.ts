@@ -1,6 +1,6 @@
 /**
  * Linga Bhairavi · Coimbatore. Illustrative exterior study in metres.
- * See research/devi.md for assumed parameters and missing photo controls.
+ * See research/devi.md and research/devicourt.md for assumed parameters and missing photo controls.
  * Model origin at front wall, local +Z faces arrival court, +Y is up.
  */
 import * as T from 'three'
@@ -255,114 +255,197 @@ export function deviBlocked(x: number, z: number, includePlanting = true) {
   )
 }
 
-// Small pools of indirect light in the local frame avoid a separate WebGL
-// light per wick. Reuse the parent scene's comparison-safe lamp intensity.
+// The immutable atlas contains daylight access and visibility to the modeled
+// lamp wicks. The actual sun and per-era visibility are evaluated at draw time.
 function lampLight(
   material: T.MeshStandardMaterial,
   intensity: { value: number },
   finish: 'stone' | 'brass' | 'wood' | 'silk' = 'stone',
 ) {
-  material.customProgramCacheKey = () => 'devi-pools-' + finish
+  const court = texture('devicourt')
+  court.colorSpace = T.NoColorSpace
+  court.wrapS = court.wrapT = T.ClampToEdgeWrapping
+  court.flipY = false
+  court.anisotropy = 1
+  material.customProgramCacheKey = () => 'devi-court-' + finish
   material.onBeforeCompile = (shader) => {
     shader.uniforms.lampIntensity = intensity
+    shader.uniforms.courtLight = { value: court }
     shader.defines = { ...shader.defines, ['DEVI_' + finish.toUpperCase()]: 1 }
+    const varying = 'varying vec3 shrine, localFace;\n'
     shader.vertexShader =
-      'varying vec3 shrine;\n' +
-      shader.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nshrine=position;')
+      varying +
+      shader.vertexShader.replace(
+        '#include <begin_vertex>',
+        '#include <begin_vertex>\nshrine=position; localFace=normal;',
+      )
     shader.fragmentShader =
-      'varying vec3 shrine; uniform float lampIntensity;\n' +
+      varying +
+      'uniform float lampIntensity; uniform sampler2D courtLight;\n' +
       shader.fragmentShader
         .replace(
-          '#include <map_fragment>',
+          '#include <color_fragment>',
           `
-      #include <map_fragment>
-      #ifdef DEVI_STONE
-        // Two scales of irregular weathering break up the machined pattern.
-        // Project onto a stable local tangent plane for tall plaster walls.
-        vec3 plane=abs(cross(dFdx(shrine),dFdy(shrine)));
-        vec2 projection=plane.y>max(plane.x,plane.z)?shrine.xz:plane.x>plane.z?shrine.zy:shrine.xy;
-        vec2 macroUV=mat2(.91,.402,-.402,.91)*projection*.145;
-        // Suppress repeated high-frequency marks on large unbroken surfaces.
-        float broad=smoothstep(.62,.85,shrine.y);
-        diffuseColor.rgb=mix(diffuseColor.rgb,vColor.rgb*.75,.63*broad);
-        float patchValue=texture2D(map,macroUV).r;
-        diffuseColor.rgb*=.52+.74*patchValue;
-        float salt=texture2D(map,macroUV*2.53).r;
-        diffuseColor.rgb*=mix(vec3(.69,.625,.56),vec3(1.14,1.17,1.23),smoothstep(.37,.89,salt));
-        // Plaster has a much weaker grain. Preserve the coarse contact dirt.
-        float pale=smoothstep(.29,.51,vColor.g);
-        diffuseColor.rgb=mix(diffuseColor.rgb,vColor.rgb*.89,pale*.64*broad);
-        diffuseColor.rgb*=1.+.23*broad;
-        // Recessed joints and light catching the worn arris of each slab.
-        bool inside=shrine.y>.59 && shrine.y<.605 && shrine.z<16.001;
-        vec2 q=inside?vec2(shrine.x+.5,shrine.z):vec2((shrine.x+10.)*.8+.5*mod(floor(shrine.z),2.),shrine.z);
-        vec2 rem=fract(q), edgeDist=min(rem,1.-rem);
-        float cut=min(edgeDist.x,edgeDist.y);
-        float px=max(fwidth(shrine.x),fwidth(shrine.z));
-        float top=inside||shrine.y<.063&&shrine.z>0.?1.:0.;
-        float mark=top*(1.-smoothstep(.014,.08,px));
-        float rim=(1.-smoothstep(.002,.016+px,cut))*(.21+patchValue);
-        float groove=(1.-smoothstep(.0,.02+px,cut))*.49;
-        diffuseColor.rgb*=1.+mark*(rim*smoothstep(.006,.015,cut)*.83-groove);
-      #elif defined(DEVI_WOOD)
-        // Grain follows the long axis of each cut, including the underside.
-        float timber=texture2D(map,vec2(vMapUv.x*.35,vMapUv.y*3.7)).r;
-        float pores=texture2D(map,vec2(vMapUv.x*.45,vMapUv.y*14.7+timber*.48)).r;
-        diffuseColor.rgb*=mix(vec3(.39,.34,.31),vec3(1.69,1.59,1.38),smoothstep(.34,.97,timber*.54+pores*.46));
-      #endif
-      `,
-        )
-        .replace(
-          '#include <opaque_fragment>',
-          `
+      #include <color_fragment>
       vec3 p=vec3(abs(shrine.x),shrine.y,shrine.z);
       vec2 tower=p.xz-vec2(3.6,19.6);
       vec2 tray=p.xz-vec2(3.84,14.82);
       vec2 axis=p.xz-vec2(0.,20.5);
       vec2 post=vec2(min(abs(p.x-2.4),abs(p.x-7.)),min(abs(p.z-7.5),abs(abs(p.z-7.5)-5.9)));
       float nearPost=max(post.x,post.y);
-      float ao=1.-(1.-smoothstep(.45,1.,nearPost))*.48*step(.59,p.y)*step(p.y,.605);
-      ao*=1.-.55*(1.-smoothstep(.38,.85,min(length(tower),length(axis))))*step(p.y,.09);
-      // Occlusion under overhangs, at the plinth toe and wall junctions.
-      float below=1.-smoothstep(.45,1.8,p.y);
-      float toBase=max(p.x-8.5,p.z-16.);
-      float toStep=max(p.x-4.5,p.z-17.52);
-      float distGround=min(toBase,toStep);
-      ao*=1.-.56*exp(-8.2*max(0.,distGround))*step(p.y,.08);
-      ao*=1.-.42*exp(-5.*abs(p.z-.08))*below;
-      ao*=1.-.44*exp(-8.*abs(p.y-.62))*step(.605,p.y)*step(p.z,16.);
-      ao*=1.-.32*exp(-7.5*abs(p.y-5.25))*step(p.y,5.4)*step(p.z,16.2);
-      ao*=1.-.48*exp(-2.2*length(tray))*step(p.y,.62);
-      ao*=1.-.47*exp(-max(0.,nearPost-.172)*9.)*step(1.635,p.y)*step(p.y,1.655);
-      ao*=1.-.38*exp(-max(0.,nearPost-.47)*5.1)*step(.59,p.y)*step(p.y,.601);
-      ao*=1.-.32*exp(-4.*abs(length(axis)-.96))*step(p.y,.08);
-      float light=.39*exp(-.39*dot(tower,tower))+.47*exp(-.62*dot(tray,tray));
-      light+=.14*exp(-abs(p.z-.35)*.7-.11*p.x);
-      light+=.098*exp(-.085*(p.z-13.)*(p.z-13.))+.055*exp(-.19*dot(axis,axis));
-      light*=1.-.93*smoothstep(3.5,5.6,p.y);
-      #ifdef DEVI_BRASS
-        // Broad sky, warm paving and vertical breaks in the reflected tree
-        // line. This local approximation also works with no environment map.
-        vec3 ray=inverseTransformDirection(reflect(-normalize(vViewPosition),normal),viewMatrix);
-        float horizon=smoothstep(-.08,.18,ray.y);
-        float glint=pow(max(.0,1.-abs(ray.y-.13)),8.);
-        float groveGap=sin(ray.x*7.6+ray.z*2.9)*sin(ray.z*10.7-ray.x*2.6);
-        vec3 domeLight=mix(vec3(.21,.153,.098),vec3(.6,.67,.81),horizon);
-        domeLight+=vec3(.65,.55,.41)*glint;
-        domeLight*=mix(1.,.23,smoothstep(-.19,.09,groveGap)*(1.-smoothstep(.05,.66,abs(ray.y))));
-        float day=1.-.84*lampIntensity;
-        outgoingLight=outgoingLight*.65 + diffuseColor.rgb*domeLight*day;
-        outgoingLight+=vec3(.95,.61,.26)*glint*pow(max(.0,dot(ray,normalize(vec3(-.7,.15,.8)))),12.)*day;
-        light*=.47+.65*glint;
-        float aboveTray=fract((p.y-1.05)/.4)*.4;
-        float wickReflection=exp(-16.*min(aboveTray,.4-aboveTray));
-        light+=wickReflection*step(.94,p.y)*step(p.y,3.11)*step(length(tower),.41)*.58;
-      #elif defined(DEVI_WOOD)
-        outgoingLight*=vec3(1.25,1.19,1.12);
-      #elif defined(DEVI_SILK)
-        outgoingLight+=diffuseColor.rgb*(.16+.39*pow(1.-max(0.,dot(normal,normalize(vViewPosition))),2.))*(1.-lampIntensity*.6);
+      float daytime=1.-smoothstep(.16,1.,lampIntensity);
+      vec3 plane=abs(localFace);
+      float floorArea=step(.98,localFace.y)*step(.0,p.z)*step(p.y,.604)*step(.051,p.y);
+      float backWall=step(.98,localFace.z)*step(-.01,p.z)*step(p.z,.046)*step(.59,p.y);
+      float ceiling=step(.98,-localFace.y)*step(5.371,p.y)*step(p.y,5.394);
+      vec3 courtSample=vec3(.55,0.,.92);
+      float mapped=0.;
+      #if defined(DEVI_STONE) || defined(DEVI_WOOD)
+        // Disjoint planes in the linear light map. Explicit mip selection
+        // prevents seams where a tread meets the riser or a beam crosses it.
+        vec3 metric=max(abs(dFdx(shrine)),abs(dFdy(shrine)));
+        float lod=clamp(log2(max(.05,max(metric.x,max(metric.y,metric.z)))*20.),0.,2.8);
+        #ifdef DEVI_STONE
+          mapped=max(floorArea,backWall);
+        #else
+          mapped=ceiling;
+        #endif
+        if(mapped>.5){
+          float atlasY=ceiling>.5 ? 776.+p.z*20. : backWall>.5 ? 608.+p.y*20. : p.z*20.;
+          courtSample=textureLod(courtLight,vec2((shrine.x+12.)/24.,atlasY/1096.),lod).rgb;
+        }
       #endif
-      outgoingLight=ao*(outgoingLight+lampIntensity*vec3(1.,.43,.12)*light*sqrt(max(diffuseColor.rgb,vec3(0.))));
+      #ifdef DEVI_STONE
+        vec2 projection=plane.y>max(plane.x,plane.z)?shrine.xz:plane.x>plane.z?shrine.zy:shrine.xy;
+        vec2 macroUV=mat2(.91,.402,-.402,.91)*projection*.145;
+        float broad=smoothstep(.62,.85,p.y);
+        float patchValue=texture2D(map,macroUV).r;
+        float salt=texture2D(map,macroUV*2.53).r;
+        float wear=texture2D(map,projection*.52+vec2(.18,.42)).r;
+        float pale=smoothstep(.31,.7,vColor.g);
+        diffuseColor.rgb=mix(diffuseColor.rgb,vColor.rgb*.73,.49*broad+.14);
+        diffuseColor.rgb*=.65+.43*patchValue;
+        diffuseColor.rgb*=mix(vec3(.72,.67,.59),vec3(1.11,1.14,1.2),smoothstep(.40,.91,salt));
+        diffuseColor.rgb=mix(diffuseColor.rgb,vColor.rgb*.79,pale*.49*broad);
+        diffuseColor.rgb*=mix(vec3(.96,1.,1.06),vec3(1.05,1.,.925),smoothstep(.42,.94,wear));
+        // Faint moisture staining along the foot of the pale walls.
+        diffuseColor.rgb*=1.-.26*pale*exp(-abs(p.y-.61)*(1.7+wear*7.));
+        bool inside=p.y>.59 && p.y<.605 && p.z<16.001;
+        vec2 q=inside?vec2(shrine.x+.5,p.z):vec2((shrine.x+10.)*.8+.5*mod(floor(p.z),2.),p.z);
+        vec2 rem=fract(q), edgeDist=min(rem,1.-rem);
+        float cut=min(edgeDist.x,edgeDist.y);
+        float px=max(fwidth(shrine.x),fwidth(p.z));
+        float mark=floorArea*(inside||p.y<.063?1.:0.)*(1.-smoothstep(.014,.08,px));
+        float rim=(1.-smoothstep(.002,.016+px,cut))*(.19+patchValue);
+        float groove=(1.-smoothstep(.0,.02+px,cut))*.49;
+        diffuseColor.rgb*=1.+mark*(rim*smoothstep(.006,.015,cut)*.69-groove);
+      #elif defined(DEVI_WOOD)
+        // Choose the axis of each structural member even on triangular end
+        // caps, where the original per-face UVs change at every diagonal.
+        vec2 woodUV=vec2(shrine.y,shrine.x+shrine.z);
+        if(p.y>5.)woodUV=p.y<5.26||p.z>15.045?shrine.xz:shrine.zx;
+        else if(p.x>7.34 && p.z<7.21 && plane.y>.5) woodUV=shrine.zy;
+        float swirl=texture2D(map,woodUV*vec2(.36,1.9)).r;
+        float timber=texture2D(map,woodUV*vec2(.17,3.1)+vec2(.1,.17*swirl)).r;
+        float pores=texture2D(map,woodUV*vec2(.38,11.2)+vec2(.14,.47*timber)).r;
+        float ring=smoothstep(.45,.92,timber*.56+pores*.44);
+        diffuseColor.rgb*=mix(vec3(.45,.43,.41),vec3(1.45,1.32,1.21),ring);
+        float joist=abs(fract(shrine.x/.45+.5)-.5)*.45;
+        diffuseColor.rgb*=1.-.24*exp(-max(0.,joist-.071)*36.)*ceiling;
+      #elif defined(DEVI_SILK)
+        // Threads follow the screen, with a footprint-dependent cutoff so
+        // the weave does not shimmer in the long entrance view.
+        vec2 warp=shrine.xy*vec2(337.,483.);
+        vec2 threadMask=1.-smoothstep(vec2(.18),vec2(.7),fwidth(warp));
+        float weave=dot(threadMask,cos(warp*6.283185))*.053;
+        float fold=.46+.54*smoothstep(.032,.239,shrine.z);
+        diffuseColor.rgb*=vec3(1.08,1.07,1.03)*(1.+weave)*(.74+fold*.41);
+      #endif
+      `,
+        )
+        .replace(
+          '#include <roughnessmap_fragment>',
+          `
+          #include <roughnessmap_fragment>
+          #ifdef DEVI_STONE
+            roughnessFactor=mix(.86+.09*wear,.36+.31*salt,floorArea);
+          #elif defined(DEVI_WOOD)
+            roughnessFactor=.78-.2*ring;
+          #elif defined(DEVI_BRASS)
+            // The recessed, oxidised parts scatter the reflection.
+            roughnessFactor=clamp(.115+roughnessFactor*.56+.24*(1.-vColor.r),.145,.65);
+          #endif
+        `,
+        )
+        .replace(
+          '#include <aomap_fragment>',
+          `
+          #include <aomap_fragment>
+          // The solar pass already has a shadow map. Occlude only indirect
+          // light. A small warm floor bounce lifts the sheltered surfaces.
+          float underEave=(1.-smoothstep(8.7,9.65,p.x))*(1.-smoothstep(14.35,15.6,p.z))
+              *step(.01,p.z)*step(p.y,5.4);
+          float visibility=mix(1.-.34*underEave,
+            (.32+.68*courtSample.r)*(.43+.64*courtSample.b),mapped);
+          vec3 reflectedTint=mix(vec3(1.),vec3(1.17,1.06,.99),underEave*(1.-courtSample.r));
+          reflectedLight.indirectDiffuse*=visibility*reflectedTint;
+        `,
+        )
+        .replace(
+          '#include <opaque_fragment>',
+          `
+      float ao=1.-.41*exp(-7.*abs(p.y-.6))*step(.605,p.y)*step(p.z,16.);
+      ao*=1.-.32*exp(-7.5*abs(p.y-5.25))*step(p.y,5.4)*step(p.z,16.2);
+      ao*=1.-.37*exp(-max(0.,nearPost-.172)*9.)*step(1.635,p.y)*step(p.y,1.655);
+      ao*=1.-.22*exp(-4.*abs(length(axis)-.96))*step(p.y,.08);
+      float light=.24*exp(-.39*dot(tower,tower))+.33*exp(-.62*dot(tray,tray));
+      light+=.056*exp(-abs(p.z-.35)*.7-.11*p.x);
+      light+=.066*exp(-.085*(p.z-13.)*(p.z-13.))+.024*exp(-.19*dot(axis,axis));
+      light*=1.-.87*smoothstep(3.5,5.6,p.y);
+      light=mix(light,courtSample.g*courtSample.g*1.76+.032*light,mapped);
+      float viewCos=clamp(dot(normal,normalize(vViewPosition)),0.,1.);
+      #ifdef DEVI_BRASS
+        // The reflected ray is evaluated in the local temple frame. A ray
+        // reaching the soffit sees the dark timber instead of an open sky.
+        vec3 world=inverseTransformDirection(reflect(-normalize(vViewPosition),normal),viewMatrix);
+        vec3 ray=vec3(-.570714*world.x-.821149*world.z,world.y,.821149*world.x-.570714*world.z);
+        vec2 meet=shrine.xz+(5.28-shrine.y)*ray.xz/max(.012,ray.y);
+        float shadeRoof=(1.-smoothstep(9.1,10.,abs(meet.x)))*(1.-smoothstep(15.,16.,meet.y))*step(0.,meet.y)*step(.012,ray.y);
+        float sky=smoothstep(-.078,.075,ray.y);
+        float glint=exp(-13.*abs(ray.y-.035));
+        float crowns=sin(ray.x*16.+ray.z*4.1)*sin(ray.z*11.7-ray.x*6.9);
+        float gaps=smoothstep(-.13,.29,crowns);
+        vec3 outside=mix(vec3(.22,.172,.136),vec3(.63,.87,1.28),sky);
+        outside+=vec3(1.36,1.23,1.08)*glint;
+        outside*=mix(1.,.105,gaps*(1.-smoothstep(.045,.52,abs(ray.y))));
+        outside=mix(outside,vec3(.095,.053,.034),shadeRoof);
+        float collar=smoothstep(.1,.32,roughnessFactor);
+        vec3 conductor=mix(diffuseColor.rgb,vec3(1.),pow(1.-viewCos,5.));
+        vec3 reflectance=conductor*mix(outside,vec3(.21,.184,.155),collar*.54);
+        float aboveTray=fract((p.y-1.05)/.4)*.4;
+        float wickReflection=exp(-32.*min(aboveTray,.4-aboveTray));
+        float nearTower=step(.92,p.y)*step(p.y,3.13)*step(length(tower),.415);
+        float belowDish=smoothstep(.18,.4,aboveTray)*nearTower;
+        reflectance*=1.-.71*belowDish;
+        outgoingLight+=reflectance*(.037+.68*daytime);
+        float wickPhase=atan(tower.y,tower.x)*9.;
+        float sparkle=pow(max(.0,cos(wickPhase)),8.);
+        light*=.14+.51*glint;
+        light+=wickReflection*nearTower*(.74+sparkle*1.25);
+        outgoingLight+=vec3(1.,.57,.19)*(.05+.37*lampIntensity)*wickReflection*nearTower;
+      #elif defined(DEVI_WOOD)
+        // Reflected apron light is strongest along the open eaves.
+        float bounce=(.12+.27*max(smoothstep(3.5,10.,p.x),smoothstep(8.,15.8,p.z)))*underEave;
+        outgoingLight+=daytime*vec3(1.03,.94,.85)*bounce*diffuseColor.rgb;
+        outgoingLight+=vec3(.032,.024,.017)*daytime*pow(1.-viewCos,4.);
+      #elif defined(DEVI_SILK)
+        outgoingLight+=diffuseColor.rgb*(.095+.32*pow(1.-viewCos,3.))*(1.-lampIntensity*.56);
+      #elif defined(DEVI_STONE)
+        // Weak, rough grazing reflection from the courtyard opening.
+        float polished=(1.-smoothstep(.41,.82,roughnessFactor))*floorArea;
+        outgoingLight+=vec3(.083,.077,.064)*polished*pow(1.-viewCos,4.)*courtSample.r*daytime;
+      #endif
+      outgoingLight=ao*(outgoingLight+lampIntensity*vec3(1.,.397,.092)*light*sqrt(max(diffuseColor.rgb,vec3(0.))));
       #include <opaque_fragment>`,
         )
   }
@@ -387,8 +470,8 @@ export function devi(intensity = { value: 0.16 }): T.Group {
     joint = tint(0x534a41),
     deep = tint(0x251c16)
   const granite = () => tint(0x80786b, 0.78 + rand() * 0.36)
-  const brass = tint(0xd59445),
-    patina = tint(0x744022),
+  const brass = tint(0xf6da91),
+    patina = tint(0x997442),
     bright = tint(0xffcf74)
   const edge = 23,
     apothem = edge / (2 * Math.sqrt(3))
@@ -448,8 +531,16 @@ export function devi(intensity = { value: 0.16 }): T.Group {
     profile: [number, number][],
     colour: Colour,
     s = metal,
-    segments = 16,
+    segments = 28,
   ) {
+    // Blend the meridian normal across small changes in a turned profile.
+    // Preserve crisp lips and square shoulders on much sharper transitions.
+    const slopes = profile.slice(1).map(([h, r], k) => {
+      const a = h - profile[k][0],
+        b = profile[k][1] - r
+      const l = Math.max(0.00001, Math.hypot(a, b))
+      return [a / l, b / l]
+    })
     function at(i: number, k: number): Point {
       const t = (2 * PI * i) / segments,
         [h, r] = profile[k]
@@ -460,16 +551,18 @@ export function devi(intensity = { value: 0.16 }): T.Group {
         const start = s.positions.length / 3
         s.face(at(i + 1, j - 1), at(i, j - 1), at(i, j), at(i + 1, j), colour, s === metal ? 0.84 : 0.68)
         if (s === fire) continue
-        const dh = profile[j][0] - profile[j - 1][0],
-          dr = profile[j][1] - profile[j - 1][1]
-        const length = Math.hypot(dh, dr)
-        if (!length) continue
         for (const [k, sector] of [i + 1, i, i, i + 1].entries()) {
           const t = (sector * 2 * PI) / segments
-          s.smooth.push([
-            start + k,
-            [(Math.cos(t) * dh) / length, -dr / length, (Math.sin(t) * dh) / length],
-          ])
+          let [a, b] = slopes[j - 1]
+          const adj = slopes[k < 2 ? j - 2 : j]
+          if (adj && a * adj[0] + b * adj[1] > 0.76) {
+            a += adj[0]
+            b += adj[1]
+            const l = Math.hypot(a, b)
+            a /= l
+            b /= l
+          }
+          s.smooth.push([start + k, [Math.cos(t) * a, b, Math.sin(t) * a]])
         }
       }
   }
@@ -516,15 +609,15 @@ export function devi(intensity = { value: 0.16 }): T.Group {
     for (let col = 0; x < 9.99; col++) {
       const w = Math.min(10 - x, col === 0 && row % 2 === 1 ? 0.625 : 1.25)
       const z = 0.5 + row
-      const rim = Math.min(1, 0.43 + Math.max(z - 16, Math.abs(x) - 8.5) * 0.19)
+      const rim = Math.min(1, 0.83 + Math.max(z - 16, Math.abs(x) - 8.5) * 0.088)
       const contact = Math.min(
         Math.hypot(x + w * 0.5, z - 20.5),
         Math.hypot(Math.abs(x + w * 0.5) - 3.6, z - 19.6),
       )
-      const shadow = rim * Math.min(1, 0.42 + contact * 0.4)
+      const shadow = rim * Math.min(1, 0.76 + contact * 0.19)
       if (row >= 16 || Math.abs(x + w * 0.5) > 7.7) {
         const y = 0.057 + rand() * 0.004
-        const col = tint(0xa39c91, (0.82 + rand() * 0.28) * shadow)
+        const col = tint(0xbcb7af, (0.83 + rand() * 0.25) * shadow)
         if (row === 29 || x < -9.9 || x + w > 9.9)
           block(x + w / 2, -0.02, z, w - 0.009, 0.02 + y, 0.993, col)
         else
@@ -693,18 +786,18 @@ export function devi(intensity = { value: 0.16 }): T.Group {
       // Keep diffuse light positive even at the deepest part of the portico.
       // Negative values here previously entered the lamp shader's square root.
       const distanceToEdge = Math.min(8.5 - Math.abs(x), 15.5 - z)
-      const k = 0.56 + 0.44 * Math.exp(-distanceToEdge * 0.47)
+      const k = 0.93 + 0.07 * Math.exp(-distanceToEdge * 0.47)
       stone.face(
         point(x - 0.496, 0.6, z + 0.996),
         point(x + 0.496, 0.6, z + 0.996),
         point(x + 0.496, 0.6, z),
         point(x - 0.496, 0.6, z),
-        tint(0x807569, (0.79 + 0.35 * rand()) * k),
+        tint(0x968b7f, (0.87 + 0.25 * rand()) * k),
       )
     }
   for (let i = 0; i < 3; i++) {
     const depth = 1.52 - 0.5 * i
-    block(0, 0.06 + i * 0.18, 16 + depth / 2, 9, 0.16, depth, dark)
+    block(0, 0.06 + i * 0.18, 16 + depth / 2, 9, 0.16, depth, joint)
     const h = 0.19 + i * 0.18
     // Individual lengths keep a fine joint at each stone nosing.
     for (let j = -3; j <= 3; j++) {
@@ -724,8 +817,8 @@ export function devi(intensity = { value: 0.16 }): T.Group {
     }
   }
   // Covered approach. Timber soffit and rhythm of dark posts on stone plinths.
-  const teak = tint(0x88503a),
-    ebony = tint(0x64412c)
+  const teak = tint(0x74503b),
+    ebony = tint(0x382d28)
   course(
     0,
     (cover - 0.16) / 2,
@@ -751,17 +844,32 @@ export function devi(intensity = { value: 0.16 }): T.Group {
     tint(0x85868d, 0.95 + rand() * 0.1),
   )
   block(0, 5.58, (cover - 0.14) / 2, 19.22, 0.07, cover - 0.14, dark, wood)
-  block(0, 5.34, cover - 0.2, 19.14, 0.07, 0.18, tint(0xb67a54), wood)
+  course(
+    0,
+    cover - 0.2,
+    [
+      [5.337, 19.11, 0.15],
+      [5.35, 19.14, 0.18],
+      [5.394, 19.14, 0.18],
+      [5.41, 19.12, 0.154],
+    ],
+    tint(0x986c4e),
+    wood,
+    0.012,
+  )
   for (let j = -20; j <= 20; j++) {
-    block(
+    const d = cover - 0.36
+    course(
       j * 0.45,
-      5.26,
-      (cover - 0.36) / 2,
-      0.138,
-      0.145,
-      cover - 0.36,
-      tint(0x79492f, 0.78 + rand() * 0.42),
+      d * 0.5,
+      [
+        [5.26, 0.117, d - 0.022],
+        [5.271, 0.138, d],
+        [5.398, 0.138, d],
+      ],
+      tint(0x65432f, 0.85 + rand() * 0.32),
       wood,
+      0.008,
     )
   }
   for (const z of [1.6, 7.5, 13.4]) {
@@ -811,27 +919,38 @@ export function devi(intensity = { value: 0.16 }): T.Group {
       )
       // Shallow coiling relief on the front plinth, stylized only.
       if (z > 12) {
-        const shade = tint(0x594e44)
-        block(x, 0.85, z + 0.444, 0.72, 0.53, 0.035, shade)
+        // Two rounded coils carved out of the same inset, alternately
+        // crossing. The shape is illustrative. No image or motif is traced.
+        const shade = tint(0x696059)
+        block(x, 0.847, z + 0.442, 0.715, 0.534, 0.032, shade)
         for (const sign of [-1, 1]) {
-          for (let j = 0; j < 34; j++) {
-            const path = (q: number, r: number): Point => {
-              const u = q / 34
-              return point(
-                x + 0.221 * sign * Math.sin(u * 2 * PI) + r,
-                0.869 + 0.488 * u,
-                z + 0.468 + 0.006 * sign,
+          const tone = tint(0x988a76)
+          function section(u: number, a: number): Point {
+            const v = u * 2 * PI
+            const taper = Math.min(1, 0.12 + Math.sin(u * PI) * 7)
+            const dx = 0.206 * sign * Math.cos(v) * 2 * PI,
+              dy = 0.485
+            const off = (Math.sin(a) * 0.034 * taper) / Math.hypot(dx, dy)
+            const relief = Math.cos(a) * 0.035 + sign * 0.015 * Math.cos(v)
+            return [
+              x + 0.206 * sign * Math.sin(v) + off * dy,
+              0.872 + u * 0.485 - off * dx,
+              z + 0.467 + relief * taper,
+            ]
+          }
+          for (let j = 0; j < 42; j++)
+            for (let k = 0; k < 5; k++) {
+              const a = (k / 5 - 0.5) * PI,
+                b = ((k + 1) / 5 - 0.5) * PI
+              stone.face(
+                section(j / 42, a),
+                section(j / 42, b),
+                section((j + 1) / 42, b),
+                section((j + 1) / 42, a),
+                tone.clone().multiplyScalar(k === 0 || k === 4 ? 0.54 : 1),
+                0.97,
               )
             }
-            stone.face(
-              path(j, -0.052),
-              path(j, 0.052),
-              path(j + 1, 0.052),
-              path(j + 1, -0.052),
-              granite(),
-              0.73,
-            )
-          }
         }
       }
       course(
@@ -962,24 +1081,36 @@ export function devi(intensity = { value: 0.16 }): T.Group {
   block(0, 5.16, 0.14, 7.2, 0.36, 0.75, granite())
   block(0, 5.1, 0.39, 6.4, 0.055, 0.075, brass, metal)
 
+  // Layered, irregular silhouettes soften the repeated polygonal bunches.
+  const petalRandom = random(781)
   function blossom(x: number, y: number, z: number, r: number, colour: Colour) {
-    const a = vertex(x, y - r, z),
-      b = vertex(x, y + r, z)
+    const a = vertex(x, y - r * 0.89, z),
+      b = vertex(x, y + r * 0.93, z)
+    const steps = r > 0.06 ? 9 : 6
     const row: Point[] = []
     const rot = rand() * PI
-    for (let j = 0; j < 5; j++)
+    const c = colour.clone().multiplyScalar(0.82 + petalRandom() * 0.32)
+    for (let j = 0; j < steps; j++) {
+      const angle = rot + (2 * PI * j) / steps
+      const length = r * (0.78 + petalRandom() * 0.34)
       row.push(
         vertex(
-          x + r * Math.cos(rot + j * PI * 0.4),
-          y + (rand() - 0.5) * r,
-          z + r * Math.sin(rot + j * PI * 0.4),
+          x + length * Math.cos(angle),
+          y + (petalRandom() - 0.5) * r * 0.85,
+          z + length * Math.sin(angle),
         ),
       )
-    for (let j = 0; j < 5; j++) {
+    }
+    for (let j = 0; j < steps; j++) {
       const p = row[j],
-        q = row[(j + 1) % 5]
-      flowers.face(a, p, q, q, colour, 0.48)
-      flowers.face(q, p, b, b, colour, 0.86)
+        q = row[(j + 1) % steps]
+      const mid: Point = [(p[0] + q[0]) * 0.5, y + r * (0.4 + petalRandom() * 0.45), (p[2] + q[2]) * 0.5]
+      flowers.face(a, p, q, q, c, 0.48)
+      if (r > 0.06) {
+        flowers.face(q, p, mid, mid, c, 0.74)
+        flowers.face(p, b, mid, mid, c)
+        flowers.face(mid, b, q, q, c)
+      } else flowers.face(q, p, b, b, c, 0.88)
     }
   }
   const ochre = tint(0xff920d),
@@ -1007,6 +1138,40 @@ export function devi(intensity = { value: 0.16 }): T.Group {
     }
   }
 
+  // The flame height is relative to the lamp. Bending the tip keeps all
+  // the small lights from producing identical upright triangular silhouettes.
+  const flicker = random(831)
+  function wick(x: number, y: number, z: number, k: number) {
+    const height = k * (0.054 + 0.027 * flicker())
+    const radius = height * (0.166 + flicker() * 0.056)
+    const lean = (flicker() - 0.5) * height * 0.42
+    const lobe = (t: number, r: number, i: number): Point => {
+      const a = (2 * PI * i) / 5
+      return [x + Math.cos(a) * r * radius + lean * t * t, y + t * height, z + Math.sin(a) * r * radius]
+    }
+    const centre = tint(0xffca61, 2.6)
+    for (let j = 0; j < 5; j++) {
+      fire.face(
+        lobe(0, 0.44, j + 1),
+        lobe(0, 0.44, j),
+        lobe(0.28, 1, j),
+        lobe(0.28, 1, j + 1),
+        centre,
+        0.14,
+      )
+      fire.face(
+        lobe(0.28, 1, j + 1),
+        lobe(0.28, 1, j),
+        lobe(0.61, 0.66, j),
+        lobe(0.61, 0.66, j + 1),
+        bright,
+        1.8,
+      )
+      const tip = lobe(1, 0, j)
+      fire.face(lobe(0.61, 0.66, j + 1), lobe(0.61, 0.66, j), tip, tip, tint(0xff8f25, 0.88), 1.36)
+    }
+    lights.push(x, y + height * 0.37, z)
+  }
   // Brass votive stands and small points of flame.
   function lamp(x: number, z: number, k: number, y = 0.06) {
     const p: [number, number][] = [
@@ -1040,25 +1205,13 @@ export function devi(intensity = { value: 0.16 }): T.Group {
       p.map(([h, r]) => [h * k + y, r * k]),
       brass,
       metal,
-      12,
+      24,
     )
     for (let i = 0; i < 6; i++) {
       const angle = (i * PI) / 3
       const u = x + 0.23 * k * Math.cos(angle),
         v = z + 0.23 * k * Math.sin(angle)
-      lights.push(u, y + 0.985 * k, v)
-      turn(
-        u,
-        v,
-        [
-          [y + 0.957 * k, 0.009],
-          [y + 0.98 * k, 0.019],
-          [y + 1.045 * k, 0],
-        ],
-        bright,
-        fire,
-        5,
-      )
+      wick(u, y + 0.965 * k, v, k)
     }
   }
   for (const sign of [-1, 1]) {
@@ -1094,7 +1247,7 @@ export function devi(intensity = { value: 0.16 }): T.Group {
       ],
       patina,
       metal,
-      20,
+      40,
     )
     for (let i = 0; i < 6; i++) {
       const y = 1.05 + 0.4 * i,
@@ -1108,7 +1261,10 @@ export function devi(intensity = { value: 0.16 }): T.Group {
           [y - 0.18, 0.12],
           [y - 0.17, 0.074],
           [y - 0.137, 0.085],
+          [y - 0.118, r * 0.52],
+          [y - 0.082, r * 0.74],
           [y - 0.052, r - 0.04],
+          [y - 0.024, r - 0.007],
           [y - 0.01, r],
           [y, r],
           [y, r - 0.02],
@@ -1118,19 +1274,7 @@ export function devi(intensity = { value: 0.16 }): T.Group {
       )
       for (let j = 0; j < 9; j++) {
         const a = (j * 2 * PI) / 9
-        lights.push(x + (r - 0.02) * Math.cos(a), y + 0.03, z + (r - 0.02) * Math.sin(a))
-        turn(
-          x + (r - 0.02) * Math.cos(a),
-          z + (r - 0.02) * Math.sin(a),
-          [
-            [y, 0.015],
-            [y + 0.025, 0.022],
-            [y + 0.095, 0],
-          ],
-          bright,
-          fire,
-          5,
-        )
+        wick(x + (r - 0.015) * Math.cos(a), y - 0.003, z + (r - 0.015) * Math.sin(a), 1)
       }
     }
   }
@@ -1252,7 +1396,7 @@ export function devi(intensity = { value: 0.16 }): T.Group {
           vertexColors: true,
           map,
           bumpMap: map,
-          bumpScale: 0.008,
+          bumpScale: 0.0032,
           roughness: 0.96,
         }),
         intensity,
@@ -1265,8 +1409,8 @@ export function devi(intensity = { value: 0.16 }): T.Group {
       lampLight(
         new T.MeshStandardMaterial({
           vertexColors: true,
-          metalness: 0.59,
-          roughness: 0.31,
+          metalness: 0.91,
+          roughness: 0.38,
           roughnessMap: map,
         }),
         intensity,
@@ -1282,7 +1426,7 @@ export function devi(intensity = { value: 0.16 }): T.Group {
           vertexColors: true,
           map,
           bumpMap: map,
-          bumpScale: 0.003,
+          bumpScale: 0.0016,
           roughness: 0.64,
         }),
         intensity,
@@ -1293,7 +1437,10 @@ export function devi(intensity = { value: 0.16 }): T.Group {
   )
   const screen = silk.mesh(
     lampLight(
-      new T.MeshStandardMaterial({
+      new T.MeshPhysicalMaterial({
+        sheen: 0.41,
+        sheenColor: 0x906e54,
+        sheenRoughness: 0.62,
         vertexColors: true,
         map,
         bumpMap: map,
@@ -1331,7 +1478,7 @@ export function devi(intensity = { value: 0.16 }): T.Group {
       void main(){
         vec2 p=gl_PointCoord*2.-1.;
         float r=dot(p,p);
-        gl_FragColor=vec4(1.,.48,.12,power*(.15*exp(-6.*r)+.63*exp(-48.*r)));
+        gl_FragColor=vec4(1.,.48,.12,power*(.125*exp(-6.*r)+.47*exp(-48.*r)));
       }`,
     }),
   )

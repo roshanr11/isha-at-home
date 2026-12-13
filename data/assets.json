@@ -81,6 +81,18 @@
     "sources": []
   },
   {
+    "path": "public/materials/devicourt.webp",
+    "kind": "Static courtyard transport and occlusion",
+    "bytes": 204326,
+    "sha256": "58b2a9adc4390614ead7468509d0c54bef27c7bc421d6df7a461224f9958f6da",
+    "generate": "node scripts/devicourt.mjs geometry && .venv/bin/python scripts/bake-devicourt.py",
+    "rights": "Original project work, supplied as editable source and assets. No third-party image pixels or audio recordings included. No separate public licence granted here.",
+    "sources": [
+      "devi-roof",
+      "dh-campus-aerial"
+    ]
+  },
+  {
     "path": "public/materials/figures.webp",
     "kind": "AI-generated illustrative material master",
     "bytes": 831634,
@@ -241,6 +253,18 @@
     ]
   },
   {
+    "path": "src/portal.ts",
+    "kind": "Procedural scene source",
+    "bytes": 8219,
+    "sha256": "b56500303da969d8707d4b9ffab520646979a85bbeee4412d35cb7bf1edc828c",
+    "generate": "npm run build",
+    "rights": "Original project work, supplied as editable source and assets. No third-party image pixels or audio recordings included. No separate public licence granted here.",
+    "sources": [
+      "dh-night-axial",
+      "dh-portal-close"
+    ]
+  },
+  {
     "path": "src/masonry.ts",
     "kind": "Procedural scene source",
     "bytes": 7412,
@@ -297,14 +321,133 @@
   {
     "path": "src/nandi.ts",
     "kind": "Procedural scene source",
-    "bytes": 9800,
-    "sha256": "d78c40351d4ec146d3bcc6bd38994747796d44030e7390c7c9b9f1592859dd3c",
+    "bytes": 15472,
+    "sha256": "ad835fc25c542e689d3182b55b715cb570f83519f2c122fb712a9c860f8151c6",
     "generate": "npm run build",
     "rights": "Original project work, supplied as editable source and assets. No third-party image pixels or audio recordings included. No separate public licence granted here.",
     "sources": [
-      "dh-tour-2026",
+      "prem-nandi",
       "osm-nandi",
       "pond-court-photo"
+    ]
+  },
+  {
+    "path": "src/nandi-form.ts",
+    "kind": "Procedural scene source",
+    "bytes": 11218,
+    "sha256": "95b89b03199dd0b5a3d939dbcd6c329b26196cd02cd8f261a57400c1c044a598",
+    "generate": "npm run build",
+    "rights": "Original project work, supplied as editable source and assets. No third-party image pixels or audio recordings included. No separate public licence granted here.",
+    "sources": [
+      "prem-nandi",
+      "osm-nandi"
+    ]
+  },
+  {
+    "path": "src/nandi-grove.ts",
+    "kind": "Procedural scene source",
+    "bytes": 6025,
+    "sha256": "69586d67d084e5e569101e19c5486e52084dc76787099da3751973d0797c69df",
+    "generate": "npm run build",
+    "rights": "Original project work, supplied as editable source and assets. No third-party image pixels or audio recordings included. No separate public licence granted here.",
+    "sources": [
+      "prem-nandi",
+      "osm-nandi",
+      "osm-ponds",
+      "osm-campus"
+    ]
+  },
+  {
+    "path": "src/sarpa.ts",
+    "kind": "Procedural scene source",
+    "bytes": 30246,
+    "sha256": "0477a736cff5a04782c83554b153e2acdc1903a83f5dbb180d58becc0b750792",
+    "generate": "npm run build",
+    "rights": "Original project work, supplied as editable source and assets. No third-party image pixels or audio recordings included. No separate public licence granted here.",
+    "sources": [
+      "sojourn-sarpa",
+      "osm-campus"
+    ]
+  },
+  {
+    "path": "src/steel.ts",
+    "kind": "Procedural scene source",
+    "bytes": 8336,
+    "sha256": "462f9575a7e75e66ca55d259553197bb38a6416500d03521fcf79b6074a709d3",
+    "generate": "npm run build",
+    "rights": "Original project work, supplied as editable source and assets. No third-party image pixels or audio recordings included. No separate public licence granted here.",
+    "sources": [
+      "kovai-walk",
+      "pm-2017",
+      "kovai-front",
+      "sojourn-adiyogi",
+      "kovai-angle"
+    ]
+  },
+  {
+    "path": "src/pond-plants.ts",
+    "kind": "Procedural scene source",
+    "bytes": 14982,
+    "sha256": "f9307a94b6a2b96a969b1a368c3412117cafabb1f8d8c1c7685dbaa806b51f7c",
+    "generate": "npm run build",
+    "rights": "Original project work, supplied as editable source and assets. No third-party image pixels or audio recordings included. No separate public licence granted here.",
+    "sources": [
+      "pond-court-photo",
+      "pond-bridge-photo",
+      "osm-ponds"
+    ]
+  },
+  {
+    "path": "src/pond-water.ts",
+    "kind": "Procedural scene source",
+    "bytes": 9116,
+    "sha256": "906b5d744f2008de8f9c1aeebd40361480eabedb327739395b1fc21ea25b7c47",
+    "generate": "npm run build",
+    "rights": "Original project work, supplied as editable source and assets. No third-party image pixels or audio recordings included. No separate public licence granted here.",
+    "sources": [
+      "pond-court-photo",
+      "pond-bridge-photo",
+      "osm-ponds"
+    ]
+  },
+  {
+    "path": "src/tanks.ts",
+    "kind": "Procedural scene source",
+    "bytes": 13693,
+    "sha256": "1c134eb2cd1296b354ccc51d5ca332ad7e7e8967991dce00b55f95035bff6100",
+    "generate": "npm run build",
+    "rights": "Original project work, supplied as editable source and assets. No third-party image pixels or audio recordings included. No separate public licence granted here.",
+    "sources": [
+      "prem-surya",
+      "prem-chandra",
+      "sojourn-surya",
+      "prem-2013"
+    ]
+  },
+  {
+    "path": "src/tank-water.ts",
+    "kind": "Procedural scene source",
+    "bytes": 7448,
+    "sha256": "e77b4305542f8a68c413e51e0431c77a13f7a5ab2f952eab1ee68f5e508ca803",
+    "generate": "npm run build",
+    "rights": "Original project work, supplied as editable source and assets. No third-party image pixels or audio recordings included. No separate public licence granted here.",
+    "sources": [
+      "prem-surya",
+      "prem-chandra",
+      "sojourn-surya"
+    ]
+  },
+  {
+    "path": "src/tank-openings.ts",
+    "kind": "Procedural scene source",
+    "bytes": 3009,
+    "sha256": "e566b9a0466469e8f0b966c4ece9e487772fbdeec422c5ff93515341141034ab",
+    "generate": "npm run build",
+    "rights": "Original project work, supplied as editable source and assets. No third-party image pixels or audio recordings included. No separate public licence granted here.",
+    "sources": [
+      "osm-campus",
+      "prem-surya",
+      "prem-chandra"
     ]
   },
   {
@@ -321,8 +464,8 @@
   {
     "path": "src/devi.ts",
     "kind": "Procedural scene source",
-    "bytes": 44546,
-    "sha256": "329438e314335034adee5279b7115a27bd41544f4d1a65e912bf7fcc4cab0d66",
+    "bytes": 51523,
+    "sha256": "c95825e55b89b7741e1fbd81ed749ef1d2e8d6eb2a6cea636ac4acb7ddee13aa",
     "generate": "npm run build",
     "rights": "Original project work, supplied as editable source and assets. No third-party image pixels or audio recordings included. No separate public licence granted here.",
     "sources": [
@@ -334,8 +477,8 @@
   {
     "path": "src/adiyogi.ts",
     "kind": "Procedural scene source",
-    "bytes": 49545,
-    "sha256": "a671de3969a7bcbd77c8a53cd7e13eddd64621a4bb5ccff76d929ae577e51447",
+    "bytes": 57088,
+    "sha256": "412b3235216ba27676d69db7df26dcdbfb454d4dd2de57f9a9f03775b392ce31",
     "generate": "npm run build",
     "rights": "Original project work, supplied as editable source and assets. No third-party image pixels or audio recordings included. No separate public licence granted here.",
     "sources": [
@@ -349,8 +492,8 @@
   {
     "path": "src/campus.ts",
     "kind": "Procedural scene source",
-    "bytes": 39324,
-    "sha256": "187903ec5f3fac1b8f8bc6d386f581a3210deaf75645299e32c08d95cc5aec85",
+    "bytes": 34068,
+    "sha256": "e83fd57641847c824d9d5c041a0912742aa402982f7323fc6c631116cd4abc78",
     "generate": "npm run build",
     "rights": "Original project work, supplied as editable source and assets. No third-party image pixels or audio recordings included. No separate public licence granted here.",
     "sources": [
@@ -437,13 +580,51 @@
   {
     "path": "src/terrain.ts",
     "kind": "Procedural scene source",
-    "bytes": 4117,
-    "sha256": "9c539954a89877ecf54863e82de2ff08a69ea45d3df6c6b179b6fb4e7c555a4a",
+    "bytes": 5589,
+    "sha256": "dd581d49212d7000b1e54b65f820e4b3bc7ee2810cd899736ffcfec3a42356b7",
     "generate": "npm run build",
     "rights": "Original project work, supplied as editable source and assets. No third-party image pixels or audio recordings included. No separate public licence granted here.",
     "sources": [
-      "dem-velliangiri"
+      "dem-velliangiri",
+      "srtm-n10e076",
+      "srtm-n11e076",
+      "nga-geoid-pair"
     ]
+  },
+  {
+    "path": "src/canopy-relief.ts",
+    "kind": "Procedural scene source",
+    "bytes": 12251,
+    "sha256": "cdc8976d695bc42234bc297aee3aee56a78ee5a73632254f138ac852b361425e",
+    "generate": "npm run build",
+    "rights": "Original project work, supplied as editable source and assets. No third-party image pixels or audio recordings included. No separate public licence granted here.",
+    "sources": [
+      "pond-court-photo",
+      "kovai-front",
+      "ridge-holdout"
+    ]
+  },
+  {
+    "path": "src/daylight.ts",
+    "kind": "Procedural scene source",
+    "bytes": 6697,
+    "sha256": "3febf49ac62e099bd59afd779c0e98062191351facfd178079217c87a257d677",
+    "generate": "npm run build",
+    "rights": "Original project work, supplied as editable source and assets. No third-party image pixels or audio recordings included. No separate public licence granted here.",
+    "sources": [
+      "pond-court-photo",
+      "kovai-front",
+      "ridge-holdout"
+    ]
+  },
+  {
+    "path": "src/rotation-preview.ts",
+    "kind": "Procedural scene source",
+    "bytes": 4103,
+    "sha256": "130b03ed3bba3d9420c052a86c567dc6330e708f21a5bebba029d81f668edcc0",
+    "generate": "npm run build",
+    "rights": "Original project work, supplied as editable source and assets. No third-party image pixels or audio recordings included. No separate public licence granted here.",
+    "sources": []
   },
   {
     "path": "src/sound.ts",
@@ -480,9 +661,26 @@
     "bytes": 1652689,
     "sha256": "7fb74f208597a1528b13f5f9f6443be3555fa0946e0641c8369e40b79431aaa2",
     "generate": ".venv/bin/python scripts/generate-terrain.py",
-    "rights": "Copernicus GLO-30 Public. Produced using Copernicus WorldDEM-30 © DLR e.V. 2010–2014 and © Airbus Defence and Space GmbH 2014–2018 provided under COPERNICUS by the European Union and ESA. All rights reserved.",
+    "rights": "Copernicus GLO-30 Public. Produced using Copernicus WorldDEM-30 © DLR e.V. 2010–2014 and © Airbus Defence and Space GmbH 2014–2018 provided under COPERNICUS by the European Union and ESA. All rights reserved. SRTM data courtesy of the U.S. Geological Survey.",
     "sources": [
-      "dem-velliangiri"
+      "dem-velliangiri",
+      "srtm-n10e076",
+      "srtm-n11e076",
+      "nga-geoid-pair"
+    ]
+  },
+  {
+    "path": "src/terrain-motion.b64",
+    "kind": "Modified elevation data",
+    "bytes": 155857,
+    "sha256": "a493954cf72826978cf1ec3f5baf13610dab362c9b08c12d724084b4b42b2185",
+    "generate": ".venv/bin/python scripts/generate-terrain.py",
+    "rights": "Copernicus GLO-30 Public. Produced using Copernicus WorldDEM-30 © DLR e.V. 2010–2014 and © Airbus Defence and Space GmbH 2014–2018 provided under COPERNICUS by the European Union and ESA. All rights reserved. SRTM data courtesy of the U.S. Geological Survey.",
+    "sources": [
+      "dem-velliangiri",
+      "srtm-n10e076",
+      "srtm-n11e076",
+      "nga-geoid-pair"
     ]
   },
   {
@@ -491,9 +689,12 @@
     "bytes": 21050,
     "sha256": "92247c34679d4e0fc82d38da86c93544e8b12f669f72d02db33ca3eb32fc7479",
     "generate": ".venv/bin/python scripts/generate-terrain.py",
-    "rights": "Copernicus GLO-30 Public. Produced using Copernicus WorldDEM-30 © DLR e.V. 2010–2014 and © Airbus Defence and Space GmbH 2014–2018 provided under COPERNICUS by the European Union and ESA. All rights reserved.",
+    "rights": "Copernicus GLO-30 Public. Produced using Copernicus WorldDEM-30 © DLR e.V. 2010–2014 and © Airbus Defence and Space GmbH 2014–2018 provided under COPERNICUS by the European Union and ESA. All rights reserved. SRTM data courtesy of the U.S. Geological Survey.",
     "sources": [
-      "dem-velliangiri"
+      "dem-velliangiri",
+      "srtm-n10e076",
+      "srtm-n11e076",
+      "nga-geoid-pair"
     ]
   },
   {
@@ -512,8 +713,8 @@
   {
     "path": "data/landmarks.json",
     "kind": "Derived geographic database",
-    "bytes": 21090,
-    "sha256": "00f1ed0c7e8ed0a8ae7c1b0417dfd535c46b28223cfcf13d10b5b1e7a57b0d40",
+    "bytes": 22855,
+    "sha256": "1b047f3bc5950991b3f4c80d0d082ea2cd3b40474b8e9e4022127be6cc05c5b4",
     "generate": "node scripts/generate-geo.mjs",
     "rights": "© OpenStreetMap contributors, ODbL 1.0. See research/geo.md and research/isha-tour-MIT.txt.",
     "sources": [
@@ -524,8 +725,8 @@
   {
     "path": "data/routes.json",
     "kind": "Derived geographic database",
-    "bytes": 6707,
-    "sha256": "85428ae1666c753f90ba23eca2cedc83c68e780ac3a61a614cdebff4c87c9231",
+    "bytes": 6771,
+    "sha256": "b94cb435c6c39ecf2d359729eb9c85cb09f9c7237a987270ef407a751073e5e7",
     "generate": "node scripts/generate-geo.mjs",
     "rights": "© OpenStreetMap contributors, ODbL 1.0. See research/geo.md and research/isha-tour-MIT.txt.",
     "sources": [

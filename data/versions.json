@@ -7,7 +7,10 @@
     "confidence": "illustrative",
     "sources": [
       "brief",
-      "dem-velliangiri"
+      "dem-velliangiri",
+      "srtm-n10e076",
+      "srtm-n11e076",
+      "nga-geoid-pair"
     ],
     "note": "Terrain is modern. Field cover is illustrative for every era. The same landscape lets you compare the ridge."
   },
@@ -47,7 +50,31 @@
       "ta-dhyanalinga",
       "ta-biography"
     ],
-    "note": "The dome stands for public opening, using its documented form. Its completion date is unknown. The later entrance hall and paving are withheld until the archive describes the hall."
+    "note": "The dome stands for public opening, using its documented form. Its completion date is unknown. Details of the interior and entrance follow later observations."
+  },
+  {
+    "id": "basin",
+    "from": "2009-09-04",
+    "precision": "EXIF",
+    "event": "chamber-09",
+    "confidence": "illustrative",
+    "sources": [
+      "dh-reverse09",
+      "byte-2009"
+    ],
+    "note": "A side photograph records the banded shaft, cloth, coiled base and stone surround. Details outside the frame are estimates."
+  },
+  {
+    "id": "chandrakund",
+    "from": "2009-09-06",
+    "precision": "EXIF",
+    "event": "tank-09",
+    "confidence": "illustrative",
+    "sources": [
+      "prem-chandra",
+      "prem-2013"
+    ],
+    "note": "The underwater form and stepped masonry follow the photograph. The name comes from a later caption. Only part of the enclosure is visible."
   },
   {
     "id": "devi",
@@ -62,6 +89,57 @@
     "note": "The date marks consecration. The visible portico and walls are an approximate exterior study."
   },
   {
+    "id": "pillar",
+    "from": "2011-06-29",
+    "precision": "EXIF",
+    "event": "pillar-11",
+    "confidence": "illustrative",
+    "sources": [
+      "prem-pillar"
+    ],
+    "note": "The freestanding pillar and the outer court are visible in the dated view. The interior of the approach remains uncertain."
+  },
+  {
+    "id": "nandi",
+    "from": "2012-08-02",
+    "precision": "EXIF",
+    "event": "bull-12",
+    "confidence": "illustrative",
+    "sources": [
+      "prem-nandi",
+      "prem-2013"
+    ],
+    "note": "A 2012 photograph supplies the pose, rope enclosure and palm backdrop. The grove represents one sightline. The installation date and the extent of planting remain uncertain."
+  },
+  {
+    "id": "suryakund",
+    "from": "2013-04-02",
+    "precision": "EXIF",
+    "event": "tank-13",
+    "confidence": "illustrative",
+    "sources": [
+      "prem-surya",
+      "sojourn-surya",
+      "prem-2013"
+    ],
+    "note": "The visible stairs, column and falls follow a photograph. The rest of the tank is inferred from partial views."
+  },
+  {
+    "id": "gallery",
+    "from": "2013-09-04",
+    "event": "approach-13",
+    "precision": "written account",
+    "confidence": "illustrative",
+    "sources": [
+      "prem-2013",
+      "ta-corpus",
+      "ta-dhyanalinga",
+      "dh-night-axial",
+      "dh-portal-close"
+    ],
+    "note": "A visitor describes reliefs on the approach and 27 places to sit inside. The column spacing, six panels, night lighting and floor use later references. Their precise form in 2013 is unknown."
+  },
+  {
     "id": "adiyogi",
     "from": "2017-02-24",
     "precision": "day",
@@ -69,23 +147,10 @@
     "confidence": "documented",
     "sources": [
       "pm-2017",
-      "kovai-front"
+      "kovai-front",
+      "toi-2017-structure"
     ],
-    "note": "Unveiling with Yogeshwar Linga. Plaza and shrine details use later references."
-  },
-  {
-    "id": "gallery",
-    "from": "2018-03-01",
-    "event": "halls",
-    "precision": "archive",
-    "confidence": "illustrative",
-    "sources": [
-      "ta-corpus",
-      "ta-dhyanalinga",
-      "dh-night-axial",
-      "dh-portal-close"
-    ],
-    "note": "The archive describes a hall with six reliefs and a stone pillar at the entrance. The colonnade and paving follow later photos. Their exact form in 2018 and their construction dates are unknown."
+    "note": "The unveiling establishes the steel face and Yogeshwar Linga. The early support is schematic. Dressed pavilion and plaza details follow a later photograph."
   },
   {
     "id": "halls",
@@ -97,6 +162,19 @@
     ],
     "note": "Two meditation halls are on record by the 2018 archive. The modeled exteriors are illustrative.",
     "from": "2018-03-01"
+  },
+  {
+    "id": "shrine",
+    "from": "2024-01-05",
+    "precision": "EXIF",
+    "event": "plaza-24",
+    "confidence": "illustrative",
+    "sources": [
+      "sojourn-adiyogi",
+      "kovai-walk",
+      "kovai-square"
+    ],
+    "note": "Seven figures, a roof, a bowl, posts, dressed steps and sloping rails appear by the 2024 photograph. The model uses those forms and undated views. Their date of installation remains unresolved."
   },
   {
     "id": "context",

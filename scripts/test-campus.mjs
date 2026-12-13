@@ -117,7 +117,7 @@ try {
         waterArea += new T.Triangle(pt(j), pt(j + 1), pt(j + 2)).getArea()
       }
       const gate = group.getObjectByName('sarpa')
-      const front = gate.localToWorld(new T.Vector3(4, 0, 0))
+      const front = gate.localToWorld(new T.Vector3(0, 0, 0))
       const pierBlocked = campusBlocked(front.x, front.z)
       const bank = bridge.localToWorld(new T.Vector3(8, 0, 4))
       const waterBlocked = campusBlocked(bank.x, bank.z)

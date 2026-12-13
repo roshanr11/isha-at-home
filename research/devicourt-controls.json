@@ -1,0 +1,182 @@
+{
+  "site": "Coimbatore, Nandi and the Devi court",
+  "review": "2026-12-14",
+  "units": "Local metres, pixels from upper left, degrees of vertical field, decimal hours.",
+  "archive": {
+    "source": "prem-nandi",
+    "basis": "One oblique photograph, capture date taken provisionally from camera EXIF. Sparse hand-read coordinates. No survey control.",
+    "imageSize": [1600, 1200],
+    "camera35mm": 59,
+    "capture": "2012-08-02",
+    "hour": 11.36556,
+    "eye": [-10.15, 1.554, 13.536],
+    "aim": [0.917, 2.326, 0],
+    "vfov": 24.81480851,
+    "coordinates": "Nandi origin at the modeled base centre. The approach direction to the dome is local +Z. The global placement follows osm-nandi.",
+    "confidence": "Lens estimate uses the full uncropped diagonal. Eye and aim are provisional and depend on the starting geometry.",
+    "initialControls": {
+      "near horn": [-0.74, 4.56, 2.48, 809, 155],
+      "far horn": [0.74, 4.56, 2.48, 946, 181],
+      "eye": [-0.55, 3.164, 2.55, 922, 397],
+      "nostril": [-0.32, 2.785, 3.371, 1060, 492],
+      "near ear": [-1.4, 2.97, 2.2, 735, 371],
+      "lower lip": [0.0, 2.49, 3.38, 1085, 566],
+      "hump": [0.0, 3.25, 0.34, 766, 535],
+      "rear contact": [-1.4, 0.03, -2.18, 298, 934],
+      "hind hoof": [-1.32, 0.03, -0.8, 417, 966],
+      "fore contact": [-0.83, 0.03, 1.82, 715, 994],
+      "back": [-1.0, 2.32, -1.75, 460, 650],
+      "raised hoof": [1.2, 0.03, 3.12, 1175, 1009]
+    },
+    "initialFormat": "Approximate starting x,y,z followed by measured column,row. Underlying height prior from dh-tour-2026.",
+    "profileFormat": "Pairs are scanline and observed position on that line. The top region begins at row 450 to omit the ears and horns above the withers.",
+    "profiles": [
+      {
+        "part": "back",
+        "side": "top",
+        "points": [
+          [359, 705],
+          [403, 671],
+          [454, 658],
+          [523, 641],
+          [595, 638],
+          [654, 637]
+        ]
+      },
+      {
+        "part": "hump",
+        "side": "top",
+        "points": [
+          [704, 560],
+          [733, 537],
+          [758, 528],
+          [782, 531]
+        ]
+      },
+      {
+        "part": "ear",
+        "side": "left",
+        "points": [
+          [366, 732],
+          [383, 734],
+          [401, 748],
+          [425, 768]
+        ]
+      },
+      {
+        "part": "near horn",
+        "side": "left",
+        "points": [
+          [171, 782],
+          [205, 765],
+          [263, 777],
+          [308, 803]
+        ]
+      },
+      {
+        "part": "far horn",
+        "side": "right",
+        "points": [
+          [215, 1014],
+          [255, 1038],
+          [290, 1043]
+        ]
+      },
+      {
+        "part": "face",
+        "side": "right",
+        "points": [
+          [367, 1060],
+          [428, 1078],
+          [479, 1135],
+          [516, 1146],
+          [555, 1128]
+        ]
+      },
+      {
+        "part": "neck",
+        "side": "right",
+        "points": [
+          [611, 991],
+          [649, 974],
+          [686, 963]
+        ]
+      },
+      {
+        "part": "knee",
+        "side": "right",
+        "points": [
+          [724, 1131],
+          [764, 1148],
+          [818, 1178],
+          [885, 1203]
+        ]
+      }
+    ],
+    "groundPostPixels": [
+      [251, 1000],
+      [519, 1047],
+      [990, 1135],
+      [1275, 971]
+    ],
+    "confidenceNotes": [
+      {
+        "feature": "Raised bent foreleg, horn sweep, rope and post presence",
+        "basis": "Visible directly in prem-nandi",
+        "confidence": "documented"
+      },
+      {
+        "feature": "Horn-tip height",
+        "value": 4.71,
+        "unit": "m",
+        "basis": "Solve symmetric tips in one fitted view. The secondary height prior is about 4.6 m.",
+        "confidence": "inferred from geometry"
+      },
+      {
+        "feature": "Low posts",
+        "value": 0.85,
+        "unit": "m",
+        "basis": "Assume level pavement and back-project visible tops and bases.",
+        "confidence": "inferred from geometry"
+      },
+      {
+        "feature": "Stone patch extent",
+        "value": [18.5, 21.25],
+        "unit": "m",
+        "basis": "Finite area around the subject for the photographed camera. Perimeter extends outside the control.",
+        "confidence": "illustrative"
+      },
+      {
+        "feature": "Individual palms and understory",
+        "basis": "Density and projected crown height interpreted from prem-nandi with water, route and building exclusions.",
+        "confidence": "illustrative"
+      },
+      {
+        "feature": "Back of body and far flank",
+        "basis": "Bilateral starting form adjusted at the raised foreleg. Lacks independent close control.",
+        "confidence": "illustrative"
+      }
+    ]
+  },
+  "devi": [
+    {
+      "feature": "Triangular enclosure",
+      "value": [23, 24],
+      "unit": "m",
+      "basis": "devi-roof confirms plan type. Width and depth use osm-campus as secondary guidance.",
+      "confidence": "illustrative"
+    },
+    {
+      "feature": "Forehall floor height",
+      "value": 0.6,
+      "unit": "m",
+      "basis": "Three modeled 0.18 m rises above the apron. No verified exterior elevation.",
+      "confidence": "illustrative"
+    },
+    {
+      "feature": "Lit brass objects and drape",
+      "basis": "prem-devi and devi-sanctum show interior detail. Exterior layout is inferred from secondary cues.",
+      "confidence": "illustrative"
+    }
+  ]
+}
