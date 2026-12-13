@@ -46,6 +46,22 @@ The [initial overhead view](../renders/devi/2026-12-14/review-air.jpg) and [revi
 
 Use `/?date=2026-12-14&v=4&hour=9` for the [initial](../renders/devi/2026-12-14/review-ui.jpg) and [revised](../renders/devi/2026-12-14/refined-ui.jpg) screen composition, and `/?date=2026-12-14&v=5&hour=15` for the overhead pose. The court and air captures hide the interface. This comparison checks rendering behaviour only. No new evidence for exterior geometry or planting was recovered.
 
+### Surface and silhouette review
+
+The next comparison holds the camera at 1280 × 800. The first three pairs use the integrated campus with the controls hidden. The other two isolate the building under the test lights.
+
+| Camera | Earlier render | Revised render | Visible checks |
+| --- | --- | --- | --- |
+| Forecourt at 09:00, view 4 | [Earlier](../renders/devi/2026-12-14/baseline-front.jpg) | [Revised](../renders/devi/2026-12-14/materials-front.jpg) | Edge wear along the paving joints, continuous curved emblem, bevelled plinths, lamp contact shadows and finer canopy leaves. |
+| Forecourt at 19:00, view 4 | [Earlier](../renders/devi/2026-12-14/baseline-night.jpg) | [Revised](../renders/devi/2026-12-14/materials-night.jpg) | Reflection of light at the lamp rims and falloff over the paving. |
+| Roof at 15:00, view 5 | [Earlier](../renders/devi/2026-12-14/baseline-aerial.jpg) | [Revised](../renders/devi/2026-12-14/materials-aerial.jpg) | Clipped bars and continuous sloping edges along the triangular grille. |
+| Portico | [Earlier](../renders/devi/2026-12-14/baseline-portico.jpg) | [Revised](../renders/devi/2026-12-14/materials-portico.jpg) | Chamfered stone, tapered timber posts, folded fabric and borders which follow the cloth. |
+| Oblique from the left | [Earlier](../renders/devi/2026-12-14/baseline-side.jpg) | [Revised](../renders/devi/2026-12-14/materials-side.jpg) | Stair nosings, low planting, post bases and shadow contacts. |
+
+The [intermediate portico render](../renders/devi/2026-12-14/refinement-portico.jpg) showed diagonal streaks on the plaster. Projecting the grain along the dominant plane and reducing its contrast kept the wall pale. The [intermediate plan](../renders/devi/2026-12-14/refinement-plan.jpg) showed obvious repetition on the roof and a stepped grille edge. A second, rotated texture scale and a [triangular mesh with clipped members](../renders/devi/2026-12-14/materials-plan.jpg) resolved the largest artifacts.
+
+The updated `node scripts/test-devi.mjs` run passed all 1,273 route samples, the vertex-colour check and the repeated-image comparison. The isolated front render with the revised shared trees submitted 98,442 triangles in 21 calls including shadows. The far view submitted 608 in three calls. Tree geometry and neighbouring buildings also changed during the integrated review. The reflections use an analytic approximation of sky, trees and paving. The lighting and surface detail have no new photographic calibration. The dimensions, historical visibility rules and camera coordinates remain unchanged.
+
 ## Unresolved references
 
 The official `isha-devi` page returned HTTP 403 from the cloud proxy. Searches on GitHub included “Linga Bhairavi”, “lingabhairavi”, “லிங்க பைரவி”, “लिंग भैरवी”, “Coimbatore” and “2010”. Reviewed the public shrine wallpaper credits and images, the Siddhiamup gallery, the Tamil records, a design-study PDF from shubhamdesigns/LingaBhairavi and vishwaraja/lingabhairavi devotional cards. The latter two provided no reliable exterior controls. Do not transfer material from Salem or Nepal.
