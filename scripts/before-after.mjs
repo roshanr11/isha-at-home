@@ -2,10 +2,14 @@
 import { readFileSync, mkdirSync, writeFileSync } from 'node:fs'
 import assert from 'node:assert/strict'
 
+const plaza = 'adiyogi/2026-12-14/registration'
 const views = [
-  ['Approach', 'axial', 'approach'],
-  ['Lateral', 'lateral', 'lateral'],
-  ['Threshold', 'threshold', 'threshold'],
+  ['approach', 'Approach', '2026-12-14/axial', 'realism/approach'],
+  ['lateral', 'Lateral', '2026-12-14/lateral', 'realism/lateral'],
+  ['threshold', 'Threshold', '2026-12-14/threshold', 'realism/threshold'],
+  ['chamber', 'Chamber', 'realism/wide-before', 'realism/chamber'],
+  ['opening', 'Opening · 1999', 'realism/opening-before', 'realism/opening-after'],
+  ['adiyogi', 'Adiyogi', plaza + '/live-before', plaza + '/live-after'],
 ]
 
 function capture(path) {
@@ -14,11 +18,11 @@ function capture(path) {
   return { w: image.readUInt32BE(16), h: image.readUInt32BE(20), data: image.toString('base64') }
 }
 
-function pair([title, before, after], index) {
-  const old = capture('2026-12-14/' + before)
-  const fresh = capture('realism/' + after)
+function pair([id, title, before, after], index) {
+  const old = capture(before)
+  const fresh = capture(after)
   assert.equal(old.w * fresh.h, old.h * fresh.w, title + ' aspect ratios differ')
-  return `<figure id="${after}" style="--ratio:${old.w / old.h}">
+  return `<figure id="${id}" style="--ratio:${old.w / old.h}">
     <figcaption>
       <button data-end="100" aria-label="Show previous ${title.toLowerCase()} capture" aria-pressed="false">Previous</button>
       <h2><small>0${index + 1}</small>${title}</h2>
@@ -43,7 +47,7 @@ const html = `<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Dhyanalinga · Browser captures</title>
+<title>Isha Yoga Center · Compare browser renders</title>
 <style>
 * { box-sizing:border-box }
 :root { color-scheme:dark; --gold:#e9bd84; --ash:#c8bfb0; --edge:clamp(14px,4vw,58px) }
@@ -83,6 +87,10 @@ figure.full .divider { visibility:hidden }
  figure { margin-bottom:8px }
  svg { width:32px; height:32px }
 }
+@media (max-width:360px) {
+ h2 { font-size:18px }
+ h2 small { display:none }
+}
 @media (max-height:500px) {
  header { padding:12px 0 }
  h1 { font-size:25px }
@@ -94,8 +102,11 @@ figure.full .divider { visibility:hidden }
 <body>
 <main>
   <header>
-    <div><small>Browser captures</small><h1>Dhyanalinga</h1></div>
-    <p id="help">Drag the divider or use <kbd>←</kbd> <kbd>→</kbd> to compare.</p>
+    <div><small>Dhyanalinga &amp; Adiyogi</small><h1>Isha Yoga Center</h1></div>
+    <div>
+      <p>Browser renders of model revisions side by side.</p>
+      <p id="help">Drag the divider or use <kbd>←</kbd> <kbd>→</kbd> to compare.</p>
+    </div>
   </header>
   ${views.map(pair).join('\n')}
 </main>
@@ -126,4 +137,4 @@ for (const pair of document.querySelectorAll('figure')) {
 const out = new URL('../release/', import.meta.url)
 mkdirSync(out, { recursive: true })
 writeFileSync(new URL('Compare.html', out), html)
-console.log('Wrote release/Compare.html with six original PNG browser captures.')
+console.log('Wrote release/Compare.html with', views.length * 2, 'original PNG browser captures.')
