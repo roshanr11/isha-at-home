@@ -7,6 +7,7 @@ import { Reflector } from 'three/addons/objects/Reflector.js'
 import sites from '../data/landmarks.json'
 import { grove } from './grove'
 import { toYaw } from './geo'
+import { pondRings, waterDistance } from './shore'
 import {
   Forms,
   PI,
@@ -24,7 +25,7 @@ import {
   shade,
 } from './forms'
 
-const { sin, cos, abs, sqrt, max } = Math
+const { sin, cos, abs, max } = Math
 const axis = 97.24
 function frame(id: string, fallbackBearing: number) {
   const site = sites.find((site) => site.id === id)!
@@ -37,6 +38,9 @@ function frame(id: string, fallbackBearing: number) {
     id,
     local(x: number, z: number) {
       return [(x - X) * c - (z - Z) * s, (x - X) * s + (z - Z) * c]
+    },
+    world(x: number, z: number) {
+      return [X + x * c + z * s, Z - x * s + z * c]
     },
     place(g: T.Group) {
       g.position.set(X, 0, Z)
@@ -56,14 +60,13 @@ const chandra = frame('chandrakund', axis),
   sadhana = frame('sadhana', axis),
   bhiksha = frame('bhiksha', 180)
 
-function bank(x: number) {
-  return sqrt(max(0, 1 - (x / 25) ** 4)) * (7.5 + 8.3 * sin((x * PI) / 29) ** 2)
-}
 const rise = (d: number) => 1.36 * max(0, 1 - (d / 11) ** 2)
 
 export function campusHeight(x: number, z: number) {
   const [t, d] = pond.local(x, z)
-  return abs(t) < 1.95 && abs(d) < 11.5 ? 0.07 + rise(d) : 0
+  if (abs(t) < 2.1 && abs(d) < 11) return abs(t) > 0.36 ? 0.07 + rise(d) : 0
+  if (abs(t) < 2.14 && abs(d) <= 20) return 0.06
+  return 0
 }
 export function hallBlocked(x: number, z: number) {
   const [p, q] = spanda.local(x, z),
@@ -72,8 +75,8 @@ export function hallBlocked(x: number, z: number) {
 }
 export function campusBlocked(x: number, z: number) {
   const [t, d] = pond.local(x, z)
-  if (abs(t) > 1.58 && abs(t) < 25.55 && abs(d) < max(bank(t) + 0.75, abs(t) < 2.54 ? 11.45 : 1))
-    return true
+  if (abs(t) < 2.42 && abs(d) < 11.22 && (abs(t) < 0.55 || abs(t) > 1.84)) return true
+  if (abs(t) < 42 && abs(d) < 32 && waterDistance(x, z) < 0.61) return true
   const [a, b] = gate.local(x, z)
   if (abs(a) > 2.85 && abs(a) < 16.5 && abs(b) < 1.45) return true
   const [u, v] = bath.local(x, z)
@@ -335,105 +338,152 @@ function plantingMargin(centres: number[][]) {
   return new T.LOD().addLevel(new T.Group().add(blades, foot), 0).addLevel(new T.Group(), 115)
 }
 
+// Court extent and colour break are observations in pond-court-photo.
+// The Nandi node is the only mapped reference within this paving.
+function nandiCourt() {
+  const f = new Forms()
+  const paving = surface('pavers', 0xe9eefc)
+  paving.color.multiplyScalar(1.29)
+  f.box(paving, 0, 0.003, 3.25, 72, 0.058, 45.5, 5.7)
+  const earth = surface('loam', 0xd6edf7)
+  earth.color.multiplyScalar(0.85)
+  const border = surface('granite', 0x97846f)
+  const swept = tile(new T.CircleGeometry(1, 96), 6.2, 7.1).rotateX(-PI / 2)
+  const inner = tile(new T.CircleGeometry(1, 64), 3.4, 3.7).rotateX(-PI / 2)
+  const sand = surface('granite', 0xf1d0c8)
+  sand.color.multiplyScalar(1.86)
+  f.add(swept, earth, 0, 0.037, 1).scale.set(17.9, 1, 20.1)
+  f.add(inner, sand, 0, 0.042, 1).scale.set(17.4, 1, 19.6)
+  // Edge band curving through the two flanks. Keep the centre clear.
+  for (let j = 0; j < 80; j++) {
+    const a = (2 * PI * j) / 80
+    if (abs(cos(a)) < 0.37) continue
+    f.box(border, 17.75 * cos(a), 0.047, 1 + 19.96 * sin(a), 0.23, 0.035, 1.36).rotation.y = -a
+  }
+  const group = f.finish()
+  group.add(shade(0, -0.47, 9.42, 12.8, 0.58, 0.052))
+  frame('nandi', 277.24).place(group)
+  group.name = 'nandi-paving'
+  return group
+}
+
 function buildPond() {
   const f = new Forms(),
-    rand = random(821),
-    outline = new T.Shape()
-  for (const s of [-1, 1]) {
-    let previous = [-s * 25, 0]
-    for (let i = 0; i <= 60; i++) {
-      const a = (i * PI) / 60,
-        x = -s * 25 * cos(a),
-        z = s * bank(x)
-      if (s === -1 && i === 0) outline.moveTo(x, -z)
-      else outline.lineTo(x, -z)
-      if (i > 0 && abs(x) > 1.7) {
-        const dx = x - previous[0],
-          dz = z - previous[1]
+    rand = random(821)
+  const grass: number[][] = [],
+    bushes: number[][] = []
+  const rings = pondRings.map((ring) => ring.map(([x, z]) => pond.local(x, z)))
+  const outlines = rings.map((ring) => new T.Shape(ring.map(([x, z]) => new T.Vector2(x, -z))))
+  // Both rings have the same winding. Work outward from the bank, leaving
+  // the gap for the bridge. The original vertices also drive collisions.
+  for (const ring of rings) {
+    for (let j = 1; j < ring.length; j++) {
+      const [a, b] = ring[j - 1],
+        [c, d] = ring[j]
+      const dx = c - a,
+        dz = d - b,
+        length = Math.hypot(dx, dz)
+      const nx = -dz / length,
+        nz = dx / length
+      const count = Math.ceil(length / 1.12)
+      for (let k = 0; k < count; k++) {
+        const t = (k + 0.5) / count,
+          x = a + dx * t,
+          z = b + dz * t
         f.box(
-          rand() < 0.65 ? stonePool : dark,
-          (x + previous[0]) / 2,
-          0.109,
-          (z + previous[1]) / 2,
-          Math.hypot(dx, dz) + 0.04,
-          0.29 + rand() * 0.16,
-          0.54 + rand() * 0.14,
+          rand() > 0.32 ? stonePool : dark,
+          x,
+          0.074,
+          z,
+          length / count + 0.016,
+          0.245 + 0.067 * rand(),
+          0.29 + 0.04 * rand(),
         ).rotation.y = -Math.atan2(dz, dx)
-      }
-      previous = [x, z]
-    }
-    for (let k = 0; k < 15; k++) {
-      const mid = s * (4 + rand() * 18),
-        lng = (rand() - 0.5) * bank(mid) * 1.7
-      for (let j = 0; j < 10; j++) {
-        const x = mid + rand() * 2.2 - 1.1,
-          z = lng + rand() * 2.2 - 1.1
-        if (abs(z) > bank(x) - 0.6) continue
-        const size = 0.08 + 0.19 * rand()
-        f.post(rand() < 0.45 ? pad : padLight, x, 0.108 + rand() * 0.028, z, size, 0.012, size, 8)
-        if (rand() < 0.08) {
-          f.rod(pad, [x, 0.09, z], [x, 0.31, z], 0.014)
-          for (let i = 0; i < 5; i++) {
-            const a = i * PI * 0.4
-            f.ball(lotus, x + 0.044 * cos(a), 0.32, z + 0.044 * sin(a), 0.043, 0.068, 0.043, 5)
-          }
-          f.ball(gold, x, 0.357, z, 0.031, 0.031, 0.031, 6)
+        if (abs(x) < 3.29) continue
+        const clearance = 0.45 + rand() * 0.22
+        bushes.push([x + nx * clearance, z + nz * clearance, 0.72 + rand() * 0.21])
+        for (let h = 0; h < 3; h++) {
+          const margin = 0.22 + rand() * 0.57
+          grass.push([
+            x + nx * margin + (rand() - 0.5) * 0.49,
+            z + nz * margin + (rand() - 0.5) * 0.49,
+            0.21 + rand() ** 2 * 0.31,
+          ])
         }
       }
     }
+    // Clusters grow inside each polygon. Avoid single continuous mats of
+    // floating leaves, so reflections remain visible between them.
+    const center = [0, 1].map((i) => ring.slice(1).reduce((s, p) => s + p[i], 0) / (ring.length - 1))
+    for (let k = 0; k < 41; k++) {
+      const i = 1 + Math.floor(rand() * (ring.length - 1))
+      const mix = rand(),
+        reach = 0.34 + 0.62 * Math.sqrt(rand())
+      const [a, b] = center.map(
+        (v, j) => v * (1 - reach) + reach * (ring[i][j] * mix + ring[i - 1][j] * (1 - mix)),
+      )
+      for (let j = 0; j < 13; j++) {
+        const x = a + (rand() - 0.5) * 4.5,
+          z = b + (rand() - 0.5) * 3.72
+        const [wx, wz] = pond.world(x, z)
+        if (waterDistance(wx, wz) > -0.48) continue
+        const size = 0.105 + 0.22 * rand()
+        const leaf = tile(new T.CircleGeometry(size, 8, 0.27, PI * 1.86), 1, 1)
+        leaf.rotateX(-PI / 2).scale(1, 1, 0.79)
+        f.add(leaf, rand() < 0.46 ? pad : padLight, x, 0.108 + rand() * 0.033, z).rotation.y =
+          PI * 2 * rand()
+        if (rand() > 0.065) continue
+        const height = 0.21 + 0.13 * rand()
+        f.rod(pad, [x, 0.09, z], [x, height, z], 0.009, 0.009, 5)
+        for (let k = 0; k < 6; k++) {
+          const a = (k * PI) / 3
+          f.ball(lotus, x + 0.053 * cos(a), height, z + 0.053 * sin(a), 0.052, 0.066, 0.052, 5)
+        }
+        f.ball(gold, x, height + 0.048, z, 0.033, 0.033, 0.033, 5)
+      }
+    }
   }
-  const geometry = new T.ShapeGeometry(outline)
-  const surfaceLevel = reflectedPond(tile(geometry, 0.12, 0.12))
+  // Share one reflection pass between the two disjoint surfaces.
+  const surfaceLevel = reflectedPond(tile(new T.ShapeGeometry(outlines), 0.12, 0.12))
   const lime = bridgeStone()
-  const tread = surface('pavers', 0xb3bcc5, 0.75)
-  f.add(bridgeSection(0, -0.082, 3.9, 0.29, 0.032, 3.6), tread)
+  const rail = surface('', 0x33332f, 0.63, 0.18)
+  const paving = surface('pavers', 0xfffafa)
+  paving.color.multiplyScalar(1.46)
   for (const s of [-1, 1]) {
-    f.box(pavers, 0, 0.01, 15.5 * s, 4, 0.1, 9, 3.6)
+    f.box(paving, 0, 0.009, s * 15.5, 4.28, 0.102, 9.02, 4.41)
     for (const side of [-1, 1]) {
-      f.box(stone, side * 1.971, 0.024, 15.5 * s, 0.145, 0.092, 9.02, 2.8)
-      for (let k = 0; k < 6; k++) {
-        f.box(dark, side * 1.971, 0.065, s * (11.6 + 1.48 * k), 0.147, 0.016, 0.013)
-      }
+      f.box(stone, side * 2.145, 0.022, s * 15.5, 0.108, 0.077, 9, 3.2)
+      for (let j = 0; j < 37; j++)
+        grass.push([side * (2.31 + rand() * 0.28), s * (11.52 + 4.82 * rand()), 0.05 + rand() ** 2 * 0.138])
     }
-    f.add(bridgeSection(1.92 * s, -0.087, 0.32, 0.365, 0.045, 2.6), lime)
-    f.add(bridgeSection(1.92 * s, 0.143, 0.274, 0.158, 0.019, 2.6), lime)
-    f.add(bridgeSection(1.92 * s, 0.56, 0.134, 0.114, 0.028, 2.6), lime)
-    f.add(bridgeSection(1.92 * s, 0.965, 0.207, 0.134, 0.043, 2.6), lime)
-    f.add(bridgeSection(1.735 * s, 0.068, 0.113, 0.02, 0.005, 2.8), dark)
-    for (let i = 0; i <= 14; i++) {
-      const z = (i / 7 - 1) * 11,
-        y = rise(z)
-      f.box(lime, 1.92 * s, y + 0.568, z, 0.215, 0.968, 0.217)
-      f.box(lime, 1.92 * s, y + 1.043, z, 0.282, 0.063, 0.282)
-      f.box(lime, 1.92 * s, y + 0.198, z, 0.322, 0.246, 0.301)
-      f.box(lime, 1.92 * s, y + 0.325, z, 0.274, 0.074, 0.255)
+    // The overhead image suggests a narrow open slot between two pale
+    // walkways. Exact rail arrangement and slot dimensions remain inferred.
+    f.add(bridgeSection(1.225 * s, -0.164, 1.73, 0.424, 0.047, 3.42), lime)
+    f.add(bridgeSection(1.225 * s, 0.035, 1.752, 0.07, 0.013, 4.28), paving)
+    f.add(bridgeSection(2.023 * s, 0.084, 0.12, 0.135, 0.018, 2.8), lime)
+    f.add(bridgeSection(2.023 * s, 1.013, 0.065, 0.067, 0.016, 3), rail)
+    f.add(bridgeSection(2.023 * s, 0.55, 0.027, 0.025, 0.008, 3), rail)
+    for (let i = 0; i <= 12; i++) {
+      const z = (22 * i) / 12 - 11
+      f.post(rail, 2.023 * s, rise(z) + 0.572, z, 0.026, 0.9, 0.025, 7)
+      f.post(rail, 2.023 * s, rise(z) + 0.15, z, 0.057, 0.076, 0.046, 7)
     }
   }
-  const bushes: number[][] = [],
-    plants: number[][] = []
-  for (const side of [-1, 1]) {
-    for (const wing of [-1, 1]) {
-      plants.push([side * 20, wing * 17, 10 + rand() * 6, 1])
-      for (let i = 0; i < 14; i++) {
-        const x = side * (5 + rand() * 17)
-        bushes.push([x, wing * (bank(x) + 1.2 + rand()), 0.46 + 0.95 * rand()])
-      }
-    }
-  }
+  f.box(dark, 0, 0.011, 0, 0.717, 0.015, 22)
+  const plants = [
+    [-17.8, -18.3, 10.5, 1],
+    [-28, -16.3, 13, 1],
+    [9.1, -17.46, 7.1, 1],
+    [16.3, -17.5, 12.5, 1],
+    [27.8, -12.9, 13.5, 1],
+    [33.6, 7.2, 12, 1],
+    [-34, 27.8, 10, 1],
+    [-18, 28.6, 11.7, 1],
+    [22, 29, 14.1, 1],
+  ]
   const group = f.finish()
-  const edge: number[][] = []
-  for (const s of [-1, 1]) {
-    for (const wing of [-1, 1]) {
-      for (let i = 0; i < 103; i++) {
-        const x = s * (2.7 + rand() * 21)
-        edge.push([x, wing * (bank(x) + 0.37 + rand() * 0.61), 0.11 + rand() ** 2 * 0.46])
-      }
-      for (let i = 0; i < 55; i++)
-        edge.push([s * (2.16 + 0.93 * rand()), wing * (10.1 + rand() * 10.6), 0.055 + 0.15 * rand() ** 2])
-    }
-  }
-  group.add(grove(372, plants, bushes), surfaceLevel, plantingMargin(edge))
-  for (const s of [-1, 1]) group.add(shade(0, s * 10.82, 6.19, 1.94, 0.43, 0.078))
+  group.add(grove(372, plants, bushes), surfaceLevel, plantingMargin(grass))
+  for (const s of [-1, 1]) group.add(shade(0, s * 10.82, 6.19, 1.94, 0.39, 0.078))
   return pond.place(group)
 }
 
@@ -656,7 +706,9 @@ function buildBath() {
   // Exterior only. The interior floor and stair below the campus datum are omitted.
   const f = new Forms()
   f.box(stonePool, 0, 0.18, 0, 73, 0.36, 73, 4)
-  f.box(pavers, 0, 0.003, 42, 70, 0.048, 12, 4)
+  // The closest northern shoreline is at local Z 44.98 m. Stop the
+  // inferred paving short so it clears the bank and bordering shrubs.
+  f.box(pavers, 0, 0.003, 39.5, 70, 0.048, 7, 4)
   for (let j = 0; j < 3; j++)
     f.box(stone, 0, 0.06 * (j + 1), 37.35 - 0.34 * j, 29, 0.12 * (j + 1), 0.36, 3.2)
   for (const s of [-1, 1]) {
@@ -991,6 +1043,7 @@ function buildBhiksha() {
 export function campus(): T.Group {
   const context = new T.Group()
   context.add(
+    nandiCourt(),
     buildPond(),
     buildGate(),
     buildBath(),

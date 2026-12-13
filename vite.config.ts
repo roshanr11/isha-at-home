@@ -14,6 +14,7 @@ export default defineConfig({
             'routes',
             'landmarks',
             'geo-sources',
+            'osm-sample',
             'versions',
             'source-index',
             'timeline',

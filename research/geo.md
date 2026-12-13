@@ -8,21 +8,34 @@ The project uses the WGS84 grid point 10.9778° N, 76.7351° E as a fixed origin
 
 ## Control points and provenance
 
-I checked public sources on 14 December 2026 in India. The network proxy denied the OpenStreetMap API map request with HTTP 403. GitHub searches including “Coimbatore OSM”, “Isha Yoga Center”, “Isha campus coordinates” and “Dhyanalinga” led to two public secondary records. They share a common OpenStreetMap lineage. Their agreement helps identify a coordinate or axis mistake but cannot establish survey accuracy.
+I checked public sources on 14 December 2026 in India. The network proxy denied the OpenStreetMap API map request with HTTP 403. GitHub searches including “Coimbatore OSM”, “Isha Yoga Center”, “Isha campus coordinates” and “Dhyanalinga” initially led to two public secondary records. A second search located three downloadable snapshots, detailed below. They share a common OpenStreetMap lineage. Their agreement helps identify a coordinate or axis mistake but cannot establish survey accuracy.
 
 | Public landmark | Reported WGS84 latitude, longitude | Model X, Z in metres | Basis |
 | --- | --- | --- | --- |
-| Dhyanalinga | 10.978067, 76.735315 | 23.5, −29.5 | Reported building centroid used as the local anchor |
+| Dhyanalinga | 10.978067, 76.735315 | 23.5, −29.5 | Overpass bounding-box centre for [way 155640705](https://www.openstreetmap.org/way/155640705), also reported as the building centroid |
+| Nandi | 10.9779753, 76.7360027 | 98.7, −19.4 | Monument [node 6027054256](https://www.openstreetmap.org/node/6027054256) |
 | Spanda Hall | 10.979925, 76.736903 | 197.1, −235.1 | Second reported centroid |
 | Bhiksha Hall | 10.981258, 76.737336 | 244.4, −382.5 | Third reported centroid |
 | Information Center | 10.977239, 76.737505 | 262.9, 62.1 | Building pin. The location described as just inside Sarpa Vasal in a different account could be a different office. |
 
-- [osm-anchor](https://github.com/srikanth-karamala/isha-sahayata/blob/ad0f0c4f98068b5f01fe4752cc68ed7bbe107bce/prisma/seed.ts#L5-L14) explicitly attributes those four building centroids to an August 2026 Overpass query. This dates the reported extraction. Each building's actual survey date is unknown.
-- [osm-campus](https://github.com/sadhgurum/isha-tour/blob/8bebdcdd4e1d4c55d083ce67f398fefa4ab0f937/src/tour.js) supplies approximate offsets from the dome and identifies two pedestrian ways. It combines open map data with artistic interpretation. All other numeric site positions are inferred from relative placements. No roof tracings or satellite tiles were reused. The model places its dome 1 m south of its stated origin. We instead anchor the dome at the reported centroid. The other plan offsets were taken relative to that anchor. At the two overlapping controls, Spanda and Bhiksha, the resulting discrepancies are 0.72 m and 1.10 m after rounding. Neither distance measures accuracy against the ground.
+- [osm-anchor](https://github.com/srikanth-karamala/isha-sahayata/blob/ad0f0c4f98068b5f01fe4752cc68ed7bbe107bce/prisma/seed.ts#L5-L14) explicitly attributes the four original building centroids to an August 2026 Overpass query. This dates the reported extraction. Each building's actual survey date is unknown.
+- [osm-campus](https://github.com/sadhgurum/isha-tour/blob/8bebdcdd4e1d4c55d083ce67f398fefa4ab0f937/src/tour.js) supplies approximate offsets from the dome and identifies two pedestrian ways. It combines open map data with artistic interpretation. Most other model pivots are inferred from relative placements. No roof tracings or satellite tiles were reused. The model places its dome 1 m south of its stated origin. We instead anchor the dome at the reported centroid. The other plan offsets were taken relative to that anchor. At the two overlapping controls, Spanda and Bhiksha, the resulting discrepancies are 0.72 m and 1.10 m after rounding. Neither distance measures accuracy against the ground.
 - The aerial overview identified as `dh-campus-aerial` in [the photography register](../data/dhyanalinga-sources.json) was inspected visually only. The dome, paired roofs, two lobes of water, neighboring red-roofed complex and open ground toward Adiyogi are consistent with the broad arrangement. The photo's date, camera model and rights are unresolved. It is neither a measured plan nor a source of textures.
-- [The geography source register](../data/geo-sources.json) pins the repositories and SHA-256 hashes of the two files consulted. Historical records are linked separately. The generator reads the event confidence and sources from the current timeline. A dated event does not establish the age of every pathway or visible building part.
+- [The geography source register](../data/geo-sources.json) pins the repositories and SHA-256 hashes of the consulted records. Historical records are linked separately. The generator reads the event confidence and sources from the current timeline. A dated event does not establish the age of every pathway or visible building part.
 
-Six decimal places in latitude/longitude preserve the source precision for control points and round-trip positions for other sites. They imply no comparable positional accuracy. Seven unlocated records retain null coordinates. The outdoor Adiyogi and the Adiyogi Alayam gathering hall have separate entries.
+The coordinate precision retained here permits round-trip tests. It implies no comparable positional accuracy. Seven unlocated records retain null coordinates. The outdoor Adiyogi and the Adiyogi Alayam gathering hall have separate entries.
+
+### Additional OSM records recovered on 14 December 2026 IST
+
+Searches for “Tamil Nadu OSM temples” and “Coimbatore OSM” in GitHub project descriptions and READMEs led to a water atlas, a monument inventory and a temple inventory. All three offer cached OpenStreetMap results without login. The direct OpenStreetMap map request remained unavailable. The sources have independent publishers and shared map ancestry. Repeated coordinates establish consistency with the map, without supplying a second field observation.
+
+| Register ID and reproducible source | What was read | Application |
+| --- | --- | --- |
+| [osm-ponds](https://github.com/bytamilan/waterbody-atlas/blob/301b5bb0a42ab7002296835dfaa05c33e38ac54f/viewer/data/districts/coimbatore.geojson) | Waterbody Atlas, raw district layer from Overpass. The [index](https://github.com/bytamilan/waterbody-atlas/blob/301b5bb0a42ab7002296835dfaa05c33e38ac54f/viewer/data/index.json) dates its generation to 30 August 2026. | Two unnamed polygons between Nandi and Suryakund. Their position and pairing agree with the photographs. The script omits the separate merged census product. |
+| [osm-nandi](https://github.com/dineshrajdhanapathyDD/HeritageTrail-India/blob/88a09d9c346fdb5d2e654c6d7a1e7a0a3b7cd187/data/raw/tamil-nadu/osm-overpass/sites.json#L849-L858) | HeritageTrail India, archived Overpass response for monuments. Database base time 30 October 2026. | Nandi moved about 0.8 m west to the named node. The catalogue describes its own record as unverified. The map supplies no orientation or installation date. |
+| [osm-shrines](https://github.com/Udhayan26/south-india-temples/blob/7896d750ab51a84db7416824853252d063e6a651/data/raw/osm/IN-TN/1819317.csv) | South India Temples, raw Coimbatore table dated 21 November 2026. The [collector](https://github.com/Udhayan26/south-india-temples/blob/7896d750ab51a84db7416824853252d063e6a651/temples/osm.py#L120-L146) uses Overpass centre tags for ways. | Only single-source OSM rows for five public features. The combined catalogue, generated links and inferred religious labels are excluded. |
+
+The [small source extract](../data/osm-sample.json) contains exactly the two polygon rings and six named positions. Dhyanalinga matches the original anchor within coordinate rounding. The [Linga Bhairavi](https://www.openstreetmap.org/node/6027054271) and [Chandra Kund](https://www.openstreetmap.org/node/6027054273) points are 3.03 m and 2.04 m from the model pivots. A point label cannot identify the join between the shrine and forehall. The [Suryakund](https://www.openstreetmap.org/node/6027054255) pin lies 32.49 m from the model pivot, close to the western colonnade. Moving the 74 m wide structure to this pin would place it across the water. The model retains its existing centre pending a footprint. [Naga Shrine](https://www.openstreetmap.org/node/6027054252) lies east of the Suryakund pin. Its spatial relationship to the building is unresolved, so the point remains a research record only. All quoted distances are between datasets.
 
 ## Connections and confidence
 
@@ -31,15 +44,15 @@ The [route data](../data/routes.json) represent a contemporary walk study. The w
 | Centerline | Modeled length |
 | --- | ---: |
 | Sarpa Vasal to the Adiyogi plaza edge | 721 m |
-| Sarpa Vasal to the Nandi court | 233 m |
+| Sarpa Vasal to the Nandi court | 232 m |
 | Southern branch to Linga Bhairavi | 102 m |
-| Nandi court across the ponds to Suryakund | 88 m |
+| Nandi court across the ponds to Suryakund | 90 m |
 | Nandi court toward Spanda Hall | 201 m |
 | Branch to Chandrakund | 38 m |
 | Northern branch toward Bhiksha Hall | 257 m |
 | South promenade along the grounds | 415 m |
 
-These are lengths of polylines rounded to the nearest metre. They do not include walking within courtyards. Points shared by different lines form the 52 nodes of a single connected graph. Only the endpoints and bends of each line are represented. The context test checked 20,610 centerline samples at intervals no larger than 10 cm against the eight context structures. A separate integrated navigation test checked the same positions against the full world collision and height functions. The largest step in the modeled ground height was 7 cm. Neither check verifies real-world access, path edges, foliage clearance or conditions on the ground.
+These are lengths of polylines rounded to the nearest metre. They do not include walking within courtyards. Points shared by different lines form the 56 nodes of a single connected graph. Only the endpoints and bends of each line are represented. The context test checked 20,624 centerline samples at intervals no larger than 10 cm against the eight context structures. A separate integrated navigation test checked the same positions against the full world collision and height functions. The largest step in the modeled ground height was 6 cm. Neither check verifies real-world access, path edges, foliage clearance or conditions on the ground.
 
 ## Exterior studies
 
@@ -47,7 +60,7 @@ Spanda Hall and Adiyogi Alayam appear by the March 2018 archive, as discussed in
 
 | Component | Evidence used | Important limits |
 | --- | --- | --- |
-| Ponds | Aerial overview, bridge alignment and description of a white arched bridge over a narrow waist | Two-lobed mathematical shoreline. Bridge span 22 m and deck height 1.43 m are design assumptions. The walking surface and water collision share coordinates. The northern circular pool remains unresolved. |
+| Ponds | Two OSM pond polygons, low bridge photograph and elevated court view | OpenStreetMap controls the banks. The 22 m crossing, split decks and 1.43 m maximum deck elevation are interpretations. A further circular pool remains unresolved. |
 | Sarpa Vasal | Stepped granite and rubble, brick edging, a terracotta arch and black cobra | The arch radius, wall length and serpent position are hypotheses. A centerline through the opening leaves clear space between the piers. |
 | Suryakund | Columned mandapam, raised barrel vault, reported 74 m overall scale | Exterior envelope only. Neither below-ground water nor stair levels are rendered. The same secondary source calls the sun bronze in a code note and copper in its English narrative. The model uses a warm metal material. |
 | Chandrakund | Brick entrance, steel grate roof, two stone turtles | Approximate canopy. The descent and private bathing interior are omitted. |
@@ -58,7 +71,7 @@ Spanda Hall and Adiyogi Alayam appear by the March 2018 archive, as discussed in
 
 ### Render review
 
-The [bridge and gate captures](../renders/context/) use isolated context geometry, identical cameras and a neutral test floor. The first render produced orange bridge rails from a clay-coloured plaster texture. The secondary description calls the bridge white. The corrected material uses a pale granite texture. Lower normal strength and higher water roughness reduced repetitive glints, and planting breaks up the banks. The gate pass restored contrast to the serpent hood and added vegetation around the wings. These changes were inspected in Chromium at 800 × 500 using software WebGL. No independent ground-level photograph was available for either camera. The captures test legibility and free space, not photographic agreement.
+The earliest [bridge and gate captures](../renders/context/) use isolated context geometry, identical cameras and a neutral test floor. The first render produced orange bridge rails from a clay-coloured plaster texture. The secondary description calls the bridge white. The corrected material uses a pale granite texture. Lower normal strength and higher water roughness reduced repetitive glints, and planting breaks up the banks. The gate pass restored contrast to the serpent hood and added vegetation around the wings. These changes were inspected in Chromium at 800 × 500 using software WebGL. At that stage no independent ground-level photograph was available for either camera. The revised pond study below supersedes that comparison.
 
 ### Spanda Hall review, 14 December 2026 in India
 
@@ -77,7 +90,7 @@ node scripts/test-campus.mjs
 node scripts/test-navigation.mjs
 ```
 
-The first command regenerates the inventory and route data from the listed control points, offsets, selected shape notes and current event metadata. The second checks 625 projection round trips, source identifiers, axis relationships, rounded offsets and graph connectivity. The third starts a temporary Vite server, renders seven views to `.cache/review-*.png`, tests the bridge height and checks route clearance. It also samples a water location and a gate pier to verify that the collision tests can reject a position. The fourth command checked 19 cameras across 15 dates, 68 before/after collision probes and four raised surfaces. Fly views are checked for altitude and valid framing only. Walk views must have a clear position and eye level between 1.4 and 2 m above the rendered surface height.
+The first command regenerates the inventory and route data from the listed control points, offsets, selected shape notes and current event metadata. The second checks 625 projection round trips, source identifiers, axis relationships, rounded offsets and graph connectivity. The third starts a temporary Vite server, renders seven views to `.cache/review-*.png`, tests the bridge height and checks route clearance. It also samples a water location and a gate pier to verify that the collision tests can reject a position. The fourth command checked 20 cameras across 15 dates, 72 before/after collision probes, five raised surface points and both banks. Fly views are checked for altitude and valid framing only. Walk views must have a clear position and eye level between 1.4 and 2 m above the rendered surface height.
 
 To verify against current OSM data when the platform allows the required destination, request a small extract once. The optional parser was tested on synthetic XML only.
 
@@ -93,7 +106,7 @@ The parser reports named candidates, offsets of bounding-box centers, edit times
 
 ## Attribution and reuse
 
-Map information © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), available under the [Open Database License 1.0](https://opendatacommons.org/licenses/odbl/1-0/). The OSM-derived geographic database in `data/landmarks.json` and `data/routes.json`, including its regeneration inputs, is provided under ODbL 1.0. Keep the attribution visible with maps and make the derived database available on redistribution under those terms. Geographic offsets were consulted via sadhgurum's Isha Yoga Center 3D Virtual Tour, © 2026 sadhgurum. The [MIT notice](isha-tour-MIT.txt) is included. No source imagery, tour mesh, application logic or externally rendered tile is packaged here.
+Map information © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), available under the [Open Database License 1.0](https://opendatacommons.org/licenses/odbl/1-0/). The OSM-derived geographic database in `data/osm-sample.json`, `data/landmarks.json` and `data/routes.json`, including its regeneration inputs, is provided under ODbL 1.0. Keep the attribution visible with maps and make the derived database available on redistribution under those terms. Geographic offsets were consulted via sadhgurum's Isha Yoga Center 3D Virtual Tour, © 2026 sadhgurum. The [MIT notice](isha-tour-MIT.txt) is included. No source imagery, tour mesh, application logic or externally rendered tile is packaged here.
 
 ## Lotus ponds
 
@@ -111,4 +124,32 @@ These comparisons use the application cameras at 800 × 500 pixels in Chromium w
 
 The bridge follows the existing 1.36 m rise above a 7 cm deck. No walking boundary changed. The first planting pass read as a dark solid line along both sides of the approach. The final grass is shorter, sparser and more widely scattered. Each patch uses a seeded texture and receives light from above, with a distance cutoff for the small blades.
 
-The aerial overview (`dh-campus-aerial`) and secondary descriptions (`osm-campus`, `tour-locales`) support the broad forms described above. The photographs needed to check these ground-level perspectives are still missing. Individual paving joints, roof seams, weathering, wing recesses and planting are illustrative. These tests leave the underlying location, geometry and date confidence unchanged.
+The aerial overview (`dh-campus-aerial`) and secondary descriptions (`osm-campus`, `tour-locales`) support the broad forms described above. This first comparison preceded the two views of the ponds detailed below. No ground photograph of Sarpa Vasal was recovered. Individual paving joints, roof seams, weathering, wing recesses and planting are illustrative. These tests leave the underlying location, geometry and date confidence unchanged.
+
+### Revised Lotus ponds and Nandi court, 14 December 2026 IST
+
+Two photographs supersede the earlier interpretation of a single waist-shaped pool with a solid white balustrade. The [low view](https://github.com/prakr/wedding_nov_coimbatore/blob/3ab1f3b1ca1968281e4d5c34ff870d26a024a2f9/assets/images/isha4.jpg) shows a thin dark rail, a curved light deck, flowering aquatic plants, palms, a pale colonnade and a wooded ridge. The [elevated view](https://github.com/neelmani07/isha-sangha-frontend/blob/c1b35c52a35b2b0096e0e23ccbe10a88c82bfd3c/public/images/ashram/ashram-velliangiri.jpg) shows a central slot, paved banks, a contrasting curved court around Nandi and a colonnade on axis. The latter view appears to look west from the Suryakund side. The archive commits date the files to at least 11 February and 24 October 2026 IST respectively. Both exposure dates remain unknown. Their original photographers and reuse permissions are unresolved. This comparison uses visual observations and supplies links. All published project frames are renders.
+
+The district layer contains [way 640475162](https://www.openstreetmap.org/way/640475162) with 12 edges on the south and [way 640475164](https://www.openstreetmap.org/way/640475164) with 14 edges on the north. Local plane areas are about 1,125 m² and 1,104 m² respectively. The source atlas's hectare fields suggest 1,132 m² and 1,111 m². The model computes areas from coordinates in the same WGS84 frame as the routes. The [mesh test](../scripts/test-campus.mjs) sums the areas of the rendered surface triangles, which totalled 2,228.211 m². The [coordinate test](../scripts/test-geo.mjs) independently sums the signed polygon areas, agreeing within 0.01 m². These decimal places describe numerical consistency only. Segment straightness, map precision and water level in any particular season remain uncertain.
+
+The earlier bridge centre lay within 15 cm of the northern polygon. About 35 m of the former Sarpa approach fell inside the mapped southern pond. The navigation script reproduces this comparison using the affected vertices from the earlier route, with midpoint samples at intervals of at most 2 cm. The revised bridge centre lies 0.3 m farther west and 2.5 m farther south. A 22 m span with two approximately 1.73 m decks, a 0.72 m slot and a rise of 1.36 m above the 7 cm deck are modeling assumptions. A common projected outline controls the two surfaces, banks, map and movement. The [navigation test](../scripts/test-navigation.mjs) checked 1,009 bank samples in present and early states, both decks at 10 cm intervals and a 40 m straight walk from the Lotus ponds camera. It rejected the central opening. The closest sampled route centre was 1.45 m from mapped water on the crossing and 5.89 m on the revised Sarpa path. The route uses the northern deck. The secondary account and the low image support the possibility of a crossing, while a transverse bar in the elevated view leaves access uncertain. The virtual route grants no access at the physical site.
+
+| Locked camera | Before | First correction | Revised | Inspection |
+| --- | --- | --- | --- | --- |
+| Overhead, 850 × 680 | [Plan](../renders/context/2026-12-14-ponds-plan-before.png) | [Mapped banks](../renders/context/2026-12-14-ponds-plan-pass1.png) | [Revised plan](../renders/context/2026-12-14-ponds-plan-after.png) | The old shore was too short east to west and left the southern approach crossing the water. The west apron of Suryakund now ends short of the two banks. |
+| Crossing, 850 × 530 | [Pale parapets](../renders/context/2026-12-14-ponds-crossing-before.png) | [Twin decks](../renders/context/2026-12-14-ponds-crossing-pass1.png) | [Revised approach](../renders/context/2026-12-14-ponds-crossing-after.png) | The shifted crossing is now right of this original camera axis. The default walk preset has moved to the northern deck axis. |
+| Court, 1000 × 570 | [Initial](../renders/context/2026-12-14-ponds-court-before.png) | [First paving](../renders/context/2026-12-14-ponds-court-pass1.png) | [Colonnade and court](../renders/context/2026-12-14-ponds-court-after.png) | An oval ground treatment, pale paving and palms replace the angular path through open lawn. The final view here includes the concurrent facade study. |
+| Oblique bank, 850 × 530 | [Initial](../renders/context/2026-12-14-ponds-bank-before.png) | [Planting overlap](../renders/context/2026-12-14-ponds-bank-pass1.png) | [Revised apron](../renders/context/2026-12-14-ponds-bank-after.png) | The first planting reached into the applied paving near the eastern bank. Shortening the assumed apron preserves the mapped edge and a strip for the planted margin. |
+
+The [capture script](../scripts/capture-ponds.mjs) fixes each lens and light for before/after review. These four poses test changes in the application. The separate facade study uses its own lens and framing for comparison to the elevated photograph. The photographs influenced the modeling. Neither supplies an independent test. The low view shows a robed sculpture whose exact location could not be established. It remains omitted. The [Spanda garden photo](https://github.com/neelmani07/isha-sangha-frontend/blob/c1b35c52a35b2b0096e0e23ccbe10a88c82bfd3c/public/images/ashram/spanda-hall.jpg) from the same repository as the elevated image also shows open pavilions and a path through a lawn. Its attribution depends on the archive filename. No georeferenced pavilion positions are inferred from it.
+
+Replay from the checkout root. The first command verifies the two district tables, atlas index and monument snapshot against four SHA-256 digests before checking the stored reduction. The stored reduction is sufficient for offline builds. To replay from existing files, append `--from-dir .cache/osm` after saving those four source files by their original basenames.
+
+```sh
+python3 scripts/extract-osm.py --check
+node scripts/generate-geo.mjs
+node scripts/test-geo.mjs
+node scripts/test-navigation.mjs
+node scripts/test-campus.mjs
+node scripts/capture-ponds.mjs review
+```

@@ -111,10 +111,13 @@ The withheld oblique now agrees much better horizontally, although the projected
 
 The [longer frontal study](../renders/adiyogi/2026-12-14/registration/ridge-after.png) checks the 1920 × 1080 composition. Both extra studies omit scenery so the sightlines are easier to inspect. The walk view revealed a strip of bare ground at the bottom. I extended the paved surface and its standing-height domain 4 m over the final approach. Chevron spacing, depth and pavement extent are visual estimates. The plaza dating is still unresolved. The earlier application frame uses production at revision 8aa6e37. Concurrent vegetation and route changes can affect the development background, so use the isolated pairs for geometric comparison.
 
-Reproduce the near and far checks, extract survey points and regenerate the measurements with the following commands. The Python step uses NumPy and SciPy. The script stores no reference photographs. Source permissions remain unchanged.
+At 10:00 with the same v=6 camera, the [1995 illustrative landscape](../renders/adiyogi/2026-12-14/registration/live-1995.png) excludes the sculpture, pavilion, plaza, current paths and ornamental planting. The foothill profile remains fixed. The early ground cover and forest margin are unresolved. No measurement dates these surfaces.
+
+Reproduce the near and far checks, extract model points and regenerate the measurements with the following commands. The Python step uses NumPy and SciPy. The script stores no reference photographs. Source permissions remain unchanged.
 
 ```sh
 node scripts/test-adiyogi.mjs .cache/adiyogi-registered --registration
 .venv/bin/python scripts/measure-adiyogi.py > research/adiyogi-registration.json
 node scripts/capture.mjs adiyogi/2026-12-14/registration/live-after 'v=6&hour=10' 870 489
+node scripts/capture.mjs adiyogi/2026-12-14/registration/live-1995 'v=6&hour=10&date=1995-01-01' 870 489
 ```

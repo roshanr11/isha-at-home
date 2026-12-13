@@ -25,11 +25,12 @@ try {
       ['core', 'dhyanalinga', 0, 0],
       ['workshop', 'dhyanalinga', -0.8, 19.6],
       ['temple', 'dhyanalinga', 0, 6],
-      ['temple', 'dhyanalinga', 0, 36.6],
+      ['gallery', 'dhyanalinga', 0, 36.6],
+      ['gallery', 'dhyanalinga', 3.04, 20.86],
       ['devi', 'devi', 0, -5],
       ['devi', 'devi', 0, 20.5],
       ['adiyogi', 'adiyogi', 0, 0],
-      ['adiyogi', 'adiyogi', 0, 33],
+      ['adiyogi', 'adiyogi', 0, 25],
       ['context', 'nandi', 0, 0],
       ['context', 'sarpa', 4, 0],
       ['context', 'ponds', 0, 10],
@@ -80,7 +81,13 @@ try {
         )
         if (view.fly) {
           // Fly cameras can lie above a walk collision. Check their eye altitude separately.
-          check(y > h + 3, { ...details, problem: 'fly altitude' })
+          if (view.name === 'Chamber lamps') {
+            // This is the low archive camera under the arch, outside the walk.
+            check(Math.abs(u) < 0.01 && v > 10.1 && v < 11.7 && y > 1 && y < 1.7, {
+              ...details,
+              problem: 'archive camera outside entrance channel',
+            })
+          } else check(y > h + 3, { ...details, problem: 'fly altitude' })
           flightChecks++
         } else {
           check(!blocked(date, x, z), { ...details, problem: 'walking camera intersects architecture' })
@@ -89,11 +96,19 @@ try {
         }
       }
     }
+    // The crossing axis is the slot. Walk either deck and require the
+    // centreline to pass through the crown of the northern deck.
+    const { toYaw } = await import('/src/geo.ts')
+    const { pondRings, waterDistance } = await import('/src/shore.ts')
+    const angle = toYaw(site('dhyanalinga').bearing)
+    const northX = 1.225 * Math.cos(angle),
+      northZ = -1.225 * Math.sin(angle)
     const levels = [
-      ['temple', 'dhyanalinga', 5, 16, 0.26],
+      ['gallery', 'dhyanalinga', 5, 16, 0.26],
       ['devi', 'devi', 0, 16, 0.6],
       ['adiyogi', 'adiyogi', 0, 47, 0.046],
-      ['context', 'ponds', 0, 0, 1.43],
+      ['context', 'ponds', northX, northZ, 1.43],
+      ['context', 'ponds', -northX, -northZ, 1.43],
     ]
     for (const [layer, id, x, z, expected] of levels) {
       const from = versions.find((v) => v.id === layer).from
@@ -109,7 +124,66 @@ try {
     }
     let sampleCount = 0,
       largestStep = 0
-    const bridge = site('ponds')
+    const bridge = at('ponds', northX, 0, northZ)
+    const bridgeOrigin = site('ponds')
+    check(blocked(end, bridgeOrigin.x, bridgeOrigin.z), { problem: 'open central slot' })
+    for (let j = -110; j <= 110; j++) {
+      for (const side of [-1, 1]) {
+        const x = bridgeOrigin.x + side * northX + Math.sin(angle) * j * 0.1
+        const z = bridgeOrigin.z + side * northZ + Math.cos(angle) * j * 0.1
+        check(!blocked(end, x, z) && height(end, x, z) > 0.055, {
+          problem: 'bridge interrupted',
+          side,
+          x,
+          z,
+        })
+      }
+    }
+    const crossing = views.find((v) => v.id === 'ponds')
+    const forward = crossing.aim.clone().sub(crossing.eye).setY(0).normalize()
+    for (let step = 0; step <= 400; step++) {
+      const pos = crossing.eye.clone().addScaledVector(forward, step * 0.1)
+      check(!blocked(end, pos.x, pos.z), { step, problem: 'pond camera does not lead onto a clear deck' })
+    }
+    let shoreSamples = 0
+    for (const ring of pondRings) {
+      for (let i = 1; i < ring.length; i++) {
+        const [x, z] = ring[i - 1],
+          dx = ring[i][0] - x,
+          dz = ring[i][1] - z
+        const count = Math.ceil(Math.hypot(dx, dz) * 4)
+        for (let j = 0; j < count; j++) {
+          const px = x + (dx * j) / count,
+            pz = z + (dz * j) / count
+          check(blocked(end, px, pz) && !blocked(start, px, pz), { problem: 'shoreline collision', px, pz })
+          shoreSamples++
+        }
+      }
+    }
+    // Quantify the error in the earlier route using the same projection
+    // and water test. Retain its affected vertices for archive-only replay.
+    const previousApproach = [
+      [191.5, 98.5],
+      [165.5, 33.5],
+      [154.5, 19.5],
+      [135.5, 16.5],
+      [117.5, 13.5],
+      [101.5, 8.5],
+    ]
+    let previousWetMetres = 0
+    for (let i = 1; i < previousApproach.length; i++) {
+      const [x, z] = previousApproach[i - 1]
+      const dx = previousApproach[i][0] - x,
+        dz = previousApproach[i][1] - z
+      const distance = Math.hypot(dx, dz),
+        steps = Math.ceil(distance / 0.02)
+      for (let j = 0; j < steps; j++) {
+        const t = (j + 0.5) / steps
+        if (waterDistance(x + dx * t, z + dz * t) < 0) previousWetMetres += distance / steps
+      }
+    }
+    let bankClearance = Infinity
+    let southernClearance = Infinity
     let minBridgeDistance = Infinity
     for (const { id, points } of routes) {
       let previous = 0
@@ -134,10 +208,15 @@ try {
             z,
             problem: 'modern surface or collision in early layer',
           })
+          const bank = waterDistance(x, z)
+          bankClearance = Math.min(bankClearance, bank)
+          if (id === 'sarpa-nandi') southernClearance = Math.min(southernClearance, bank)
           minBridgeDistance = Math.min(minBridgeDistance, Math.hypot(bridge.x - x, bridge.z - z))
         }
       }
     }
+    check(bankClearance > 1.2, { bankClearance, problem: 'water edge too close to route' })
+    check(southernClearance > 5.8, { southernClearance, problem: 'southern path too close to pond' })
     check(largestStep <= 0.26, { largestStep, problem: 'abrupt change on walking route' })
     check(minBridgeDistance < 0.1, { minBridgeDistance, problem: 'no crossing of the bridge crown' })
     return {
@@ -150,6 +229,11 @@ try {
       paths: routes.length,
       sampleCount,
       largestStep,
+      shoreSamples,
+      previousWetMetres,
+      bankClearance,
+      southernClearance,
+      minBridgeDistance,
     }
   })
   console.log(result)

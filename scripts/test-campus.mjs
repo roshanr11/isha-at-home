@@ -105,13 +105,23 @@ try {
         }
       }
       const bridge = group.getObjectByName('ponds')
-      const middle = campusHeight(bridge.position.x, bridge.position.z)
+      const crest = bridge.localToWorld(new T.Vector3(1.225, 0, 0))
+      const middle = campusHeight(crest.x, crest.z)
+      const slotBlocked = campusBlocked(bridge.position.x, bridge.position.z)
+      const waterMesh = bridge.getObjectByProperty('isReflector', true)
+      const geometry = waterMesh.geometry
+      let waterArea = 0
+      const pt = (i) =>
+        new T.Vector3().fromBufferAttribute(geometry.attributes.position, geometry.index.getX(i))
+      for (let j = 0; j < geometry.index.count; j += 3) {
+        waterArea += new T.Triangle(pt(j), pt(j + 1), pt(j + 2)).getArea()
+      }
       const gate = group.getObjectByName('sarpa')
       const front = gate.localToWorld(new T.Vector3(4, 0, 0))
       const pierBlocked = campusBlocked(front.x, front.z)
       const bank = bridge.localToWorld(new T.Vector3(8, 0, 4))
       const waterBlocked = campusBlocked(bank.x, bank.z)
-      return { blocked, count, middle, pierBlocked, waterBlocked }
+      return { blocked, count, middle, pierBlocked, waterBlocked, slotBlocked, waterArea }
     })
     console.log(result)
     fs.mkdirSync('.cache', { recursive: true })
@@ -130,6 +140,8 @@ try {
     assert.deepEqual(result.blocked, [])
     assert.equal(result.pierBlocked, true)
     assert.equal(result.waterBlocked, true)
+    assert.equal(result.slotBlocked, true)
+    assert.ok(Math.abs(result.waterArea - 2228.211) < 0.01)
     assert.ok(result.middle > 1.3 && result.middle < 1.5)
     assert.deepEqual(errors, [])
   }
