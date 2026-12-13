@@ -1760,6 +1760,16 @@
     "type": "WebGL reconstruction"
   },
   {
+    "path": "renders/registration/rear-first.png",
+    "sha256": "eed3eca225a4a9034104fa746a301c272dc023672e6d3dad036362ba045a4a98",
+    "type": "WebGL reconstruction"
+  },
+  {
+    "path": "renders/registration/rear-haze.png",
+    "sha256": "45c0c4a4102ca3c453b652446849e8270b9237678f80a6dbf207f8b332e9666e",
+    "type": "WebGL reconstruction"
+  },
+  {
     "path": "renders/registration/seated-first.png",
     "sha256": "d4a7e10caadb703ca175829c10bdb4bbe64f00318b5f27ad4e0eca81bfdd782a",
     "type": "WebGL reconstruction"
@@ -1770,13 +1780,28 @@
     "type": "WebGL reconstruction"
   },
   {
+    "path": "renders/registration/taper-front.png",
+    "sha256": "410646d822a840c6acf8e90a9ded5a34ed2ad0b9b4d5dcda1c24300e4e124ee6",
+    "type": "WebGL reconstruction"
+  },
+  {
     "path": "renders/registration/taper-lateral.png",
     "sha256": "1dfae197a503a09473cbb94713fc3cc836196f3a114e10ec83b1b8bcb093af49",
     "type": "WebGL reconstruction"
   },
   {
+    "path": "renders/registration/taper-near.png",
+    "sha256": "81befe6ee7c5d8a217b6e147ea852ba93ba62325a8fdc3bce5d5c2620cd02959",
+    "type": "WebGL reconstruction"
+  },
+  {
     "path": "renders/registration/taper-pass.png",
     "sha256": "583b1127b08521c249f4bb636bfe2af7fc42311ed9d90a091e5e404760137254",
+    "type": "WebGL reconstruction"
+  },
+  {
+    "path": "renders/registration/taper-side.png",
+    "sha256": "f3d03586ebb778c1f005a1878678c0ae6ff41dfe491e9c3b930ab50c825ba36c",
     "type": "WebGL reconstruction"
   },
   {

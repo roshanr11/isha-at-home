@@ -93,7 +93,7 @@ vec3 interiorRadiance(vec3 sun,vec3 base) {
   float pad=boxEdge(p.xz,vec2(1.69,1.752));
   float stand=boxEdge(p.xz-vec2(0.,3.174),vec2(.667,.726));
   float wick=nearestWick(p.xz);
-  float halo=exp(-12.*wick)*(1.-low);
+  float halo=exp(-12.*wick)*(1.-low)*offeringVisibility.x;
   float domeBeam=exp(-.162*(p.x*p.x+(p.z-.4)*(p.z-.4)));
   vec2 shelf=vec2(p.x+3.6,p.z+3.05)/7.2;
   float lobeSize=texel*.117;
@@ -124,6 +124,8 @@ vec3 interiorRadiance(vec3 sun,vec3 base) {
       result*=.838+.248*grain;
       result+=sideGlow*warm*pow(abs(N.x),4.)*smoothstep(1.71,2.3,h);
     }
+    if(rearLight>.5)return vec3(.055,.043,.046)*(.871+.212*grain)
+      +vec3(.207,.193,.217)*edge+vec3(.11,.108,.136)*crown*crown;
     if(lampRows>.5)result=(result*.235+vec3(.032,.0092,.0043))*(.53+.48*grain);
     if(distant>.1)result*=mix(vec3(1.),vec3(1.92,.728,.339),distant);
     return result*(.91+.093*grain)*(1.+distant*.34);
@@ -164,6 +166,7 @@ vec3 interiorRadiance(vec3 sun,vec3 base) {
         float vis=irradiance(flux)*(.43+.57*clothShade.b);
         result*=mix(1.,vis*edgeWear*recess*patination,smoothstep(.24,.79,top));
       }
+      if(rearLight>.5)return (vec3(.053,.023,.016)*(.613+.297*grain)+.168*result)*groove;
       if(backLight>.5)result*=vec3(.146,.107,.052)*(.77+.33*grain);
       if(lampRows>.5)result*=vec3(.486,.19,.11);
       if(distant>.1)result*=mix(vec3(1.),vec3(2.41,.778,.276),distant);
@@ -191,6 +194,7 @@ vec3 interiorRadiance(vec3 sun,vec3 base) {
     float folds=1.+.046*sin(269.*p.x+h*.8)+.057*sin(h*142.+p.x*7.);
     float hem=1.-.49*exp(-43.*abs(h-1.608));
     result=vec3(1.97,1.352,.613)*(.57+.773*direct)*folds*hem*patina;
+    if(rearLight>.5)return vec3(.608,.483,.361)*folds*(.681+.27*grain);
     if(backLight>.5)return result*vec3(.551,.13,.008);
     if(lampRows>.5)return result*vec3(2.71,1.24,.31);
     if(distant>.0)return result*mix(vec3(1.),vec3(1.46,.721,.224),distant);
@@ -208,13 +212,17 @@ vec3 interiorRadiance(vec3 sun,vec3 base) {
     vec3 reflected=mix(vec3(.333,.167,.098)*(.64+.24*top),vec3(.022,.013,.011),body);
     result=mix(pool,reflected,Fresnel*ripple)+vec3(.23,.09,.011)*halo;
     vec3 flux=hallAccess(shelf,vec2(1.,0.),lobeSize);
+    if(rearLight>.5){
+      vec3 sky=vec3(.538,.691,.85);
+      return mix(sky,sky*.091,body)*(.68+.389*ripple)*(.701+.292*surround);
+    }
     result*= (.44+.56*surround)*(.21+.79*irradiance(flux));
   } else if(finishId==6 || finishId==7) {
     float shade=1.-.77*exp(-10.*max(.0,r-1.491));
     vec3 c=finishId==6 ? vec3(.856,.483,.211) : vec3(.302,.152,.061);
     float bed=finishId==7?.316:.61;
     float sub=.79+.21*smoothstep(.318,.479,h);
-    float lightCup=1.-.83*exp(-23.*abs(wick-.029));
+    float lightCup=1.-.83*exp(-23.*abs(wick-.029))*offeringVisibility.x;
     result=c*sub*shade*(.173+bed*direct+top*.29)*(.64+.355*grain)*lightCup;
     result+=vec3(.65,.293,.061)*halo*top;
     result+=lobe(N,V,L,.581,vec3(.049))*warm;
@@ -226,6 +234,10 @@ vec3 interiorRadiance(vec3 sun,vec3 base) {
     float vis=irradiance(flux)*(.176+.21*extra.g+.614*extra.r)*(.32+.68*extra.b);
     result*=mix(.801,vis,top);
     result+=vec3(.51,.149,.012)*halo*top;
+    if(rearLight>.5){
+      float specular=smoothstep(.72,.991,top)*smoothstep(1.732,2.57,abs(p.x))*(.89+.259*grain);
+      result=result*.485+vec3(1.761,2.128,2.44)*specular;
+    }
     if(backLight>.5)result*=vec3(.318,.238,.112);
     if(lampRows>.5)result*=vec3(2.406,1.32,.54);
     if(distant>.0)result*=mix(vec3(1.),vec3(2.73,1.03,.337),distant);
@@ -279,6 +291,11 @@ vec3 interiorRadiance(vec3 sun,vec3 base) {
       float spark=pow(.5+.5*cos((p.x+.052)*55.115),5.);
       result+=vec3(5.65,2.54,.67)*trail*spark*exp(-abs(p.z-7.1)*3.51);
       result+=vec3(1.54,.636,.126)*grain*(trail+.673*line);
+    }
+    if(rearLight>.5){
+      float occluder=1.-smoothstep(1.303,1.791,abs(p.x));
+      float glint=pow(1.-nv,2.)*.895*exp(-.92*abs(abs(p.x)-1.593));
+      result=.278*result+vec3(.54,.642,.769)*glint*(1.-occluder)*shadow;
     }
     if (backLight>.5)result*=vec3(.8,.606,.431);
     if(distant>.0)result=mix(result,result*vec3(2.57,1.248,.292)+vec3(.315,.066,.001)*shadow,distant);

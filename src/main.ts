@@ -36,9 +36,9 @@ import {
   Plus,
   Minus,
 } from 'lucide'
-import { views, site } from './views'
+import { views, site, studyFor, studies } from './views'
 import { create, height, blocked } from './world'
-import { events, iso, start, end, milestone, sitePhase, phase, asYear, label } from './years'
+import { events, iso, start, end, milestone, sitePhase, phase, active, asYear, label } from './years'
 import { record, directory, book, eventPanel, dateFields, human, credits, icon, mapSVG } from './panels'
 const $ = <E extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id)! as E
 const clamp = T.MathUtils.clamp
@@ -61,6 +61,7 @@ const linkDate = (key: string, fallback: string) => {
 let date = linkDate('date', end),
   past = linkDate('past', '1995-01-01'),
   idx = Math.round(num('v', 0, 0, views.length - 1))
+let lightingStudy=studyFor(idx,q.get('study'))
 let solarDate=day(q.get('solarDate'),'')
 let month = solarDate ? Number(solarDate.slice(5,7)) : Math.round(num('month', 12, 1, 12)),
   rain = q.get('rain') === '1'
@@ -161,6 +162,7 @@ function address() {
   for (const [k, v] of Object.entries({
     date,
     v: idx,
+    study: lightingStudy,
     cam: pose(),
     hour,
     mode,
@@ -188,8 +190,7 @@ function paint() {
   const frame = [
     phase(date).id,
     solarDate,
-    idx === 19,
-    idx === 21,
+    lightingStudy,
     hour,
     month,
     rain,
@@ -206,7 +207,7 @@ function paint() {
     past === '2017-02-24',
   ].join('/')
   if (frame !== lastFrame || rain)
-    w?.draw(date, hour, wipe, past, mist, isMoving, highlight, festival, month, rain, idx === 19, solarDate, idx === 21)
+    w?.draw(date, hour, wipe, past, mist, isMoving, highlight, festival, month, rain, lightingStudy, solarDate)
   clearTimeout(showerTimer)
   if (rain && !reduce.matches && !noGL && !document.hidden)
     showerTimer = window.setTimeout(() => draw(), 55)
@@ -246,8 +247,13 @@ function caption() {
   if (layer.id === 'temple') return [name, 'Dome · Illustrative']
   if (layer.id === 'basin') return [name, 'Dome and water surround · Illustrative']
   if (layer.id === 'pillar') return [name, 'Dome and entrance pillar · Illustrative']
-  if (idx === 19) return [name, (date === end ? v.name : 'Inside the dome') + ' · Illustrative']
-  const view = v.name === 'The unveiling' && date !== '2017-02-24' ? 'Front view' : v.name
+  if (idx === 19) {
+    const lit=lightingStudy==='lamps' && active(date,'lampRecord') && (hour<6 || hour>=18)
+    return [name, (lit ? v.name : 'Inside the dome') + ' · Illustrative']
+  }
+  const view = idx===23 && date!=='2009-09-04' ? 'Reverse view' :
+    idx===28 && date!=='2024-01-05' ? 'Plaza facing west' :
+    v.name === 'The unveiling' && date !== '2017-02-24' ? 'Front view' : v.name
   if (['suryakund','chandrakund'].includes(selected) && date < '2013-09-04') return [name, 'Camera record · Name uncertain']
   const study = layer.id === 'devi' || layer.id === 'halls' || date !== end
   return [name, view + (study ? ' · Illustrative' : ' · Reconstruction')]
@@ -300,6 +306,7 @@ function visit(i: number) {
   $('toast').hidden = true
   setPose(i)
   hour = views[i].hour
+  lightingStudy=studyFor(i)
   wide = (i >= 6 && i <= 8) || i===28
   close()
   update()
@@ -382,6 +389,9 @@ function sunPanel() {
   return `<div class="kicker">India standard time</div><h2>Light & atmosphere</h2><p>${clock(hour)} IST · Sun position in Coimbatore uses ${solarDate?human(solarDate):'the middle of the selected month'}. Light and weather stay fixed across the timeline.</p>
  <div class="options">${[6, 9, 12, 16, 18, 20].map((h, i) => `<button data-hour="${h}" aria-pressed="${h === hour}">${['Dawn', 'Morning', 'Noon', 'Afternoon', 'Dusk', 'Night'][i]}</button>`).join('')}</div>
  <label>Solar month<select id="season">${Array.from({ length: 12 }, (_, i) => `<option value="${i + 1}" ${month === i + 1 ? 'selected' : ''}>${new Date(Date.UTC(2026, i, 15)).toLocaleDateString('en-GB', { month: 'long', timeZone: 'UTC' })}</option>`).join('')}</select></label>
+ <label>Chamber lighting<select id="study">${Object.entries(studies).map(([id,name]) =>
+  `<option value="${id}" ${id===lightingStudy?'selected':''}>${name}</option>`).join('')}</select></label>
+ <p>Special arrangements appear only in supported periods and light. An archive date gives the latest possible date of a photo, not a daily schedule.</p>
  <label class="row"><input id="rain" type="checkbox" ${rain ? 'checked' : ''}>Passing shower</label>
  <label class="row"><input id="mist" type="checkbox" ${mist ? 'checked' : ''}>Foothill mist</label>
  <button class="line" data-panel="daily">A day at Isha · 10 stops ${icon(ChevronRight)}</button>
@@ -447,6 +457,11 @@ function open(id: string, recordDate = date) {
     }
     $('rain').onchange = () => {
       rain = !rain
+      draw()
+    }
+    $('study').onchange = (e) => {
+      lightingStudy=studyFor(idx,(e.target as HTMLSelectElement).value)
+      update()
       draw()
     }
     $('season').onchange = (e) => {

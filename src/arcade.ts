@@ -282,13 +282,13 @@ const gallery = `
  }
  float axisSpan = ${fit.r26} + ${fit.splay}*(z-26.);
  float aisleX = x-axisSpan+3.04;
- if(z>10. && z<33.98 && x<8.86 && ((aisleX>2.8 && x>1.97) || z>15.49) && y<4.38){
-   float innerRoof=clamp((8.56-x)/(8.56-axisSpan-.25),0.,1.);
+ if(z>10. && z<33.98 && wallX<8.86 && ((aisleX>2.8 && x>1.97) || z>15.49) && y<4.38){
+   float innerRoof=innerWeight;
    float localY=y-(.17883+.12*clamp(y-3.30483,0.,1.))*innerRoof*smoothstep(.26,3.305,y);
-   bool galleryWall=abs(x-8.68)<.006 && abs(axisNormal.x)>.94 && y>.24;
-   bool path=y<.266 && y>.01 && x<8.71 && axisNormal.y>.88;
+   bool galleryWall=abs(wallX-8.68)<.006 && abs(axisNormal.x)>.94 && y>.24;
+   bool path=y<.266 && y>.01 && wallX<8.71 && axisNormal.y>.88;
    bool walkway=path && y<.09;
-   bool carving=x>8.32 && x<8.427 && y>.86 && y<2.69;
+   bool carving=wallX>8.30 && wallX<8.427 && y>.86 && y<2.79;
    bool pillar=aisleX>2.619 && aisleX<3.399 && y>.25 && localY<3.57;
    bool ceiling=localY>3.12 && aisleX>3.28;
    vec3 light=bakedLight;
@@ -339,14 +339,14 @@ const gallery = `
        float station=min(abs(z-11.74),min(abs(z-15.7579),min(abs(z-20.8947),abs(z-26.0315))));
        float foot=length(max(vec2(abs(aisleX-3.04)-.19,station-.207),0.));
        surfaceColor*=.54+.46*smoothstep(0.,.208,foot);
-       surfaceColor*=.55+.45*smoothstep(0.,.74,8.56-x);
+       surfaceColor*=.55+.45*smoothstep(0.,.74,8.56-wallX);
        fill=.132;
      }
      solar*=.79+.28*quartz;
    }else if(galleryWall){
      surfaceColor=mix(vec3(.37,.142,.071),original,.56);
      incidence=vec3(.81,.514,.227);
-     float nearest=min(abs(z-20.79),min(abs(z-16.4),abs(z-11.94)));
+     float nearest=min(abs(z-${fit.reliefCenters[0]}),min(abs(z-${fit.reliefCenters[1]}),abs(z-${fit.reliefCenters[2]})));
      float wash=exp(-1.32*nearest*nearest*pow(.52+.52*y,2.)-2.48*(y-2.64)*(y-2.64));
      direct*=.53+1.36*wash;
      fill=.43+1.22*wash;
@@ -397,7 +397,7 @@ const gallery = `
      returned*=.865;
      direct=min(direct*.23,.63);
      fill=.285;
-     float roofX=x+(3.04-axisSpan)*innerRoof;
+     float roofX=wallX+(3.04-axisSpan)*innerRoof;
      float tiles=3.94-.093*(roofX-3.24)-localY;
      if(tiles<.058 && aisleX>3.237){
        float gap=abs(fract((roofX-3.17)/.315)-.5);
@@ -420,7 +420,7 @@ const gallery = `
    }else if(x>3.3 && x<5.4 && z>24.4 && z<25.92){
      returned+=.28;
    }
-   if(x>8.51 && y<.811 && y>.26){
+   if(wallX>8.51 && y<.811 && y>.26){
      returned+=.39;
      fill=.58;
    }
@@ -465,7 +465,7 @@ const gallery = `
      float edge=pow(1.-clamp(abs(dot(axisNormal,viewRay)),0.,1.),4.);
      total+=lamp*vec3(.082,.049,.037)*(.28+.82*edge)*(.44+surfaceColor.r);
    }
-   if(z<11.99 && x>2.046 && x<8.61 && abs(axisNormal.z)>.6 && y>.26){
+   if(z<11.99 && x>2.046 && x<5.6 && abs(axisNormal.z)>.6 && y>.26){
       float shadow=1.-.79*smoothstep(.51,1.58,y);
       float shelf=1.-.67*exp(-8.*abs(y-2.39));
       vec3 bleed=vec3(.029,.008,.004)*exp(-max(0.,y-.26)*2.1);

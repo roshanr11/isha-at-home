@@ -121,12 +121,28 @@
     "confidence": "documented"
   },
   {
+    "id": "residence-08",
+    "date": "2008-10-15",
+    "precision": "day",
+    "title": "A residential address at the centre",
+    "type": "publication",
+    "description": "The Tamil Nadu Gazette lists Isha Yoga Center at Ishana Vihar, Ikkarai Boluvampatti, Semmedu Post as a residential address. More notices use this address in July 2010.",
+    "uncertainty": "The records establish residential use by this date. They give no plan or construction date for a particular residence.",
+    "sources": [
+      "tn-residence08",
+      "tn-residence10"
+    ],
+    "leads": [],
+    "confidence": "documented",
+    "status": "documented"
+  },
+  {
     "id": "chamber-09",
     "date": "2009-09-04",
     "precision": "day",
     "title": "A low view inside the dome",
     "type": "camera record",
-    "description": "A photograph credited to Swami Chitranga shows the banded stone, pale cloth, projecting coils, a standing lamp and a rectangular water surround in deep shadow. A visitor account the following month also describes a dim chamber.",
+    "description": "A photograph credited to Swami Chitranga shows the banded stone, pale cloth, projecting coils, the square water surround and four posts with suspended chains in deep shadow. A visitor account the following month also describes a dim chamber.",
     "uncertainty": "The camera clock on this long exposure supplies a provisional date. Lighting and decorations vary. The image cannot date construction.",
     "sources": [
       "dh-reverse09",
@@ -237,6 +253,53 @@
     "status": "documented"
   },
   {
+    "id": "pond-14",
+    "date": "2014-07-05",
+    "precision": "day",
+    "title": "A garden pond in the archive",
+    "type": "archive",
+    "description": "A garden photograph labelled IYC Pond shows broad leaves, pink flowers, dark bank stones and an uneven path. A 2013 visitor also mentions a pond with lilies.",
+    "uncertainty": "The image was archived by this date. Its capture time, the bank shown and its correspondence to the mapped ponds remain unknown.",
+    "sources": [
+      "iyc-pond14",
+      "prem-2013"
+    ],
+    "leads": [],
+    "confidence": "documented",
+    "status": "documented"
+  },
+  {
+    "id": "lamps-14",
+    "date": "2014-07-08",
+    "precision": "day",
+    "title": "A photograph of lamps under the dome",
+    "type": "archive",
+    "description": "A copy of the chamber photograph shows a glowing rim around the platform, a row of lights above the cells and diverging bands of light across the brick dome. Open Chamber lamps to study this arrangement at night.",
+    "uncertainty": "The earliest verified file date bounds the study. It cannot establish installation, a particular festival or a regular schedule. The wider photograph is another framing of the same scene.",
+    "sources": [
+      "dh-lit14",
+      "dh-inner-wide"
+    ],
+    "leads": [],
+    "confidence": "documented",
+    "status": "documented"
+  },
+  {
+    "id": "guru-14",
+    "date": "2014-07-12",
+    "precision": "day",
+    "title": "Guru Purnima program",
+    "type": "announced program",
+    "description": "An archived page announces sathsang from 18:00 until 00:30 the following morning. Its Dhyanalinga section lists milk offerings from 06:30 to 12:30 and water offerings from 12:30 to 20:00.",
+    "uncertainty": "This announcement leaves attendance and the final program uncertain. The wording cannot establish a routine schedule or the occasion shown in the lamp photograph.",
+    "sources": [
+      "guru-2014"
+    ],
+    "leads": [],
+    "confidence": "documented",
+    "status": "documented"
+  },
+  {
     "id": "msr-2016",
     "date": "2016-03-07",
     "precision": "day",
@@ -247,6 +310,38 @@
     "sources": [
       "hindu-2016-yaksha",
       "hindu-2016-gathering"
+    ],
+    "leads": [],
+    "confidence": "documented",
+    "status": "documented"
+  },
+  {
+    "id": "pournami-16",
+    "date": "2016-07-31",
+    "precision": "day",
+    "title": "A full-moon procession described",
+    "type": "archive",
+    "description": "A travel program describes music, dance during Abhishekam and a procession of the portable Linga Bhairavi form to Maha Aarti in front of Dhyanalinga. Visitors are offered cottage accommodation and meals in a dining area.",
+    "uncertainty": "This is the date of an archived program. A service on a particular night, its exact path and the dining hall plan are unknown. A later Mahashivratri procession had a different destination.",
+    "sources": [
+      "devi-poornima16"
+    ],
+    "leads": [],
+    "confidence": "documented",
+    "status": "documented"
+  },
+  {
+    "id": "construction-17",
+    "date": "2017-02-17",
+    "precision": "day",
+    "title": "Reports of work at Adiyogi",
+    "type": "publication",
+    "description": "A press report describes a petition concerning the construction of the 112-foot figure on land near Coimbatore. A separate announcement invites visitors to the 24 February celebration.",
+    "uncertainty": "The article describes claims in a dispute. It supplies no reliable footprint for earlier fields, construction stage, legal conclusion or date of completion. The model waits until the photographed unveiling to place the face.",
+    "sources": [
+      "toi-2017-farmland",
+      "adiyogi-invite17",
+      "ta-adiyogi-land"
     ],
     "leads": [],
     "confidence": "documented",
@@ -268,7 +363,8 @@
       "ta-construction",
       "ta-festival",
       "ta-two-sites",
-      "toi-2017-structure"
+      "toi-2017-structure",
+      "adiyogi-invite17"
     ],
     "leads": [
       "isha-adiyogi",
@@ -287,6 +383,21 @@
     "uncertainty": "The archive commit dates the link. The panorama could not be inspected. Its parameters supply a viewing direction only.",
     "sources": [
       "retreat-2017"
+    ],
+    "leads": [],
+    "confidence": "documented",
+    "status": "documented"
+  },
+  {
+    "id": "flag-18",
+    "date": "2018-01-26",
+    "precision": "day",
+    "title": "Republic Day at Adiyogi",
+    "type": "reported event",
+    "description": "A report published the following morning places a flag raising in front of the sculpture at the yoga centre.",
+    "uncertainty": "The position of the mast and its permanence are unknown. The report also covers unrelated locations.",
+    "sources": [
+      "toi-2018-flag"
     ],
     "leads": [],
     "confidence": "documented",
@@ -348,6 +459,23 @@
     "uncertainty": "The date marks the published report. The exact closure and reopening dates are unknown.",
     "sources": [
       "news-closure"
+    ],
+    "leads": [],
+    "confidence": "documented",
+    "status": "documented"
+  },
+  {
+    "id": "rear-22",
+    "date": "2022-05-29",
+    "precision": "day",
+    "title": "A fifth chamber angle",
+    "type": "archive",
+    "description": "An archived photograph shows seven continuous dark coils from the apparent rear of the central stone. Light enters from beyond the shaft. A pale band and two hanging strands stand out against it.",
+    "uncertainty": "The file was available by this date in India. The camera, identification and light direction are inferred from the geometry. The original exposure date is unknown.",
+    "sources": [
+      "dh-backlit22",
+      "dh-reverse09",
+      "sojourn-side"
     ],
     "leads": [],
     "confidence": "documented",

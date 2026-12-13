@@ -435,6 +435,40 @@
     "register": "data/devi-sources.json"
   },
   {
+    "id": "dh-backlit22",
+    "title": "Dhyanalinga, apparent rear view in diffuse light",
+    "publisher": "rjrahul007 on GitHub, Isha Landing Page",
+    "url": "https://github.com/rjrahul007/isha-landing-page/blob/ff00e9c4587f850708da1af2a602c516a476d6b6/images/powerfullySpaces.avif",
+    "accessed": "2026-12-14",
+    "publicationDate": null,
+    "eventDate": null,
+    "captureDate": null,
+    "captureDateBasis": "No EXIF capture date. Earliest matching file commit dated 2022-05-28 19:22:40 UTC, 29 May in Coimbatore. Original publication and exposure dates unknown.",
+    "observedBy": "2022-05-29",
+    "location": "Dhyanalinga chamber, Isha Yoga Center, Coimbatore, Tamil Nadu, India. Identified from architecture.",
+    "locator": "480 × 480 AVIF, 3308 bytes. index.html lines 80–81 identify a consecrated space. README.md attributes the images to the Indian Isha website.",
+    "camera": "Low, approximately centred looking across a square rim toward a bright opening. Apparent rear view inferred from uninterrupted coils and the absence of the projecting head. Lens, crop, height and azimuth unknown.",
+    "claims": [
+      "A rounded dark shaft, pale band, two hanging strands and seven apparent coil courses stand on a raised island within a low water surround. Haze obscures a curving brick wall and a row of triangular lights.",
+      "The shaft rises approximately 152 pixels above the coils and spans 62 pixels below the crown. The ratio of about 2.45 agrees with dh-reverse09 and sojourn-side.",
+      "The distinctive combination of shaft, coiled base, raised island, rim and triangular openings matches the identified Coimbatore views in dh-reverse09, dh-seated and sojourn-side."
+    ],
+    "conflicts": [
+      "The archive supplies no site-specific caption or geographic metadata. The identification and camera direction are visual inferences.",
+      "The bright region behind the shaft loses detail. The image cannot establish the entrance shape, normal lighting, architectural dimensions or the year of construction."
+    ],
+    "attribution": "Photographer unknown. The archived student project credits isha.sadhguru.org/in/en for its images.",
+    "rights": "No image reuse grant established.",
+    "permittedUse": "External link, metadata and visual reference only. Image excluded from distribution.",
+    "status": "inspected",
+    "sha256": "ee979b12347c2ec29153d7ec697ab0d53894b2e156fb42c202fbec5d0319330f",
+    "earlierCopy": {
+      "url": "https://github.com/rjrahul007/isha-landing-page/blob/8ab3e7e01284af4d52ba873e5dcea0657d76a430/images/powerfullySpaces.avif",
+      "sha256": "ee979b12347c2ec29153d7ec697ab0d53894b2e156fb42c202fbec5d0319330f"
+    },
+    "register": "data/approach-sources.json"
+  },
+  {
     "id": "dh-campus-aerial",
     "title": "Isha Yoga Center campus aerial overview",
     "publisher": "srikanth-karamala on GitHub, original imagery provider unconfirmed",
@@ -2330,6 +2364,33 @@
     "attribution": "Isha, mirrored by ashoksumaniya",
     "permittedUse": "External reference only. No photo bundled or used as a texture.",
     "register": "data/terrain-sources.json"
+  },
+  {
+    "id": "sarpa-shuttle26",
+    "title": "Isha Sahayata, Sarpa Vasal and Adiyogi transport endpoints",
+    "publisher": "srikanth-karamala on GitHub, Isha Sahayata",
+    "url": "https://github.com/srikanth-karamala/isha-sahayata/blob/f87371a785d7be2ddb11017309541a62a093e97c/lib/ashram-knowledge.ts#L202-L222",
+    "accessed": "2026-12-14",
+    "publicationDate": null,
+    "eventDate": null,
+    "captureDate": null,
+    "observedBy": "2026-09-20",
+    "location": "Isha Yoga Center, Velliangiri Foothills, Coimbatore, Tamil Nadu, India",
+    "locator": "Line 120 gives the centre address. Lines 202–222 list connections checked on 20 September 2026, with a caveat on service details.",
+    "claims": [
+      "The application records both a shuttle connection and a bullock cart connection between Sarpa Vasal and Adiyogi. Its separate shuttle entry links Adiyogi with Kalabhairava.",
+      "The same file identifies the site as Ishana Vihar Post, Velliangiri Foothills, Coimbatore. The route list supplies a contemporary association between the gate and plaza."
+    ],
+    "conflicts": [
+      "The application attributes its list to ashram information. The underlying notice was unavailable. The application is a secondary source and may contain errors.",
+      "Endpoints do not establish a track alignment, pedestrian itinerary, stop coordinates, gate orientation or a date when the route or gate opened. Service times and present operation were not checked."
+    ],
+    "attribution": "srikanth-karamala, Isha Sahayata.",
+    "rights": "No right to redistribute the application or its map imagery assumed.",
+    "permittedUse": "Public transport endpoint facts and source metadata only. No code or map reproduction.",
+    "status": "read",
+    "sha256": "0b8c8a96a52f5eb445c14b098f311ee539ac64a02ada0743a7e32fcc09110544",
+    "register": "data/approach-sources.json"
   },
   {
     "id": "singh-visit",

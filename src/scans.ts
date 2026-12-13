@@ -6,6 +6,7 @@ import mineralSource from './minerals.glsl?raw'
 // bounds in world.ts and affect lighting in one physical space.
 export const sparseLight = { value: 0 }
 export const backLight = { value: 0 }
+export const rearLight = { value: 0 }
 export function minerals(shader:T.WebGLProgramParametersWithUniforms) {
   const tint=texture('mineral-tint'), detail=texture('mineral-data')
   detail.colorSpace=T.NoColorSpace
@@ -15,7 +16,7 @@ export function minerals(shader:T.WebGLProgramParametersWithUniforms) {
   }
   Object.assign(shader.uniforms,{
     tintSheet:{value:tint}, reliefSheet:{value:detail},
-    sparseLight, backLight,
+    sparseLight, backLight, rearLight,
   })
   shader.fragmentShader=mineralSource+'\n'+shader.fragmentShader
 }

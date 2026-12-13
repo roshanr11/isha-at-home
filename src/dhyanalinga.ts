@@ -1,4 +1,4 @@
-import { fitGallery } from './gallery-profile'
+import { fitGallery, galleryWallGLSL, reliefProfile, wallInset } from './gallery-profile'
 import { assignLighting, illuminate } from './arcade'
 import { colonnade, edgeDetails, dress } from './masonry'
 import { portal } from './portal'
@@ -117,29 +117,30 @@ function lit(group: T.Group, shell = 0) {
           '#include <opaque_fragment>',
           `
     float x=abs(local.x),z=local.z,y=local.y;
+    ${shell ? 'float wallX=x;' : galleryWallGLSL}
     float dz=mod(z-14.65+2.775,5.55)-2.775;
     float key=exp(-.27*pow(abs(x-6.5),2.)-.33*dz*dz);
-    float relief=exp(-.3*pow(abs(y-2.1),2.)-.48*dz*dz)*smoothstep(7.,8.,x);
+    float relief=exp(-.3*pow(abs(y-2.1),2.)-.48*dz*dz)*smoothstep(7.,8.,wallX);
     float contact=clamp(.31+1.8*length(vec2(max(0.,abs(x-3.04)-.19),max(0.,abs(dz)-.19)))+max(0.,y-.24),0.,1.);
-    float ao=(1.-.51*exp(-max(0.,3.44-y)*3.)*step(2.8,x))*(1.-.55*exp(-abs(x-8.65)*2.)*exp(-abs(y-.24)*2.));
+    float ao=(1.-.51*exp(-max(0.,3.44-y)*3.)*step(2.8,x))*(1.-.55*exp(-abs(wallX-8.65)*2.)*exp(-abs(y-.24)*2.));
     ao*=1.-.52*exp(-abs(x-2.82)*6.)*step(y,.15);
     float pool=.22+key*1.18+relief*1.25+.135*exp(-x*.36)+.12*exp(-.3*abs(z-18.));
-    if(x>7.9 && y>.7) pool*=.66;
+    if(wallX>7.9 && y>.7) pool*=.66;
     if(y<.28) pool*=1.42+.15*sin(x*1.5+z*.47);
     if(y>3.35 && x>3.27){pool+=1.67;ao=.87;}
     if(x>2.9 && x<3.34 && y>.23) pool*=2.02;
     if(z<10.7 && x>3.) pool*=.035;
-    if(z<11.5 && x<7.9) pool+=1.9;
+    if(z<11.5 && wallX<7.9) pool+=1.9;
     
     if(y>3.35)pool*=.52;
     pool+=.26*exp(-.17*abs(z-10.))*step(x,1.86);
     vec3 glow=vec3(1.,.53,.217);
-    if(z<12.4 && x>2.9 && x<7.9) pool*=.19;
+    if(z<12.4 && x>2.9 && wallX<7.9) pool*=.19;
     if(z<12.4 && x<2.9) pool*=.47;
     if(x<3.2 && y<.23) glow=vec3(1.,.42,.20);
-    if(x>3.2 && x<8.68 && y<.31) pool*=1.88;
-    if(x>8.08 && x<8.63 && y>.55) pool=2.64;
-    if(x>8.65) glow=vec3(.59,.65,.59);
+    if(x>3.2 && wallX<8.68 && y<.31) pool*=1.88;
+    if(wallX>8.08 && wallX<8.63 && y>.55) pool=2.64;
+    if(wallX>8.65) glow=vec3(.59,.65,.59);
     if(y>3.37 && x>3.)glow=vec3(.9,.46,.27);
     if(x>2.8 && y>.3 && y<3.68 && x<3.46)
       glow*=vec3(.67,.72,.78)*(.93+.55*axisNormal.x*sign(local.x));
@@ -151,8 +152,8 @@ function lit(group: T.Group, shell = 0) {
     }
     vec3 albedo=diffuseColor.rgb;
     if(y<.29)albedo=mix(albedo,vec3(.31,.18,.102),.63);
-    if(y>3.76 && x>3.28 && x<8.62) albedo=mix(albedo,vec3(.36,.24,.16),.58);
-    if(x>8.63 && y>.7)albedo=mix(albedo,vec3(.32,.16,.09),.68);
+    if(y>3.76 && x>3.28 && wallX<8.62) albedo=mix(albedo,vec3(.36,.24,.16),.58);
+    if(wallX>8.63 && y>.7)albedo=mix(albedo,vec3(.32,.16,.09),.68);
     if(${shell}.>.5 && y>3.)albedo=mix(albedo,vec3(.54,.32,.13),.65);
     if(z<8. && y<4.6 && ${shell}.<.5)albedo=diffuseColor.rgb;
     if(z<0. && ${shell}.>.5)albedo=diffuseColor.rgb;
@@ -180,12 +181,12 @@ function lit(group: T.Group, shell = 0) {
     }
     if(z<10.7 && x>3. && y>.39 && ${shell}.<.5)pool=.22;
     if(${shell}.<.5){
-      if(y>3.77 && x>3.38 && x<8.7) pool=1.03;
-      if(y>3.48 && y<3.78 && x>3.31 && x<8.59) {pool=.65;albedo+=vec3(.062,.035,.024);}
-      if(x>8.64 && y>.8)pool*=1.62;
+      if(y>3.77 && x>3.38 && wallX<8.7) pool=1.03;
+      if(y>3.48 && y<3.78 && x>3.31 && wallX<8.59) {pool=.65;albedo+=vec3(.062,.035,.024);}
+      if(wallX>8.64 && y>.8)pool*=1.62;
       if(z>12. && x<2.82 && y<.1)pool*=.96+.44*exp(-abs(z-23.)*.28);
       // Wall wash and reflected amber light soften the bays.
-      pool+=.9*exp(-.44*(y-2.12)*(y-2.12)-.46*(dz-.25)*(dz-.25)-3.*abs(x-8.66));
+      pool+=.9*exp(-.44*(y-2.12)*(y-2.12)-.46*(dz-.25)*(dz-.25)-3.*abs(wallX-8.66));
       if(y>.27 && y<3.48 && z>13.4 && x>2.6 && x<3.45){
        pool=.84+.67*exp(-.02*(z-19.)*(z-19.));
        glow=vec3(.94,.63,.35)*(.71+.44*axisNormal.x*sign(local.x));
@@ -202,10 +203,10 @@ function lit(group: T.Group, shell = 0) {
      glow=vec3(1.35,.92,.36);
      pool*=.81+.08*sin(local.x*.6)+.08*cos(z*.81);
     }
-    if(x>8.1 && x<8.64 && y>.56)albedo*=.54+.83*max(0.,axisNormal.y+.34);
+    if(wallX>8.1 && wallX<8.64 && y>.56)albedo*=.54+.83*max(0.,axisNormal.y+.34);
     
     if(y<.27 || ${shell}.>.5) albedo=mix(albedo,vec3(.31,.238,.178),.11);
-    if(x>8.11 && x<8.55 && y>.67) ao*=.73+.25*dot(axisNormal,normalize(vec3(.12,.95,.15)));
+    if(wallX>8.11 && wallX<8.55 && y>.67) ao*=.73+.25*dot(axisNormal,normalize(vec3(.12,.95,.15)));
     if(x<2.75 && z>13. && y<.13){
       outgoingLight*=.76;
       pool*=.75*(1.-.21*smoothstep(24.,32.,z));
@@ -218,13 +219,13 @@ function lit(group: T.Group, shell = 0) {
       float edge=pow(1.-abs(normal.z),3.);
       outgoingLight+=vec3(.82,.474,.2)*(edge*.26+.38*pow(max(0.,normal.y),12.)+.019);
     }
-    if(${shell}.<.5 && y>=3.786 && x>=3.29 && x<8.61 && z>10.6){
+    if(${shell}.<.5 && y>=3.786 && x>=3.29 && wallX<8.61 && z>10.6){
       pool=.88;albedo=mix(albedo,vec3(.52,.25,.115),.69);
     }
     
     if(${shell}.<.5 && z>10. && z<34.){
-      bool floorFace=y<.267 && x<8.7;
-      bool wallFace=x>8.66 && x<8.71 && y>.25 && y<3.74;
+      bool floorFace=y<.267 && wallX<8.7;
+      bool wallFace=wallX>8.66 && wallX<8.71 && y>.25 && y<3.74;
       if(floorFace || wallFace) {
         float u=floorFace?(local.x+9.)/.0375:(local.x>0.?576.:480.)+y*24.;
         vec3 irradiance=textureLod(irradianceAtlas,vec2(u/672.,1.-(z-10.)/24.),0.).rgb;
@@ -252,7 +253,7 @@ function lit(group: T.Group, shell = 0) {
     // Warmer bounce from the gallery lamps than from the sky.
     if(${shell}.<.5){
      float litBay=exp(-.053*(z-18.)*(z-18.));
-     if(y<.28 && x>2.83 && x<8.68 && axisNormal.y>.8){
+     if(y<.28 && x>2.83 && wallX<8.68 && axisNormal.y>.8){
       pool*=.79+1.25*key;
       ao*=.48+.52*smoothstep(2.8,4.8,x);
       glow=vec3(1.24,.69,.29);
@@ -283,11 +284,11 @@ function lit(group: T.Group, shell = 0) {
      if(z>10. && z<13.3 && x<1.91 && y>1.68 && y<3.1){
        pool+=.62*exp(-.72*(z-10.)*(z-10.));
      }
-     if(x>8.65 && y>.68 && y<3.9){
+     if(wallX>8.65 && y>.68 && y<3.9){
        pool*=1.64;
        glow=vec3(1.12,.49,.166);
      }
-     if(z>13. && y>3.43 && x>2.79 && x<8.72)glow=vec3(1.,.465,.26);
+     if(z>13. && y>3.43 && x>2.79 && wallX<8.72)glow=vec3(1.,.465,.26);
      if(z<2. && z>-2. && x<1.48 && y>.47)pool*=1.32;
      if(z>2.75 && z<8.4 && y<.335 && x<3.15 && axisNormal.y>.8){
        float posts=length(max(abs(vec2(x-.643,z-6.96))-vec2(.092,.1),0.));
@@ -300,7 +301,7 @@ function lit(group: T.Group, shell = 0) {
      }
      if(y<.36 && axisNormal.y<.5){
        if(z>10. && z<14.3 && x<1.94)pool=.16;
-       if(x>2.83 && x<8.77 && z>10.)pool=.29;
+       if(x>2.83 && wallX<8.77 && z>10.)pool=.29;
      }
      if(x<.62 && z<.8 && z>-.8 && y>3.744)
        outgoingLight+=lamp*vec3(2.6,1.26,.53)*pow(max(0.,dot(axisNormal,normalize(vec3(-.46,1.,.47)))),8.);
@@ -340,7 +341,16 @@ export function sanctuary() {
   const slab = surface('granite'),
     wall = surface('clay')
   slab.color.multiplyScalar(1.36)
-  f.box(slab, 0, -0.055, 22.78, 18, 0.15, 22.36, 3.6)
+  const bend = reliefProfile.outerBend
+  for (const [a,b] of [[11.6,bend],[bend,33.96]]) {
+    const bed = f.box(slab, 0, -0.055, (a+b)/2, 18, 0.15, b-a, 3.6)
+    const p = bed.geometry.attributes.position
+    for (let i = 0; i < p.count; i++) {
+      const x = p.getX(i)
+      p.setX(i, x - Math.sign(x)*wallInset(p.getZ(i)+bed.position.z))
+    }
+    bed.geometry.computeVertexNormals()
+  }
   f.box(pavers, 0, -0.053, 61.4, 10, 0.13, 28.4, 3.2)
   // Three packed granite treads. From eye level the dark risers read
   // almost as one strip between the pale lip and the lower pavement.
@@ -352,11 +362,14 @@ export function sanctuary() {
   }
   for (const s of [-1, 1]) {
     const aisle = f.group.children.length
-    f.box(slab, s * 5.83, 0.142, 21.31, 6, 0.235, 22.02, 3.6)
+    // Explicit edges at the bend keep the wall on its transport chart.
+    for (const [a,b] of [[10.32,bend],[bend,32.32]]) {
+      f.box(slab, s * 5.83, 0.142, (a+b)/2, 6, 0.235, b-a, 3.6)
+      f.box(wall, s * 8.91, 1.703, (a+b)/2, 0.46, 3.4, b-a)
+      f.box(ashlar, s * 8.68, 0.52, (a+b)/2, 0.21, 0.54, b-a, 2.71)
+    }
     f.box(stone, s * 2.86, 0.14, 21.31, 0.11, 0.235, 22.02)
-    f.box(wall, s * 8.91, 1.703, 21.32, 0.46, 3.4, 22)
-    f.box(ashlar, s * 8.68, 0.52, 21.32, 0.21, 0.54, 22, 2.71)
-    f.box(wall, s * 7.38, 1.692, 10.41, 3.14, 3.38, 0.33)
+    f.box(wall, s * 8, 1.692, 10.41, 1.9, 3.38, 0.33)
     colonnade(f, s)
     fitGallery(f.group.children.slice(aisle))
     for (let i = 0; i < 3; i++)

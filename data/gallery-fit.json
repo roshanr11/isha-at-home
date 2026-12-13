@@ -8,5 +8,12 @@
   "r26": 3.183274,
   "splay": 0.062509,
   "neck": 3.30483,
-  "lintel": 4.337495
+  "lintel": 4.337495,
+  "outerBend": 23.08,
+  "outerSplay": 0.129,
+  "reliefCenters": [20.73, 16.31, 12.05],
+  "reliefWidth": 2.77,
+  "reliefHeight": 1.92,
+  "reliefY": 1.824,
+  "edgePostX": -4.99
 }

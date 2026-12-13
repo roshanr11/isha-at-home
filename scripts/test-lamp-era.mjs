@@ -1,4 +1,4 @@
-// A photographed lamp arrangement should never appear as a dated past event.
+// The explicitly selected night study can appear from its first known archive date.
 import { readFileSync } from 'node:fs'
 import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
@@ -20,7 +20,7 @@ try {
   assert.equal(url('mode'),'fly')
   assert.equal(await page.evaluate(()=>window.stats.chamberLamps), true)
   const first = await frame()
-  for(const date of ['2018-03-01','2017-12-31','2013-09-03','2009-09-03','1995-01-01',end]){
+  for(const date of ['2018-03-01','2017-12-31','2014-07-08','2014-07-07','2013-09-03','2009-09-03','1995-01-01',end]){
     await page.evaluate((date)=>{
       const bar=document.querySelector('#timeline')
       bar.value=String((Date.parse(date)-Date.parse('1993-01-01'))/86400000)
@@ -28,7 +28,7 @@ try {
     },date)
     await page.waitForFunction(d=>new URL(location.href).searchParams.get('date')===d,date)
     const state=await page.evaluate(()=>window.stats)
-    assert.equal(state.chamberLamps,date===end)
+    assert.equal(state.chamberLamps,date>='2014-07-08')
     assert.equal(state.paths,date===end)
     assert.equal(state.gallery,date>='2013-09-04')
     assert.equal(state.dedication,date>='1999-11-23' && date<'2009-09-04')

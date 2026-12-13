@@ -2,7 +2,7 @@
 // top so the upper half is rock, then granite. The lower half holds split
 // stone and red weathering. At mip level four a full edge texel remains.
 uniform sampler2D tintSheet, reliefSheet;
-uniform float sparseLight, backLight;
+uniform float sparseLight, backLight, rearLight;
 struct FaceSample {
   vec3 reflectance;
   vec2 tilt;
@@ -44,6 +44,21 @@ float columnLight(vec3 p, vec3 eye, vec3 center, vec3 radius, float slope) {
   return exp(-dot(offset,offset))*segment;
 }
 vec3 atmosphereInHall(vec3 source, vec3 p, vec3 eye) {
+  if(rearLight>.5) {
+    // A cool, broad entrance source behind the central stone. All distances
+    // are finite and local. A ray ending on the shaft never reaches the
+    // bright air several metres behind it.
+    float bright=columnLight(p,eye,vec3(.0,2.19,3.74),vec3(1.39,1.83,1.77),.24);
+    float fan=columnLight(p,eye,vec3(.0,2.08,5.2),vec3(4.43,2.893,2.72),.21);
+    float air=columnLight(p,eye,vec3(.0,2.46,7.46),vec3(10.1,7.6,4.71),.0);
+    float hall=1.-smoothstep(12.27,14.26,length(p.xz));
+    float nearDust=columnLight(p,eye,vec3(.0,2.79,-1.46),vec3(4.46,3.57,3.4),.0);
+    float medium=max(.0,.109*air+.574*fan+1.829*bright);
+    vec3 direct=vec3(1.142,1.269,1.493)*medium;
+    direct+=vec3(.038,.041,.048)*nearDust;
+    vec3 shade=source*mix(vec3(1.),vec3(.231,.248,.3),hall)*exp(-1.46*medium);
+    return shade+direct;
+  }
   if(backLight<.5)return source;
   float cloud=columnLight(p,eye,vec3(2.02,2.95,.15),vec3(1.77,3.23,3.49),.0);
   float beam=columnLight(p,eye,vec3(1.74,3.36,-1.33),vec3(.79,2.96,.63),-.28);

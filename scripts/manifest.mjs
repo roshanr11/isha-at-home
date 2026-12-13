@@ -117,13 +117,14 @@ for (const file of fs.readdirSync('public/materials').sort()) {
 entry('data/barrier-fit.json','Post, chain and vessel registration','OPENBLAS_NUM_THREADS=1 .venv/bin/python scripts/fit-barrier.py > data/barrier-fit.json',original,
   ['dh-portal-close','dh-reverse09','dh-inner-wide','dh-seated'])
 entry('data/chamber-light.json','Static transport checks','sh scripts/rebuild-gallery.sh',original,['prem-inner','sojourn-side','dh-reverse09','dh-seated'])
+entry('data/rear-check.json','Rear silhouette and withheld waterline check','OPENBLAS_NUM_THREADS=1 .venv/bin/python scripts/fit-rear.py > data/rear-check.json',original,['dh-backlit22'])
 entry('data/seated-check.json','Oblique chamber check','OPENBLAS_NUM_THREADS=1 .venv/bin/python scripts/test-seated.py > data/seated-check.json',original,['dh-seated'])
 entry('data/chamber-initial.json','Single-view camera estimates','At d984045 run scripts/fit-basin.py',original,['prem-inner','sojourn-side','dh-reverse09'])
 entry('scripts/scans/catalog.json','CC0 asset input hashes','See research/scan-survey.md',original,['cc0-rock-surface','cc0-granite-tile','cc0-sandstone-blocks-05','cc0-red-plaster-weathered'])
 entry('src/minerals.glsl','Material sampling and approximate volumetric integration','npm run build',original,['prem-inner','sojourn-side','dh-reverse09'])
 entry('data/chamber-fit.json', 'Three chamber cameras and residuals', 'OPENBLAS_NUM_THREADS=1 .venv/bin/python scripts/fit-basin.py > data/chamber-fit.json', original, ['prem-inner','sojourn-side','dh-reverse09'])
 entry('src/sanctum.glsl','Interior radiance and finish models','npm run build',original,['prem-inner','sojourn-side','dh-reverse09'])
-entry('data/gallery-fit.json', 'Fitted approach and gallery dimensions', '.venv/bin/python scripts/fit-gallery.py and see research/registration.md', original, ['dh-night-axial'])
+entry('data/gallery-fit.json', 'Fitted approach and gallery dimensions', '.venv/bin/python scripts/fit-gallery.py and .venv/bin/python scripts/fit-reliefs.py, see research/registration.md and research/gallery-reliefs.md', original, ['dh-night-axial'])
 entry('src/relief.b64', 'Shallow displacement samples', 'node scripts/relief.mjs', original)
 entry(
   'src/lighting.json',

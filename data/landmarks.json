@@ -23,9 +23,13 @@
       "chamber-09",
       "pillar-11",
       "approach-13",
+      "lamps-14",
+      "guru-14",
       "msr-2016",
+      "pournami-16",
       "halls",
-      "anniversary-19"
+      "anniversary-19",
+      "rear-22"
     ],
     "sources": [
       "brief",
@@ -56,9 +60,14 @@
       "prem-chandra",
       "prem-surya",
       "prem-nandi",
+      "dh-lit14",
+      "dh-inner-wide",
+      "guru-2014",
       "hindu-2016-yaksha",
       "hindu-2016-gathering",
-      "ta-foundation"
+      "devi-poornima16",
+      "ta-foundation",
+      "dh-backlit22"
     ]
   },
   {
@@ -81,6 +90,7 @@
     "events": [
       "devi",
       "approach-13",
+      "pournami-16",
       "msr-2018",
       "devi-arati"
     ],
@@ -102,6 +112,7 @@
       "prem-surya",
       "prem-pillar",
       "prem-nandi",
+      "devi-poornima16",
       "toi-2018-procession",
       "yt-devi"
     ]
@@ -124,7 +135,9 @@
     "bearingConfidence": "illustrative",
     "dimensionBasis": "112 ft height documented, width and depth approximate",
     "events": [
+      "construction-17",
       "adiyogi",
+      "flag-18",
       "msr-2018",
       "plaza-24"
     ],
@@ -141,13 +154,18 @@
       "kovai-square",
       "sojourn-adiyogi",
       "toi-2017-structure",
+      "ppc-adiyogi",
       "ta-corpus",
       "dh-campus-aerial",
+      "toi-2017-farmland",
+      "adiyogi-invite17",
+      "ta-adiyogi-land",
       "ta-adiyogi",
       "news-2017",
       "ta-construction",
       "ta-festival",
       "ta-two-sites",
+      "toi-2018-flag",
       "toi-2018-procession"
     ]
   },
@@ -228,6 +246,7 @@
       "ta-festival",
       "ta-two-sites",
       "toi-2017-structure",
+      "adiyogi-invite17",
       "sojourn-adiyogi"
     ]
   },
@@ -255,6 +274,7 @@
       "osm",
       "osm-campus",
       "sojourn-sarpa",
+      "sarpa-shuttle26",
       "tour-locales"
     ]
   },
@@ -347,7 +367,9 @@
     "locationBasis": "Centre of the interpreted crossing between OSM ponds 640475162 and 640475164.",
     "bearingConfidence": "unknown",
     "dimensionBasis": "OpenStreetMap polygon areas in local metres. The bridge profile and widths are illustrative.",
-    "events": [],
+    "events": [
+      "pond-14"
+    ],
     "sources": [
       "brief",
       "osm-anchor",
@@ -357,7 +379,9 @@
       "pond-court-photo",
       "osm-campus",
       "dh-campus-aerial",
-      "tour-locales"
+      "tour-locales",
+      "iyc-pond14",
+      "prem-2013"
     ]
   },
   {
@@ -417,6 +441,7 @@
       "osm-anchor",
       "osm",
       "osm-campus",
+      "ta-alayam-shade",
       "ta-corpus",
       "dh-campus-aerial",
       "tour-locales",
@@ -552,7 +577,8 @@
     "sources": [
       "brief",
       "osm-anchor",
-      "osm"
+      "osm",
+      "ml-iyc-guide"
     ]
   },
   {
@@ -748,9 +774,13 @@
     "locationBasis": "Unlocated",
     "bearingConfidence": "unknown",
     "dimensionBasis": null,
-    "events": [],
+    "events": [
+      "pond-14"
+    ],
     "sources": [
-      "brief"
+      "brief",
+      "iyc-pond14",
+      "prem-2013"
     ]
   },
   {

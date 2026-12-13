@@ -9,7 +9,7 @@ const bistre = surface('gneiss', 0x50423a, 0.78)
 const oak = surface('bark', 0x633c24)
 const fired = surface('clay', 0xfbd3b4)
 const shadow = surface('clay', 0x3f271b)
-import { bays, reliefCenters } from './gallery-profile'
+import { bays, reliefProfile as profile } from './gallery-profile'
 
 // A filleted, subtly battered granite solid. Dimensions include the corner
 // radii. Move the existing outer edges in by the dressing allowance. Keep
@@ -63,10 +63,13 @@ export function dress(
 
 function relief(f: Forms, s: number, z: number, n: number) {
   const c = s * 8.51
-  dress(f, rock, c, 1.78, z, 0.17, 1.87, 2.53, 0.018)
+  const { reliefWidth: width, reliefHeight: height, reliefY: y } = profile
+  // Keep the front at 8.425 while bedding the reverse against the
+  // wall at 8.68. The earlier 0.17 m slab left 85 mm of open air.
+  dress(f, rock, c + s * .045, y, z, .26, height, width, .018)
   const w = 80,
     h = 60
-  const g = new T.PlaneGeometry(2.455, 1.792, w - 1, h - 1)
+  const g = new T.PlaneGeometry(width - .075, height - .078, w - 1, h - 1)
   for (let j = 0; j < h; j++)
     for (let i = 0; i < w; i++) {
       const p = j * w + i
@@ -78,12 +81,12 @@ function relief(f: Forms, s: number, z: number, n: number) {
       )
     }
   g.computeVertexNormals()
-  f.add(g, basRelief, c - s * 0.086, 1.78, z).rotation.y = (-s * PI) / 2
+  f.add(g, basRelief, c - s * 0.086, y, z).rotation.y = (-s * PI) / 2
   for (const a of [-1, 1]) {
-    dress(f, rock, c - 0.096 * s, 1.78 + a * 0.914, z, 0.062, 0.051, 2.53, 0.009)
-    dress(f, rock, c - 0.096 * s, 1.78, z + a * 1.24, 0.062, 1.79, 0.052, 0.007)
+    dress(f, rock, c - 0.096 * s, y + a * (height / 2 - .021), z, 0.062, 0.051, width, 0.009)
+    dress(f, rock, c - 0.096 * s, y, z + a * (width / 2 - .025), 0.062, height - .08, 0.052, 0.007)
   }
-  dress(f, rock, c - 0.26 * s, 0.578, z, 0.113, 0.662, 0.267, 0.01).rotation.z = -s * 0.31
+  dress(f, rock, c - 0.26 * s, 0.587, z, 0.113, 0.68, 0.267, 0.01).rotation.z = -s * 0.31
 }
 
 function post(f: Forms, x: number, z: number) {
@@ -106,7 +109,7 @@ export function colonnade(f: Forms, s: number) {
   const centre = (x: number) => 3.94 - slope * (x - 3.24)
   for (let i = 0; i < bays.length; i++) {
     post(f, s * 3.04, bays[i])
-    if (i < 3) relief(f, s, reliefCenters[i], (s > 0 ? 3 : 0) + i)
+    if (i < 3) relief(f, s, profile.reliefCenters[i], (s > 0 ? 3 : 0) + i)
   }
   for (let k = 0; k < 6; k++) {
     const a = [9.89, 12.75, 17.1, 21.28, 25.38, 29.46, 32.47]
@@ -123,7 +126,9 @@ export function colonnade(f: Forms, s: number) {
       2.3,
     )
   }
-  f.box(shadow, s * 6.02, centre(6.02) + 0.086, 21.2, 6.07, 0.138, 22.5).rotation.z = angle
+  for (const [a, b] of [[9.95, profile.outerBend], [profile.outerBend, 32.45]]) {
+    f.box(shadow, s * 6.02, centre(6.02) + 0.086, (a+b)/2, 6.07, 0.138, b-a).rotation.z = angle
+  }
   for (let j = 0; j < 18; j++) {
     const x = 3.17 + (j + 0.5) * 0.315
     for (let i = 0; i < 12; i++) {
@@ -149,7 +154,9 @@ export function colonnade(f: Forms, s: number) {
     dress(f, oak, s * 5.95, centre(5.95) - 0.108, z, 5.76, 0.163, 0.118, 0.006, 2.3, 0.77).rotation.z =
       angle
   }
-  dress(f, oak, s * 8.52, 3.19, 21.2, 0.24, 0.206, 22.47, 0.009, 2.68, 0.75)
+  for (const [a, b] of [[9.965, profile.outerBend], [profile.outerBend, 32.435]]) {
+    dress(f, oak, s * 8.52, 3.19, (a+b)/2, 0.24, 0.206, b-a, 0.009, 2.68, 0.75)
+  }
   // Low block course visible in the light spill beneath the tableaux.
   for (let i = 0; i < 16; i++) {
     dress(f, rock, s * 8.617, 0.397, 11.04 + i * 1.38, 0.115, 0.271, 1.37, 0.009, 1.74, 0.42)
@@ -159,7 +166,7 @@ export function colonnade(f: Forms, s: number) {
 export function edgeDetails(f: Forms) {
   // These two details are visible at opposite edges of the full axial
   // reference only. Distances estimated from the apparent bases at floor level.
-  const x = -4.79,
+  const x = profile.edgePostX,
     z = 25.06
   dress(f, bistre, x, 0.489, z, 0.68, 0.46, 0.68)
   for (const [y, h, r] of [

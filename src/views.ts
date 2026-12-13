@@ -3,6 +3,7 @@ import landmarks from '../data/landmarks.json'
 import { toYaw } from './geo'
 import fit from '../data/gallery-fit.json'
 import seated from '../data/seated-check.json'
+import rear from '../data/rear-check.json'
 import chamber from '../data/chamber-fit.json'
 const overhead = chamber['prem-inner']
 const side = chamber['sojourn-side']
@@ -58,4 +59,20 @@ export const views = [
   view('suryakund','Pool and steps',[12.59734,-.15,14.99206],[9.01835,-1.16145,9.06182],55.15,10,true),
   view('adiyogi','January twilight',[.4127,2.1678,46.0506],[-.6752,19.3822,0],54.2407,18.45,true),
   view('dhyanalinga','From the cells',seated.eye,seated.aim,seated.vfov,20,true),
+  view('dhyanalinga','Rear silhouette',rear.pose.eye,rear.pose.aim,rear.pose.vfov,10,true),
 ]
+
+// These settings remain independent of the eye point and apply to both dates.
+// A source's first verified archive date only gates its optional depiction.
+export const studies = {
+  ordinary: 'Ordinary light',
+  sparse: 'Single lamp · night',
+  lamps: 'Perimeter lamps · night · pictured by Jul 2014',
+  haze: 'Diffuse backlight · day · pictured by May 2022',
+  rays: 'Amber shafts · night · present study',
+} as const
+export type Study = keyof typeof studies
+export function studyFor(i: number, value?: string | null): Study {
+  if (value && Object.hasOwn(studies, value)) return value as Study
+  return i === 19 ? 'lamps' : i === 21 ? 'rays' : i === 23 ? 'sparse' : i === 30 ? 'haze' : 'ordinary'
+}

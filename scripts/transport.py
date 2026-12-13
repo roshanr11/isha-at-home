@@ -41,16 +41,22 @@ H,W=24*resolution,26*resolution
 j,i=np.mgrid[0:H,0:W].astype('f').reshape(2,-1)+.5
 u,v=i/resolution,j/resolution
 fl=u<18
-x=np.where(fl,u-9,np.where(u<22,-8.675,8.675))
 z=10+v
 profile=json.loads((root/'data/gallery-fit.json').read_text())
+def wall_inset(z):
+    return profile['outerSplay']*np.maximum(0.,profile['outerBend']-z)
+def wall_angle(z):
+    return np.where(z<profile['outerBend'],np.arctan(profile['outerSplay']),0.)
 def offset(z):
     return profile['r26']-3.04+profile['splay']*(z-26)
+x=np.where(fl,u-9,np.where(u<22,-1.,1.)*(8.675-wall_inset(z)))
 y=np.where(fl,np.where(abs(x)<2.805+offset(z),.021,.261),(u-18)%4.)
 floor=np.column_stack([x,y,z]).astype('f')
 normal=np.zeros_like(floor)
 normal[fl,1]=1
-normal[~fl,0]=-np.sign(x[~fl])
+angle=wall_angle(z[~fl])
+normal[~fl,0]=-np.sign(x[~fl])*np.cos(angle)
+normal[~fl,2]=np.sin(angle)
 P=np.concatenate([floor,base[idx]],0)
 N=np.concatenate([normal,ng[idx]],0)
 P+=N*.0038
@@ -92,8 +98,9 @@ for s in (-1,1):
     for z0,flux in [(12.54,41),(17.78,62),(23.36,73),(29.26,2.5)]:
         area((s*(4.56 if z0==23.36 else 4.97),3.39,z0),(s*3.65,.08,z0+.86),flux,.105,.18,10,12)
         area((s*5.82,3.16,z0),(s*5.9,3.8,z0),3.1,.38,-.12,4)
-    for z0 in [11.94,16.4,20.79]:
-        area((s*7.02,3.21,z0-.12),(s*8.52,1.87,z0),31,.185,.52,5,12)
+    for z0 in reversed(profile['reliefCenters']):
+        reach=wall_inset(z0)
+        area((s*(7.02-reach),3.21,z0-.12),(s*(8.52-reach),1.87,z0),31,.185,.52,5,12)
     area((s*4.62,3.18,15.42),(s*3.89,.29,13.71),32,.29,.06,7)
     area((s*4.41,2.98,18.21),(s*(3.04+offset(15.76)),1.49,15.76),25,.36,.27,6)
     area((s*1.96,1.29,22.9),(s*(3.04+offset(20.9)),1.92,20.9),11,.91,.04,4.4)
@@ -131,7 +138,7 @@ def gather(sl,steps):
         b=rad[a['primID'][hits]]
         l=np.maximum(0,b[:,0]+(b[:,1]-b[:,0])*a["u"][hits]+(b[:,2]-b[:,0])*a["v"][hits])
         ground=(yy<.267)&(yy>0)&(D[hits,1]<0)
-        wall=(abs(abs(xx)-8.68)<.006)&(yy>0)&(yy<4)
+        wall=(abs(abs(xx)+wall_inset(zz)-8.68)<.006)&(yy>0)&(yy<4)
         ix=np.where(wall,yy+np.where(xx<0,18,22),xx+9)*resolution
         iz=(zz-10)*resolution
         mask=(ground|wall)&(ix>=0)&(ix<W)&(iz>=0)&(iz<H)

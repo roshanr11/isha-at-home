@@ -140,6 +140,18 @@
     "note": "A visitor describes reliefs on the approach and 27 places to sit inside. The column spacing, six panels, night lighting and floor use later references. Their precise form in 2013 is unknown."
   },
   {
+    "id": "lampRecord",
+    "event": "lamps-14",
+    "precision": "archive date",
+    "confidence": "illustrative",
+    "sources": [
+      "dh-lit14",
+      "dh-inner-wide"
+    ],
+    "note": "The chamber lamp study becomes available. The archive date establishes that this arrangement was pictured by then.",
+    "from": "2014-07-08"
+  },
+  {
     "id": "adiyogi",
     "from": "2017-02-24",
     "precision": "day",
@@ -162,6 +174,17 @@
     ],
     "note": "Two meditation halls are on record by the 2018 archive. The modeled exteriors are illustrative.",
     "from": "2018-03-01"
+  },
+  {
+    "id": "hazeRecord",
+    "event": "rear-22",
+    "precision": "archive date",
+    "confidence": "illustrative",
+    "sources": [
+      "dh-backlit22"
+    ],
+    "note": "The backlit rear study becomes available. Archive date only. The air and light are interpretive.",
+    "from": "2022-05-29"
   },
   {
     "id": "shrine",

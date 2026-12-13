@@ -135,13 +135,16 @@ function lining(f: Forms) {
     // dark transoms instead. One vertical slit admits light on image right.
     const fascia = surface('clay',0x824332)
     const end=11.551
-    f.box(fascia,s*5.335,2.991,end,6.606,.966,.205,1.93)
-    f.box(recess,s*6.985,1.398,end,3.351,2.316,.214,1.79)
+    // The rear panels extend to z=10.665. Stop the transom beside
+    // the dark opening, then close the remaining depth against the
+    // clay return. A full-width screen cut through both carvings.
+    f.box(fascia,s*3.772,2.991,end,3.48,.966,.205,1.93)
+    f.box(recess,s*5.482,1.916,11.032,.414,3.29,1.146,1.79)
     f.box(recess,s*3.685,1.394,end-.02,3.325,2.303,.174,1.4)
-    dress(f, timber,s*4.314,2.469,end+.067,4.407,.129,.122,.009)
-    dress(f, timber,s*5.974,.711,end+.076,2.035,.978,.13,.008)
-    dress(f, heart,s*6.142,1.182,end+.188,2.375,.077,.344,.01)
-    for(const x of [3.283,4.21,5.14,6.943])dress(f,timber,s*x,1.401,end+.09,.066,2.254,.103,.008)
+    dress(f, timber,s*3.771,2.469,end+.067,3.321,.129,.122,.009)
+    dress(f, timber,s*5.17,.711,end+.076,.427,.978,.13,.008)
+    dress(f, heart,s*5.185,1.182,end+.188,.461,.077,.344,.01)
+    for(const x of [3.283,4.21,5.14])dress(f,timber,s*x,1.401,end+.09,.066,2.254,.103,.008)
     if (s>0) f.box(passageLight,3.754,1.212,end+.078,.274,1.331,.012)
 
   }

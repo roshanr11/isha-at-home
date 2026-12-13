@@ -59,10 +59,12 @@ function place(
   if (id === 'dhyanalinga')
     sources.push('dh-night-axial', 'dh-portal-close', 'dh-garden', 'dh-tour-2026', 'dh-span-lead')
   if (id === 'nandi') sources.push('dh-tour-2026', 'prem-nandi', 'retreat-2017')
-  if (id === 'sarpa') sources.push('sojourn-sarpa')
+  if (id === 'sarpa') sources.push('sojourn-sarpa','sarpa-shuttle26')
   if (id === 'suryakund') sources.push('prem-surya','sojourn-surya')
   if (id === 'chandrakund') sources.push('prem-chandra')
-  if (id === 'adiyogi') sources.push('sojourn-adiyogi','toi-2017-structure')
+  if (id === 'adiyogi') sources.push('sojourn-adiyogi','toi-2017-structure','ppc-adiyogi')
+  if (id === 'alayam') sources.push('ta-alayam-shade')
+  if (id === 'reception') sources.push('ml-iyc-guide')
   if (id === 'dhyanalinga') sources.push('prem-inner','sojourn-side','dh-seated','dh-ritual','dh-post19')
   if (['dhyanalinga', 'devi', 'adiyogi', 'spanda', 'alayam', 'rejuvenation'].includes(id))
     sources.push('ta-corpus')
@@ -71,13 +73,15 @@ function place(
   if (['sadhana', 'bhiksha', 'sarpa', 'spanda', 'alayam', 'suryakund', 'chandrakund', 'ponds'].includes(id))
     sources.push('tour-locales')
   const otherEvents = {
-    dhyanalinga: ['stone', 'opening', 'chamber-09', 'pillar-11', 'approach-13','msr-2016','halls','anniversary-19'],
+    dhyanalinga: ['stone', 'opening', 'chamber-09', 'pillar-11', 'approach-13','lamps-14','guru-14','pournami-16','msr-2016','halls','anniversary-19','rear-22'],
     nandi: ['bull-12','approach-13','retreat-17'],
     chandrakund: ['tank-09','approach-13'],
     suryakund: ['tank-13','approach-13'],
-    adiyogi: ['msr-2018','plaza-24'],
+    ponds: ['pond-14'],
+    gardens: ['pond-14'],
+    adiyogi: ['construction-17','flag-18','msr-2018','plaza-24'],
     yogeshwar: ['plaza-24'],
-    devi: ['devi-arati','approach-13','msr-2018'],
+    devi: ['pournami-16','devi-arati','approach-13','msr-2018'],
     kalabhairava: ['kala-hours'],
     spanda: ['halls'],
     alayam: ['halls'],
