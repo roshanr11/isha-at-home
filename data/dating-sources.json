@@ -1,0 +1,1196 @@
+[
+  {
+    "id": "prem-2013",
+    "title": "My Experience with Dhyanalinga",
+    "publisher": "Premkumar Masilamani, English blog",
+    "url": "https://github.com/premkumar-masilamani/premkumar-masilamani.github.io/blob/2b2b2bbf58cf76e54909f77276857e16e6891c08/english/blog/_posts/2013/2013-09-04-my-experience-with-dhyanalinga.md",
+    "accessed": "2026-12-14",
+    "publicationDate": "2013-09-04",
+    "eventDate": null,
+    "captureDate": null,
+    "location": "Isha Yoga Center, Coimbatore",
+    "locator": "Date in front matter. Lines 19, 27–33, 39–45, 51–65. The September 2024 copy contains the same observations at lines 16, 24–30, 36–42 and 48–62.",
+    "claims": [
+      "The visitor reports two bathing tanks. Surya Kund had an artificial waterfall and three lingas. Linga Bhairavi was open to visitors.",
+      "On the way to Dhyanalinga the visitor saw a small pond with lilies and goldfish, black Nandi, a pillar bearing religious symbols and stone scenes along the approach walls.",
+      "The account describes a column-free dome and 27 meditation enclosures in its walls."
+    ],
+    "conflicts": [
+      "The post supplies a date, without an independent visit date. The earliest copy verified in this repository is from September 2024.",
+      "The author credits the images to the internet. Each photograph has its own evidence for capture date.",
+      "The stated dimensions are visitor estimates. The pond cannot be assigned to an exact modern shoreline. The number of sculptures and columns is unspecified."
+    ],
+    "attribution": "Premkumar Masilamani, English blog",
+    "rights": "Copyright presumed retained by the author or publisher.",
+    "permittedUse": "External link and brief factual summary only.",
+    "status": "read",
+    "sha256": "7ac7fc9e46167c227ed708c2f61c952d7dd6fe27df0db8e41855e30612aa0796",
+    "observedBy": "2024-09-29",
+    "earlierCopy": {
+      "url": "https://github.com/premkumar-masilamani/premkumar-masilamani.github.io/blob/f1ef39ce5d4dafb372f3e77fac1c7cb4540ae6a8/blog/_posts/2013-09-04-my-experience-with-dhyanalinga.md",
+      "sha256": "aa0dc210c58d48dda7d59e2b704b080de585a6eaa253bd33d7ff20f4c0f04c8e"
+    }
+  },
+  {
+    "id": "prem-chandra",
+    "title": "Tank identified as Chandra Kund",
+    "publisher": "Premkumar Masilamani, English blog, internet-sourced photograph",
+    "url": "https://github.com/premkumar-masilamani/premkumar-masilamani.github.io/blob/2b2b2bbf58cf76e54909f77276857e16e6891c08/downloads/english/blog/dhyanalinga-chandrakund.jpg",
+    "accessed": "2026-12-14",
+    "publicationDate": null,
+    "eventDate": null,
+    "captureDate": "2009-09-06",
+    "captureDateBasis": "EXIF DateTimeOriginal and DateTimeDigitized agree. Camera time zone absent. The clock and later edits cannot be independently verified.",
+    "observedBy": "2024-09-29",
+    "location": "Theerthakund, Coimbatore",
+    "locator": "1000 × 600 JPEG linked by prem-2013. Camera timestamp 2009:09:06 05:54:28.",
+    "camera": "Nikon D3X, 14 mm, 13 s exposure. A wide, low view across submerged steps.",
+    "claims": [
+      "Large rough stone courses show orange joints, a thin reddish waterline and a darker damp corner.",
+      "Broad submerged treads lead into olive-brown water. One linga with an extended base is visible under the water."
+    ],
+    "conflicts": [
+      "The later caption supplies the name. Naming and use in 2009 remain uncertain.",
+      "The file records an edit in 2017 and a later copyright year. The frame excludes much of the tank."
+    ],
+    "attribution": "Swami Chitranga per EXIF. Sadhguru copyright notice dated 2018.",
+    "rights": "No image reuse grant established.",
+    "permittedUse": "External link, metadata and visual reference only. Image excluded from distribution.",
+    "status": "inspected",
+    "sha256": "050b13475cb8193f1381edec6491cf6d2b6c66752464b93da868b30b4d0d70c4",
+    "exif": {
+      "DateTimeOriginal": "2009:09:06 05:54:28",
+      "DateTimeDigitized": "2009:09:06 05:54:28",
+      "DateTime": "2017:12:10 13:30:52",
+      "model": "NIKON D3X",
+      "focalLengthMm": 14.0,
+      "equivalent35Mm": 14
+    },
+    "earlierCopy": {
+      "url": "https://github.com/premkumar-masilamani/premkumar-masilamani.github.io/blob/f1ef39ce5d4dafb372f3e77fac1c7cb4540ae6a8/blog/public/images/dhyanalinga-chandrakund.jpg",
+      "sha256": "050b13475cb8193f1381edec6491cf6d2b6c66752464b93da868b30b4d0d70c4"
+    }
+  },
+  {
+    "id": "prem-pillar",
+    "title": "Sarva Dharma pillar and entrance court",
+    "publisher": "Premkumar Masilamani, English blog, internet-sourced photograph",
+    "url": "https://github.com/premkumar-masilamani/premkumar-masilamani.github.io/blob/2b2b2bbf58cf76e54909f77276857e16e6891c08/downloads/english/blog/dhyanalinga-sarva-dharma-sthamba.jpg",
+    "accessed": "2026-12-14",
+    "publicationDate": null,
+    "eventDate": null,
+    "captureDate": "2011-06-29",
+    "captureDateBasis": "EXIF DateTimeOriginal and DateTimeDigitized agree. Camera time zone absent. The clock and later edits cannot be independently verified.",
+    "observedBy": "2024-09-29",
+    "location": "Dhyanalinga outer entrance, Coimbatore",
+    "locator": "690 × 524 JPEG linked by prem-2013. Camera timestamp 2011:06:29 16:52:46.",
+    "camera": "Nikon D3X, 16 mm. Off-axis wide view with a prominent foreground pillar. The published crop differs from the EXIF image dimensions.",
+    "claims": [
+      "A pale freestanding stone with a rounded top has three large relief symbols on the near face. Vertical dark weathering reaches the foot.",
+      "The court has rectangular gray paving, a narrow drain and steps. Two partly open paneled doors sit inside stepped stone molding to the right. A covered passage appears at left."
+    ],
+    "conflicts": [
+      "The photo shows the outer court. The inner relief gallery and its number of columns cannot be established from this angle.",
+      "The file records a 2013 edit."
+    ],
+    "attribution": "Swami Chitranga per EXIF. Isha Foundation copyright notice dated 2011.",
+    "rights": "No image reuse grant established.",
+    "permittedUse": "External link, metadata and visual reference only. Image excluded from distribution.",
+    "status": "inspected",
+    "sha256": "6e4f383c7b2487bb233f47061912f9aa233d36f0172efd1edbcb142ac1aa677d",
+    "exif": {
+      "DateTimeOriginal": "2011:06:29 16:52:46",
+      "DateTimeDigitized": "2011:06:29 16:52:46",
+      "DateTime": "2013:07:30 09:40:25",
+      "model": "NIKON D3X",
+      "focalLengthMm": 16.0,
+      "equivalent35Mm": 16
+    },
+    "earlierCopy": {
+      "url": "https://github.com/premkumar-masilamani/premkumar-masilamani.github.io/blob/f1ef39ce5d4dafb372f3e77fac1c7cb4540ae6a8/blog/public/images/dhyanalinga-sarva-dharma-sthamba.jpg",
+      "sha256": "6e4f383c7b2487bb233f47061912f9aa233d36f0172efd1edbcb142ac1aa677d"
+    }
+  },
+  {
+    "id": "prem-nandi",
+    "title": "Black Nandi and palm grove",
+    "publisher": "Premkumar Masilamani, English blog, internet-sourced photograph",
+    "url": "https://github.com/premkumar-masilamani/premkumar-masilamani.github.io/blob/2b2b2bbf58cf76e54909f77276857e16e6891c08/downloads/english/blog/dhyanalinga-nandi.jpg",
+    "accessed": "2026-12-14",
+    "publicationDate": null,
+    "eventDate": null,
+    "captureDate": "2012-08-02",
+    "captureDateBasis": "EXIF DateTimeOriginal and DateTimeDigitized agree. Camera time zone absent. The clock and later edits cannot be independently verified.",
+    "observedBy": "2024-09-29",
+    "location": "Dhyanalinga forecourt, Coimbatore",
+    "locator": "1600 × 1200 JPEG linked by prem-2013. Camera timestamp 2012:08:02 11:21:56.",
+    "camera": "Panasonic DMC-TZ10, 9.7 mm, 59 mm equivalent. Three-quarter view. Earlier 4000 × 3000 copy has the same original timestamp.",
+    "claims": [
+      "The black bull rests on pale paving, one foreleg raised and bent, with polished highlights, inward-curving horns, a narrow garland and small bells.",
+      "Rope between low dark posts encloses the figure. Dense rows of tall slender palms, broader coconut fronds and green shade cloth fill the background."
+    ],
+    "conflicts": [
+      "The vegetation is evidence for this photograph and sightline only. Later plant density and the extent of the covered walkway remain uncertain."
+    ],
+    "attribution": "Photographer unidentified. Published via Premkumar Masilamani.",
+    "rights": "No image reuse grant established.",
+    "permittedUse": "External link, metadata and visual reference only. Image excluded from distribution.",
+    "status": "inspected",
+    "sha256": "7d401f9aaa99ffe649af30e35aabfaa7efe903a1ad9f3f20fd325cfa7e711f77",
+    "exif": {
+      "DateTimeOriginal": "2012:08:02 11:21:56",
+      "DateTimeDigitized": "2012:08:02 11:21:56",
+      "DateTime": "2012:08:02 11:21:56",
+      "model": "DMC-TZ10",
+      "focalLengthMm": 9.7,
+      "equivalent35Mm": 59
+    },
+    "earlierCopy": {
+      "url": "https://github.com/premkumar-masilamani/premkumar-masilamani.github.io/blob/f1ef39ce5d4dafb372f3e77fac1c7cb4540ae6a8/blog/public/images/dhyanalinga-nandi.jpg",
+      "sha256": "f4ae9e3b56262016d440af16cee7be7c122f3f87c5853a1eec9328321f824236"
+    }
+  },
+  {
+    "id": "prem-surya",
+    "title": "Surya Kund, submerged stairs and waterfall",
+    "publisher": "Premkumar Masilamani, English blog, internet-sourced photograph",
+    "url": "https://github.com/premkumar-masilamani/premkumar-masilamani.github.io/blob/2b2b2bbf58cf76e54909f77276857e16e6891c08/downloads/english/blog/dhyanalinga-suryakund.jpg",
+    "accessed": "2026-12-14",
+    "publicationDate": null,
+    "eventDate": null,
+    "captureDate": "2013-04-02",
+    "captureDateBasis": "EXIF DateTimeOriginal and DateTimeDigitized agree. Camera time zone absent. The clock and later edits cannot be independently verified.",
+    "observedBy": "2024-09-29",
+    "location": "Surya Kund, Coimbatore",
+    "locator": "1051 × 699 JPEG linked by prem-2013. Camera timestamp 2013:04:02 12:37:09.",
+    "camera": "Canon EOS 350D, 18 mm. Oblique elevated view. EXIF image dimensions differ from the published crop.",
+    "claims": [
+      "A broad stepped bank descends past a square column wrapped in red. Large rectangular stone blocks form the far wall.",
+      "A sheet of falling water enters opposite the stairs. Bright submerged steps appear turquoise beside amber sunlit water."
+    ],
+    "conflicts": [
+      "The file records a 2015 edit. The full perimeter, depth and total number of lingas are outside the evidence of this view."
+    ],
+    "attribution": "Isha Foundation copyright notice dated 2013. Photographer unconfirmed.",
+    "rights": "No image reuse grant established.",
+    "permittedUse": "External link, metadata and visual reference only. Image excluded from distribution.",
+    "status": "inspected",
+    "sha256": "9a4fbc7ac6d86e59dd2e518031de91b340e3e2f0ea5999d05767813659544d75",
+    "exif": {
+      "DateTimeOriginal": "2013:04:02 12:37:09",
+      "DateTimeDigitized": "2013:04:02 12:37:09",
+      "DateTime": "2015:07:01 08:51:30",
+      "model": "Canon EOS 350D DIGITAL",
+      "focalLengthMm": 18.0,
+      "equivalent35Mm": null
+    },
+    "earlierCopy": {
+      "url": "https://github.com/premkumar-masilamani/premkumar-masilamani.github.io/blob/f1ef39ce5d4dafb372f3e77fac1c7cb4540ae6a8/blog/public/images/dhyanalinga-suryakund.jpg",
+      "sha256": "9a4fbc7ac6d86e59dd2e518031de91b340e3e2f0ea5999d05767813659544d75"
+    }
+  },
+  {
+    "id": "prem-devi",
+    "title": "Linga Bhairavi, frontal shrine view",
+    "publisher": "Premkumar Masilamani, English blog, internet-sourced photograph",
+    "url": "https://github.com/premkumar-masilamani/premkumar-masilamani.github.io/blob/2b2b2bbf58cf76e54909f77276857e16e6891c08/downloads/english/blog/dhyanalinga-linga-bhairavi-temple.jpg",
+    "accessed": "2026-12-14",
+    "publicationDate": null,
+    "eventDate": null,
+    "captureDate": null,
+    "captureDateBasis": "No EXIF DateTimeOriginal. The blog date cannot date this photograph.",
+    "observedBy": "2024-09-29",
+    "location": "Linga Bhairavi, Coimbatore",
+    "locator": "1000 × 600 JPEG linked by prem-2013. Undated photograph.",
+    "camera": "Frontal view. Lens and distance unknown.",
+    "claims": [
+      "The dark figure sits inside a rectangular carved surround with a square red and white motif above it. A garland, three diagonal gold bands and a circular nose ring stand out.",
+      "Small wall lamps cluster to the left. Draped red fabric with gold trim falls on the right. A low barrier crosses the foreground."
+    ],
+    "conflicts": [
+      "EXIF DateTime in November 2017 is a modification timestamp. The decoration may change by occasion."
+    ],
+    "attribution": "Original photographer and rights holder unconfirmed.",
+    "rights": "No image reuse grant established.",
+    "permittedUse": "External link, metadata and visual reference only. Image excluded from distribution.",
+    "status": "inspected",
+    "sha256": "d6fd54c784a5a2b52d39fd8f3f740b44a453265ecb4c7cd3c6166698bde7369d",
+    "exif": {
+      "DateTimeOriginal": null,
+      "DateTimeDigitized": null,
+      "DateTime": "2017:11:17 16:10:16",
+      "model": null,
+      "focalLengthMm": null,
+      "equivalent35Mm": null
+    },
+    "earlierCopy": {
+      "url": "https://github.com/premkumar-masilamani/premkumar-masilamani.github.io/blob/f1ef39ce5d4dafb372f3e77fac1c7cb4540ae6a8/blog/public/images/dhyanalinga-linga-bhairavi-temple.jpg",
+      "sha256": "d6fd54c784a5a2b52d39fd8f3f740b44a453265ecb4c7cd3c6166698bde7369d"
+    }
+  },
+  {
+    "id": "prem-inner",
+    "title": "Dhyanalinga, elevated view of the water surround",
+    "publisher": "Premkumar Masilamani, English blog, internet-sourced photograph",
+    "url": "https://github.com/premkumar-masilamani/premkumar-masilamani.github.io/blob/2b2b2bbf58cf76e54909f77276857e16e6891c08/downloads/english/blog/inside-dhyanalinga.jpg",
+    "accessed": "2026-12-14",
+    "publicationDate": null,
+    "eventDate": null,
+    "captureDate": null,
+    "captureDateBasis": "No EXIF DateTimeOriginal. The blog date cannot date this photograph.",
+    "observedBy": "2024-09-29",
+    "location": "Dhyanalinga interior, Coimbatore",
+    "locator": "1000 × 600 JPEG linked by prem-2013. Undated photograph.",
+    "camera": "Elevated, nearly axial view. Lens and distance unknown.",
+    "claims": [
+      "A dark square water channel with clusters of pink flowers surrounds a raised central platform. Individual lamps sit on its pale rim.",
+      "The central form has fine horizontal bands, pale tied cloth, a garland and a broad coiled base with a head facing the camera. Nine small lights sit in a three-by-three pattern on the projecting slab between two bowls.",
+      "A darker rectangular patch of paving surrounds the water. Recessed cells in the curved masonry wall lie below a stone band, triangular apertures and red brickwork."
+    ],
+    "conflicts": [
+      "The field of view shows part of the circular chamber. It cannot establish a complete cell count or the date of the water channel.",
+      "Offerings, lighting and garlands are transient."
+    ],
+    "attribution": "Isha mark visible. Photographer unconfirmed.",
+    "rights": "No image reuse grant established.",
+    "permittedUse": "External link, metadata and visual reference only. Image excluded from distribution.",
+    "status": "inspected",
+    "sha256": "59ef53d9d2f58be319f066024963b43bf352595301c0dd9eb69fc3ae6ed89b4f",
+    "exif": {
+      "DateTimeOriginal": null,
+      "DateTimeDigitized": null,
+      "DateTime": null,
+      "model": null,
+      "focalLengthMm": null,
+      "equivalent35Mm": null
+    },
+    "earlierCopy": {
+      "url": "https://github.com/premkumar-masilamani/premkumar-masilamani.github.io/blob/f1ef39ce5d4dafb372f3e77fac1c7cb4540ae6a8/blog/public/images/inside-dhyanalinga.jpg",
+      "sha256": "59ef53d9d2f58be319f066024963b43bf352595301c0dd9eb69fc3ae6ed89b4f"
+    }
+  },
+  {
+    "id": "byte-2009",
+    "title": "The First road trip",
+    "publisher": "byteofprash, Old Blog",
+    "url": "https://github.com/byteofprash/oldblog/blob/2f3dc7f30f7c29d532ae7900eb07e9e3726f94f4/_posts/2009-10-04-The-First-Road-Trip.md",
+    "accessed": "2026-12-14",
+    "publicationDate": "2009-10-04",
+    "eventDate": null,
+    "captureDate": null,
+    "location": "Dhyanalinga, Coimbatore",
+    "locator": "Front matter and main paragraph at line 10. A visitor describes a rainy afternoon trip.",
+    "claims": [
+      "The visitor describes the linga in a dim dome, a short indoor stay and a visit to a food court before leaving.",
+      "The route from Coimbatore is described as green on both sides."
+    ],
+    "conflicts": [
+      "The front matter dates the post only. There are no photographs or mapped locations for the food court or vegetation."
+    ],
+    "attribution": "byteofprash, Old Blog",
+    "rights": "Copyright presumed retained by the author or publisher.",
+    "permittedUse": "External link and brief factual summary only.",
+    "status": "read",
+    "sha256": "3b245a1f284b5afdb7eb16301df71e942483073355b81b6d2eaf01647eb2cf0b"
+  },
+  {
+    "id": "hindu-2016-yaksha",
+    "title": "Yaksha festival begins today",
+    "publisher": "The Hindu, via Indian Newspaper Corpus",
+    "url": "https://github.com/indraniel/indian-newspaper-article-corpus/blob/1bd828d910072b89a2834c543487980f360edb26/2016-03-04/national/tamilnadu/Yaksha-festival-begins-today.json",
+    "accessed": "2026-12-14",
+    "publicationDate": "2016-03-04",
+    "eventDate": "2016-03-07",
+    "captureDate": null,
+    "location": "Isha Yoga Center, Coimbatore",
+    "locator": "Tamil Nadu section, article text paragraphs 1–4. The corpus README identifies the newspaper.",
+    "claims": [
+      "The announced Mahashivarathri programme on 7 March starts at 17:40 with Pancha Bhuta Aradhana followed by Guru Puja at Dhyanalinga.",
+      "The announcement separately mentions the celebration grounds, chanting, a midnight meditation, volunteer food service and a 06:00 close."
+    ],
+    "conflicts": [
+      "This preview establishes a programme. Actual attendance, the site of the grounds and the stage layout require further evidence.",
+      "The newspaper discloses its role as media partner."
+    ],
+    "attribution": "The Hindu, via Indian Newspaper Corpus",
+    "rights": "Copyright presumed retained by the author or publisher.",
+    "permittedUse": "External link and brief factual summary only.",
+    "status": "read",
+    "sha256": "945366480eeb1f1d535df255dba30dd2cc2d2860863da1a5420ae62e850ebab5"
+  },
+  {
+    "id": "hindu-2016-gathering",
+    "title": "Sacred night",
+    "publisher": "The Hindu, via Indian Newspaper Corpus",
+    "url": "https://github.com/indraniel/indian-newspaper-article-corpus/blob/1bd828d910072b89a2834c543487980f360edb26/2016-03-08/national/tamilnadu/Sacred-night.json",
+    "accessed": "2026-12-14",
+    "publicationDate": "2016-03-08",
+    "eventDate": null,
+    "captureDate": null,
+    "location": "Isha Yoga Center, Coimbatore",
+    "locator": "Tamil Nadu section, dated photograph caption. Only the caption survives here.",
+    "claims": [
+      "The newspaper reports an address at a Mahashivarathri gathering at the center on Tuesday."
+    ],
+    "conflicts": [
+      "The preview called for a Monday evening start with a Tuesday morning close. The caption alone cannot confirm the timing or arrangement of individual activities."
+    ],
+    "attribution": "The Hindu, via Indian Newspaper Corpus",
+    "rights": "Copyright presumed retained by the author or publisher.",
+    "permittedUse": "External link and brief factual summary only.",
+    "status": "read",
+    "sha256": "f3c2667b9e9d1b4dd1a562058b57d6748905362ee1145abb227e5f148788df5e"
+  },
+  {
+    "id": "nrityagram-2017",
+    "title": "Saṃyoga at Yaksha Festival",
+    "publisher": "Nrityagram, performance map",
+    "url": "https://github.com/Nrityagram/ngstatic23/blob/62f8f8832637f15576df69c98cd4648767bcb30e/scripts/performancemap.js",
+    "accessed": "2026-12-14",
+    "publicationDate": null,
+    "eventDate": "2017-02-23",
+    "captureDate": null,
+    "location": "Isha Yoga Center, Coimbatore",
+    "locator": "Coimbatore performance entries at lines 347 and 2303.",
+    "claims": [
+      "The performing company lists Saṃyoga at the Isha Yoga Center, Yaksha Festival on 23 February 2017."
+    ],
+    "conflicts": [
+      "The coordinates belong to a city marker. They cannot position the performance on the site."
+    ],
+    "attribution": "Nrityagram, performance map",
+    "rights": "Copyright presumed retained by the author or publisher.",
+    "permittedUse": "External link and brief factual summary only.",
+    "status": "read",
+    "sha256": "808715b3bc584620afecd0d12b4db0ec2bf03881bddd6e57a7a7b098a7d344ea"
+  },
+  {
+    "id": "kovai-guide-dome",
+    "title": "MyCoimbatore visitor guide, Dhyanalinga",
+    "publisher": "rajkumaar23, MyCoimbatore",
+    "url": "https://github.com/rajkumaar23/MyCoimbatore/blob/53c41ab859a90e9baa9bb84926b966daad6371fb/app/src/main/res/values/strings.xml",
+    "accessed": "2026-12-14",
+    "publicationDate": null,
+    "eventDate": null,
+    "captureDate": null,
+    "location": "Dhyanalinga, Coimbatore",
+    "locator": "Android text resources, isha entry at lines 120–124.",
+    "claims": [
+      "A secondary visitor guide gives a 33 ft high elliptical dome and a black granite linga measuring about 4 m."
+    ],
+    "conflicts": [
+      "The source gives no author, survey or vertical datum. The 33 ft figure is useful as a trial dimension only."
+    ],
+    "attribution": "rajkumaar23, MyCoimbatore",
+    "rights": "Copyright presumed retained by the author or publisher.",
+    "permittedUse": "External link and brief factual summary only.",
+    "status": "read",
+    "sha256": "0cf5eebef237485ef6a0106fdd34c224f1b5907a00e4463605b4681841f72943"
+  },
+  {
+    "id": "building-wiki-2018",
+    "title": "Green building in India",
+    "publisher": "English Wikipedia contributors, archived by zhongnansu",
+    "url": "https://github.com/zhongnansu/PageRank/blob/5141476e21db8d140288f8755b388e2404bd0ed7/w2_folder/43.txt",
+    "accessed": "2026-12-14",
+    "publicationDate": "2018-09-17",
+    "eventDate": null,
+    "captureDate": null,
+    "location": "Dhyanalinga, Coimbatore",
+    "locator": "Archived revision timestamp at line 272. Construction materials at line 104, bibliography at 136 and 138.",
+    "claims": [
+      "The article describes earthen mortar with lime, sand, alum and herbal additives. It lists the Auroville Earth Institute and Isha Foundation articles as references."
+    ],
+    "conflicts": [
+      "Secondary text. The two cited construction articles were unavailable for inspection. The revision date gives no construction date or visible surface finish."
+    ],
+    "attribution": "English Wikipedia contributors, archived by zhongnansu",
+    "rights": "Copyright presumed retained by the author or publisher.",
+    "permittedUse": "External link and brief factual summary only.",
+    "status": "read",
+    "sha256": "5bd617a96c0b08186f8d35fca2432e857ef52e910249b913b0b28e7e9713aa30"
+  },
+  {
+    "id": "ta-court-2022",
+    "title": "ஜக்கிக்காக சட்டத்தை வளைப்பதா?",
+    "publisher": "தீக்கதிர் (Theekkathir), archived by syedjaferk",
+    "url": "https://github.com/syedjaferk/theekathir_scraping/blob/b2e84ffb214b1da77c06d4c17dcd463a1d545f5b/headlines/%E0%AE%9C%E0%AE%95%E0%AF%8D%E0%AE%95%E0%AE%BF%E0%AE%95%E0%AF%8D%E0%AE%95%E0%AE%BE%E0%AE%95%E0%AE%9A%E0%AE%9F%E0%AF%8D%E0%AE%9F%E0%AE%A4%E0%AF%8D%E0%AE%A4%E0%AF%88%E0%AE%B5%E0%AE%B3%E0%AF%88%E0%AE%AA%E0%AF%8D%E0%AE%AA%E0%AE%A4%E0%AE%BE%3F",
+    "accessed": "2026-12-14",
+    "publicationDate": "2022-09-29",
+    "eventDate": null,
+    "captureDate": null,
+    "location": "Isha Yoga Center, Coimbatore",
+    "locator": "Article date lines 6–7, discussion of buildings and facilities at lines 12–13.",
+    "claims": [
+      "A Tamil editorial refers to bathing tanks, meditation halls, a walkway, ornamental garden, playing field and parking area at the center."
+    ],
+    "conflicts": [
+      "This is a polemical secondary account. Its references to 2012 and 2013 proceedings cannot establish individual building dates. No legal claims or area totals have been used."
+    ],
+    "attribution": "தீக்கதிர் (Theekkathir), archived by syedjaferk",
+    "rights": "Copyright presumed retained by the author or publisher.",
+    "permittedUse": "External link and brief factual summary only.",
+    "status": "read",
+    "sha256": "42bcf87c80cc33c4fd67a1a33efde5261d136933d1f0c26fb980ff953d8f67f4"
+  },
+  {
+    "id": "isha-tw-1994",
+    "title": "Volunteer recollection of the first Wholeness program",
+    "publisher": "Isha Foundation posts, transcribed in the F.R.I.E.N.D.S dataset",
+    "url": "https://github.com/PrajwalKrishna/F.R.I.E.N.D.S/blob/6b4eb50f3847021fcada6fd255f05eebecbf6a00/Dataset/ishafoundation.txt#L88",
+    "accessed": "2026-12-14",
+    "publicationDate": null,
+    "eventDate": "1994",
+    "captureDate": null,
+    "location": "Isha, exact site unspecified",
+    "locator": "Line 88. The surrounding posts refer to Guru Purnima 2019.",
+    "claims": [
+      "A retrospective identifies 1994 as the first Wholeness program and describes food preparation by a volunteer."
+    ],
+    "conflicts": [
+      "The text archive strips post timestamps. Neither a kitchen building nor a location is specified."
+    ],
+    "attribution": "Isha Foundation posts, transcribed in the F.R.I.E.N.D.S dataset",
+    "rights": "Copyright presumed retained by the author or publisher.",
+    "permittedUse": "External link and brief factual summary only.",
+    "status": "read",
+    "sha256": "ca669b1a4216a1f3531587af70249ccd06e18504e2183c321971734477e0573f"
+  },
+  {
+    "id": "isha-tw-2019",
+    "title": "Twentieth Dhyanalinga consecration anniversary",
+    "publisher": "Isha Foundation posts, transcribed in the F.R.I.E.N.D.S dataset",
+    "url": "https://github.com/PrajwalKrishna/F.R.I.E.N.D.S/blob/6b4eb50f3847021fcada6fd255f05eebecbf6a00/Dataset/ishafoundation.txt#L309-L323",
+    "accessed": "2026-12-14",
+    "publicationDate": null,
+    "eventDate": "2019-06-24",
+    "captureDate": null,
+    "location": "Isha Yoga Center, Coimbatore",
+    "locator": "Lines 309–310, 321 and 323. Announcement date and location appear within the text.",
+    "claims": [
+      "The announcement specifies 24 June 2019 at 06:00 IST for the twentieth anniversary at Isha Yoga Center. It describes chants and songs from multiple religions.",
+      "Additional entries refer to festivities for that twentieth anniversary. The choice of date supports 24 June as the observed anniversary."
+    ],
+    "conflicts": [
+      "The archive strips post timestamps. The 2019 anniversary date cannot resolve the exact completion time of the 1999 process. No accompanying image was available here."
+    ],
+    "attribution": "Isha Foundation posts, transcribed in the F.R.I.E.N.D.S dataset",
+    "rights": "Copyright presumed retained by the author or publisher.",
+    "permittedUse": "External link and brief factual summary only.",
+    "status": "read",
+    "sha256": "ca669b1a4216a1f3531587af70249ccd06e18504e2183c321971734477e0573f"
+  },
+  {
+    "id": "toi-2017-structure",
+    "title": "Adiyogi unveiling and construction duration",
+    "publisher": "Times of India, archived by sahitpj",
+    "url": "https://github.com/sahitpj/Article-Analysis/blob/52dada89c498838e8de5bff5e2b57de2de5bb51e/webscrapper/webscrapper/article_data/2017-02-25T09%3A48%3A10%2B05%3A30-%3E153929.txt",
+    "accessed": "2026-12-14",
+    "publicationDate": "2017-02-25",
+    "eventDate": "2017-02-24",
+    "captureDate": null,
+    "location": "Isha Yoga Center, Coimbatore",
+    "locator": "First and third paragraphs in the archived Coimbatore article. The filename records publication time in IST.",
+    "claims": [
+      "The report quotes Jaggi Vasudev describing two and a half years of design and eight months for construction. It reports live music, folk performances and overnight chanting at the unveiling."
+    ],
+    "conflicts": [
+      "Some words are missing in this extracted text. The reported duration cannot establish the construction start date, location of fabrication or intermediate silhouette."
+    ],
+    "attribution": "Times of India, archived by sahitpj",
+    "rights": "Copyright presumed retained by the author or publisher.",
+    "permittedUse": "External link and brief factual summary only.",
+    "status": "read",
+    "sha256": "c713ec2d7f78c01c2385fe3e9065953f0a3c44260341449020466206f136fe1f"
+  },
+  {
+    "id": "toi-2018-procession",
+    "title": "Mahashivratri procession from Linga Bhairavi to Adiyogi",
+    "publisher": "Times of India, archived by sahitpj",
+    "url": "https://github.com/sahitpj/Article-Analysis/blob/52dada89c498838e8de5bff5e2b57de2de5bb51e/webscrapper/webscrapper/article_data/2018-02-14T15%3A12%3A21%2B05%3A30-%3E32434.txt",
+    "accessed": "2026-12-14",
+    "publicationDate": "2018-02-14",
+    "eventDate": "2018-02-13",
+    "captureDate": null,
+    "location": "Isha Yoga Center, Coimbatore",
+    "locator": "First, third and fourth paragraphs. The filename records publication time in IST. Tuesday evening preceding publication fell on 13 February.",
+    "claims": [
+      "The report describes a procession from Linga Bhairavi to Adiyogi, an arati, drummers and music. It also describes distribution of rudraksha beads that had decorated the sculpture."
+    ],
+    "conflicts": [
+      "The date follows the reported weekday. Exact streets, timing, staging, a complete object name and verified attendance are missing."
+    ],
+    "attribution": "Times of India, archived by sahitpj",
+    "rights": "Copyright presumed retained by the author or publisher.",
+    "permittedUse": "External link and brief factual summary only.",
+    "status": "read",
+    "sha256": "b33a2d8c6a24699a09db9904349ce1c786af26230c7bb8835896590ad9de3832"
+  },
+  {
+    "id": "singh-visit",
+    "title": "A Mystical Voyage To Magic",
+    "publisher": "Shilpa Singh, Medium via indic-watermarking",
+    "url": "https://github.com/Ashutosh1910/indic-watermarking/blob/6fb4c3dc07444d3fba13bdc2c168ef8fbd778ed5/data/Medium/2021-01-22_a-mystical-voyage-to-magic.txt",
+    "accessed": "2026-12-14",
+    "publicationDate": "2021-01-22",
+    "eventDate": null,
+    "captureDate": null,
+    "location": "Isha Yoga Center, Coimbatore",
+    "locator": "Author at line 3. Lines 29, 47, 75–95 and 101. Publication date follows the archive filename.",
+    "claims": [
+      "A visitor describes a June 2018 booking, damp weather, morning peacock calls, earthen paths to Adiyogi and multi-faith music at a Dhyanalinga anniversary."
+    ],
+    "conflicts": [
+      "The booking and the visit are different events. The account establishes neither an exact visit date nor the surfaces of every route."
+    ],
+    "attribution": "Shilpa Singh, Medium via indic-watermarking",
+    "rights": "Copyright presumed retained by the author or publisher.",
+    "permittedUse": "External link and brief factual summary only.",
+    "status": "read",
+    "sha256": "b30dcbab3e27a7e73720fab5aa7536354d9579f3a75279f6e667ad8fa8ad971d"
+  },
+  {
+    "id": "hi-linga",
+    "title": "जग्गी वासुदेव • Hindi biographical excerpt",
+    "publisher": "Hindi text archive, vishal51512",
+    "url": "https://github.com/vishal51512/hindiGPT/blob/7898dfea24502e7acf002f94caf77e7628bf058b/train/78917.txt",
+    "accessed": "2026-12-14",
+    "publicationDate": null,
+    "eventDate": null,
+    "captureDate": null,
+    "location": "Dhyanalinga, Coimbatore",
+    "locator": "Training text 78917, lines 5–6. Entries 13576 and 68128 are duplicate text.",
+    "claims": [
+      "A Hindi biography gives 1999 and a linga height of 13 ft 9 in. It associates the center with the foothills of the Velliangiri mountains."
+    ],
+    "conflicts": [
+      "No dated edition is identified. This may draw on the same source as the Tamil entry. Its undated land area cannot establish early boundaries."
+    ],
+    "attribution": "Hindi text archive, vishal51512",
+    "rights": "Copyright presumed retained by the author or publisher.",
+    "permittedUse": "External link and brief factual summary only.",
+    "status": "read",
+    "sha256": "32eadaaaef44868b76ad087232f6597ba88458eb38d252ab0fd55a55291a5417"
+  },
+  {
+    "id": "sojourn",
+    "title": "Soulful Gateway to Isha Yoga Center, Coimbatore",
+    "publisher": "The Classical Yoga, retreat listing archived by rakshaji",
+    "url": "https://github.com/rakshaji/theclassicalyoga/blob/933317d6cf9b7013756846a290e86fa2f8bd9013/isha_yoga_sojourn.html",
+    "accessed": "2026-12-14",
+    "publicationDate": null,
+    "eventDate": null,
+    "captureDate": null,
+    "location": "Isha Yoga Center, Coimbatore",
+    "locator": "Site identification at lines 86 and 253. Photographs and captions at 313–493.",
+    "claims": [
+      "The listing places the Trimurti panel behind Dhyanalinga and describes Sarpavasal as a gateway with a central cobra. It identifies a sound offering in the dome and two bathing tanks."
+    ],
+    "conflicts": [
+      "Promotional photographs have no credits or original dates in the page. A location in the itinerary cannot authenticate an individual image."
+    ],
+    "attribution": "The Classical Yoga, retreat listing archived by rakshaji",
+    "rights": "Copyright presumed retained by the author or publisher.",
+    "permittedUse": "External link and brief factual summary only.",
+    "status": "read",
+    "sha256": "00ee9e4231e3a02bf21a0f37ab7208d3fe083e258b0e2d0c8fcbb2128b64abf8"
+  },
+  {
+    "id": "sojourn-side",
+    "title": "Dhyanalinga, low side view",
+    "publisher": "The Classical Yoga, retreat listing archived by rakshaji",
+    "url": "https://github.com/rakshaji/theclassicalyoga/blob/933317d6cf9b7013756846a290e86fa2f8bd9013/images/isha_sojourn/dhyanalinga.jpg",
+    "accessed": "2026-12-14",
+    "publicationDate": null,
+    "eventDate": null,
+    "captureDate": null,
+    "observedBy": "2026-03-22",
+    "location": "Dhyanalinga, Coimbatore",
+    "locator": "735 × 488 JPEG. Caption context in sojourn at lines 313–319.",
+    "camera": "Nearly level profile. The projecting head and offering stand lie on the right.",
+    "claims": [
+      "Seven rounded horizontal courses are visible on the coiled base. Its three upper courses project farther toward the head.",
+      "The platform is surrounded by dark water, loose pink flowers and lamps in a single row along a low stone rim. A pale band, finer horizontal lines and triangular wall openings are visible."
+    ],
+    "conflicts": [
+      "The luminous haze obscures the far wall. This exposure cannot establish everyday light levels or a construction date."
+    ],
+    "attribution": "Isha mark visible. Photographer unconfirmed.",
+    "rights": "No image reuse grant established.",
+    "permittedUse": "External link and research only. Image excluded from distribution.",
+    "status": "inspected",
+    "sha256": "a93f0ba4ef0c1f690823a9b1623cc9485770de32216b1fed5e302c53ffe143ec",
+    "exif": {
+      "DateTimeOriginal": null,
+      "DateTimeDigitized": null,
+      "DateTime": null,
+      "model": null,
+      "focalLengthMm": null,
+      "equivalent35Mm": null
+    },
+    "captureDateBasis": "No EXIF DateTimeOriginal. The repository date identifies an archived copy."
+  },
+  {
+    "id": "sojourn-surya",
+    "title": "Surya Kund, view across the long bank",
+    "publisher": "The Classical Yoga, retreat listing archived by rakshaji",
+    "url": "https://github.com/rakshaji/theclassicalyoga/blob/933317d6cf9b7013756846a290e86fa2f8bd9013/images/isha_sojourn/teerthakunda.jpg",
+    "accessed": "2026-12-14",
+    "publicationDate": null,
+    "eventDate": null,
+    "captureDate": null,
+    "observedBy": "2026-03-22",
+    "location": "Surya Kund, Coimbatore",
+    "locator": "735 × 441 JPEG. Caption context in sojourn at lines 403–409.",
+    "camera": "Oblique, elevated view across the steps. Lens unknown.",
+    "claims": [
+      "A sheet of water darkens four block courses on the opposite wall. Slim columns support an orange roof with a higher curved portion, a prominent sun motif and a bright open strip above the wall.",
+      "The column beside the stairs has a stepped base partly draped in red. This and the waterfall align with prem-surya."
+    ],
+    "conflicts": [
+      "The caption describes both tanks. The visual match to prem-surya supports identification as Surya Kund. The roof date remains unknown."
+    ],
+    "attribution": "Isha.Sadhguru.org mark visible. Photographer unconfirmed.",
+    "rights": "No image reuse grant established.",
+    "permittedUse": "External link and research only. Image excluded from distribution.",
+    "status": "inspected",
+    "sha256": "76d1b367b498634e236d2dbd98dccf7ee873ad9875d2bc891aee2ebd9cdfd820",
+    "exif": {
+      "DateTimeOriginal": null,
+      "DateTimeDigitized": null,
+      "DateTime": null,
+      "model": null,
+      "focalLengthMm": null,
+      "equivalent35Mm": null
+    },
+    "captureDateBasis": "No EXIF DateTimeOriginal. The repository date identifies an archived copy."
+  },
+  {
+    "id": "sojourn-nada",
+    "title": "Sound offering by the basin",
+    "publisher": "The Classical Yoga, retreat listing archived by rakshaji",
+    "url": "https://github.com/rakshaji/theclassicalyoga/blob/933317d6cf9b7013756846a290e86fa2f8bd9013/images/isha_sojourn/nadaaradhana.webp",
+    "accessed": "2026-12-14",
+    "publicationDate": null,
+    "eventDate": null,
+    "captureDate": null,
+    "observedBy": "2026-03-22",
+    "location": "Dhyanalinga, Coimbatore",
+    "locator": "800 × 542 WEBP. Caption context in sojourn at lines 471–478.",
+    "camera": "Close side view. Lens unknown.",
+    "claims": [
+      "A seated participant holds a singing bowl next to pale stone edging with small brass lamps. Rectangular masonry cells with thin thresholds stand behind.",
+      "The adjoining caption mentions vocals, singing bowls and drums inside the dome."
+    ],
+    "conflicts": [
+      "The image gives no capture date or performance schedule. Seating is event-specific."
+    ],
+    "attribution": "Isha mark visible. Photographer unconfirmed.",
+    "rights": "No image reuse grant established.",
+    "permittedUse": "External link and research only. Image excluded from distribution.",
+    "status": "inspected",
+    "sha256": "c69208e155d024f332ac183f360effd98804f91d423f12b8d16197057cb4d0c9",
+    "exif": {
+      "DateTimeOriginal": null,
+      "DateTimeDigitized": null,
+      "DateTime": null,
+      "model": null,
+      "focalLengthMm": null,
+      "equivalent35Mm": null
+    },
+    "captureDateBasis": "No EXIF DateTimeOriginal. The repository date identifies an archived copy."
+  },
+  {
+    "id": "sojourn-trimurti",
+    "title": "Trimurti panel in daylight",
+    "publisher": "The Classical Yoga, retreat listing archived by rakshaji",
+    "url": "https://github.com/rakshaji/theclassicalyoga/blob/933317d6cf9b7013756846a290e86fa2f8bd9013/images/isha_sojourn/trimurtipanel.jpg",
+    "accessed": "2026-12-14",
+    "publicationDate": null,
+    "eventDate": null,
+    "captureDate": null,
+    "observedBy": "2026-03-22",
+    "location": "Dhyanalinga, Coimbatore",
+    "locator": "400 × 293 JPEG. Caption context in sojourn at lines 418–424.",
+    "camera": "Close oblique view. Left edge cropped.",
+    "claims": [
+      "Three pale stone faces in high relief have separate hairstyles and large circular earrings. A long garland hangs below them.",
+      "The page locates the panel behind Dhyanalinga."
+    ],
+    "conflicts": [
+      "The rear wall and plinth are only partly visible. Exact azimuth, scale and installation date remain open."
+    ],
+    "attribution": "Original creator unconfirmed. Published in the retreat image folder.",
+    "rights": "No image reuse grant established.",
+    "permittedUse": "External link and research only. Image excluded from distribution.",
+    "status": "inspected",
+    "sha256": "ead1f5b14c3aea4d5c82c4264a25c9699c0bb697da29afac048cf4b685c75822",
+    "exif": {
+      "DateTimeOriginal": null,
+      "DateTimeDigitized": null,
+      "DateTime": null,
+      "model": null,
+      "focalLengthMm": null,
+      "equivalent35Mm": null
+    },
+    "captureDateBasis": "No EXIF DateTimeOriginal. The repository date identifies an archived copy."
+  },
+  {
+    "id": "sojourn-sarpa",
+    "title": "Sarpa Vasal gateway",
+    "publisher": "The Classical Yoga, retreat listing archived by rakshaji",
+    "url": "https://github.com/rakshaji/theclassicalyoga/blob/933317d6cf9b7013756846a290e86fa2f8bd9013/images/isha_sojourn/sarpavasal",
+    "accessed": "2026-12-14",
+    "publicationDate": null,
+    "eventDate": null,
+    "captureDate": null,
+    "observedBy": "2026-03-22",
+    "location": "Isha Yoga Center, Coimbatore",
+    "locator": "735 × 551 JPEG. Caption context in sojourn at lines 433–439.",
+    "camera": "Near-frontal pedestrian view, looking toward a palm grove.",
+    "claims": [
+      "A dark hooded serpent curves down the central support of a twin rectangular gateway. Nested pale stone bands frame both passages. An exposed brick strip and copper-colored curved roof run above.",
+      "The deep stone-lined passages open toward closely spaced palm trunks. Hanging garlands and temporary signs appear in the foreground."
+    ],
+    "conflicts": [
+      "The crowd, decorations, event signs and orientation require independent dating. The gateway is distinct from the Sarva Dharma pillar."
+    ],
+    "attribution": "Original creator unconfirmed. Published in the retreat image folder.",
+    "rights": "No image reuse grant established.",
+    "permittedUse": "External link and research only. Image excluded from distribution.",
+    "status": "inspected",
+    "sha256": "162e0f09a3a7676afa512a238b00e1e05c2e0c35b6cab4133f5b49060d3885d9",
+    "exif": {
+      "DateTimeOriginal": null,
+      "DateTimeDigitized": null,
+      "DateTime": null,
+      "model": null,
+      "focalLengthMm": null,
+      "equivalent35Mm": null
+    },
+    "captureDateBasis": "No EXIF DateTimeOriginal. The repository date identifies an archived copy."
+  },
+  {
+    "id": "sojourn-kala",
+    "title": "Kalabhairava, frontal view of the shrine",
+    "publisher": "The Classical Yoga, retreat listing archived by rakshaji",
+    "url": "https://github.com/rakshaji/theclassicalyoga/blob/933317d6cf9b7013756846a290e86fa2f8bd9013/images/isha_sojourn/kalabhairava.webp",
+    "accessed": "2026-12-14",
+    "publicationDate": null,
+    "eventDate": null,
+    "captureDate": null,
+    "observedBy": "2026-03-22",
+    "location": "Kalabhairava, Coimbatore per listing",
+    "locator": "5962 × 3975 WEBP. Caption context in sojourn at lines 372–379.",
+    "camera": "Near-frontal view. Lens unknown.",
+    "claims": [
+      "A rounded dark stone with a vertical red mark stands on a projecting stepped plinth. A garland, dog figure at lower left, foreground fire and red interwoven motifs behind are visible.",
+      "The caption associates the installation with Phalguna Purnima in Coimbatore."
+    ],
+    "conflicts": [
+      "No capture date is embedded. The image may represent a ceremonial arrangement. The caption has no year."
+    ],
+    "attribution": "Original creator unconfirmed. Published in the retreat image folder.",
+    "rights": "No image reuse grant established.",
+    "permittedUse": "External link and research only. Image excluded from distribution.",
+    "status": "inspected",
+    "sha256": "7a1bafdeee38bdc54cc7043ca941e9ec984402bd9d3e734e6f6a409113712985",
+    "exif": {
+      "DateTimeOriginal": null,
+      "DateTimeDigitized": null,
+      "DateTime": null,
+      "model": null,
+      "focalLengthMm": null,
+      "equivalent35Mm": null
+    },
+    "captureDateBasis": "No EXIF DateTimeOriginal. The repository date identifies an archived copy."
+  },
+  {
+    "id": "sojourn-adiyogi",
+    "title": "Adiyogi and Yogeshwar Linga at dusk",
+    "publisher": "The Classical Yoga, retreat listing archived by rakshaji",
+    "url": "https://github.com/rakshaji/theclassicalyoga/blob/933317d6cf9b7013756846a290e86fa2f8bd9013/images/isha_sojourn/adiyoginew.jpg",
+    "accessed": "2026-12-14",
+    "publicationDate": null,
+    "eventDate": null,
+    "captureDate": "2024-01-05",
+    "observedBy": "2026-03-22",
+    "location": "Adiyogi, Coimbatore per listing",
+    "locator": "3200 × 2135 JPEG. Caption context in sojourn at lines 327–333.",
+    "camera": "Sony ILCE-9M2, FE 24–70 mm F2.8 GM at 34 mm (34 mm equivalent), 1/250 s. Camera time 18:27:03 +05:30.",
+    "claims": [
+      "The illuminated pavilion stands directly beneath the chin. Seven seated figures appear across its back. The front columns frame a central lamp or offering bowl.",
+      "Blue light reveals the broad jaw, tall neck, crescent, earrings and serpent. Shallow steps, carved posts and sloping rails surround the pavilion."
+    ],
+    "conflicts": [
+      "The image was processed in Camera Raw. Framing, color and sky may reflect edits. The temple name follows the page and visible sign, without an independently verified camera location."
+    ],
+    "attribution": "Original creator unconfirmed. Published in the retreat image folder.",
+    "rights": "No image reuse grant established.",
+    "permittedUse": "External link and research only. Image excluded from distribution.",
+    "status": "inspected",
+    "sha256": "2efd3ef5ac991b80015ec99c8b31143441802d394c735a7761ef06fddfdae31a",
+    "exif": {
+      "DateTimeOriginal": "2024:01:05 18:27:03",
+      "DateTimeDigitized": "2024:01:05 18:27:03",
+      "DateTime": "2024:02:19 16:11:59",
+      "model": "ILCE-9M2",
+      "focalLengthMm": 34.0,
+      "equivalent35Mm": 34
+    },
+    "captureDateBasis": "EXIF original and digitized times agree. Original offset +05:30. The file records a February 2024 edit."
+  },
+  {
+    "id": "sojourn-divya",
+    "title": "Night projection on Adiyogi",
+    "publisher": "The Classical Yoga, retreat listing archived by rakshaji",
+    "url": "https://github.com/rakshaji/theclassicalyoga/blob/933317d6cf9b7013756846a290e86fa2f8bd9013/images/isha_sojourn/divyadarshanam.jpg",
+    "accessed": "2026-12-14",
+    "publicationDate": null,
+    "eventDate": null,
+    "captureDate": null,
+    "observedBy": "2026-03-22",
+    "location": "Adiyogi, exact campus undetermined",
+    "locator": "736 × 489 JPEG. Stored alongside the retreat images. No linked caption located.",
+    "camera": "Night view close to the centerline. Lens unknown.",
+    "claims": [
+      "Projection illuminates the face in yellow-green and the sides and shoulders in blue. Dark silhouettes occupy the foreground."
+    ],
+    "conflicts": [
+      "The image lacks an event date and location. It gives no evidence for duration, sequence or use at the inauguration."
+    ],
+    "attribution": "Isha mark visible. Photographer unconfirmed.",
+    "rights": "No image reuse grant established.",
+    "permittedUse": "External link and research only. Image excluded from distribution.",
+    "status": "inspected",
+    "sha256": "4f8860429360ecf3571be1807726f147e2d8c9edacd43c2a597ada728de378a0",
+    "exif": {
+      "DateTimeOriginal": null,
+      "DateTimeDigitized": null,
+      "DateTime": null,
+      "model": null,
+      "focalLengthMm": null,
+      "equivalent35Mm": null
+    },
+    "captureDateBasis": "No EXIF DateTimeOriginal. The repository date identifies an archived copy."
+  },
+  {
+    "id": "sojourn-naga",
+    "title": "Naga shrine, location uncertain",
+    "publisher": "The Classical Yoga, retreat listing archived by rakshaji",
+    "url": "https://github.com/rakshaji/theclassicalyoga/blob/933317d6cf9b7013756846a290e86fa2f8bd9013/images/isha_sojourn/nagashrine.jpg",
+    "accessed": "2026-12-14",
+    "publicationDate": null,
+    "eventDate": null,
+    "captureDate": null,
+    "observedBy": "2026-03-22",
+    "location": "Unconfirmed Isha site",
+    "locator": "735 × 728 JPEG. Caption context in sojourn at lines 358–365.",
+    "camera": "Frontal view. Lens unknown.",
+    "claims": [
+      "A dark coiled serpent relief rises from a rough rectangular slab beneath an open canopy. Two pierced supports and a distant hill are visible."
+    ],
+    "conflicts": [
+      "The caption does not establish that this is the Coimbatore shrine. Excluded from site geometry."
+    ],
+    "attribution": "Linga Bhairavi mark visible. Photographer unconfirmed.",
+    "rights": "No image reuse grant established.",
+    "permittedUse": "External link and research only. Image excluded from distribution.",
+    "status": "inspected",
+    "sha256": "00735362fdd82cc8e3f79f5dabf9852e7986e0d178ac60a7873c321050dc6a67",
+    "exif": {
+      "DateTimeOriginal": null,
+      "DateTimeDigitized": null,
+      "DateTime": null,
+      "model": null,
+      "focalLengthMm": null,
+      "equivalent35Mm": null
+    },
+    "captureDateBasis": "No EXIF DateTimeOriginal. The repository date identifies an archived copy."
+  },
+  {
+    "id": "sojourn-shop",
+    "title": "Isha Life retail display, location uncertain",
+    "publisher": "The Classical Yoga, retreat listing archived by rakshaji",
+    "url": "https://github.com/rakshaji/theclassicalyoga/blob/933317d6cf9b7013756846a290e86fa2f8bd9013/images/isha_sojourn/ishashop.webp",
+    "accessed": "2026-12-14",
+    "publicationDate": null,
+    "eventDate": null,
+    "captureDate": null,
+    "observedBy": "2026-03-22",
+    "location": "Unconfirmed retail location",
+    "locator": "4096 × 2560 WEBP. Caption context in sojourn at lines 487–493.",
+    "camera": "Frontal view. Lens unknown.",
+    "claims": [
+      "An island shop occupies a large indoor hall with a broad illuminated ceiling."
+    ],
+    "conflicts": [
+      "The display has no identifiable campus surroundings. Excluded from site geometry."
+    ],
+    "attribution": "Original creator unconfirmed. Published in the retreat image folder.",
+    "rights": "No image reuse grant established.",
+    "permittedUse": "External link and research only. Image excluded from distribution.",
+    "status": "inspected",
+    "sha256": "a3bf4b4ef63a0dccacde13055ed7e0ab632b16745ba7f8aa266e07ce15f07008",
+    "exif": {
+      "DateTimeOriginal": null,
+      "DateTimeDigitized": null,
+      "DateTime": null,
+      "model": null,
+      "focalLengthMm": null,
+      "equivalent35Mm": null
+    },
+    "captureDateBasis": "No EXIF DateTimeOriginal. The repository date identifies an archived copy."
+  },
+  {
+    "id": "sojourn-gaushala",
+    "title": "Gaushala illustration in the retreat guide",
+    "publisher": "The Classical Yoga, retreat listing archived by rakshaji",
+    "url": "https://github.com/rakshaji/theclassicalyoga/blob/933317d6cf9b7013756846a290e86fa2f8bd9013/images/isha_sojourn/gowshala.jpg",
+    "accessed": "2026-12-14",
+    "publicationDate": null,
+    "eventDate": null,
+    "captureDate": null,
+    "observedBy": "2026-03-22",
+    "location": "Unconfirmed location",
+    "locator": "736 × 548 JPEG. Caption context in sojourn at lines 451–457.",
+    "camera": "Close view. Lens unknown.",
+    "claims": [
+      "A cow and calf appear on bare earth with low corrugated panels behind them."
+    ],
+    "conflicts": [
+      "The photograph provides insufficient evidence for a location or a building. Excluded from site geometry."
+    ],
+    "attribution": "Original creator unconfirmed. Published in the retreat image folder.",
+    "rights": "No image reuse grant established.",
+    "permittedUse": "External link and research only. Image excluded from distribution.",
+    "status": "inspected",
+    "sha256": "9c8a5c733804787725d9c5ffa6ded5f6a07bccf2de6378ef55b5e16f48e9b806",
+    "exif": {
+      "DateTimeOriginal": null,
+      "DateTimeDigitized": null,
+      "DateTime": null,
+      "model": null,
+      "focalLengthMm": null,
+      "equivalent35Mm": null
+    },
+    "captureDateBasis": "No EXIF DateTimeOriginal. The repository date identifies an archived copy."
+  },
+  {
+    "id": "sojourn-devi",
+    "title": "Linga Bhairavi devotional artwork",
+    "publisher": "The Classical Yoga, retreat listing archived by rakshaji",
+    "url": "https://github.com/rakshaji/theclassicalyoga/blob/933317d6cf9b7013756846a290e86fa2f8bd9013/images/isha_sojourn/lingabhairavi.jpg",
+    "accessed": "2026-12-14",
+    "publicationDate": null,
+    "eventDate": null,
+    "captureDate": null,
+    "observedBy": "2026-03-22",
+    "location": "Illustration, no site",
+    "locator": "736 × 863 JPEG. Caption context in sojourn at lines 342–350.",
+    "camera": "Devotional artwork.",
+    "claims": [
+      "An isolated figure appears against a fiery background with a crescent, a geometric motif and a seated silhouette."
+    ],
+    "conflicts": [
+      "This artwork does not show the sanctum. Excluded from photographic evidence."
+    ],
+    "attribution": "@emptystillinfinite mark visible. Rights holder unconfirmed.",
+    "rights": "No image reuse grant established.",
+    "permittedUse": "External link and research only. Image excluded from distribution.",
+    "status": "inspected",
+    "sha256": "193cee60d43c60031b06df0ad0c64a00884eb1c35b36113051236e07662e4387",
+    "exif": {
+      "DateTimeOriginal": null,
+      "DateTimeDigitized": null,
+      "DateTime": null,
+      "model": null,
+      "focalLengthMm": null,
+      "equivalent35Mm": null
+    },
+    "captureDateBasis": "No EXIF DateTimeOriginal. The repository date identifies an archived copy."
+  },
+  {
+    "id": "dh-reverse09",
+    "title": "Dhyanalinga, dark side view in 2009",
+    "publisher": "Tro23 on GitHub, Tro23.github.io",
+    "url": "https://github.com/Tro23/Tro23.github.io/blob/b9f14a83d7f5a4df9027a67f0f5a3a117165680e/images/dhyanalinga.jpg",
+    "accessed": "2026-12-14",
+    "publicationDate": null,
+    "eventDate": null,
+    "captureDate": "2009-09-04",
+    "captureDateBasis": "EXIF original and digitized timestamps agree. Time zone absent. The camera clock cannot be verified independently.",
+    "observedBy": "2025-06-05",
+    "location": "Dhyanalinga interior, Coimbatore",
+    "locator": "1920 × 1080 JPEG. Original timestamp 2009:09:04 23:13:39. Identical bytes at the earlier path revision.",
+    "camera": "Nikon D3X, 24–70 mm lens at 24 mm, ten-second exposure. The delivered 16:9 crop differs from the 6048 × 4032 dimensions in the metadata.",
+    "claims": [
+      "A dark rounded shaft carries thin horizontal bands and a knotted pale cloth. An elongated head projects to the left from the coiled base. A low square rim surrounds a raised central island. A small lamp sits to the left.",
+      "The opposite side is visible in sojourn-side. Both have a projected shaft height about 2.46 times the shaft width above the coils."
+    ],
+    "conflicts": [
+      "The file records a Photoshop edit on 11 February 2023. The dark exposure gives limited evidence for the chamber wall, water level and everyday lighting.",
+      "This view cannot establish the 1999 arrangement or a precise installation date."
+    ],
+    "attribution": "Swami Chitranga per EXIF. A 2009 Isha copyright notice is embedded.",
+    "rights": "No image reuse grant established.",
+    "permittedUse": "External link, metadata and visual reference only. Image excluded from distribution.",
+    "status": "inspected",
+    "sha256": "fe1b4ba1730a35083b8c247750b02ae2eb9df3115a679f7f7ff92cf9aed456a9",
+    "exif": {
+      "DateTimeOriginal": "2009:09:04 23:13:39",
+      "DateTimeDigitized": "2009:09:04 23:13:39",
+      "DateTime": "2023:02:11 16:06:46",
+      "model": "NIKON D3X",
+      "focalLengthMm": 24.0,
+      "equivalent35Mm": 24
+    },
+    "earlierCopy": {
+      "url": "https://github.com/Tro23/Tro23.github.io/blob/a61d20b886e981e81afb57def4f8296906b3b1ce/images/dhyanalinga.jpg",
+      "sha256": "fe1b4ba1730a35083b8c247750b02ae2eb9df3115a679f7f7ff92cf9aed456a9"
+    }
+  },
+  {
+    "id": "dh-post19",
+    "title": "Curved metal serpents on a pale post",
+    "publisher": "shoobham84 on GitHub, shoobham84-dotfiles",
+    "url": "https://github.com/shoobham84/shoobham84-dotfiles/blob/4458f1f850c8e6db486b47ec5b680ffcf1aacb92/rofi/images/Pic.4-Dhyanalingam-Entrance-640x389.jpg",
+    "accessed": "2026-12-14",
+    "publicationDate": null,
+    "eventDate": null,
+    "captureDate": "2019-01-22",
+    "captureDateBasis": "EXIF original and digitized timestamps agree. Time zone absent. The camera clock cannot be verified independently.",
+    "observedBy": "2026-09-22",
+    "location": "Dhyanalinga entrance per filename, exact post unknown",
+    "locator": "640 × 389 JPEG. Original timestamp 2019:01:22 10:17:19. Identical bytes at the earlier path revision.",
+    "camera": "iPhone 7, back camera at 3.99 mm, 67 mm equivalent reported. Cropped upward view.",
+    "claims": [
+      "Many slender dark tubular serpents cast long shadows down a pale stone support. Reddish ceiling panels and black crossbeams appear at the edges."
+    ],
+    "conflicts": [
+      "The filename is the only direct location label. There is no geotag or wider view. The left shelter in prem-pillar has similar dark details.",
+      "The post cannot be identified with the single relief at Sarpa Vasal or with the freestanding Sarva Dharma pillar."
+    ],
+    "attribution": "Photographer unconfirmed. Archived by shoobham84.",
+    "rights": "No image reuse grant established.",
+    "permittedUse": "External link, metadata and visual reference only. Image excluded from distribution.",
+    "status": "inspected",
+    "sha256": "7093161b017e436e776639df79f3e5527283e12ae6e1e9c5d890d32acae8de4c",
+    "exif": {
+      "DateTimeOriginal": "2019:01:22 10:17:19",
+      "DateTimeDigitized": "2019:01:22 10:17:19",
+      "DateTime": "2019:01:22 10:17:19",
+      "model": "iPhone 7",
+      "focalLengthMm": 3.99,
+      "equivalent35Mm": 67
+    },
+    "earlierCopy": {
+      "url": "https://github.com/shoobham84/shoobham84-dotfiles/blob/355dfaac507360dfab2df12ce3c05196be9a724f/rofi/images/Pic.4-Dhyanalingam-Entrance-640x389.jpg",
+      "sha256": "7093161b017e436e776639df79f3e5527283e12ae6e1e9c5d890d32acae8de4c"
+    }
+  },
+  {
+    "id": "dh-seated",
+    "title": "Dhyanalinga with seated visitors, oblique view",
+    "publisher": "Ajay-004 on GitHub, TOURISM",
+    "url": "https://github.com/Ajay-004/TOURISM/blob/6c99b633f6070001ffe0f53b75917a84e47acbc6/frontend/public/districts/Coimbature/dhyanalinga-temple.jpg",
+    "accessed": "2026-12-14",
+    "publicationDate": null,
+    "eventDate": null,
+    "captureDate": null,
+    "captureDateBasis": "No EXIF DateTimeOriginal. The archive supplies an upper bound on availability.",
+    "observedBy": "2026-05-14",
+    "location": "Dhyanalinga interior, Coimbatore",
+    "locator": "800 × 533 JPEG. Capture date unknown. Identical bytes at the earlier path revision.",
+    "camera": "Oblique view from the chamber floor. Focal length unknown. Reserved as an independent check on geometry.",
+    "claims": [
+      "A dark square in the floor encloses the pale basin rim. Flower clusters, bowls and lamps ring the raised island. The projecting head, cloth and low lamp stand face right.",
+      "Regular triangular openings and recessed wall cells sit beneath the curved brick dome. Seated people give a visual scale. Paired light stone posts and dark hanging cords are visible at right."
+    ],
+    "conflicts": [
+      "The date, viewpoint, visitors’ heights and camera intrinsics are unknown. The wall is only partly visible."
+    ],
+    "attribution": "Photographer unconfirmed. Archived by Ajay-004.",
+    "rights": "No image reuse grant established.",
+    "permittedUse": "External link, metadata and visual reference only. Image excluded from distribution.",
+    "status": "inspected",
+    "sha256": "0f5970bd473b34fdac8452f4f2e59b5fccc603e8db93de9354b43607ce985280",
+    "exif": {
+      "DateTimeOriginal": null,
+      "DateTimeDigitized": null,
+      "DateTime": null,
+      "model": null,
+      "focalLengthMm": null,
+      "equivalent35Mm": null
+    },
+    "earlierCopy": {
+      "url": "https://github.com/Ajay-004/TOURISM/blob/5e9b552b2f673092e61aadb49cf6e39a3a170130/frontend/public/districts/Coimbature/dhyanalinga-temple.jpg",
+      "sha256": "0f5970bd473b34fdac8452f4f2e59b5fccc603e8db93de9354b43607ce985280"
+    }
+  },
+  {
+    "id": "dh-ritual",
+    "title": "Fire and lamps facing Dhyanalinga",
+    "publisher": "rajkumaar23 on GitHub, MyCoimbatore",
+    "url": "https://github.com/rajkumaar23/MyCoimbatore/blob/53c41ab859a90e9baa9bb84926b966daad6371fb/app/src/main/res/drawable/isha.jpg",
+    "accessed": "2026-12-14",
+    "publicationDate": null,
+    "eventDate": null,
+    "captureDate": null,
+    "captureDateBasis": "No EXIF DateTimeOriginal. The archive supplies an upper bound on availability.",
+    "observedBy": "2018-05-23",
+    "location": "Dhyanalinga interior, Coimbatore",
+    "locator": "960 × 540 JPEG. Capture date unknown. Identical bytes at the earlier path revision.",
+    "camera": "Frontal view. Focal length unknown.",
+    "claims": [
+      "A garland runs over the dark shaft and a pale cloth is tied across its lower part. Fire and two upward beams illuminate the chamber. Paired posts with floral bands and dark chains stand in the foreground."
+    ],
+    "conflicts": [
+      "No capture time, ritual name or event date is established. Fire and directional lighting are specific to this scene."
+    ],
+    "attribution": "Isha copyright mark visible. Original photographer unconfirmed.",
+    "rights": "No image reuse grant established.",
+    "permittedUse": "External link, metadata and visual reference only. Image excluded from distribution.",
+    "status": "inspected",
+    "sha256": "aaa3e68690b05f19c27bcfc55ac6da214a17a8d0e67a615c2413e61578066fac",
+    "exif": {
+      "DateTimeOriginal": null,
+      "DateTimeDigitized": null,
+      "DateTime": null,
+      "model": null,
+      "focalLengthMm": null,
+      "equivalent35Mm": null
+    },
+    "earlierCopy": {
+      "url": "https://github.com/rajkumaar23/MyCoimbatore/blob/275a4033e84811f7b2a3ccd2b285e713a91fb469/app/src/main/res/drawable/isha.jpg",
+      "sha256": "aaa3e68690b05f19c27bcfc55ac6da214a17a8d0e67a615c2413e61578066fac"
+    }
+  },
+  {
+    "id": "retreat-2017",
+    "title": "Isha Yoga Center Retreat, June 2017",
+    "publisher": "Singapore retreat template, archived by ram-manthry",
+    "url": "https://github.com/ram-manthry/emails/blob/ffd138981594bc3547e0a506be8264ccf3fa7886/src/pages/sg/2017/iyc-visit-201706.html#L196-L202",
+    "accessed": "2026-12-14",
+    "publicationDate": null,
+    "eventDate": null,
+    "captureDate": null,
+    "observedBy": "2017-03-29",
+    "location": "Isha Yoga Center, Coimbatore",
+    "locator": "Lines 3, 167–169, 187 and 201. Public newsletter template. The camera parameters appear in a link to a virtual tour.",
+    "camera": "The virtual tour link encodes latitude 10.9779134, longitude 76.7359877, heading 276.58 degrees and tilt 90 degrees. The panorama itself was unavailable.",
+    "claims": [
+      "The archived template links a west-facing virtual tour near the present Nandi marker. A testimonial dated July 2016 mentions the chamber, cottage accommodation and meals.",
+      "It describes a recurring Shivaratri practice at Dhyanalinga."
+    ],
+    "conflicts": [
+      "The linked panorama was inaccessible. The camera parameters establish a viewing direction only. No capture time or visible structures can be recovered from the link.",
+      "June 2017 refers to a planned retreat. The template does not establish a mailing date or exact location of accommodation."
+    ],
+    "attribution": "Singapore Isha Yoga Center Retreat template via ram-manthry",
+    "rights": "Copyright presumed retained by the publisher.",
+    "permittedUse": "Link to the public template and factual summary only.",
+    "status": "read",
+    "sha256": "dd319408d3b9803af09b2f2a8977ed9030094355888f2529f1bf1e8b3b89dea0"
+  }
+]
