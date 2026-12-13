@@ -163,11 +163,20 @@ class Batch {
     this.tint.setHex(hex)
   }
   // Adapt the tessellation while keeping the same analytic surface and path.
-  surface(cols: number, rows: number, gen: (u: number, v: number) => SurfacePoint, loop = true) {
-    if (!this.fine) {
+  surface(
+    cols: number,
+    rows: number,
+    gen: (u: number, v: number) => SurfacePoint,
+    loop = true,
+    coarse: 'native' | 'lock' | 'auto' = 'auto',
+  ) {
+    if (!this.fine && coarse !== 'native') {
       // Keep the eyelid and lip arcs intact on the distant approach.
       const ratio = cols > 170 ? 0.45 : 0.33
-      cols = min(cols, max(cols === 16 && rows >= 40 ? 8 : 6, Math.round(cols * ratio)))
+      cols = min(
+        cols,
+        max(coarse === 'lock' ? 12 : cols === 16 && rows >= 40 ? 8 : 6, Math.round(cols * ratio)),
+      )
       rows = min(rows, max(4, Math.round(rows * ratio)))
     }
     const base = this.pos.length / 3,
@@ -252,7 +261,7 @@ const eyeHeight = (x: number) => 21.332 - 0.154 * (x - 2.878) ** 2 - 0.021 * (x 
 const browHeight = (x: number) => 24.57 - 0.14 * (x - 2.87) ** 2
 const mouthHeight = (x: number) => {
   const t = sat((x - 1.301) / 1.224)
-  return 16.342 - 0.337 * t * t * (3 - 2 * t) + 0.103 * bell(x - 2.951, 0.352) - 0.019 * bell(x, 0.423)
+  return 16.342 - 0.371 * t * t * (3 - 2 * t) + 0.061 * bell(x - 2.951, 0.352) - 0.019 * bell(x, 0.423)
 }
 const bridge = [
   [17.16, 0],
@@ -287,7 +296,7 @@ function face(x: number, y: number) {
   let z = 0
   z += orbital * (-0.956 * bell(e - 1.224, 1.807) + 0.142 * bell(e + 1.05, 1.111))
   z += eye * 1.076 * bell(e - 0.619, 0.994) + 0.078 * bell(e + 0.333, 0.311) * orbital
-  z -= eye * (0.147 * bell(e, 0.117) + 0.013 * bell(e - 1.367, 0.149))
+  z -= eye * (0.173 * bell(e, 0.102) + 0.013 * bell(e - 1.367, 0.149))
   z += bell(a - 2.97, 2.85) * 0.365 * bell(b, 1.644)
   z += bell(a - 4.23, 2.31) * 0.483 * bell(y - 18.68, 2.04)
   z -= bell(a - 4.64, 1.69) * 0.11 * bell(y - 16.26, 1.93)
@@ -300,13 +309,13 @@ function face(x: number, y: number) {
   z += 0.084 * rim - 0.079 * bell(nasalY - 17.297, 0.124) * bell(a - 0.71, 0.913)
   z += 0.289 * bell(a, 2.31) * bell(y - 16.25, 1.79)
   z += 0.067 * bell(a - 0.464, 0.21) * bell(y - 17.31, 0.37)
-  z += mouth * (0.672 * bell(l - 0.327, 0.438) - 0.083 * bell(l, 0.101))
-  z += 0.834 * bell(a * a, 3.345) * bell(l + 0.311, 0.36)
-  z -= 0.187 * bell(a - 2.904, 0.309) * bell(l, 0.208)
-  z -= 0.255 * bell(l + 0.891, 0.349) * bell(a, 1.925)
+  z += mouth * (0.626 * bell(l - 0.31, 0.438) - 0.083 * bell(l, 0.101))
+  z += 0.746 * bell(a * a, 3.245) * bell(l + 0.311, 0.36)
+  z -= 0.127 * bell(a - 2.884, 0.384) * bell(l, 0.208)
+  z -= 0.169 * bell(l + 0.891, 0.349) * bell(a, 1.925)
   z += 0.246 * bell(y - 13.06, 1.207) * bell(a, 2.66)
   const shade =
-    (1 - 0.78 * eye * bell(e, 0.136)) *
+    (1 - 0.81 * eye * bell(e, 0.131)) *
     (1 - 0.088 * orbital * bell(e - 1.394, 1.915)) *
     (1 - 0.35 * sat(mouth * 2) * bell(l - 0.166, 0.31)) *
     (1 - 0.41 * sat(mouth * 3) * bell(l, 0.094)) *
@@ -314,7 +323,7 @@ function face(x: number, y: number) {
     (1 - 0.939 * nostril) *
     (1 + 0.204 * rim) *
     (1 - 0.375 * bell(l + 0.875, 0.291) * bell(a, 2.127)) *
-    (1 + 0.52 * bell(l + 0.334, 0.336) * bell(a * a, 3.521)) *
+    (1 + 0.48 * bell(l + 0.334, 0.336) * bell(a * a, 3.521)) *
     (1 + 0.66 * eye * bell(e - 0.718, 0.738))
   return [z, shade]
 }
@@ -358,7 +367,7 @@ function mask(s: Batch) {
         y = eyeHeight(x)
       line.push([x * d, y, maskDepth(x, y) + 0.169])
     }
-    s.sweep(line, (t) => 0.01 + 0.083 * pow(sin(PI * t), 0.63) * (1.15 - 0.4 * t), 7, 26)
+    s.sweep(line, (t) => 0.015 + 0.091 * pow(sin(PI * t), 0.63) * (1.15 - 0.4 * t), 7, 26)
     s.color(0x2b3340)
     // Continuous auricle, with turned helix, recessed bowl,
     // raised antihelix, narrowing lower lobe and copper attachment.
@@ -394,10 +403,15 @@ function mask(s: Batch) {
   for (let i = 0; i < s.pos.length; i += 3) {
     const y = s.pos[i + 1]
     // Lift the corners at the mandibular angle, leaving the chin low.
-    const lift = 0.467 * sat((abs(s.pos[i]) - 2.12) / 3.24) * bell(y - 12.41, 1.22)
+    const lift = 0.635 * sat((abs(s.pos[i]) - 2.12) / 3.24) * bell(y - 12.41, 1.22)
     s.pos[i] *= 0.752 * (1 + 0.042 * bell(y - 16.97, 6.53))
     s.pos[i + 1] = 14.16 + (y - 11.45) * 0.856 - 0.49 * sat((20.2 - y) / 7.1) + lift
     s.pos[i + 2] *= 0.804
+    // Keep the crown and forehead fixed. Ease the jaw and cheeks back
+    // toward the ears for the near frontal and oblique cameras.
+    const chin = sat((26.63 - y) / 5.14)
+    s.pos[i + 1] += 0.059 * chin
+    s.pos[i + 2] -= 0.529 * chin * sat((s.pos[i + 2] - 3.22) / 3.21)
   }
 }
 
@@ -479,32 +493,41 @@ function crest(s: Batch) {
       return { a, b }
     })
     s.color([0x222a35, 0x252e39, 0x252b35, 0x212936][i])
-    s.surface(20, rows, (u, v) => {
-      const offset = Math.round(segments * v)
-      const { a, b } = frames[offset],
-        c = points[offset]
-      const angle = TAU * u
-      const groove = pow(0.5 + 0.5 * cos(4 * angle + 1.54 * v + 0.37 * sin(13 * v + i)), 3)
-      const widen = (0.62 + 0.38 * sat(v * 8)) * (1 - 0.052 * groove)
-      const power = 0.443 + 0.076 * min(1, i) + 0.151 * sat((v - 0.35) * 7)
-      const across =
-        widen *
-        w *
-        Math.sign(cos(angle)) *
-        pow(abs(cos(angle)), power) *
-        (1 + 0.323 * sat((v - 0.27) * 3.84))
-      const depth =
-        widen * Math.sign(sin(angle)) * pow(abs(sin(angle)), power) * (1.014 + 0.31 * sat((v - 0.42) * 4.2))
-      const temple = bell(v - 0.24, 0.192)
-      const rake = d * across * [0.106, 0.317, 0.431, 0.53][i]
-      const arch = across * across * [0.109, 0.219, 0.235, 0.11][i]
-      return [
-        c.x + a.x * across + b.x * depth + d * 0.177 * temple,
-        c.y + a.y * across + b.y * depth - temple * (rake + arch),
-        c.z + a.z * across + b.z * depth,
-        1 - 0.204 * groove,
-      ]
-    })
+    s.surface(
+      20,
+      rows,
+      (u, v) => {
+        const offset = Math.round(segments * v)
+        const { a, b } = frames[offset],
+          c = points[offset]
+        const angle = TAU * u
+        const groove = pow(0.5 + 0.5 * cos(4 * angle + 1.54 * v + 0.37 * sin(13 * v + i)), 3)
+        const widen = (0.62 + 0.38 * sat(v * 8)) * (1 - 0.052 * groove)
+        const power = 0.619 + 0.076 * min(1, i) + 0.151 * sat((v - 0.35) * 7)
+        const across =
+          widen *
+          w *
+          Math.sign(cos(angle)) *
+          pow(abs(cos(angle)), power) *
+          (1 + 0.323 * sat((v - 0.27) * 3.84))
+        const depth =
+          widen *
+          Math.sign(sin(angle)) *
+          pow(abs(sin(angle)), power) *
+          (1.014 + 0.31 * sat((v - 0.42) * 4.2))
+        const temple = bell(v - 0.24, 0.192)
+        const rake = d * across * [0.106, 0.317, 0.431, 0.53][i]
+        const arch = across * across * [0.109, 0.219, 0.235, 0.11][i]
+        return [
+          c.x + a.x * across + b.x * depth + d * 0.177 * temple,
+          c.y + a.y * across + b.y * depth - temple * (rake + arch),
+          c.z + a.z * across + b.z * depth,
+          1 - 0.204 * groove,
+        ]
+      },
+      true,
+      'lock',
+    )
   }
 }
 
@@ -586,33 +609,43 @@ function hair(s: Batch) {
 
 function ornaments(s: Batch, metal: Batch) {
   // Raised white mark following the forehead curvature.
-  s.color(0xacc9d9)
+  s.color(0xeef4fb)
   s.surface(
     15,
     18,
     (u, v) => {
       const y = 25.693 + 2.27 * v,
-        x = (u * 2 - 1) * 0.62 * pow(1 - v, 0.76) * sqrt(sat(1 - ((0.23 - min(v, 0.23)) / 0.23) ** 2))
+        x = (u * 2 - 1) * 0.681 * pow(1 - v, 0.746) * sqrt(sat(1 - ((0.206 - min(v, 0.206)) / 0.206) ** 2))
       const z = maskDepth(x / 0.752, 11.45 + (y - 14.16) / 0.856) * 0.804
-      return [x, y, z + 0.043 + 0.034 * sin(PI * u)]
+      // With a 24-bit depth buffer, 400 m viewing distance and the
+      // app's 92 mm near plane, adjacent depth bins span about 0.1 m.
+      // Keep the contrasting mark clear of the stepped coarse forehead.
+      return [x, y, z + (s.fine ? 0.048 : 0.201) + 0.034 * sin(PI * u)]
     },
     false,
+    'native',
   )
 
-  metal.color(0x808588)
+  metal.color(0xc5cfd2)
   // Crescent, tips tapering away towards the sky.
-  metal.surface(12, 40, (u, v) => {
-    const a = PI * (0.872 + 0.81 * v),
-      w = pow(sin(v * PI), 1.18),
-      r = 3.41 + 0.426 * w * cos(TAU * u)
-    // The two horns sit at different depths. Splay the middle of
-    // the arc forward so it clears the lock over the temple.
-    return [
-      8.232 + 0.055 * v + r * cos(a),
-      31.544 - 1.451 * v - 0.737 * sin(v * PI) + r * sin(a),
-      3.681 + 0.143 * v + 0.51 * sin(v * PI) + 0.224 * w * sin(TAU * u),
-    ]
-  })
+  metal.surface(
+    12,
+    40,
+    (u, v) => {
+      const a = PI * (0.872 + 0.81 * v),
+        w = pow(sin(v * PI), 1.18),
+        r = 3.41 + 0.426 * w * cos(TAU * u)
+      // The two horns sit at different depths. Splay the middle of
+      // the arc forward so it clears the lock over the temple.
+      return [
+        8.322 + 0.055 * v + r * cos(a),
+        32.366 - 1.766 * v - 0.737 * sin(v * PI) + r * sin(a),
+        2.875 - 0.078 * v + 1.196 * sin(v * PI) + 0.224 * w * sin(TAU * u),
+      ]
+    },
+    true,
+    'native',
+  )
   s.color(0x202430)
   s.sweep(
     [
@@ -631,12 +664,12 @@ function ornaments(s: Batch, metal: Batch) {
         r = 0.548 + (0.122 - 0.068 * cos(a)) * cos(TAU * u)
       return [
         d * (5.766 + r * sin(a)),
-        16.392 + r * cos(a) * 1.119,
-        3.441 + (0.122 - 0.075 * cos(a)) * sin(TAU * u) - 0.15 * cos(a),
+        16.489 + r * cos(a) * 1.119,
+        3.505 + (0.122 - 0.075 * cos(a)) * sin(TAU * u) - 0.15 * cos(a),
         1 + 0.48 * bell(v - 0.5, 0.076),
       ]
     })
-    metal.ellipsoid([d * 5.722, 17.083, 3.254], [0.11, 0.206, 0.215])
+    metal.ellipsoid([d * 5.722, 17.18, 3.318], [0.11, 0.206, 0.215])
     // Narrow binding across the lower arc, visible in the west-side view.
     if (s.fine) {
       metal.color(0xa57a42)
@@ -647,8 +680,8 @@ function ornaments(s: Batch, metal: Batch) {
           const r = 0.548 + tube * cos(TAU * u)
           return [
             d * (5.766 + r * sin(a)),
-            16.392 + r * cos(a) * 1.119,
-            3.437 + tube * sin(TAU * u) - 0.15 * cos(a),
+            16.489 + r * cos(a) * 1.119,
+            3.501 + tube * sin(TAU * u) - 0.15 * cos(a),
           ]
         })
       }
@@ -685,8 +718,8 @@ function cobra(s: Batch) {
   s.color(0x242b35)
   s.sweep(
     [
-      [-7.93, 8.83, 5.97],
-      [-8.33, 7.02, 5.9],
+      [-7.93, 8.83, 5.391],
+      [-8.33, 7.02, 5.729],
       [-9.74, 6.93, 5.79],
       [-11.51, 6.612, 5.53],
       [-13.38, 5.997, 4.81],
@@ -721,8 +754,8 @@ function cobra(s: Batch) {
     const lip = 0.048 * bell(y - 13.44, 0.08) * bell(x, 0.84)
     return [
       x - 8.132 - 0.17 * v * v + 0.129 * bell(y - 10.68, 2.67),
-      y + 0.039 * v * v,
-      z - 0.318 * v + roll + (tongue - lip) * sat(c * 2),
+      y + 0.464 * v * v,
+      z - 0.318 * v - 1.224 * v * v + roll + (tongue - lip) * sat(c * 2),
       1 - 0.174 * abs(x / 2.32),
     ]
   })

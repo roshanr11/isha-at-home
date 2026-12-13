@@ -1,6 +1,10 @@
 # Research record
 
-Review date 14 December 2026 IST. All source IDs below resolve through [data/source-index.json](data/source-index.json). The register contains 57 items including the brief, 14 unverified leads and one indirect source. The separate topic registers preserve stable IDs, attributions, locators, claims, date precision, conflicts, permissions and hashes where available. Run `npm run manifest` after editing a register. The app reads the same records at build time.
+The latest pass compared [other heritage projects](research/prior-art.md), [photogrammetry practice](research/heritage-methods.md), [material scans](research/scan-survey.md) and [interactive renderers](research/startup.md). [Dated evidence and Tamil sources](research/early-audit.md) and [landscape measurements](research/landscape-distance.md) supplement the earlier record. See [the promenade](research/promenade.md) for how photographic observations change the camera and geometry.
+
+One lead remains outside the date model. TamilRing58M line 32587, character offsets 16855–17475, describes a completed statue and an unveiling “tomorrow”. The inferred day is 23 February 2017. Verify publication and provenance before changing the 24 February visibility boundary.
+
+Review date 14 December 2026 IST. All source IDs below resolve through [data/source-index.json](data/source-index.json). The register contains 142 records including the brief and unverified leads. The separate topic registers preserve stable IDs, attributions, locators, claims, date precision, conflicts, permissions and hashes where available. Run `npm run manifest` after editing a register. The app reads the same records at build time.
 
 ## What was accessible
 

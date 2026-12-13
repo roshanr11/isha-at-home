@@ -3,8 +3,11 @@
  *   node scripts/devicourt.mjs geometry
  *   node scripts/devicourt.mjs review [front,portico,side,lamp,dusk,...]
  *   node scripts/devicourt.mjs nandi [archive,lower,representative,today,angle,edge,overview,prior,return]
- * Captures go to .cache/devicourt, leaving earlier review images intact.
+ * Add --baseline to geometry or review to substitute the Devi module
+ * and corresponding light map at ee13dd0, retaining the current campus.
+ * Captures go to .cache/devicourt or .cache/devicourt/baseline.
  */
+import { execFileSync } from 'node:child_process'
 import controls from '../research/devicourt-controls.json' with { type: 'json' }
 import { createServer } from 'vite'
 import { mkdirSync, writeFileSync } from 'node:fs'
@@ -13,7 +16,9 @@ import assert from 'node:assert/strict'
 import { open } from './browser.mjs'
 
 const mode = process.argv[2] ?? 'review'
-const selected = process.argv[3]?.split(',')
+const selected = process.argv.slice(3).find((arg) => !arg.startsWith('--'))?.split(',')
+const baseline = process.argv.includes('--baseline')
+const prior = (path) => execFileSync('git', ['show', 'ee13dd0:' + path])
 const nandi = mode === 'nandi'
 const { eye, aim, vfov, hour, capture } = controls.archive
 const historical = [...eye, ...aim, vfov, hour]
@@ -31,6 +36,9 @@ const frames = nandi
     }
   : {
       front: [3, 1.65, 30, 0, 2.6, 14, 53, 9],
+      oblique: [13.65, 2.19, 7.6, 8.78, 4.9, -1.54, 54, 11],
+      pier: [-3.87, 2.17, 15.73, -2.2, 1.25, 13.02, 42, 9],
+      night: [-5.17, 1.73, 21.3, -2.02, 1.44, 14.61, 58, 20],
       side: [-9.2, 1.69, 21.3, 0.7, 2.5, 12.2, 57, 9],
       portico: [0, 2.28, 12.4, 0, 2.2, 1, 56, 10],
       lamp: [2.02, 1.71, 22.43, 3.61, 1.73, 19.6, 57, 9],
@@ -41,10 +49,17 @@ const frames = nandi
       opening: [3, 1.65, 30, 0, 2.6, 14, 53, 9, '2010-01-30'],
       repeat: [3, 1.65, 30, 0, 2.6, 14, 53, 9],
     }
-const folder = '.cache/devicourt'
+const folder = baseline ? '.cache/devicourt/baseline' : '.cache/devicourt'
 mkdirSync(folder, { recursive: true })
 const server = await createServer({
   cacheDir: folder + '/vite',
+  plugins: baseline ? [{
+    name: 'devi-before',
+    enforce: 'pre',
+    load(id) {
+      if (id.endsWith('/src/devi.ts')) return prior('src/devi.ts').toString('utf8')
+    },
+  }] : [],
   optimizeDeps: {
     noDiscovery: true,
     include: [
@@ -60,6 +75,10 @@ await server.listen()
 const { instance, page, errors } = await open(nandi ? 1600 : 1100, nandi ? 1200 : 660)
 const sha = (s) => createHash('sha256').update(s).digest('hex')
 try {
+  if (baseline && mode === 'review') {
+    const body = prior('public/materials/devicourt.webp')
+    await page.route('**/materials/devicourt.webp', (r) => r.fulfill({ contentType: 'image/webp', body }))
+  }
   if (mode === 'geometry') {
     // No lighting image is needed to recreate its source geometry.
     await page.route('**/materials/devicourt.webp', (r) => r.fulfill({ status: 204 }))
@@ -81,13 +100,19 @@ try {
         if (!float.every(Number.isFinite)) throw Error('Expected finite values')
       }
       const surfaces = {}
-      for (const name of ['Masonry and threshold', 'Timber grain', 'Brass', 'Draped screen']) {
+      let offset = 0
+      for (const name of ['Masonry and threshold', 'Brass', 'Timber grain', 'Draped screen']) {
         const m = model.getObjectByName(name)
-        const g = m.geometry.index ? m.geometry.toNonIndexed() : m.geometry
+        const g = m.geometry
         surfaces[name] = {
           positions: encode(g.attributes.position.array),
-          triangles: g.attributes.position.count / 3,
+          triangles: g.index.count / 3,
+          normals: encode(g.attributes.normal.array),
+          reflectance: encode(g.attributes.color.array),
+          indices: encode(new Uint32Array(g.index.array)),
+          offset: m.material.userData.courtOffset ?? offset,
         }
+        offset += g.attributes.position.count
       }
       const lamps = model.getObjectByName('Lamp halos').geometry.attributes.position
       const floor = []

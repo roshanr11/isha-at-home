@@ -127,7 +127,7 @@ for label, cam, f in cameras:
     local = [x - 585.5, y, dz0]
     aim = [local[0] - dz0 * np.tan(yaw), y + dz0 * np.tan(pitch) / np.cos(yaw), 0]
     print("Adiyogi local eye", np.round(local, 10), "aim", np.round(aim, 10))
-    if label.startswith("Promenade"):
+    if label.startswith("Promenade") and label != "Promenade x=579.8, fixed aim":
         continue
     dx, dy, dz = (xyz - [x, y, z]).T
     fr = -dx * np.sin(yaw) - dz * np.cos(yaw)

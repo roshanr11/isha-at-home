@@ -9,8 +9,10 @@ import { open } from './browser.mjs'
 const args = process.argv.slice(2)
 const path = process.env.OUT || '.cache/steel'
 const old = args.includes('--baseline')
+const approachBase = args.includes('--approach-before')
+assert.ok(!old || !approachBase, 'Choose one reference revision')
 const live = args.includes('--world')
-const prefix = old ? 'before' : 'after'
+const prefix = old || approachBase ? 'before' : 'after'
 const source = old ? execFileSync('git', ['show', 'a26948a:src/adiyogi.ts'], { encoding: 'utf8' }) : ''
 mkdirSync(path, { recursive: true })
 
@@ -28,6 +30,14 @@ const poses = live
       'live-early': ['v=6&hour=10&date=1995-01-01', 1100, 660],
     }
   : {
+      // South promenade, 1280 × 1707 projection. Preserve the photo's
+      // focal length while examining the sculpture at native pixel size.
+      promenade: [[0, 1.65, 400.56884816547], [2.22169197397, 32.31589633199, 0],
+        17.93392768305, 11, 820, 660, false, 12, [1280, 1707, 205, 692]],
+      promenadeHigh: [[0, 1.65, 400.56884816547], [2.22169197397, 32.31589633199, 0],
+        17.93392768305, 11, 840, 670, false, 12, [3840, 5121, 1420, 2400]],
+      january: [[.4127, 2.1678, 46.0506], [-.6752, 19.3822, 0],
+        54.2407, 18.45, 1100, 735, false, 1, null, '2024-01-05'],
       // Camera poses held fixed across both versions, world axes in metres.
       eastWide: [[51.29, 1.65, 111.081], [-17.291, 17.072, 0], 25.58, 7.07, 1000, 600],
       east: [[44.75, 1.65, 97.721], [-12.011, 16.874, 0], 28.997, 7.07, 900, 600],
@@ -58,6 +68,13 @@ const server = await createServer({
       enforce: 'pre',
       transform(_, id) {
         if (old && id.endsWith('/src/adiyogi.ts')) return source
+        if (approachBase) {
+          for (const file of ['adiyogi.ts', 'steel.ts']) {
+            if (id.endsWith('/src/' + file)) {
+              return execFileSync('git', ['show', '11a554d:src/' + file], { encoding: 'utf8' })
+            }
+          }
+        }
       },
       resolveId(id) {
         if (id === '/steel-three.js') return id
@@ -134,13 +151,14 @@ try {
           if (m.material?.map?.image?.decode) maps.add(m.material.map.image)
         })
         await Promise.all([...maps].map((image) => image.decode()))
-        window.study = ([pos, target, fov, hour, width, height, wet = false, month = 12]) => {
+        window.study = ([pos, target, fov, hour, width, height, wet = false, month = 12, crop, solarDate]) => {
           const cam = new T.PerspectiveCamera(fov, width / height, 0.092, 19000)
           cam.position.fromArray(pos)
           cam.lookAt(...target)
+          if (crop) cam.setViewOffset(...crop, width, height)
           renderer.setSize(width, height)
           const grid = (v, origin) => 12 * Math.round((origin + v) / 12) - origin
-          light(hour, new T.Vector3(grid(pos[0], 585.5), 3, grid(pos[2], 599.5)), false, wet, month)
+          light(hour, new T.Vector3(grid(pos[0], 585.5), 3, grid(pos[2], 599.5)), false, wet, month, solarDate)
           intensity.value = hour >= 6 && hour < 18 ? 0.16 : 1
           renderer.render(scene, cam)
           return renderer.info.render.triangles
@@ -154,7 +172,9 @@ try {
       }),
     )
   }
-  for (const name of names.length ? names : Object.keys(poses)) {
+  const approach = ['promenade', 'promenadeHigh', 'january']
+  const defaults = approachBase && !live ? approach : Object.keys(poses).filter((name) => !approach.includes(name))
+  for (const name of names.length ? names : defaults) {
     const config = poses[name]
     assert.ok(config, 'Unknown pose ' + name)
     const offset = live ? 1 : 4

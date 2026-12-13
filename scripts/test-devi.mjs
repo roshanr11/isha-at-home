@@ -60,7 +60,8 @@ try {
     const intensity = { value: 0.16 }
     const model = devi(intensity)
     scene.add(model)
-    const materials = new Set()
+    const { texture } = await import('/src/forms.ts')
+    const materials = new Set(['mineral-tint', 'mineral-data', 'devicourt'].map(texture))
     let finite = true,
       nonnegativeAlbedo = true
     model.traverse((obj) => {

@@ -1,3 +1,4 @@
+import { dateWipe } from './wipe'
 import { forecourt, forecourtBlocked } from './forecourt'
 import { chamberLight, perimeterLamps } from './chamber'
 import { reflection } from './floor'
@@ -16,23 +17,25 @@ import { gardens, woodland } from './grove'
 import { atmosphere } from './sky'
 import { field, paths, groundMaterial } from './grounds'
 import { devi, deviHeight, deviBlocked } from './devi'
+import { borderBlocked, southBorder } from './promenade'
 import { additions } from './additions'
 import { unveiling, detailedName, setAdiyogiCourt, adiyogi, adiyogiHeight, adiyogiBlocked } from './adiyogi'
 import { campus, hallBlocked, campusBlocked, campusHeight, tankOpenings, suryakundBlocked, chandrakundBlocked } from './campus'
 import { nandi, nandiBlocked } from './nandi'
 import { toYaw } from './geo'
 import { site, local, type Study } from './views'
-import { active, phase } from './years'
+import { active, phase, end } from './years'
 function place(id: string, ...children: T.Object3D[]) {
   const l = site(id),
     group = new T.Group()
   group.name = id
   group.position.set(l.x!, 0, l.z!)
   group.rotation.y = toYaw(l.bearing ?? 180)
-  group.add(...children)
+  if (children.length) group.add(...children)
   return group
 }
-export function blocked(d: string, x: number, z: number) {
+export function blocked(d: string, x: number, z: number, borders=false) {
+  if(borders && borderBlocked(d,x,z))return true
   if (x < -140 || x > 824 || z < -490 || z > 1130) return true
   const [a, b] = local('dhyanalinga', x, z),
     u = Math.abs(a)
@@ -68,7 +71,7 @@ export function height(d: string, x: number, z: number) {
     active(d, 'context') ? campusHeight(x, z) : 0,
   )
 }
-export function create(canvas: HTMLCanvasElement) {
+export function create(canvas: HTMLCanvasElement, deferOccluded = false) {
   // Request charts before the first ready signal. A texture first requested
   // from onBeforeCompile would otherwise silently change on the next frame.
   for(const name of ['mineral-tint','mineral-data','hall','offerings']) texture(name)
@@ -104,19 +107,43 @@ export function create(canvas: HTMLCanvasElement) {
   scene.add(carving, temple, pillar, first, dedication, trees, base.group, remote, canopy, mountains, early)
   const context = campus(),
     routes = paths(),
-    bull = place('nandi', nandi()),
-    oldRail = bull.getObjectByName('nandi-rail'),
-    oldGrove = bull.getObjectByName('nandi-grove'),
-    court = place('nandi', forecourt()),
+    bull = place('nandi'),
+    court = place('nandi'),
     setTanks = tankOpenings(base.group, mountains),
-    deity = place('devi', devi(illumination)),
-    bust = place('adiyogi', adiyogi(illumination))
-  const deviPlants = deity.getObjectByName('devi-planting')
+    deity = place('devi'),
+    bust = place('adiyogi')
+  // These parent nodes retain site identity even while the arcade covers
+  // their layer. Fetch all shared maps up front, including the court bake.
+  texture('devicourt')
+  let deviPlants: T.Object3D | undefined
+  let oldRail: T.Object3D | undefined
+  let oldGrove: T.Object3D | undefined
+  function mount(group: T.Group, child: T.Group) {
+    child.traverse(o=>o.layers.set(1))
+    group.add(child)
+  }
+  function populateDistricts(d:string, nearby:(o:T.Object3D,r:number)=>boolean) {
+    if (active(d,'nandi') && nearby(bull,300) && !bull.children.length) {
+      mount(bull, nandi())
+      oldRail = bull.getObjectByName('nandi-rail')
+      oldGrove = bull.getObjectByName('nandi-grove')
+    }
+    if (active(d,'context') && nearby(court,300) && !court.children.length) mount(court, forecourt())
+    if (active(d,'devi') && nearby(deity,440) && !deity.children.length) {
+      mount(deity, devi(illumination))
+      deviPlants = deity.getObjectByName('devi-planting')
+    }
+    if (active(d,'adiyogi') && !bust.children.length) mount(bust, adiyogi(illumination))
+  }
+  // Standalone exporters and review scripts can inspect every assembly
+  // before the first camera has been selected.
+  if (!deferOccluded) populateDistricts(end, () => true)
   const garland = place('adiyogi', unveiling())
   scene.add(routes, context, deity, bust, bull, court, garland)
   // The enclosed arcade occludes the rest of the campus for its westward views.
   const outer = [remote, canopy, context, routes, bull, court, deity, bust, garland]
   for (const o of outer) o.traverse((m) => m.layers.set(1))
+  let edging:T.Group|undefined
   const highlightLayers=additions()
   const shower = rain()
   scene.add(shower)
@@ -126,6 +153,7 @@ export function create(canvas: HTMLCanvasElement) {
   const low = /swiftshader|llvmpipe/i.test(gpu)
   const film = lens(renderer)
   const drag = rotationPreview(renderer)
+  const wipe = low && film ? dateWipe(renderer) : null
   const reflect = reflection(renderer, scene, temple, cam)
   let shadow = '',
     scale = 1
@@ -133,12 +161,13 @@ export function create(canvas: HTMLCanvasElement) {
     scale = moving ? (low ? 0.48 : 0.85) : Math.min(devicePixelRatio, innerWidth < 700 ? 1.3 : 1.6)
     cam.aspect = innerWidth / innerHeight
     cam.updateProjectionMatrix()
-    renderer.setPixelRatio(scale)
-    renderer.setSize(innerWidth, innerHeight)
+    renderer.setDrawingBufferSize(innerWidth, innerHeight, scale)
+    canvas.style.width = innerWidth + 'px'
+    canvas.style.height = innerHeight + 'px'
   }
   resize()
   const ray = new T.Raycaster()
-  type PickLayer = { mask: number; targets: T.Mesh[]; owners: Map<T.Mesh,string>; date: string }
+  type PickLayer = { borders:boolean; mask: number; targets: T.Mesh[]; owners: Map<T.Mesh,string>; date: string }
   let current: PickLayer,
     earlier: PickLayer,
     split = 0
@@ -152,7 +181,7 @@ export function create(canvas: HTMLCanvasElement) {
         if (o instanceof T.Mesh && o.layers.test(cam.layers)) owners.set(o,group.name)
       })
     }
-    return {mask:cam.layers.mask, date, owners, targets:[...owners.keys()]}
+    return {borders:!!edging?.visible,mask:cam.layers.mask, date, owners, targets:[...owners.keys()]}
   }
   function pick(x: number, y: number) {
     const layer = x < innerWidth * split ? earlier : current
@@ -167,7 +196,7 @@ export function create(canvas: HTMLCanvasElement) {
         hit.point.y < 0.85 &&
         hit.face &&
         hit.face.normal.clone().transformDirection(hit.object.matrixWorld).y > 0.93 &&
-        !blocked(layer.date, hit.point.x, hit.point.z)
+        !blocked(layer.date, hit.point.x, hit.point.z,layer.borders)
       )
         return hit.point
       if (hit.distance < 170 && id) return { id, date: layer.date }
@@ -187,8 +216,9 @@ export function create(canvas: HTMLCanvasElement) {
     wet = false,
     study: Study = 'ordinary',
     solarDate?: string,
+    borders=false,
   ) {
-    if (moving !== scale < 0.95) resize(moving)
+    if (!moving && scale < 0.95) resize()
     const day = hour >= 6 && hour < 18
     renderer.shadowMap.enabled = true
     illumination.value = day ? 0.16 : 1
@@ -199,6 +229,18 @@ export function create(canvas: HTMLCanvasElement) {
       cam.near = near
       cam.updateProjectionMatrix()
     }
+    split = compare
+    // Check before dropping resolution. A moving divider alone has the
+    // identical eye, lens and two frames. Never retain rain or more than
+    // 32 MiB of colour data. Camera movement still draws new geometry.
+    const {width,height}=renderer.domElement
+    const pairId=wipe && compare && scale >= 0.95 && !wet && width*height<=4194304
+      ? [date,past,hour,month,solarDate,study,highlight,festival,mist,borders,width,height,
+         x,y,z,...cam.quaternion.toArray(),...cam.projectionMatrix.elements].join('/')
+      : ''
+    if (wipe?.replay(pairId,compare)) return
+    if (moving && scale >= 0.95) resize(true)
+    const pair = moving ? '' : pairId
     const cx = Math.round(x / 12) * 12,
       cz = Math.round(z / 12) * 12
     light(hour, new V(cx, 3, cz), mist, wet, month, solarDate)
@@ -210,6 +252,11 @@ export function create(canvas: HTMLCanvasElement) {
     function paint(d: string) {
       const modern = active(d, 'context'),
         arcade = active(d, 'gallery')
+      const [u, v] = local('dhyanalinga', x, z)
+      const facing = cam.getWorldDirection(new V()).dot(new V(0, 0, -1).applyQuaternion(temple.quaternion))
+      const enclosed =
+        arcade && Math.abs(u) < 2.72 && v >= 14 && v < 34.1 && y < 2.6 && facing > 0.982 && cam.fov < 85
+      if (deferOccluded && (!enclosed || highlight)) populateDistricts(d,nearby)
       const chamber=active(d,'basin')
       temple.visible=chamber && nearby(temple,500)
       backLight.value=+(study==='rays' && modern && !day)
@@ -246,6 +293,12 @@ export function create(canvas: HTMLCanvasElement) {
       const surya = active(d, 'suryakund')
       context.visible = modern || halls || chandra || surya
       routes.visible = modern
+      if(borders && modern && !edging){
+        edging=southBorder()
+        edging.traverse(o=>o.layers.set(1))
+        scene.add(edging)
+      }
+      if(edging)edging.visible=modern && borders
       canopy.visible = modern
       let openNorth = false, openEast = false
       for (const c of context.children) {
@@ -260,7 +313,6 @@ export function create(canvas: HTMLCanvasElement) {
         const p = c.userData.center
         c.visible = !p || Math.hypot(x - p[0], z - p[1]) < (low ? 104 : 166)
       }
-      const [u, v] = local('dhyanalinga', x, z)
       shower.visible = wet
       if (wet) {
         shower.material.uniforms.center.value.copy(cam.position)
@@ -268,12 +320,9 @@ export function create(canvas: HTMLCanvasElement) {
         shower.material.uniforms.coveredAisle.value = arcade
         shower.material.uniforms.tick.value = tick
       }
-      const facing = cam.getWorldDirection(new V()).dot(new V(0, 0, -1).applyQuaternion(temple.quaternion))
-      const enclosed =
-        arcade && Math.abs(u) < 2.72 && v >= 14 && v < 34.1 && y < 2.6 && facing > 0.982 && cam.fov < 85
       if (enclosed) cam.layers.disable(1)
       else cam.layers.enable(1)
-      const key = [phase(d).id, cx, cz, hour, month, solarDate, wet, garland.visible, enclosed, study].join('/')
+      const key = [phase(d).id, cx, cz, hour, month, solarDate, wet, garland.visible, enclosed, study, borders].join('/')
       if (renderer.shadowMap.enabled && key !== shadow) {
         renderer.shadowMap.needsUpdate = true
         shadow = key
@@ -319,7 +368,7 @@ export function create(canvas: HTMLCanvasElement) {
       if (low && moving && !compare && !wet && !highlight) {
         drag(scene, cam, [key,d,mist,study,festival,coarse].join('/'))
       } else {
-        drag.clear()
+        drag.clear(cam)
         if (film && !(low && moving)) film(scene, cam, day)
         else renderer.render(scene, cam)
       }
@@ -345,9 +394,10 @@ export function create(canvas: HTMLCanvasElement) {
         backLight: !!backLight.value,
         rearLight: !!rearLight.value,
         sparseLight: !!sparseLight.value,
+        borders:!!edging?.visible,
         pillar: pillar.visible,
-        rail: !!oldRail?.visible,
-        grove: !!oldGrove?.visible,
+        rail: oldRail?.visible ?? (bull.visible && !active(d,'context')),
+        grove: oldGrove?.visible ?? (bull.visible && !active(d,'context')),
         shrine: active(d, 'shrine'),
         forecourt: court.visible,
         context: context.children.filter(c=>c.visible).map(c=>c.name),
@@ -357,16 +407,19 @@ export function create(canvas: HTMLCanvasElement) {
       }
     }
     paint(date)
-    split = compare
     current = pickLayer(date)
     const stats:ReturnType<typeof snapshot> & {earlier?:ReturnType<typeof snapshot>}=snapshot(date)
     if (compare) {
-      renderer.setScissor(0, 0, innerWidth * compare, innerHeight)
-      renderer.setScissorTest(true)
+      if (pair) wipe!.captureRight()
+      else {
+        renderer.setScissor(0, 0, innerWidth * compare, innerHeight)
+        renderer.setScissorTest(true)
+      }
       paint(past)
       earlier = pickLayer(past)
       stats.earlier = snapshot(past)
-      renderer.setScissorTest(false)
+      if (pair) wipe!.captureLeft(pair,compare,stats)
+      else renderer.setScissorTest(false)
       if (renderer.shadowMap.enabled) shadow = ''
     }
     Object.assign(window, {stats})

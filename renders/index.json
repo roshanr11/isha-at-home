@@ -730,6 +730,86 @@
     "type": "Cycles reconstruction"
   },
   {
+    "path": "renders/devi-detail/2010-01-29.jpg",
+    "sha256": "84e6c5fd22dd2e8719ec81f8afc6fc4353c26cebfa486247ebed37e322d9d434",
+    "type": "WebGL reconstruction"
+  },
+  {
+    "path": "renders/devi-detail/2010-01-30.jpg",
+    "sha256": "2e0b720ef5b085292329d2f5cb720ae71cbc1c64ad65e533a63fc2ceb660d378",
+    "type": "WebGL reconstruction"
+  },
+  {
+    "path": "renders/devi-detail/front-after.jpg",
+    "sha256": "3ee82112598cee241f1f45fdacd4d9e705c3ca96c11b84aa35d49400a81b9d60",
+    "type": "WebGL reconstruction"
+  },
+  {
+    "path": "renders/devi-detail/front-before.jpg",
+    "sha256": "cded4824e88c29236075a8392d67b0e7fe0cc930a8609849667dc16095c871a5",
+    "type": "WebGL reconstruction"
+  },
+  {
+    "path": "renders/devi-detail/front-trial.jpg",
+    "sha256": "5d76264825d6252d5e1217fb2814b2a8b3dbb2ff129e77a7c991d4eb19097bf1",
+    "type": "WebGL reconstruction"
+  },
+  {
+    "path": "renders/devi-detail/night-after.jpg",
+    "sha256": "42785cc68f3371374e8204006e2cbaf42b981db951c0da99f8755afd17f4167f",
+    "type": "WebGL reconstruction"
+  },
+  {
+    "path": "renders/devi-detail/night-before.jpg",
+    "sha256": "ffe32464b43255350074a995b3d504665817420ba678c00d7822efa0673edea2",
+    "type": "WebGL reconstruction"
+  },
+  {
+    "path": "renders/devi-detail/night-trial.jpg",
+    "sha256": "69c3142a5346ceee2548f5181b6be25dbac23cb546164e80ee6503f8f7e2996d",
+    "type": "WebGL reconstruction"
+  },
+  {
+    "path": "renders/devi-detail/oblique-after.jpg",
+    "sha256": "326c0b2c76adf3084c82791bad917d94cf6a29043ebe9b31af8bb45f0047d64f",
+    "type": "WebGL reconstruction"
+  },
+  {
+    "path": "renders/devi-detail/oblique-before.jpg",
+    "sha256": "5378340613545ce6521cf8ffd65b7c0d7c999efc4bc10e51572093b4c759e55a",
+    "type": "WebGL reconstruction"
+  },
+  {
+    "path": "renders/devi-detail/overhead-after.jpg",
+    "sha256": "0a3f68427c2b45f27bfd6ee0df3586c8da7d726e88c29312f21edb1990a74b1a",
+    "type": "WebGL reconstruction"
+  },
+  {
+    "path": "renders/devi-detail/overhead-before.jpg",
+    "sha256": "7a1f240cda1d03fe474968ee6d6dc2e621d7183e0bf6ee54baf6e4bdd9115baa",
+    "type": "WebGL reconstruction"
+  },
+  {
+    "path": "renders/devi-detail/pier-after.jpg",
+    "sha256": "a021613e9a662f450c51f5e4eab7c49f81627ac93a0620ca07d05d8243d168cd",
+    "type": "WebGL reconstruction"
+  },
+  {
+    "path": "renders/devi-detail/pier-before.jpg",
+    "sha256": "471064150701bb070cc05899a10bc21402fc859ac1ff324172ccec44fdd83207",
+    "type": "WebGL reconstruction"
+  },
+  {
+    "path": "renders/devi-detail/portico-after.jpg",
+    "sha256": "9f8fc0c1222fcdc50b71fafd21e1d54a79297d4fcbeecfbaa3917829c546f5dd",
+    "type": "WebGL reconstruction"
+  },
+  {
+    "path": "renders/devi-detail/portico-before.jpg",
+    "sha256": "5d03407762499a8e645ed421581c875049f9c65da9a5c1e0c39a6c4c0658e12e",
+    "type": "WebGL reconstruction"
+  },
+  {
     "path": "renders/devi/2026-12-14/baseline-aerial.jpg",
     "sha256": "311c62dd0d71301097395b3fa3c633978aafff5cb87751a1b1c5cbf8fd3e109b",
     "type": "WebGL reconstruction"
@@ -1860,6 +1940,11 @@
     "type": "WebGL reconstruction"
   },
   {
+    "path": "renders/registration/south-first.png",
+    "sha256": "cd46eab65ea28787dff041ffc23400cf3ce8a90f41d10b0986236fad154c2d9a",
+    "type": "WebGL reconstruction"
+  },
+  {
     "path": "renders/registration/taper-front.png",
     "sha256": "410646d822a840c6acf8e90a9ded5a34ed2ad0b9b4d5dcda1c24300e4e124ee6",
     "type": "WebGL reconstruction"
@@ -2217,6 +2302,26 @@
   {
     "path": "renders/steel/after-west.png",
     "sha256": "2b96b2e58b24893c425ad56d8a4948cd0649f41ffb0a47fb622d1211397a9c81",
+    "type": "WebGL reconstruction"
+  },
+  {
+    "path": "renders/steel/approach/after-promenade.png",
+    "sha256": "e478c20e2eab90a4390e06530ac643073582a23ef0a4631778c0728ce87c7e24",
+    "type": "WebGL reconstruction"
+  },
+  {
+    "path": "renders/steel/approach/after-promenadeHigh.png",
+    "sha256": "e3d9fb51cd40d78230830361515c2d75d792ef6da420a6485bd2543acfc13fd5",
+    "type": "WebGL reconstruction"
+  },
+  {
+    "path": "renders/steel/approach/before-promenade.png",
+    "sha256": "bb2771f2da7d760de82fa693693db10930f67675dba3a9d70867ce232162d84a",
+    "type": "WebGL reconstruction"
+  },
+  {
+    "path": "renders/steel/approach/before-promenadeHigh.png",
+    "sha256": "8142af12ef423c663c1cf0bfbbb51257b16e32c91bf10b2c8833a05d5e67d5ba",
     "type": "WebGL reconstruction"
   },
   {

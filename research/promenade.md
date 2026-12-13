@@ -1,0 +1,9 @@
+# Reconstructing the south approach
+
+Use view 32 at 11:00 IST in a 3:4 viewport. Compare the [earlier model](../renders/registration/south-before.png), [revised model](../renders/registration/south-first.png) and the real photograph listed as `adi-yellow-path` in the [register](../data/early-sources.json). The two image sizes show one exposure. The photographic rights do not extend to the viewer.
+
+The path originally ran across the sightline, a palm obscured the skyline and the foreground had no relation to the paving and rails in the picture. I traced both visible edges and ten chevron tips in the 960 × 1280 copy. I held the mapped bends and the point of aim fixed. The fitted camera shifts 5.7 m west. At a presumed eye height of 1.65 m and level grade, the adopted width is 7.8 m. Median lateral deviations are 0.28 m for the edges and 0.20 m for the peaks. The median chevron interval is 2.55 m. These are fit residuals at the chosen scale. A grade of −0.41% supports a width above nine metres. See the [sensitivity runs](../data/promenade-fit.json) and [separate skyline check](landscape-distance.md).
+
+The ordinary modern route uses a stone surface. The flower beds, rails, blank signs and barriers are an optional present-day arrangement from an undated picture. Use `?v=32&hour=11&border=0` to remove them. The earlier landscape omits them even when the switch is on. The mountain is still too saturated and the tree belt at its foot is incomplete. The lane lacks the visitors, contact wear and traffic visible in the reference. Compare the [sculpture study](adiyogi-detail.md) for the face and fittings.
+
+Reproduce with `OPENBLAS_NUM_THREADS=1 .venv/bin/python scripts/fit-promenade.py > data/promenade-fit.json`. The observations live in the script. Run `node scripts/generate-geo.mjs` after changing route parameters and repeat the navigation and terrain checks.

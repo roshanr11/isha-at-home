@@ -1,9 +1,10 @@
 /**
  * Linga Bhairavi · Coimbatore. Illustrative exterior study in metres.
- * See research/devi.md and research/devicourt.md for assumed parameters and missing photo controls.
+ * See research/devi.md and research/devi-detail.md for model assumptions and missing camera controls.
  * Model origin at front wall, local +Z faces arrival court, +Y is up.
  */
 import * as T from 'three'
+import { minerals } from './scans'
 import { grove } from './grove'
 import { shade, texture, random } from './forms'
 
@@ -255,8 +256,9 @@ export function deviBlocked(x: number, z: number, includePlanting = true) {
   )
 }
 
-// The immutable atlas contains daylight access and visibility to the modeled
-// lamp wicks. The actual sun and per-era visibility are evaluated at draw time.
+// The two halves of the lossless map store indirect RGB and light access.
+// Each half has three metric planes, then one sample per indexed vertex.
+// Direct solar shadows and the date selection are still evaluated live.
 function lampLight(
   material: T.MeshStandardMaterial,
   intensity: { value: number },
@@ -267,21 +269,38 @@ function lampLight(
   court.wrapS = court.wrapT = T.ClampToEdgeWrapping
   court.flipY = false
   court.anisotropy = 1
+  if (finish === 'stone') {
+    // Start decoding the shared sheets before the first shader compilation.
+    texture('mineral-tint')
+    texture('mineral-data')
+  }
   material.customProgramCacheKey = () => 'devi-court-' + finish
   material.onBeforeCompile = (shader) => {
     shader.uniforms.lampIntensity = intensity
     shader.uniforms.courtLight = { value: court }
     shader.defines = { ...shader.defines, ['DEVI_' + finish.toUpperCase()]: 1 }
-    const varying = 'varying vec3 shrine, localFace;\n'
+    shader.uniforms.courtOffset = { value: material.userData.courtOffset as number }
+    const varying = `
+      uniform sampler2D courtLight;
+      varying vec3 shrine, localFace, localEye, vertexBounce, vertexSource;
+    `
     shader.vertexShader =
-      varying +
+      varying + 'uniform int courtOffset;\n' +
       shader.vertexShader.replace(
         '#include <begin_vertex>',
-        '#include <begin_vertex>\nshrine=position; localFace=normal;',
+        `#include <begin_vertex>
+        shrine=position;
+        localFace=normal;
+        localEye=transpose(mat3(modelMatrix))*(cameraPosition-modelMatrix[3].xyz);
+        int iCourt=gl_VertexID+courtOffset;
+        ivec2 slot=ivec2(iCourt%480,1104+iCourt/480);
+        vertexBounce=texelFetch(courtLight,slot,0).rgb;
+        vertexSource=texelFetch(courtLight,slot+ivec2(480,0),0).rgb;`,
       )
+    if (finish === 'stone') minerals(shader)
     shader.fragmentShader =
       varying +
-      'uniform float lampIntensity; uniform sampler2D courtLight;\n' +
+      'uniform float lampIntensity;\n' +
       shader.fragmentShader
         .replace(
           '#include <color_fragment>',
@@ -289,56 +308,103 @@ function lampLight(
       #include <color_fragment>
       vec3 p=vec3(abs(shrine.x),shrine.y,shrine.z);
       vec2 tower=p.xz-vec2(3.6,19.6);
-      vec2 tray=p.xz-vec2(3.84,14.82);
-      vec2 axis=p.xz-vec2(0.,20.5);
-      vec2 post=vec2(min(abs(p.x-2.4),abs(p.x-7.)),min(abs(p.z-7.5),abs(abs(p.z-7.5)-5.9)));
-      float nearPost=max(post.x,post.y);
+      vec3 localV=normalize(localEye-shrine);
+      vec3 metric=max(abs(dFdx(shrine)),abs(dFdy(shrine)));
+      float px=max(metric.x,max(metric.y,metric.z));
       float daytime=1.-smoothstep(.16,1.,lampIntensity);
       vec3 plane=abs(localFace);
-      float floorArea=step(.98,localFace.y)*step(.0,p.z)*step(p.y,.604)*step(.051,p.y);
-      float backWall=step(.98,localFace.z)*step(-.01,p.z)*step(p.z,.046)*step(.59,p.y);
-      float ceiling=step(.98,-localFace.y)*step(5.371,p.y)*step(p.y,5.394);
-      vec3 courtSample=vec3(.55,0.,.92);
-      float mapped=0.;
+      bool floorArea=localFace.y>.98 && p.z>=0. && p.y<=.604 && p.y>=.051;
+      bool backWall=localFace.z>.98 && p.z>=-.001 && p.z<.018 && p.y>=.59;
+      bool ceiling=-localFace.y>.98 && abs(p.y-5.38)<.01;
+      vec3 bounceMap=vertexBounce;
+      vec3 sourceMap=vertexSource;
       #if defined(DEVI_STONE) || defined(DEVI_WOOD)
-        // Disjoint planes in the linear light map. Explicit mip selection
-        // prevents seams where a tread meets the riser or a beam crosses it.
-        vec3 metric=max(abs(dFdx(shrine)),abs(dFdy(shrine)));
-        float lod=clamp(log2(max(.05,max(metric.x,max(metric.y,metric.z)))*20.),0.,2.8);
+        // A screen, a turned lamp or the side of a tread must never
+        // sample the large plane just behind it.
         #ifdef DEVI_STONE
-          mapped=max(floorArea,backWall);
+          bool mapped=floorArea||backWall;
         #else
-          mapped=ceiling;
+          bool mapped=ceiling;
         #endif
-        if(mapped>.5){
-          float atlasY=ceiling>.5 ? 776.+p.z*20. : backWall>.5 ? 608.+p.y*20. : p.z*20.;
-          courtSample=textureLod(courtLight,vec2((shrine.x+12.)/24.,atlasY/1096.),lod).rgb;
+        if(mapped){
+          float atlasY=ceiling ? 776.+p.z*20. : backWall ? 608.+p.y*20. : p.z*20.;
+          vec2 uvCourt=vec2((shrine.x+12.)/48.,atlasY/float(textureSize(courtLight,0).y));
+          float lod=clamp(log2(max(.05,px)*20.),0.,2.45);
+          bounceMap=textureLod(courtLight,uvCourt,lod).rgb;
+          sourceMap=textureLod(courtLight,uvCourt+vec2(.5,0.),lod).rgb;
         }
       #endif
+      vec3 returned=.65*bounceMap*bounceMap;
+      float exposureToSky=sourceMap.r, localAccess=sourceMap.b;
+      float light=48.*sourceMap.g*sourceMap.g;
       #ifdef DEVI_STONE
+        // Project on the dominant plane. Sample the quarry texture at
+        // two metres and the cropped granite at about 0.43 m per slab.
         vec2 projection=plane.y>max(plane.x,plane.z)?shrine.xz:plane.x>plane.z?shrine.zy:shrine.xy;
-        vec2 macroUV=mat2(.91,.402,-.402,.91)*projection*.145;
-        float broad=smoothstep(.62,.85,p.y);
-        float patchValue=texture2D(map,macroUV).r;
-        float salt=texture2D(map,macroUV*2.53).r;
-        float wear=texture2D(map,projection*.52+vec2(.18,.42)).r;
-        float pale=smoothstep(.31,.7,vColor.g);
-        diffuseColor.rgb=mix(diffuseColor.rgb,vColor.rgb*.73,.49*broad+.14);
-        diffuseColor.rgb*=.65+.43*patchValue;
-        diffuseColor.rgb*=mix(vec3(.72,.67,.59),vec3(1.11,1.14,1.2),smoothstep(.40,.91,salt));
-        diffuseColor.rgb=mix(diffuseColor.rgb,vColor.rgb*.79,pale*.49*broad);
-        diffuseColor.rgb*=mix(vec3(.96,1.,1.06),vec3(1.05,1.,.925),smoothstep(.42,.94,wear));
-        // Faint moisture staining along the foot of the pale walls.
-        diffuseColor.rgb*=1.-.26*pale*exp(-abs(p.y-.61)*(1.7+wear*7.));
-        bool inside=p.y>.59 && p.y<.605 && p.z<16.001;
-        vec2 q=inside?vec2(shrine.x+.5,p.z):vec2((shrine.x+10.)*.8+.5*mod(floor(p.z),2.),p.z);
-        vec2 rem=fract(q), edgeDist=min(rem,1.-rem);
-        float cut=min(edgeDist.x,edgeDist.y);
-        float px=max(fwidth(shrine.x),fwidth(p.z));
-        float mark=floorArea*(inside||p.y<.063?1.:0.)*(1.-smoothstep(.014,.08,px));
-        float rim=(1.-smoothstep(.002,.016+px,cut))*(.19+patchValue);
-        float groove=(1.-smoothstep(.0,.02+px,cut))*.49;
-        diffuseColor.rgb*=1.+mark*(rim*smoothstep(.006,.015,cut)*.69-groove);
+        bool stair=floorArea && p.z>=16. && p.z<17.57 && p.y>.21;
+        bool inner=floorArea && p.y>.59 && !stair;
+        bool fired=p.y>4.19 && p.y<6.98 && p.z<.015 && plane.y<.18;
+        bool plaster=p.y>.59 && p.y<=4.2 && p.z<=.005 && vColor.g>.39;
+        vec2 apron=vec2((shrine.x+10.)*.8+.5*mod(floor(p.z),2.),p.z);
+        vec2 joints=inner?vec2(shrine.x+.5,p.z):stair?
+              vec2(shrine.x*7./9.07+.5,(p.z-16.02)*2.):apron;
+        vec2 id=floor(joints);
+        float choice=mod(id.x+3.*id.y+floor(id.y/2.),4.);
+        vec2 phase=fract(.131*id+vec2(.021,.37));
+        mat2 rot=mat2(.926,.377,-.377,.926);
+        // Preserve grain along the better-resolved direction at low
+        // grazing angles. A bounded eccentricity avoids undersampling.
+        float axisMin=min(length(dFdx(projection)),length(dFdy(projection)));
+        float footprint=max(px*.27,sqrt(max(.0000001,axisMin*px)));
+        vec2 st=projection*.5;
+        FaceSample stone=sampleFace(0,st,0.,footprint*.5);
+        FaceSample stains=sampleFace(3,rot*projection*.216,0.,footprint*.216);
+        vec2 scatter=projection*1.155+phase;
+        vec2 mir=abs(fract(scatter)*2.-1.);
+        FaceSample fine=sampleFace(1,mir,choice,footprint*2.31);
+        fine.tilt*=sign(fract(scatter)-.5);
+        vec2 patchUV=fract(joints);
+        vec2 jointEdge=min(patchUV,1.-patchUV);
+        float edgeWear=1.-smoothstep(.01,.081+px,min(jointEdge.x,jointEdge.y));
+        vec2 microNormal;
+        float mineralRough;
+        vec3 materialTone;
+        if(floorArea){
+          float polished=.82+.18*localAccess;
+          vec3 mottling=sampleFace(0,rot*st*.56+phase,0.,footprint*.28).reflectance;
+          materialTone=mix(vec3(1.),fine.reflectance,.55)*
+            mix(vec3(1.),stone.reflectance,.61)*mix(vec3(1.),stains.reflectance,.17);
+          materialTone*=.82*polished*(1.+.07*edgeWear)*mix(vec3(1.),mottling,.34);
+          microNormal=fine.tilt*.75+stone.tilt*.22;
+          mineralRough=clamp(.19+.36*fine.roughness+.12*stone.roughness+.05*edgeWear,.24,.69);
+        }else if(plaster || fired){
+          // Exposed clay and lime have distinct colour, but similar matte
+          // weathering. The depth and bond come from the actual geometry.
+          float foot=exp(-abs(p.y-.60)*(2.+2.*stains.reflectance.g));
+          materialTone=mix(vec3(1.),stains.reflectance,plaster?.34:.52)*
+            mix(vec3(1.),stone.reflectance,.105)*(.83-.20*foot);
+          microNormal=.24*stains.tilt+.08*stone.tilt;
+          mineralRough=.66+.28*stains.roughness;
+          if(fired && vColor.r>.25){
+            vec2 along=normalize(vec2(localFace.z,-localFace.x));
+            float course=floor((p.y-4.2)*10.);
+            float bond=dot(shrine.xz,along)*5.+.5*mod(course,2.);
+            float localU=fract(bond)-.5;
+            float jointDist=.2*(.5-abs(localU));
+            float variance=fract(52.982*fract(dot(vec2(floor(bond),course),vec2(.06711,.00584))));
+            float fade=1.-smoothstep(.04,.15,px);
+            float mortar=1.-smoothstep(max(0.,.004-.37*px),.007+.55*px,jointDist);
+            materialTone*=mix(vec3(1.),mix(vec3(.76+.41*variance),vec3(.42,.54,.62),mortar),fade);
+            microNormal.x+=.29*sign(localU)*mortar*fade;
+            mineralRough+=.05*mortar;
+          }
+        }else{
+          materialTone=.92*mix(vec3(1.),stone.reflectance,.63)*
+            mix(vec3(1.),stains.reflectance,.22);
+          microNormal=.59*stone.tilt+.1*stains.tilt;
+          mineralRough=.4+.45*stone.roughness;
+        }
+        diffuseColor.rgb=vColor.rgb*clamp(materialTone,.24,1.76);
       #elif defined(DEVI_WOOD)
         // Choose the axis of each structural member even on triangular end
         // caps, where the original per-face UVs change at every diagonal.
@@ -351,7 +417,7 @@ function lampLight(
         float ring=smoothstep(.45,.92,timber*.56+pores*.44);
         diffuseColor.rgb*=mix(vec3(.45,.43,.41),vec3(1.45,1.32,1.21),ring);
         float joist=abs(fract(shrine.x/.45+.5)-.5)*.45;
-        diffuseColor.rgb*=1.-.24*exp(-max(0.,joist-.071)*36.)*ceiling;
+        diffuseColor.rgb*=1.-.24*exp(-max(0.,joist-.071)*36.)*float(ceiling);
       #elif defined(DEVI_SILK)
         // Threads follow the screen, with a footprint-dependent cutoff so
         // the weave does not shimmer in the long entrance view.
@@ -368,12 +434,27 @@ function lampLight(
           `
           #include <roughnessmap_fragment>
           #ifdef DEVI_STONE
-            roughnessFactor=mix(.86+.09*wear,.36+.31*salt,floorArea);
+            roughnessFactor=min(.98,mineralRough+.07*smoothstep(.012,.08,px));
           #elif defined(DEVI_WOOD)
             roughnessFactor=.78-.2*ring;
           #elif defined(DEVI_BRASS)
-            // The recessed, oxidised parts scatter the reflection.
-            roughnessFactor=clamp(.115+roughnessFactor*.56+.24*(1.-vColor.r),.145,.65);
+            roughnessFactor=clamp(.084+roughnessFactor*.49+.23*(1.-vColor.r),.125,.65);
+          #endif
+        `,
+        )
+        .replace(
+          '#include <normal_fragment_maps>',
+          `
+          #include <normal_fragment_maps>
+          #ifdef DEVI_STONE
+            // Derive the view-space tangent basis of the actual projected
+            // metric coordinates. The two sides of a pier need opposite signs.
+            vec3 du=cross(dFdy(-vViewPosition),normal);
+            vec3 dv=cross(normal,dFdx(-vViewPosition));
+            vec2 dx=dFdx(projection),dy=dFdy(projection);
+            vec3 a=du*dx.x+dv*dy.x, b=du*dx.y+dv*dy.y;
+            float m=inversesqrt(max(1e-20,max(dot(a,a),dot(b,b))));
+            normal=normalize(normal+(a*microNormal.x+b*microNormal.y)*m);
           #endif
         `,
         )
@@ -381,71 +462,116 @@ function lampLight(
           '#include <aomap_fragment>',
           `
           #include <aomap_fragment>
-          // The solar pass already has a shadow map. Occlude only indirect
-          // light. A small warm floor bounce lifts the sheltered surfaces.
-          float underEave=(1.-smoothstep(8.7,9.65,p.x))*(1.-smoothstep(14.35,15.6,p.z))
-              *step(.01,p.z)*step(p.y,5.4);
-          float visibility=mix(1.-.34*underEave,
-            (.32+.68*courtSample.r)*(.43+.64*courtSample.b),mapped);
-          vec3 reflectedTint=mix(vec3(1.),vec3(1.17,1.06,.99),underEave*(1.-courtSample.r));
-          reflectedLight.indirectDiffuse*=visibility*reflectedTint;
+          // Apply the sky and diffuse transfer coefficients to the ambient
+          // field only. Preserve live directional light and cast shadows.
+          float normalization=.62+.38*clamp(localFace.y,-1.,1.);
+          vec3 received=vec3(exposureToSky)+returned*(1.39+.52*daytime);
+          received=clamp(received/max(.4,normalization),.058,1.38);
+          reflectedLight.indirectDiffuse*=mix(vec3(1.),sqrt(received)*.73+.27*received,.91);
+          // Approximate increased reflection from an apron exposed to the
+          // current sun. This is a scalar daylight response, not a second
+          // light source. No solar angle is frozen into the transfer map.
+          #if NUM_DIR_LIGHTS > 0
+            vec3 sun=inverseTransformDirection(directionalLights[0].direction,viewMatrix);
+            vec3 flux=directionalLights[0].color*max(.0,sun.y);
+            reflectedLight.indirectDiffuse+=diffuseColor.rgb*flux*returned*.49;
+          #endif
         `,
         )
         .replace(
           '#include <opaque_fragment>',
           `
-      float ao=1.-.41*exp(-7.*abs(p.y-.6))*step(.605,p.y)*step(p.z,16.);
-      ao*=1.-.32*exp(-7.5*abs(p.y-5.25))*step(p.y,5.4)*step(p.z,16.2);
-      ao*=1.-.37*exp(-max(0.,nearPost-.172)*9.)*step(1.635,p.y)*step(p.y,1.655);
-      ao*=1.-.22*exp(-4.*abs(length(axis)-.96))*step(p.y,.08);
-      float light=.24*exp(-.39*dot(tower,tower))+.33*exp(-.62*dot(tray,tray));
-      light+=.056*exp(-abs(p.z-.35)*.7-.11*p.x);
-      light+=.066*exp(-.085*(p.z-13.)*(p.z-13.))+.024*exp(-.19*dot(axis,axis));
-      light*=1.-.87*smoothstep(3.5,5.6,p.y);
-      light=mix(light,courtSample.g*courtSample.g*1.76+.032*light,mapped);
       float viewCos=clamp(dot(normal,normalize(vViewPosition)),0.,1.);
+      float ao=.73+.27*localAccess;
+      // A bounded shoulder avoids unphysical brightness at the wick tips.
+      light=.124*light/(1.+.084*light);
       #ifdef DEVI_BRASS
-        // The reflected ray is evaluated in the local temple frame. A ray
-        // reaching the soffit sees the dark timber instead of an open sky.
-        vec3 world=inverseTransformDirection(reflect(-normalize(vViewPosition),normal),viewMatrix);
-        vec3 ray=vec3(-.570714*world.x-.821149*world.z,world.y,.821149*world.x-.570714*world.z);
-        vec2 meet=shrine.xz+(5.28-shrine.y)*ray.xz/max(.012,ray.y);
-        float shadeRoof=(1.-smoothstep(9.1,10.,abs(meet.x)))*(1.-smoothstep(15.,16.,meet.y))*step(0.,meet.y)*step(.012,ray.y);
-        float sky=smoothstep(-.078,.075,ray.y);
-        float glint=exp(-13.*abs(ray.y-.035));
-        float crowns=sin(ray.x*16.+ray.z*4.1)*sin(ray.z*11.7-ray.x*6.9);
-        float gaps=smoothstep(-.13,.29,crowns);
-        vec3 outside=mix(vec3(.22,.172,.136),vec3(.63,.87,1.28),sky);
-        outside+=vec3(1.36,1.23,1.08)*glint;
-        outside*=mix(1.,.105,gaps*(1.-smoothstep(.045,.52,abs(ray.y))));
-        outside=mix(outside,vec3(.095,.053,.034),shadeRoof);
-        float collar=smoothstep(.1,.32,roughnessFactor);
+        // Directional probes use the same masonry, timber, screen and
+        // reflected light as the bake. The mirrored ray follows the camera.
+        // Anisotropic wear follows the lathe. Use the existing neutral
+        // roughness field in local coordinates, independent of the facets.
+        vec2 rimUV=vec2(shrine.x+.58*shrine.z,p.y);
+        float tarnish=texture2D(roughnessMap,rimUV*vec2(1.74,.87)).g;
+        float grain=texture2D(roughnessMap,rimUV*vec2(.58,11.6)).g;
+        float wear=smoothstep(.34,.79,tarnish*.69+grain*.31);
+        vec3 metalN=normalize(localFace+vec3((tarnish-.7)*.058,(grain-.7)*.116,(tarnish-.7)*.048));
+        vec3 ray=reflect(-localV,metalN);
+        float location=shrine.x<0.?0.:1.;
+        if(p.z<16.)location+=2.;
+        else if(p.x<1.)location=4.;
+        vec2 angles=vec2(atan(ray.x,ray.z)*.159154943+.5,acos(clamp(ray.y,-1.,1.))*.318309886);
+        vec2 span=vec2(textureSize(courtLight,0));
+        vec2 q=(vec2(192.*location+4.,span.y-196.)+vec2(184.,92.)*angles)/span;
+        float lod=clamp(.08+5.9*roughnessFactor,0.,2.);
+        vec3 skyResponse=textureLod(courtLight,q,lod).rgb;
+        vec3 lampResponse=textureLod(courtLight,q+vec2(0.,100./span.y),lod).rgb;
+        vec3 outside=1.5*(skyResponse*skyResponse*mix(vec3(.045,.053,.086),vec3(1.),daytime)
+                  +lampResponse*lampResponse*lampIntensity);
         vec3 conductor=mix(diffuseColor.rgb,vec3(1.),pow(1.-viewCos,5.));
-        vec3 reflectance=conductor*mix(outside,vec3(.21,.184,.155),collar*.54);
+        float glint=exp(-16.*abs(ray.y-.049));
+        vec3 reflectance=conductor*outside*(.88-.27*roughnessFactor)*(.71+.39*wear);
+        // Bands far inside the portico do not share the lamps' open sky.
+        if (p.z<14.) reflectance*=.22+.7*exposureToSky;
+        // A reflection near the underside of a tier meets another dish.
         float aboveTray=fract((p.y-1.05)/.4)*.4;
-        float wickReflection=exp(-32.*min(aboveTray,.4-aboveTray));
-        float nearTower=step(.92,p.y)*step(p.y,3.13)*step(length(tower),.415);
+        float nearTower=step(.86,p.y)*step(p.y,3.20)*step(length(tower),.415);
         float belowDish=smoothstep(.18,.4,aboveTray)*nearTower;
-        reflectance*=1.-.71*belowDish;
-        outgoingLight+=reflectance*(.037+.68*daytime);
-        float wickPhase=atan(tower.y,tower.x)*9.;
-        float sparkle=pow(max(.0,cos(wickPhase)),8.);
-        light*=.14+.51*glint;
-        light+=wickReflection*nearTower*(.74+sparkle*1.25);
-        outgoingLight+=vec3(1.,.57,.19)*(.05+.37*lampIntensity)*wickReflection*nearTower;
+        reflectance*=1.-.73*belowDish;
+        light*=.103+.16*glint;
+        // Resolve three nearby wicks on this dish. A few centimetres of
+        // luminous flame form a wider highlight at a grazing angle. The
+        // reflected spot moves with the viewer while the wick stays fixed.
+        if(nearTower>.5){
+          float tier=clamp(round((p.y-1.05)/.4),0.,5.);
+          vec2 base=vec2(sign(shrine.x)*3.6,19.6);
+          vec2 d=shrine.xz-base;
+          float radius=.38-.027*tier;
+          float phase=round(atan(d.y,d.x)*1.43239449);
+          float height=1.05+.4*tier;
+          float well=step(.6,metalN.y)*step(length(d),radius-.021)
+                    *step(abs(p.y-height),.031);
+          reflectance*=1.-.69*well;
+          for (int k=-1;k<=1;k++){
+            float a=(phase+float(k))*.6981317;
+            vec2 xy=vec2(cos(a),sin(a))*(radius-.015)-d;
+            vec3 lamp=vec3(xy.x,height+.021-p.y,xy.y);
+            float r2=max(.00001,dot(lamp,lamp));
+            vec3 l=lamp*inversesqrt(r2);
+            float shape=(12.+86.*(1.-roughnessFactor))*r2/(r2+.0034);
+            float spec=exp((min(1.,dot(l,ray))-1.)*shape);
+            float angle=max(0.,dot(metalN,l));
+            light+=((.07+.61*spec)*sqrt(angle)+.036)*.036/(.0047+r2);
+          }
+        }
+        outgoingLight+=reflectance*(.47+.39*localAccess);
       #elif defined(DEVI_WOOD)
-        // Reflected apron light is strongest along the open eaves.
-        float bounce=(.12+.27*max(smoothstep(3.5,10.,p.x),smoothstep(8.,15.8,p.z)))*underEave;
-        outgoingLight+=daytime*vec3(1.03,.94,.85)*bounce*diffuseColor.rgb;
-        outgoingLight+=vec3(.032,.024,.017)*daytime*pow(1.-viewCos,4.);
+        float edge=step(.3,p.z)*step(p.y,5.42)*max(smoothstep(5.,9.,p.x),smoothstep(7.,15.2,p.z));
+        outgoingLight+=daytime*diffuseColor.rgb*(.59*returned+(.13+.087*edge)*localAccess);
+        outgoingLight+=vec3(.029,.024,.017)*daytime*localAccess*pow(1.-viewCos,4.);
       #elif defined(DEVI_SILK)
-        outgoingLight+=diffuseColor.rgb*(.095+.32*pow(1.-viewCos,3.))*(1.-lampIntensity*.56);
+        outgoingLight+=diffuseColor.rgb*(.123+.31*pow(1.-viewCos,3.))*(1.-lampIntensity*.61);
       #elif defined(DEVI_STONE)
-        // Weak, rough grazing reflection from the courtyard opening.
-        float polished=(1.-smoothstep(.41,.82,roughnessFactor))*floorArea;
-        outgoingLight+=vec3(.083,.077,.064)*polished*pow(1.-viewCos,4.)*courtSample.r*daytime;
+        if(floorArea){
+          // A rough reflection of each lamp tier. The same baffle and dish
+          // visibility term controls incident and reflected lamp energy.
+          float gloss=pow(max(.001,1.-roughnessFactor),2.);
+          float fresnel=.045+.955*pow(1.-viewCos,5.);
+          vec3 reflected=reflect(-localV,normalize(vec3(microNormal.x,1.,microNormal.y)));
+          float weight=0.;
+          for (int k=0;k<2;k++) {
+            vec2 axis=vec2(k==0?-3.6:3.6,19.6)-shrine.xz;
+            for (int j=0;j<6;j++) {
+              vec3 beam=normalize(vec3(axis.x,1.05+float(j)*.40-p.y,axis.y));
+              float falloff=dot(reflected,beam)-1.;
+              weight+=exp((51.+185.*gloss)*falloff);
+            }
+          }
+          outgoingLight+=vec3(.088,.083,.074)*fresnel*gloss*exposureToSky*daytime;
+          outgoingLight+=vec3(1.,.48,.153)*lampIntensity*gloss*weight*(.17+.86*fresnel)
+                       *(.014+.65*min(1.,light));
+        }
       #endif
-      outgoingLight=ao*(outgoingLight+lampIntensity*vec3(1.,.397,.092)*light*sqrt(max(diffuseColor.rgb,vec3(0.))));
+      outgoingLight=ao*(outgoingLight+lampIntensity*vec3(1.,.41,.103)*light*sqrt(max(diffuseColor.rgb,vec3(0.))));
       #include <opaque_fragment>`,
         )
   }
@@ -603,7 +729,27 @@ export function devi(intensity = { value: 0.16 }): T.Group {
   }
 
   // Joint bed and individual honed slabs. The edge walk meets the site at z=30.
-  block(0, -0.08, 15, 20, 0.114, 30, dark)
+  block(0, -0.08, 15, 20, 0.127, 30, dark)
+  // Cut the edge of each stone down to the joint bed. Keep the rise at
+  // each nosing intact. The inner course has only 3 mm to spare.
+  const dressRandom = random(2541)
+  function paving(x0: number, x1: number, z0: number, z1: number, y: number, c: Colour) {
+    const raised = y > .5
+    const jointBed = raised ? .597 : .047
+    const cut = (raised ? .0048 : .009) * (.72 + dressRandom() * .51)
+    function rim(h: number, inset: number) {
+      return [
+        point(x0 + inset, h, z1 - inset), point(x1 - inset, h, z1 - inset),
+        point(x1 - inset, h, z0 + inset), point(x0 + inset, h, z0 + inset),
+      ]
+    }
+    const bed = rim(jointBed, 0), top = rim(y, cut)
+    stone.face(top[0], top[1], top[2], top[3], c)
+    for (let i = 0; i < 4; i++) {
+      const j = (i + 1) % 4
+      stone.face(bed[i], bed[j], top[j], top[i], c, .58)
+    }
+  }
   for (let row = 0; row < 30; row++) {
     let x = -10
     for (let col = 0; x < 9.99; col++) {
@@ -618,16 +764,7 @@ export function devi(intensity = { value: 0.16 }): T.Group {
       if (row >= 16 || Math.abs(x + w * 0.5) > 7.7) {
         const y = 0.057 + rand() * 0.004
         const col = tint(0xbcb7af, (0.83 + rand() * 0.25) * shadow)
-        if (row === 29 || x < -9.9 || x + w > 9.9)
-          block(x + w / 2, -0.02, z, w - 0.009, 0.02 + y, 0.993, col)
-        else
-          stone.face(
-            point(x, y, z + 0.497),
-            point(x + w - 0.009, y, z + 0.497),
-            point(x + w - 0.009, y, z - 0.497),
-            point(x, y, z - 0.497),
-            col,
-          )
+        paving(x + .003, x + w - .003, z - .497, z + .497, y, col)
       }
       x += w
     }
@@ -694,27 +831,35 @@ export function devi(intensity = { value: 0.16 }): T.Group {
       block((start + end) / 2, 4.2, -0.18, end - start, top - 4.2, 0.36, tint(0x713629))
     }
     if (front) block(0, 5.5, -0.18, door * 2, top - 5.5, 0.36, tint(0x57261b))
-    // Broad red masonry courses with slight colour and depth shifts.
-    for (let j = 0; j < 15; j++) {
-      const y = 4.2 + j * 0.185
-      for (const [start, end] of front && y < 5.5 ? intervals : [[-edge / 2, edge / 2]]) {
-        let x = start
-        while (x < end - 0.01) {
-          let w = x === start && j % 2 === 0 ? 0.32 : 0.58 + rand() * 0.09
-          if (x + w > end - 0.18) w = end - x
-          const shade = Math.min(1, 0.58 + 0.14 * j, 0.52 + (16 - j) * 0.24)
-          const col = tint(0xb56046, (0.82 + 0.35 * rand()) * shade)
-          const depth = 0.021 + rand() * 0.014
-          stone.face(
-            vertex(x, y, depth),
-            vertex(x + w - 0.009, y, depth),
-            vertex(x + w - 0.009, y + 0.176, depth),
-            vertex(x, y + 0.176, depth),
-            col,
-            0.82,
-          )
-          x += w
+    // Use a generic 200 x 100 mm module including the joint. Group
+    // coplanar faces for the long runs. The shader supplies the upright
+    // joints and unit colour. Each horizontal bed and return is physical.
+    for (let j = 0; j < 28; j++) {
+      const lo = 4.205 + j * .1, hi = lo + .09
+      const courses = front && j < 13 ? intervals : [[-edge / 2, edge / 2]]
+      for (const [start, end] of courses) {
+        // Extend the clay to the stone cap at y=6.97 without intersecting it.
+        const height = Math.min(hi, top - .38)
+        const depth = .005 + dressRandom() * .002
+        const cut = .002 + .001 * dressRandom()
+        const col = tint(0xb56046, .92 + .11 * rand())
+        // Break the strip into short sections for the indirect light samples.
+        const n = Math.ceil((end - start) / 1.1)
+        function rim(k: number) {
+          const x = start + ((end - start) * k) / n
+          const delta = k === 0 ? cut : k === n ? -cut : 0
+          return [vertex(x, lo, 0), vertex(x + delta, lo + cut, depth),
+            vertex(x + delta, height - cut, depth), vertex(x, height, 0)]
         }
+        let left = rim(0)
+        stone.face(left[0], left[1], left[2], left[3], col, .75)
+        for (let k = 1; k <= n; k++) {
+          const right = rim(k)
+          for (let i = 0; i < 3; i++)
+            stone.face(left[i], right[i], right[i + 1], left[i + 1], col, i === 1 ? .98 : .77)
+          left = right
+        }
+        stone.face(left[3], left[2], left[1], left[0], col, .75)
       }
     }
   }
@@ -787,13 +932,8 @@ export function devi(intensity = { value: 0.16 }): T.Group {
       // Negative values here previously entered the lamp shader's square root.
       const distanceToEdge = Math.min(8.5 - Math.abs(x), 15.5 - z)
       const k = 0.93 + 0.07 * Math.exp(-distanceToEdge * 0.47)
-      stone.face(
-        point(x - 0.496, 0.6, z + 0.996),
-        point(x + 0.496, 0.6, z + 0.996),
-        point(x + 0.496, 0.6, z),
-        point(x - 0.496, 0.6, z),
-        tint(0x968b7f, (0.87 + 0.25 * rand()) * k),
-      )
+      paving(x - .497, x + .497, z + .003, z + .997, .6,
+        tint(0x968b7f, (0.87 + 0.25 * rand()) * k))
     }
   for (let i = 0; i < 3; i++) {
     const depth = 1.52 - 0.5 * i
@@ -989,6 +1129,11 @@ export function devi(intensity = { value: 0.16 }): T.Group {
           [1.84, 0.37],
           [1.91, 0.292],
           [2.08, 0.284],
+          // Sample the changing indirect illumination down the post.
+          [2.568, .2802],
+          [3.056, .2764],
+          [3.544, .2726],
+          [4.032, .2688],
           [4.52, 0.265],
           [4.585, 0.29],
           [4.66, 0.41],
@@ -1084,9 +1229,46 @@ export function devi(intensity = { value: 0.16 }): T.Group {
   // Layered, irregular silhouettes soften the repeated polygonal bunches.
   const petalRandom = random(781)
   function blossom(x: number, y: number, z: number, r: number, colour: Colour) {
+    if (r > .06) {
+      // Fluted shoulders, overlapping folds, shaded cores. Keep the old
+      // knot positions and colour sequence without repeating faceted cones.
+      const count = 14
+      const base = colour.clone().multiplyScalar(.62+.32*petalRandom())
+      const lower = point(x,y-r*.88,z)
+      const centre = point(x,y+r*.695,z)
+      const phase = rand()*PI
+      const flowerRing = (angle: number, scale: number, height: number) => {
+        const pts: Point[] = []
+        for (let i = 0; i < count; i++) {
+          const a = phase + angle + 2*PI*i/count
+          const b = r*scale*((i%2 ? .78 : 1.04)+.12*petalRandom())
+          pts.push(point(x+b*Math.cos(a), y+r*(height+.17*petalRandom()+(i%2 ? -.102:.08)), z+b*Math.sin(a)))
+        }
+        return pts
+      }
+      const body = flowerRing(.0, .91, -.34), rim = flowerRing(.104, 1., .34)
+      const tip = flowerRing(.239,.6,.647)
+      function face(a: Point, b: Point, d: Point, e: Point, intensity: number, shade: number) {
+        const first = flowers.positions.length/3
+        flowers.face(a,b,d,e,base.clone().multiplyScalar(intensity),shade)
+        for (const [k, v] of [a,b,d,e].entries()) {
+          const n = new T.Vector3(v[0]-x,(v[1]-y)*1.24,v[2]-z).normalize()
+          flowers.smooth.push([first+k, [n.x,n.y,n.z]])
+        }
+      }
+      for(let i=0;i<count;i++){
+        const j=(i+1)%count
+        const k=.76+.32*petalRandom()
+        face(lower,body[i],body[j],body[j], k*.72,.55)
+        face(body[j],body[i],rim[i],rim[j], k,.67)
+        face(rim[j],rim[i],tip[i],tip[j],1.09*k,.83)
+        face(tip[j],tip[i],centre,centre,k*.72,1.)
+      }
+      return
+    }
     const a = vertex(x, y - r * 0.89, z),
       b = vertex(x, y + r * 0.93, z)
-    const steps = r > 0.06 ? 9 : 6
+    const steps = 6
     const row: Point[] = []
     const rot = rand() * PI
     const c = colour.clone().multiplyScalar(0.82 + petalRandom() * 0.32)
@@ -1104,13 +1286,8 @@ export function devi(intensity = { value: 0.16 }): T.Group {
     for (let j = 0; j < steps; j++) {
       const p = row[j],
         q = row[(j + 1) % steps]
-      const mid: Point = [(p[0] + q[0]) * 0.5, y + r * (0.4 + petalRandom() * 0.45), (p[2] + q[2]) * 0.5]
-      flowers.face(a, p, q, q, c, 0.48)
-      if (r > 0.06) {
-        flowers.face(q, p, mid, mid, c, 0.74)
-        flowers.face(p, b, mid, mid, c)
-        flowers.face(mid, b, q, q, c)
-      } else flowers.face(q, p, b, b, c, 0.88)
+      flowers.face(a, p, q, q, c, .48)
+      flowers.face(q, p, b, b, c, .88)
     }
   }
   const ochre = tint(0xff920d),
@@ -1394,9 +1571,6 @@ export function devi(intensity = { value: 0.16 }): T.Group {
       lampLight(
         new T.MeshStandardMaterial({
           vertexColors: true,
-          map,
-          bumpMap: map,
-          bumpScale: 0.0032,
           roughness: 0.96,
         }),
         intensity,
@@ -1458,6 +1632,14 @@ export function devi(intensity = { value: 0.16 }): T.Group {
   // contacts are built into the pavers. Skip those three shadow passes.
   screen.castShadow = buds.castShadow = wicks.castShadow = false
   detail.add(screen, buds, wicks)
+  // Static transport follows indexed vertices, in these fixed batches.
+  // The geometry exporter reads the offsets to verify packing order.
+  let start = 0
+  for (const node of detail.children) {
+    if (!(node instanceof T.Mesh) || node === buds || node === wicks) continue
+    node.material.userData.courtOffset = start
+    start += node.geometry.attributes.position.count
+  }
   const dust = new T.BufferGeometry()
   dust.setAttribute('position', new T.Float32BufferAttribute(lights, 3))
   const halos = new T.Points(
@@ -1478,7 +1660,7 @@ export function devi(intensity = { value: 0.16 }): T.Group {
       void main(){
         vec2 p=gl_PointCoord*2.-1.;
         float r=dot(p,p);
-        gl_FragColor=vec4(1.,.48,.12,power*(.125*exp(-6.*r)+.47*exp(-48.*r)));
+        gl_FragColor=vec4(1.,.48,.12,power*(.086*exp(-6.*r)+.52*exp(-49.*r)));
       }`,
     }),
   )

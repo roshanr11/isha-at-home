@@ -75,7 +75,7 @@
   },
   {
     "id": "promenade",
-    "width": 12,
+    "width": 7.8,
     "points": [
       [
         600.5,
@@ -98,19 +98,20 @@
         700.5
       ]
     ],
-    "description": "South approach to the plaza.",
+    "description": "South approach to the plaza. Centreline from mapped offsets. Width and chevron pitch inferred at an assumed 1.65 m eye height from adi-yellow-path.",
     "lengthMetres": 414.7,
     "source": "osm-campus",
     "sources": [
       "osm-campus",
       "osm-anchor",
-      "osm"
+      "osm",
+      "adi-yellow-path"
     ],
     "osmWays": [
       553623269
     ],
     "confidence": "inferred from geometry",
-    "widthConfidence": "illustrative",
+    "widthConfidence": "inferred from geometry",
     "period": "modern",
     "constructionDate": null
   },

@@ -1,5 +1,15 @@
 # Accuracy audit · 14 December 2026 IST
 
+## Current visual review
+
+| Area | Strongest result | Largest remaining discrepancies |
+|---|---|---|
+| [Dhyanalinga](research/registration.md) | Twelve shaft junctions improved from 10.71 to 2.72 px radial RMS on the fitted 1000 × 600 view. Checks include the near arch and reverse view. | The outer jamb is too bright, paving joints too regular and the copper return too sharp from above. |
+| [Devi](research/devi-detail.md) | Rebuilt stone courses and indirect lighting. Six [before and after angles](renders/devi-detail) and both sides of 30 January 2010 are saved. | Entrance depth, scale and lamp positions remain inferred. A few bright brick-edge pixels persist at night. |
+| [Adiyogi](research/adiyogi-detail.md) | South view landmark RMS decreased from 11.36 to 8.69 pixels on the tuning photograph. | Jewellery still projects low. The mountain is too saturated and the tree belt incomplete. |
+
+[Current camera series](renders/registration) supersedes the older captures below. The 32.5 m Suryakund offset relates a point label to a secondary plan centre. The latter remains provisional. No dated planting survey establishes the early tree distribution.
+
 This is a visual reconstruction of selected public spaces. Every render in this project is generated. A close match at a fitted lens cannot establish a surveyed site plan. The [photographic register](data/dhyanalinga-sources.json) links the originals, records the dates by which copies existed and separates their rights from project assets.
 
 ## Dhyanalinga

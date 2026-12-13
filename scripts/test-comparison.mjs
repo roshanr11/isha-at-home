@@ -5,26 +5,30 @@ import { browser } from './browser.mjs'
 
 const doc = new URL('../release/Compare.html', import.meta.url)
 const html = readFileSync(doc, 'utf8')
-const ids = ['approach', 'lateral', 'threshold', 'chamber', 'opening', 'adiyogi']
+const ids = ['approach', 'lateral', 'threshold', 'chamber', 'opening', 'devi', 'south', 'adiyogi']
 const files = [
-  'realism/approach',
+  'registration/ashlar-aisle',
   '2026-12-14/axial',
-  'realism/lateral',
+  'registration/taper-lateral',
   '2026-12-14/lateral',
-  'realism/threshold',
+  'registration/ashlar-through',
   '2026-12-14/threshold',
-  'realism/chamber',
+  'registration/ashlar-wide',
   'realism/wide-before',
   'realism/opening-after',
   'realism/opening-before',
+  'devi-detail/front-after.jpg',
+  'devi-detail/front-before.jpg',
+  'registration/south-first',
+  'registration/south-before',
   'adiyogi/2026-12-14/registration/live-after',
   'adiyogi/2026-12-14/registration/live-before',
 ]
 // Each pair puts the revised image underneath the clipped previous image.
-const images = [...html.matchAll(/src="data:image\/png;base64,([^"]+)"/g)]
+const images = [...html.matchAll(/src="data:image\/(?:png|jpeg);base64,([^"]+)"/g)]
 assert.equal(images.length, files.length)
 for (const [i, file] of files.entries()) {
-  const original = readFileSync(new URL('../renders/' + file + '.png', import.meta.url))
+  const original = readFileSync(new URL('../renders/' + file + (file.endsWith('.jpg') ? '' : '.png'), import.meta.url))
   assert.ok(original.equals(Buffer.from(images[i][1], 'base64')), 'Stale or altered capture ' + file)
 }
 

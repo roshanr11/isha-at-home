@@ -55,9 +55,10 @@ export function rotationPreview(renderer: T.WebGLRenderer) {
   const wide = new T.PerspectiveCamera()
   let layer: string | undefined
   let previous = false
-  function clear() {
+  function clear(camera?: T.PerspectiveCamera) {
     layer = undefined
-    previous = false
+    previous = !!camera
+    if (camera) eye.copy(camera.position)
   }
   function project(camera: T.PerspectiveCamera) {
     rotation.makeRotationFromQuaternion(camera.quaternion)
@@ -77,7 +78,7 @@ export function rotationPreview(renderer: T.WebGLRenderer) {
     const translated = previous && !eye.equals(camera.position)
     previous = true
     eye.copy(camera.position)
-    if (!supported || translated || renderer.getScissorTest() || renderer.getRenderTarget()) {
+    if (!supported || renderer.getScissorTest() || renderer.getRenderTarget()) {
       layer = undefined
       renderer.render(scene, camera)
       return
@@ -85,9 +86,12 @@ export function rotationPreview(renderer: T.WebGLRenderer) {
     renderer.getDrawingBufferSize(size)
     let calls = 0,
       triangles = 0
-    if (key !== layer || target.width !== size.x || target.height !== size.y || !covers(camera)) {
+    if (translated || key !== layer || target.width !== size.x || target.height !== size.y || !covers(camera)) {
       wide.copy(camera, false)
-      wide.zoom /= 1.56
+      // A moving eye always gets new geometry at the actual frustum.
+      // Keep the same linear target and display transform so walking
+      // does not compile a separate tone-mapped shader for every batch.
+      if (!translated) wide.zoom /= 1.56
       wide.updateProjectionMatrix()
       wide.updateMatrixWorld()
       rotation.makeRotationFromQuaternion(wide.quaternion).transpose()
@@ -99,7 +103,7 @@ export function rotationPreview(renderer: T.WebGLRenderer) {
         renderer.render(scene, wide)
         calls = renderer.info.render.calls
         triangles = renderer.info.render.triangles
-        layer = key
+        layer = translated ? undefined : key
       } finally {
         renderer.setRenderTarget(null)
       }

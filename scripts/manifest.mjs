@@ -141,6 +141,7 @@ for (const p of photos) {
   else assert.equal(p.basis,'present')
 }
 entry('data/photo-views.json','Registered cameras, source references and time settings','node scripts/test-photo-views.mjs',original,photos.flatMap(p=>p.archiveSource?[p.source,p.archiveSource]:[p.source]))
+entry('data/promenade-fit.json','Walkway width and position, camera-height and grade sensitivity','OPENBLAS_NUM_THREADS=1 .venv/bin/python scripts/fit-promenade.py > data/promenade-fit.json',original,['adi-yellow-path','osm-campus'])
 entry('data/rear-check.json','Rear silhouette and withheld waterline check','OPENBLAS_NUM_THREADS=1 .venv/bin/python scripts/fit-rear.py > data/rear-check.json',original,['dh-backlit22'])
 entry('data/seated-check.json','Oblique chamber check','OPENBLAS_NUM_THREADS=1 .venv/bin/python scripts/test-seated.py > data/seated-check.json',original,['dh-seated'])
 entry('data/chamber-initial.json','Single-view camera estimates','At d984045 run scripts/fit-basin.py',original,['prem-inner','sojourn-side','dh-reverse09'])
@@ -165,6 +166,7 @@ for (const [file, refs] of Object.entries({
   'outer-gate': ['prem-pillar','prem-2013','ta-dhyanalinga','dh-post19','ta-corpus'],
   scans: ['cc0-rock-surface','cc0-granite-tile','cc0-sandstone-blocks-05','cc0-red-plaster-weathered'],
   solar: [],
+  promenade: ['adi-yellow-path','osm-campus','cc0-granite-tile','cc0-rock-surface'],
   portal: ['dh-night-axial','dh-portal-close'],
   masonry: ['dh-night-axial', 'ta-dhyanalinga'],
   'gallery-profile': ['dh-night-axial'],

@@ -347,6 +347,7 @@ function route(id, width, coordinates, description, ways = []) {
       'osm-campus',
       'osm-anchor',
       'osm',
+      ...(id==='promenade'?['adi-yellow-path']:[]),
       ...(id.startsWith('sarpa-') ? ['sojourn-sarpa'] : []),
       ...(['sarpa-nandi', 'nandi-suryakund'].includes(id)
         ? ['osm-ponds', 'osm-nandi', 'pond-court-photo']
@@ -354,7 +355,7 @@ function route(id, width, coordinates, description, ways = []) {
     ],
     osmWays: ways,
     confidence: ways.length ? 'inferred from geometry' : 'illustrative',
-    widthConfidence: 'illustrative',
+    widthConfidence: id==='promenade'?'inferred from geometry':'illustrative',
     period: 'modern',
     constructionDate: null,
   })
@@ -382,7 +383,7 @@ route(
 )
 route(
   'promenade',
-  12,
+  7.8,
   [
     [577, -1142],
     [562, -1091],
@@ -390,7 +391,7 @@ route(
     [559, -890],
     [562, -730],
   ],
-  'South approach to the plaza.',
+  'South approach to the plaza. Centreline from mapped offsets. Width and chevron pitch inferred at an assumed 1.65 m eye height from adi-yellow-path.',
   [553623269],
 )
 route(

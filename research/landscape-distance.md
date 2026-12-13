@@ -26,7 +26,7 @@ The mapped promenade is slightly west of the sculpture axis. The photograph’s 
 | 579.8 | Same aim | 5.333 px | 5.165 px | 10.931 px |
 | 579.8 | Same pitch | 5.351 px | 5.182 px | 11.005 px |
 
-The X = 579.8 m alternative puts the eye at (−5.7, 1.65, 400.56884817) in local coordinates. Its yaw is −0.01977353 radians, with a pitch of 0.07639195 radians for the original aim or 0.07640566 radians if locked. The difference from the axial solution in mean error on the reserved points is less than one pixel. The skyline alone is a weak constraint on the exact side of the walkway. The [camera list](../src/views.ts) records the adopted pose.
+The [paving check](../scripts/fit-promenade.py) supports the X = 579.8 m solution using the original aim. This puts the eye at (−5.7, 1.65, 400.56884817) in local coordinates. Its yaw is −0.01977353 radians, with a pitch of 0.07639195 radians for the original aim or 0.07640566 radians if locked. The difference from the axial solution in mean error on the reserved points is less than one pixel. The skyline alone is a weak constraint on the exact side of the walkway. The [camera list](../src/views.ts) records the adopted pose.
 
 ### A possible exposed face
 
@@ -39,7 +39,7 @@ A pale, vertically streaked patch occupies roughly columns 425–591 and rows 72
 | Same rows, columns 620–1260 | 2080 | 7286 m | 42.6° |
 | Below the patch, rows 790–920 | 1386 | 7092 m | 30.6° |
 
-The bright area does project onto a steep slope. There is steeper ground to the right. Shifting the eye to the second fit changes the median patch slope to 30.5°. These observations give too little evidence to locate an individual rock face. The usual slope response remains in place. No ridge, cliff or surface elevation was moved to fit the image. [Terrain sources and attribution](terrain.md) cover Copernicus GLO-30 and USGS SRTM. The two elevation products describe surfaces from different periods.
+The bright area does project onto a steep slope. The adopted westward eye puts its median depth at 7421 m and median slope at 41.2°. The same band to the right is at 42.8°. Shifting the eye to the eastern fit changes the median patch slope to 30.5°. These observations give too little evidence to locate an individual rock face. The usual slope response remains in place. No ridge, cliff or surface elevation was moved to fit the image. [Terrain sources and attribution](terrain.md) cover Copernicus GLO-30 and USGS SRTM. The two elevation products describe surfaces from different periods.
 
 ## Vegetation evidence
 

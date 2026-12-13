@@ -228,10 +228,9 @@ function controlPoints() {
       points(steel, (x, y) => Math.abs(x) < 1.5 && y > 20 && y < 23),
       2,
     ),
-    hood: extreme(
-      points(steel, (x, y, z) => x < -6 && x > -9.8 && z > 6.8 && y < 16),
-      1,
-    ),
+    // The last high-resolution surface is the hood (44 columns, 43
+    // intervals). A fixed depth cut picked the neck after the profile moved.
+    hood: extreme(points(steel, (_x, _y, _z, i) => i >= steel.position.array.length - 3 * 44 * 44), 1),
     base: points(steel, (_, y, z) => y < 0.12 && z > 0),
     finial: extreme(roof, 1),
     leftLip: lip(-1),

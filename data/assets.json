@@ -85,8 +85,8 @@
   {
     "path": "public/materials/devicourt.webp",
     "kind": "Static courtyard transport and occlusion",
-    "bytes": 204326,
-    "sha256": "58b2a9adc4390614ead7468509d0c54bef27c7bc421d6df7a461224f9958f6da",
+    "bytes": 996884,
+    "sha256": "de0571d69eaed476bd734510dc988256853898cf6674599ba7f2bc79864f41b8",
     "generate": "node scripts/devicourt.mjs geometry && .venv/bin/python scripts/bake-devicourt.py",
     "rights": "Original project work, supplied as editable source and assets. No third-party image pixels or audio recordings included. No separate public licence granted here.",
     "sources": [
@@ -340,6 +340,18 @@
     ]
   },
   {
+    "path": "data/promenade-fit.json",
+    "kind": "Walkway width and position, camera-height and grade sensitivity",
+    "bytes": 3761,
+    "sha256": "4313cb8de1baa900c1f3fa1988b84bea7ae9785ca668e0c67eedf4d21046afa1",
+    "generate": "OPENBLAS_NUM_THREADS=1 .venv/bin/python scripts/fit-promenade.py > data/promenade-fit.json",
+    "rights": "Original project work, supplied as editable source and assets. No third-party image pixels or audio recordings included. No separate public licence granted here.",
+    "sources": [
+      "adi-yellow-path",
+      "osm-campus"
+    ]
+  },
+  {
     "path": "data/rear-check.json",
     "kind": "Rear silhouette and withheld waterline check",
     "bytes": 6657,
@@ -563,6 +575,20 @@
     "sources": []
   },
   {
+    "path": "src/promenade.ts",
+    "kind": "Procedural scene source",
+    "bytes": 12546,
+    "sha256": "8e4f900ceb64df9626699188c5940ff8acbc62b29671c0c366dd38dc953e9689",
+    "generate": "npm run build",
+    "rights": "Original project work, supplied as editable source and assets. No third-party image pixels or audio recordings included. No separate public licence granted here.",
+    "sources": [
+      "adi-yellow-path",
+      "osm-campus",
+      "cc0-granite-tile",
+      "cc0-rock-surface"
+    ]
+  },
+  {
     "path": "src/portal.ts",
     "kind": "Procedural scene source",
     "bytes": 8413,
@@ -682,8 +708,8 @@
   {
     "path": "src/steel.ts",
     "kind": "Procedural scene source",
-    "bytes": 13241,
-    "sha256": "937c0ec11596bae61d1f216688da9e6cd274c95c888a7b8aebca620d3b22cdcf",
+    "bytes": 13562,
+    "sha256": "8b39f063b697f7b607b036a34e7b4292e76dcdc8da78b728cdb7982f5ef5bfb1",
     "generate": "npm run build",
     "rights": "Original project work, supplied as editable source and assets. No third-party image pixels or audio recordings included. No separate public licence granted here.",
     "sources": [
@@ -774,8 +800,8 @@
   {
     "path": "src/devi.ts",
     "kind": "Procedural scene source",
-    "bytes": 51523,
-    "sha256": "c95825e55b89b7741e1fbd81ed749ef1d2e8d6eb2a6cea636ac4acb7ddee13aa",
+    "bytes": 60427,
+    "sha256": "5e484e522458b8cb7c5aaab013665b655eabd3fb2f54a975367274fb5ec60dab",
     "generate": "npm run build",
     "rights": "Original project work, supplied as editable source and assets. No third-party image pixels or audio recordings included. No separate public licence granted here.",
     "sources": [
@@ -787,8 +813,8 @@
   {
     "path": "src/adiyogi.ts",
     "kind": "Procedural scene source",
-    "bytes": 71774,
-    "sha256": "cd8bf2083e116bf88c66ac7226988db0f8666661f57885f758674f568f0b020f",
+    "bytes": 72659,
+    "sha256": "b44686d1929ef56b452fa18c707b9073e0c109d0756606f0b2adcd0c07ae3eb0",
     "generate": "npm run build",
     "rights": "Original project work, supplied as editable source and assets. No third-party image pixels or audio recordings included. No separate public licence granted here.",
     "sources": [
@@ -850,8 +876,8 @@
   {
     "path": "src/grounds.ts",
     "kind": "Procedural scene source",
-    "bytes": 14863,
-    "sha256": "d0e39730bd4d1d4451dbc8a6f74929a820f3f32bb43f5036aa20ba9e75a0e48a",
+    "bytes": 15127,
+    "sha256": "4aca0944be7489f1f033507cea315672071f5f9c71c1b77d10cfddc4bc343087",
     "generate": "npm run build",
     "rights": "Original project work, supplied as editable source and assets. No third-party image pixels or audio recordings included. No separate public licence granted here.",
     "sources": [
@@ -952,8 +978,8 @@
   {
     "path": "src/rotation-preview.ts",
     "kind": "Procedural scene source",
-    "bytes": 4103,
-    "sha256": "130b03ed3bba3d9420c052a86c567dc6330e708f21a5bebba029d81f668edcc0",
+    "bytes": 4431,
+    "sha256": "489b8052b43b8c2277054bf47bee71ebc8e9bfb9a5b9bb1e1d5c639fc7e26100",
     "generate": "npm run build",
     "rights": "Original project work, supplied as editable source and assets. No third-party image pixels or audio recordings included. No separate public licence granted here.",
     "sources": []
@@ -1113,8 +1139,8 @@
   {
     "path": "data/routes.json",
     "kind": "Derived geographic database",
-    "bytes": 7759,
-    "sha256": "66dff0619584766341515f7db3075c44e462c7fe4fc5e2cb60cb140c7fc7a42f",
+    "bytes": 7914,
+    "sha256": "a4b4148498230736126d2cba90b7bb514c9e45da55edb3ee4c070a31036313f5",
     "generate": "node scripts/generate-geo.mjs",
     "rights": "© OpenStreetMap contributors, ODbL 1.0. See research/geo.md and research/isha-tour-MIT.txt.",
     "sources": [

@@ -63,6 +63,7 @@ const linkDate = (key: string, fallback: string) => {
 let date = linkDate('date', end),
   past = linkDate('past', '1995-01-01'),
   idx = Math.round(num('v', 0, 0, views.length - 1))
+let borders=q.has('border') ? q.get('border')==='1' : idx===32
 let lightingStudy=studyFor(idx,q.get('study'))
 let photograph=q.get('frame')==='1' ? photoAt(idx) : undefined
 let solarDate=day(q.get('solarDate'),'')
@@ -87,7 +88,7 @@ const noGL =
   q.get('map') === '1' ||
   !canvas.getContext('webgl2', { antialias: true, preserveDrawingBuffer: true, alpha: false })
 if (noGL) wipe = 0
-const w = noGL ? null : create(canvas)
+const w = noGL ? null : create(canvas, true)
 const ambience = new Ambience()
 const cam = w?.cam ?? new T.PerspectiveCamera()
 cam.rotation.order = 'YXZ'
@@ -182,6 +183,7 @@ function address() {
     date,
     v: idx,
     study: lightingStudy,
+    border:+borders,
     cam: pose(),
     hour,
     mode,
@@ -211,6 +213,7 @@ function paint() {
     phase(date).id,
     solarDate,
     lightingStudy,
+    borders,
     hour,
     month,
     rain,
@@ -227,7 +230,7 @@ function paint() {
     past === '2017-02-24',
   ].join('/')
   if (frame !== lastFrame || rain)
-    w?.draw(date, hour, wipe, past, mist, isMoving, highlight, festival, month, rain, lightingStudy, solarDate)
+    w?.draw(date, hour, wipe, past, mist, isMoving, highlight, festival, month, rain, lightingStudy, solarDate, borders)
   clearTimeout(showerTimer)
   if (rain && !reduce.matches && !noGL && !document.hidden)
     showerTimer = window.setTimeout(() => draw(), 55)
@@ -307,7 +310,7 @@ function update() {
   $('drag').ariaValueNow = String(Math.round(wipe * 100))
   const {x,y,z}=cam.position
   const underground=y<0 && (localFlightFloor(date,x,z)>0 || !!wipe && localFlightFloor(past,x,z)>0)
-  $('safe').hidden = !underground && (mode !== 'walk' || !blocked(date,x,z))
+  $('safe').hidden = !underground && (mode !== 'walk' || !blocked(date,x,z,borders))
   $('overlap').textContent=underground ?
     'This camera is below grade on a date without a recorded tank.' : 'New geometry overlaps this position.'
   $('festival').hidden =
@@ -330,6 +333,7 @@ function visit(i: number, match?:Photograph) {
   $('toast').hidden = true
   setPose(i)
   hour = views[i].hour
+  borders=i===32
   lightingStudy=studyFor(i)
   photograph=match
   if(match){
@@ -396,6 +400,8 @@ function settings() {
  <button class="line" id="save">${icon(Bookmark)}Save this view</button>
  ${bookmark() ? '<button id="load" class="line">Restore bookmark</button>' : ''}
  <button class="line" id="hide">${icon(EyeOff)}Quiet mode · H</button>
+ <label class="row"><input type="checkbox" id="border" ${borders ? 'checked' : ''}>South promenade · flower borders and rails</label>
+ <small>Undated photo study · present only</small>
  <label class="row"><input type="checkbox" id="highlight" ${highlight ? 'checked' : ''}>Tint additions since ${human(past)}</label>
  <label class="row"><input type="checkbox" id="fest" ${festival ? 'checked' : ''}>Festival layer · select a festival date</label>
  <button class="line" data-panel="credits">Evidence & credits ${icon(ChevronRight)}</button>`
@@ -537,6 +543,11 @@ function open(id: string, recordDate = date) {
         )
           location.assign(url.href)
       }
+    $('border').onchange = () => {
+      borders=!borders
+      update()
+      draw()
+    }
     $('highlight').onchange = () => {
       highlight = !highlight
       draw()
@@ -707,8 +718,8 @@ function travel(delta: T.Vector3) {
     for (let i = 0; i < steps; i++) {
       const dx = delta.x / steps,
         dz = delta.z / steps
-      if (!blocked(date, p.x + dx, p.z)) p.x += dx
-      if (!blocked(date, p.x, p.z + dz)) p.z += dz
+      if (!blocked(date, p.x + dx, p.z,borders)) p.x += dx
+      if (!blocked(date, p.x, p.z + dz,borders)) p.z += dz
     }
     p.y = 1.69 + height(date, p.x, p.z)
   }
@@ -728,7 +739,7 @@ $('move').onclick = () => {
     for (let j = 0; j < 36; j++) {
       const x = p.x + r * Math.cos((j * Math.PI) / 18),
         z = p.z + r * Math.sin((j * Math.PI) / 18)
-      if (!blocked(date, x, z)) {
+      if (!blocked(date, x, z,borders)) {
         p.set(x, height(date, x, z) + 1.69, z)
         update()
         draw()

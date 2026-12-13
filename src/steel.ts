@@ -51,9 +51,14 @@ const coating = /* glsl */ `
   vec3 gradient=mat3(viewMatrix)*slope;
   gradient-=normal*dot(normal,gradient);
   normal=normalize(normal-(body+.22*metal)*gradient);
-  float wear=.094*(broad.x-.5)+.051*(small.x-.5)+.094*(runoff-.5)+.036*(fine.x-.5)*detail;
+  float wear=.062*body+.076*(broad.x-.5)+.051*(small.x-.5)+.094*(runoff-.5)+.036*(fine.x-.5)*detail;
   roughnessFactor=clamp(roughnessFactor+wear+.066*(1.-smoothstep(3.,9.,casting.y))+.04*profile*detail+.29*cord,.27,.75);
-  float tint=.756+.18*(broad.x-.5)+.079*(small.x-.5)+.066*(runoff-.5)+.077*detail*(fine.x-.5);
+  // Limit unstable narrow glints over high curvature and small projected
+  // details. Bound the variation of the shading normal over one pixel.
+  vec3 nx=dFdx(normal),ny=dFdy(normal);
+  float variance=min(.054,.162*(dot(nx,nx)+dot(ny,ny)));
+  roughnessFactor=sqrt(roughnessFactor*roughnessFactor+variance);
+  float tint=.842+.18*(broad.x-.5)+.079*(small.x-.5)+.066*(runoff-.5)+.077*detail*(fine.x-.5);
   diffuseColor.rgb*=mix(vec3(1.),vec3(1.,.92,.78)*tint,body);
 `
 
@@ -120,7 +125,7 @@ const lighting = /* glsl */ `
   vec3 brdf=EnvironmentBRDF(normal,viewDir,material.specularColorBlended,material.specularF90,rough);
   float visibility=.526+.474*access;
   vec3 skyDiffuse=reflectedLight.indirectDiffuse*vec3(.82,1.,1.33)*(.91+.49*bent.y);
-  vec3 uplight=diffuseColor.rgb*vec3(.46,.577,.81)*(1.-.81*metal)*(.644-.37*Ng.y)*visibility;
+  vec3 uplight=diffuseColor.rgb*vec3(.748,.91,1.241)*(1.-.81*metal)*(.644-.37*Ng.y)*visibility;
   vec3 indirect=skyDiffuse*visibility+(environment*brdf*mirrorVisibility+uplight)*day;
   // Modest supplementary self-shadow outside the camera's shadow tile.
   float sunOpen=smoothstep(edge-.33,edge+.33,dot(bent,sunDir));

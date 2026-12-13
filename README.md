@@ -2,9 +2,9 @@
 
 An independent, explorable reconstruction of the public campus in the Velliangiri foothills near Coimbatore. The first view looks along the Dhyanalinga colonnade. The year changes around one camera, so a column, roof or tree can be compared against a fixed ridge. The early landscape is illustrative.
 
-[![The actual browser view along the Dhyanalinga colonnade](renders/realism/interface.png)](renders/realism/interface.png)
+[![The actual browser view along the Dhyanalinga colonnade](renders/registration/ashlar-aisle.png)](renders/registration/ashlar-aisle.png)
 
-The latest [browser comparison](research/realism.md) covers the night approach, a 1.9 m side step and a second lens at the arch. The source archive includes twelve browser captures for six comparisons. The [third photographic angle](research/oblique-search.md) tests the chamber from a lower, wider lens. Run `node scripts/before-after.mjs` to generate the offline divider in `release/Compare.html`. The independent [Cycles studies](research/cycles-detail.md) record two earlier camera fits and model revisions.
+The [camera study](research/registration.md) covers the night approach, a 1.9 m side step and a second lens at the arch. The source archive includes sixteen browser captures for eight comparisons. The [third photographic angle](research/oblique-search.md) tests the chamber from a lower, wider lens. Run `node scripts/before-after.mjs` to generate the offline divider in `release/Compare.html`. The independent [Cycles studies](research/cycles-detail.md) record two earlier camera fits and model revisions.
 
 ## Start locally
 

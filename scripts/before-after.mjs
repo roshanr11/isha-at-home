@@ -4,15 +4,23 @@ import assert from 'node:assert/strict'
 
 const plaza = 'adiyogi/2026-12-14/registration'
 const views = [
-  ['approach', 'Approach', '2026-12-14/axial', 'realism/approach'],
-  ['lateral', 'Lateral', '2026-12-14/lateral', 'realism/lateral'],
-  ['threshold', 'Threshold', '2026-12-14/threshold', 'realism/threshold'],
-  ['chamber', 'Chamber', 'realism/wide-before', 'realism/chamber'],
+  ['approach', 'Approach', '2026-12-14/axial', 'registration/ashlar-aisle'],
+  ['lateral', 'Lateral', '2026-12-14/lateral', 'registration/taper-lateral'],
+  ['threshold', 'Threshold', '2026-12-14/threshold', 'registration/ashlar-through'],
+  ['chamber', 'Chamber', 'realism/wide-before', 'registration/ashlar-wide'],
   ['opening', 'Opening · 1999', 'realism/opening-before', 'realism/opening-after'],
+  ['devi', 'Devi', 'devi-detail/front-before.jpg', 'devi-detail/front-after.jpg'],
+  ['south', 'South walk', 'registration/south-before', 'registration/south-first'],
   ['adiyogi', 'Adiyogi', plaza + '/live-before', plaza + '/live-after'],
 ]
 
 function capture(path) {
+  if (path.endsWith('.jpg')) {
+    const image = readFileSync(new URL('../renders/' + path, import.meta.url))
+    const marker = image.indexOf(Buffer.from([0xff, 0xc0]))
+    assert.ok(marker >= 0, 'Expected baseline JPEG')
+    return {w:image.readUInt16BE(marker+7), h:image.readUInt16BE(marker+5), type:'jpeg', data:image.toString('base64')}
+  }
   const image = readFileSync(new URL('../renders/' + path + '.png', import.meta.url))
   assert.equal(image.toString('hex', 0, 8), '89504e470d0a1a0a', path + ' must be a PNG')
   return { w: image.readUInt32BE(16), h: image.readUInt32BE(20), data: image.toString('base64') }
@@ -29,8 +37,8 @@ function pair([id, title, before, after], index) {
       <button data-end="0" aria-label="Show revised ${title.toLowerCase()} capture" aria-pressed="false">Revised</button>
     </figcaption>
     <div class="frame">
-      <img width="${fresh.w}" height="${fresh.h}" src="data:image/png;base64,${fresh.data}" alt="${title} · revised browser capture">
-      <img class="earlier" width="${old.w}" height="${old.h}" src="data:image/png;base64,${old.data}" alt="${title} · previous browser capture">
+      <img width="${fresh.w}" height="${fresh.h}" src="data:image/${fresh.type || 'png'};base64,${fresh.data}" alt="${title} · revised browser capture">
+      <img class="earlier" width="${old.w}" height="${old.h}" src="data:image/${old.type || 'png'};base64,${old.data}" alt="${title} · previous browser capture">
       <input type="range" min="0" max="100" value="42" step="1"
         aria-label="${title} · previous image coverage" aria-describedby="help">
       <span class="divider" aria-hidden="true">
@@ -102,9 +110,9 @@ figure.full .divider { visibility:hidden }
 <body>
 <main>
   <header>
-    <div><small>Dhyanalinga &amp; Adiyogi</small><h1>Isha Yoga Center</h1></div>
+    <div><small>Dhyanalinga · Devi · Adiyogi</small><h1>Isha Yoga Center</h1></div>
     <div>
-      <p>Browser renders of model revisions side by side.</p>
+      <p>Model revisions from the browser. Some camera fits changed.</p>
       <p id="help">Drag the divider or use <kbd>←</kbd> <kbd>→</kbd> to compare.</p>
     </div>
   </header>
@@ -137,4 +145,4 @@ for (const pair of document.querySelectorAll('figure')) {
 const out = new URL('../release/', import.meta.url)
 mkdirSync(out, { recursive: true })
 writeFileSync(new URL('Compare.html', out), html)
-console.log('Wrote release/Compare.html with', views.length * 2, 'original PNG browser captures.')
+console.log('Wrote release/Compare.html with', views.length * 2, 'original browser captures.')

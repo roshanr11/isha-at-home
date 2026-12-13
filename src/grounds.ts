@@ -1,4 +1,5 @@
 import * as T from 'three'
+import { promenade } from './promenade'
 import routes from '../data/routes.json'
 import { Forms, surface, random, pavers, PI, texture } from './forms'
 import { grove } from './grove'
@@ -89,6 +90,7 @@ export function paths() {
       width: 7,
     },
   ]) {
+    if(id==='promenade')g.add(promenade())
     const paired = id === 'sarpa-adiyogi' || id === 'east-approach'
     if (paired) g.add(footpath(id, points, width, approach))
     for (let i = 1; i < points.length; i++) {
@@ -99,8 +101,8 @@ export function paths() {
       // curved geometry. Do not lay a flat path through the central opening.
       if (id === 'nandi-suryakund' && x >= 115 && X <= 156) continue
       const a = Math.atan2(X - x, Z - z)
-      if (!paired) {
-        const m = id === 'promenade' || id === 'link' ? path : pavers
+      if (!paired && id!=='promenade') {
+        const m = id === 'link' ? path : pavers
         f.box(m, (x + X) / 2, -0.028 + i * 0.00012, (z + Z) / 2, width, 0.073, d + 0.42, 3.6).rotation.y = a
         for (const s of [-1, 1])
           f.box(
@@ -134,6 +136,9 @@ export function paths() {
             // Keep the path palm out of the Nandi platform. Draw the same
             // seeded values so the following stretches keep their planting.
             const plant = [px, pz, 8 + rand() * 5, rand() < 0.87 ? 1 : 0]
+            // Preserve the generator sequence for other paths. The
+            // independent long view has open fields beside this walkway.
+            if(id==='promenade')continue
             if (id === 'nandi-devi' && forecourtBlocked(...local('nandi', px, pz))) continue
             if (!clearOfEasternApproach(px, pz, 1.4)) continue
             plants.push(plant)
