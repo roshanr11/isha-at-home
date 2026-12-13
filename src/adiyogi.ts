@@ -1038,13 +1038,13 @@ function lighting(root: T.Group, intensity: { value: number }) {
         outgoingLight=mix(outgoingLight,outgoingLight*vec3(.58,.64,.7)+sky,daylight);
         // A bronze finish picks up reflected sky on its shaded side.
         outgoingLight+=daylight*vec3(.014,.017,.021)*backlight;
-        outgoingLight+=(1.-night)*metalness*sqrt(diffuseColor.rgb)*(.108+.11*horizon)*smoothstep(.25,.48,metalness);
+        outgoingLight+=(1.-night)*metalness*sqrt(max(diffuseColor.rgb, vec3(0.)))*(.108+.11*horizon)*smoothstep(.25,.48,metalness);
         outgoingLight+=throat*(.27+.73*narrowBounce)*vec3(.014,.016,.02)*(1.-night*.39);
         outgoingLight*=breakUp*contact;
         vec3 reflected=vec3(.28,.47,.86)*(.12+leftFill*1.58+rightFill*.51);
         reflected+=vec3(.43,.72,.91)*pow(leftFill,8.)*2.55;
         vec3 aureole=vec3(1.,.57,.22)*spot;
-        outgoingLight+=night*(diffuseColor.rgb*reflected+sqrt(diffuseColor.rgb)*aureole*1.68);
+        outgoingLight+=night*(diffuseColor.rgb*reflected+sqrt(max(diffuseColor.rgb, vec3(0.)))*aureole*1.68);
         outgoingLight*=mix(1.,.26,pow(clamp(bustShade,0.,1.),.74));
       `
         : `
@@ -1159,6 +1159,10 @@ function lighting(root: T.Group, intensity: { value: number }) {
           vec3 q=vec3(abs(plazaP.x),plazaP.y,plazaP.z);
           float night=smoothstep(.16,1.,bustLamp);
           ${wash}
+          // Subpixel metal edges can produce invalid BRDF values on some GPUs.
+          // Keep them out of the HDR mip chain used for lens diffusion.
+          if(any(isnan(outgoingLight)) || any(isinf(outgoingLight))) outgoingLight=diffuseColor.rgb*.58;
+          outgoingLight=clamp(outgoingLight,vec3(0.),vec3(12.));
           #include <opaque_fragment>`,
           )
     }
