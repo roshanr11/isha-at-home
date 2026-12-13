@@ -1,13 +1,91 @@
 import { planting } from './planting'
 import * as T from 'three'
-import { Forms, random, PI, texture, surface, shade, V } from './forms'
-const bark = surface('bark')
-const broad = new T.MeshLambertMaterial({ map: texture('leaves'), alphaTest: 0.42, side: T.DoubleSide })
-const frond = new T.MeshLambertMaterial({ map: texture('palm'), alphaTest: 0.42, side: T.DoubleSide })
+import { random, PI, texture, surface, shade, V } from './forms'
+
+const bark = surface('bark', 0xe8e6e1)
+bark.vertexColors = true
+bark.onBeforeCompile = (shader) => {
+  shader.fragmentShader = shader.fragmentShader.replace(
+    '#include <map_fragment>',
+    `#include <map_fragment>
+    // Leaf scars on palm trunks, fading out at sub-pixel scale.
+    if (vMapUv.y > 24.) {
+      float rings = vMapUv.y * 7.12 + .106 * sin(vMapUv.x*23.2 + vMapUv.y*4.);
+      float mask = 1. - smoothstep(.07,.17,abs(fract(rings)-.5));
+      diffuseColor.rgb *= (1.33 - .49*mask) * vec3(1.,1.07,1.19);
+    }`,
+  )
+}
+// Scattered skylight reaches both sides of a leaf. Keep the rolled frond
+// normals, but soften the contrast on the underside of the crown.
+function foliage(map: string, cutoff: number, distant = false) {
+  const mat = new T.MeshLambertMaterial({
+    map: texture(map),
+    vertexColors: distant,
+    alphaTest: cutoff,
+    alphaToCoverage: true,
+    side: T.DoubleSide,
+  })
+  // High anisotropy on almost edge-on leaf clusters causes expensive
+  // overdraw in software WebGL. Retain just two samples at leaf scale.
+  mat.map!.anisotropy = 2
+  mat.customProgramCacheKey = () => (distant ? 'forest' : 'garden')
+  mat.onBeforeCompile = (shader) => {
+    // In the last few mip levels a grazing plane can filter together several
+    // atlas tiles and turn into a solid streak. Thin it out before that angle.
+    if (distant) {
+      shader.vertexShader =
+        'attribute vec3 axis; varying float facing;\n' +
+        shader.vertexShader.replace(
+          '#include <begin_vertex>',
+          `#include <begin_vertex>
+         facing = abs(dot(axis,normalize(cameraPosition-position)));`,
+        )
+      shader.fragmentShader =
+        'varying float facing;\n' +
+        shader.fragmentShader.replace(
+          '#include <alphatest_fragment>',
+          'diffuseColor.a *= smoothstep(0.19,0.59,facing);\n#include <alphatest_fragment>',
+        )
+      shader.fragmentShader = shader.fragmentShader.replace(
+        '#include <fog_fragment>',
+        `#include <fog_fragment>
+          #if defined(USE_FOG) && defined(FOG_EXP2)
+           float air = min(.22,.83*fogDensity*max(vFogDepth-85.,0.));
+           gl_FragColor.rgb = mix(gl_FragColor.rgb,fogColor*vec3(.57,.77,1.03),air);
+          #endif`,
+      )
+    } else {
+      shader.fragmentShader = shader.fragmentShader.replace(
+        '#include <alphatest_fragment>',
+        `diffuseColor.a *= smoothstep(.064,.28,abs(dot(normalize(vNormal),normalize(vViewPosition))));
+          #include <alphatest_fragment>`,
+      )
+    }
+    shader.fragmentShader = shader.fragmentShader.replace(
+      '#include <normal_fragment_begin>',
+      `#include <normal_fragment_begin>
+        vec3 up = viewMatrix[1].xyz;
+        normal = normalize(normal * sign(dot(normal,up)) + up * 0.55);`,
+    )
+  }
+  return mat
+}
+const broad = foliage('twig', 0.21)
+const frond = foliage('coconut', 0.28)
 const leafGeom = new T.PlaneGeometry(1, 1)
-const palmGeom = new T.PlaneGeometry(1, 1, 2, 8)
+const palmGeom = new T.PlaneGeometry(1, 1, 2, 6)
 const pv = palmGeom.attributes.position
-for (let i = 0; i < pv.count; i++) pv.setZ(i, 0.25 - (pv.getY(i) + 0.14) ** 2 - 0.23 * Math.abs(pv.getX(i)))
+for (let i = 0; i < pv.count; i++) {
+  const t = pv.getY(i) + 0.5,
+    x = pv.getX(i)
+  // Curvature is proportional to the individual frond length. Leaflets
+  // roll off the midrib, then the whole rachis droops towards its tip.
+  pv.setZ(i, -0.93 * t * (1 - t) + Math.abs(x) * 0.23 * Math.sin(PI * t) + x * 0.07 * t)
+  pv.setX(i, x + t * t * 0.15)
+}
+palmGeom.computeVertexNormals()
+
 class Cards {
   items: T.Matrix4[] = []
   colors: T.Color[] = []
@@ -26,7 +104,7 @@ class Cards {
       new T.Matrix4().compose(
         new V(x, y, z),
         new T.Quaternion().setFromEuler(new T.Euler(ax, ay, az, 'YXZ')),
-        new V(w, h, 1),
+        new V(w, h, h),
       ),
     )
     this.colors.push(color)
@@ -41,112 +119,212 @@ class Cards {
     return m
   }
 }
+
+// Continuous taper and irregular cambium. Open ring strips throughout the
+// scaffold save the internal caps and separate draw objects of stacked rods.
+class Timber {
+  pos: number[] = []
+  uv: number[] = []
+  color: number[] = []
+  index: number[] = []
+  limb(points: T.Vector3[], radii: number[], n: number, palm = false) {
+    const first = this.pos.length / 3
+    const phase = points[0].x * 4.31 + points[0].z
+    const tint = new T.Color(palm ? 0xe1efeb : 0xebf6ff)
+    const d = new V(),
+      v = new V(),
+      u = new V(1, 0, 0)
+    let len = 0
+    for (let j = 0; j < points.length; j++) {
+      const c = points[j]
+      d.subVectors(points[Math.min(points.length - 1, j + 1)], points[Math.max(0, j - 1)]).normalize()
+      v.crossVectors(d, u).normalize()
+      u.crossVectors(v, d).normalize()
+      if (j) len += c.distanceTo(points[j - 1])
+      const light =
+        (palm ? 0.97 : 0.8) *
+        (c.y < 0.1 ? 0.41 : j === 0 ? 0.68 : 1) *
+        (1 + Math.sin(phase + j * 1.7) * 0.15)
+      for (let k = 0; k <= n; k++) {
+        const a = (k * PI * 2) / n
+        const r =
+          radii[j] * (1 + 0.07 * Math.sin(3 * a + phase) + 0.047 * Math.sin(7 * a - phase + j * 0.22))
+        const p = c
+          .clone()
+          .addScaledVector(u, r * Math.cos(a))
+          .addScaledVector(v, r * Math.sin(a))
+        this.pos.push(p.x, p.y, p.z)
+        this.uv.push((k / n) * Math.min(1.6, radii[0] * 3), len * 0.54 + (palm ? 30 : 0))
+        this.color.push(tint.r * light, tint.g * light, tint.b * light)
+        if (j && k) {
+          const i = first + j * (n + 1) + k
+          this.index.push(i - n - 2, i - n - 1, i, i - n - 2, i, i - 1)
+        }
+      }
+    }
+  }
+  build() {
+    const g = new T.BufferGeometry()
+    g.setAttribute('position', new T.Float32BufferAttribute(this.pos, 3))
+    g.setAttribute('color', new T.Float32BufferAttribute(this.color, 3))
+    g.setAttribute('uv', new T.Float32BufferAttribute(this.uv, 2))
+    g.setIndex(this.index)
+    g.computeVertexNormals()
+    const m = new T.Mesh(g, bark)
+    m.receiveShadow = m.castShadow = true
+    return m
+  }
+}
+const shadow = shade(0, 0, 1, 1, 0.55)
 export function grove(seed: number, plants: number[][], bushes: number[][] = []) {
-  const f = new Forms(),
+  const f = new Timber(),
     r = random(seed),
     cards = new Cards(),
     palms = new Cards(),
     g = new T.Group()
+  const roots = new T.InstancedMesh(shadow.geometry, shadow.material, plants.length + bushes.length)
+  const mat = new T.Matrix4(),
+    s = new V()
+  let count = 0
+  function root(x: number, z: number, d: number) {
+    roots.setMatrixAt(
+      count++,
+      mat
+        .makeRotationX(-PI / 2)
+        .scale(s.set(d, d * 0.92, 1))
+        .setPosition(x, 0.024, z),
+    )
+  }
   for (const [x, z, h, palm] of plants) {
-    const width = h * (palm ? 0.016 : 0.034)
-    let a = [x, -0.01, z]
-    g.add(shade(x, z, width * 14, width * 14, 0.63))
-    const dx = (r() - 0.5) * h * 0.12,
-      dz = (r() - 0.5) * h * 0.12
-    const crown = h * (palm ? 1 : 0.5)
-    for (let i = 1; i <= 6; i++) {
-      const t = i / 6
-      const b = [x + t * dx + 0.16 * Math.sin(t * PI), t * crown, z + dz * t]
-      f.rod(bark, a, b, width * (i === 1 ? 1.6 : 1.1 - i * 0.047), width * (1.05 - i * 0.047), 10)
-      if (palm)
-        for (let j = 1; j <= 5; j++) {
-          const s = j / 5,
-            y = a[1] + s * (b[1] - a[1])
-          f.post(
-            bark,
-            a[0] + (b[0] - a[0]) * s,
-            y,
-            a[2] + (b[2] - a[2]) * s,
-            width * (1.08 - i * 0.047),
-            0.07,
-          )
-        }
-      a = b
-    }
+    const width = h * (palm ? 0.015 : 0.026) * (0.86 + r() * 0.27)
+    root(x, z, width * (palm ? 18 : 24))
+    const dx = (r() - 0.5) * h * 0.155,
+      dz = (r() - 0.5) * h * 0.16,
+      bend = h * (r() - 0.5) * 0.093,
+      crown = h * (palm ? 1 : 0.69),
+      yaw = r() * PI * 2
+    const trunk = (t: number) =>
+      new V(
+        x + t * dx + bend * Math.sin(PI * t),
+        t * crown - 0.035,
+        z + t * dz - bend * Math.sin(PI * t * 1.6) * 0.51,
+      )
+    const knots = [0, 0.038, 0.094, 0.18, 0.27, 0.36, 0.45, 0.54, 0.63, 0.72, 0.81, 0.9, 0.96, 1]
+    f.limb(
+      knots.map(trunk),
+      knots.map(
+        (t) =>
+          width *
+          (palm
+            ? 1 - 0.28 * t + 0.63 * Math.exp(-t * 26) + 0.24 * Math.pow(t, 20)
+            : 0.92 - 0.73 * t + 0.79 * Math.exp(-t * 21)),
+      ),
+      palm ? 9 : 11,
+      !!palm,
+    )
     if (palm) {
-      for (let j = 0; j < 29; j++) {
-        const k = j * 2.4,
-          angle = 2.55 - j * 0.079,
-          l = h * (0.32 + r() * 0.15),
+      const a = trunk(1)
+      for (let j = 0; j < 27; j++) {
+        const k = j * 2.4 + yaw + 0.23 * r(),
+          angle = 2.6 - j * 0.079 + 0.19 * (r() - 0.5),
+          l = h * (0.316 + r() * 0.139) * (j > 23 ? 0.68 : 1),
           w = Math.sin(angle) * l * 0.5
         palms.put(
-          a[0] + Math.sin(k) * w,
-          a[1] + Math.cos(angle) * l * 0.5,
-          a[2] + Math.cos(k) * w,
+          a.x + Math.sin(k) * w,
+          a.y + Math.cos(angle) * l * 0.5,
+          a.z + Math.cos(k) * w,
           angle,
           k,
-          r() * 0.45 - 0.225,
-          l * 0.36,
+          0,
+          l * (0.31 + r() * 0.105),
           l,
-          new T.Color(0x8d9e52).multiplyScalar(0.7 + j * 0.048),
+          new T.Color(j < 3 ? 0xdbbf95 : 0xdbeadf).multiplyScalar(0.63 + j * 0.023 + 0.22 * r()),
         )
       }
     } else {
+      // Buttresses and low forks. Main branches spring from different
+      // heights and divide twice before reaching the outer sprays.
+      const spread = 0.34 + 0.14 * r()
+      for (let i = 0; i < 6; i++) {
+        const k = i * 1.049 + yaw,
+          len = (0.64 + r() * 0.89) * width
+        f.limb(
+          [
+            trunk(0.09),
+            new V(x + len * Math.sin(k), 0.16, z + len * Math.cos(k)),
+            new V(x + 2.86 * len * Math.sin(k), -0.09, z + 2.86 * len * Math.cos(k)),
+          ],
+          [width * 0.56, width * 0.49, 0.038],
+          5,
+        )
+      }
+      const tint = new T.Color().setHSL(0.23 + r() * 0.105, 0.19 + r() * 0.21, 0.834 + r() * 0.116)
       for (let j = 0; j < 11; j++) {
-        const k = j * 2.4,
-          s = 0.36 - j * 0.028,
-          b = [
-            a[0] + Math.sin(k) * s * h,
-            a[1] + (0.07 + r() * 0.18 + j * 0.018) * h,
-            a[2] + Math.cos(k) * s * h,
-          ]
-        const joint = [
-          a[0] + Math.sin(k) * s * h * 0.64,
-          b[1] - 0.12 * h,
-          a[2] + Math.cos(k) * s * h * 0.64,
-        ]
-        f.rod(bark, [a[0], a[1] - r() * h * 0.23, a[2]], joint, width * 0.51, width * 0.22)
-        f.rod(bark, joint, b, width * 0.24, width * 0.075)
+        const k = j * 2.4 + yaw + r() * 0.4,
+          t = j / 11,
+          span = spread * (1 - 0.74 * t * t) * (0.72 + 0.34 * r()),
+          a = trunk(0.26 + t * 0.63 + 0.093 * r()),
+          b = new V(
+            x + dx + Math.sin(k) * span * h,
+            (0.39 + 0.38 * t + 0.15 * r()) * h,
+            z + dz + Math.cos(k) * span * h,
+          )
+        const joint = a.clone().lerp(b, 0.46)
+        joint.x += (0.5 - r()) * 0.1 * h
+        joint.z += (0.5 - r()) * 0.1 * h
+        joint.y += (0.5 - r()) * 0.14 * h
+        f.limb([a, joint, b], [width * (0.58 - 0.32 * t), width * 0.31, width * 0.126], 7)
         for (let m = 0; m < 5; m++) {
-          const u = [b[0] + (r() - 0.5) * h * 0.26, b[1] + r() * h * 0.108, b[2] + (r() - 0.5) * h * 0.26]
-          f.rod(bark, b, u, width * 0.1, 0.009, 5)
-          for (let q = 0; q < 4; q++) {
-            const w = (r() * 0.12 + 0.17) * h
+          const u = b
+            .clone()
+            .add(new V((r() - 0.5) * 0.255, r() * 0.181, (r() - 0.5) * 0.255).multiplyScalar(h))
+          const mid = b.clone().lerp(u, 0.44)
+          mid.x += (0.5 - r()) * 0.046 * h
+          mid.y += (0.5 - r()) * 0.042 * h
+          f.limb([b, mid, u], [width * 0.126, width * 0.085, 0.009], 4)
+          const light = 0.53 + 0.45 * t + 0.25 * r()
+          for (let q = 0; q < 5; q++) {
+            const w = (r() * 0.144 + 0.189) * h
             cards.put(
-              u[0] + (r() - 0.5) * w * 0.52,
-              u[1] + (r() - 0.5) * w * 0.66,
-              u[2] + (r() - 0.5) * w * 0.53,
+              u.x + (r() - 0.5) * w * 0.42,
+              u.y + (r() - 0.5) * w * 0.45,
+              u.z + (r() - 0.5) * w * 0.42,
               r() * PI,
               r() * PI * 2,
               r() * PI,
               w,
               w,
-              new T.Color(0xabc07c).multiplyScalar(0.42 + j * 0.055 + 0.5 * r()),
+              tint.clone().multiplyScalar(light * (0.74 + 0.9 * r())),
             )
           }
         }
       }
     }
   }
-  for (const [x, z, h] of bushes)
-    for (let i = 0; i < 19; i++) {
+  for (const [x, z, h] of bushes) {
+    root(x, z, h * 1.83)
+    for (let i = 0; i < 13; i++) {
       const k = i * 2.4,
-        len = h * (0.62 + r() * 0.5),
-        a = 0.3 + r() * 1.15,
-        w = Math.sin(a) * len * 0.46
+        len = h * (0.61 + r() * 0.49),
+        a = 0.35 + r() * 1.13,
+        w = Math.sin(a) * len * 0.5
       palms.put(
         x + Math.sin(k) * w,
-        0.03 + Math.cos(a) * len * 0.5,
+        0.025 + Math.cos(a) * len * 0.5,
         z + Math.cos(k) * w,
         a,
         k,
-        r() - 0.5,
-        len * 0.6,
+        0,
+        len * 0.61,
         len,
-        new T.Color(0x849a5e).multiplyScalar(0.6 + r()),
+        new T.Color(0xcce9cb).multiplyScalar(0.7 + r() * 0.74),
       )
     }
-  g.add(f.finish(), cards.build(), palms.build(true))
+  }
+  if (f.index.length) g.add(f.build())
+  if (cards.items.length) g.add(cards.build())
+  if (palms.items.length) g.add(palms.build(true))
+  if (count) g.add(roots)
   return g
 }
 export function gardens() {
@@ -169,88 +347,16 @@ export function gardens() {
   return grove(82, plants, beds)
 }
 export function woodland() {
-  // Distant foliage stays outside the modeled public route. Crossed cutouts
-  // preserve crown edges at a distance with fewer triangles than solid shells.
   const r = random(361),
+    detail = random(309),
     g = new T.Group()
-  const canvas = document.createElement('canvas')
-  canvas.width = 1024
-  canvas.height = 512
-  const ctx = canvas.getContext('2d')!
-  const limb = (x: number, y: number, x2: number, y2: number, width: number, color: string) => {
-    ctx.beginPath()
-    ctx.moveTo(x, y)
-    ctx.lineTo(x2, y2)
-    ctx.lineWidth = width
-    ctx.strokeStyle = color
-    ctx.stroke()
-  }
-  for (let slot = 0; slot < 8; slot++) {
-    const u = (slot % 4) * 256 + 128,
-      v = (slot >> 2) * 256
-    ctx.save()
-    ctx.beginPath()
-    ctx.rect(u - 127, v, 254, 256)
-    ctx.clip()
-    const dy = v + 128 + r() * 40,
-      dx = u + r() * 13 - 6.5
-    limb(u, v + 256, dx, dy, slot === 7 ? 6 : 10, '#4f4032')
-    if (slot === 7) {
-      const y = v + 65
-      limb(dx, dy, dx + 1, y, 5, '#504331')
-      for (let j = 0; j < 24; j++) {
-        const side = j % 2 ? 1 : -1,
-          s = side * (30 + r() * 90),
-          h = 10 + r() * 90
-        for (let k = 0; k < 28; k++) {
-          const t = k / 28,
-            a = dx + s * t,
-            b = y - h * t + t * t * (20 + j * 4)
-          limb(a, b, a + side * 6, b + 8 + r() * 20, 4, j % 3 ? '#596538' : '#3d4d2a')
-        }
-      }
-    } else {
-      const lobes: number[][] = []
-      for (let j = 0; j < 19; j++) {
-        const t = (j + 1) / 20
-        const angle = j * 2.4,
-          amp = (0.65 + r() * 0.35) * (1 - 0.32 * t)
-        const x = dx + Math.sin(angle) * amp * 93,
-          y = v + 151 - 109 * t + r() * 28
-        limb(dx, dy + 22 * r(), x, y, 2 + r() * 4, '#453925')
-        lobes.push([x, y, t])
-      }
-      for (const [x, y, t] of lobes) {
-        const k = slot % 3 === 2 ? 1.23 : 0.92
-        for (let i = 0; i < 104; i++) {
-          const theta = r() * 2 * PI,
-            radius = r() ** 0.6 * 32
-          const px = x + Math.sin(theta) * radius,
-            py = y + Math.cos(theta) * radius * 0.78
-          const lum = k * (0.39 + 0.31 * t + 0.54 * r() + (y - py) * 0.007)
-          ctx.beginPath()
-          ctx.ellipse(px, py, 3 + r() * 9, 2 + r() * 6, r(), 0, PI * 2)
-          ctx.fillStyle = 'rgb(' + 76 * lum + ',' + 96 * lum + ',' + 56 * lum + ')'
-          ctx.fill()
-        }
-      }
-    }
-    ctx.restore()
-  }
-  const tex = new T.CanvasTexture(canvas)
-  tex.colorSpace = T.SRGBColorSpace
-  const material = new T.MeshLambertMaterial({ map: tex, alphaTest: 0.25, alphaToCoverage: true })
-  // Counteract the dark fringe at the boundary of minified alpha cutouts.
-  material.onBeforeCompile = (shader) => {
-    shader.fragmentShader = shader.fragmentShader.replace(
-      '#include <map_fragment>',
-      '#include <map_fragment>\ndiffuseColor.rgb *= 1.0 + 0.34 * (1.0 - diffuseColor.a);',
-    )
-  }
+  const material = foliage('woodland', 0.36, true)
   const positions: number[] = [],
     normal: number[] = [],
     uv: number[] = [],
-    colors: number[] = []
+    colors: number[] = [],
+    axis: number[] = [],
+    indices: number[] = []
   const feet: number[][] = []
   let contemporary = false
   function plant(x: number, z: number, h: number, palm = false) {
@@ -259,22 +365,34 @@ export function woodland() {
       ((x > -72 && x < 355 && z > -466 && z < 222) || (x > 220 && x < 746 && z > 105 && z < 1180))
     )
       return
-    const w = h * (palm ? 0.62 : 0.75 + r() * 0.45),
-      rot = r() * PI
-    const color = new T.Color(0xe6f1ff).multiplyScalar(0.79 + r() * 0.52)
-    for (let j = 0; j < 2; j++) {
-      const a = rot + j * PI * 0.5,
-        s = palm ? 7 : Math.floor(r() * 7)
-      const u = (s % 4) * 0.25,
-        v = s < 4 ? 0.5 : 0
-      for (const index of [0, 1, 3, 1, 2, 3, 0, 3, 1, 1, 3, 2]) {
-        const m = index === 1 || index === 2 ? 0.5 : -0.5,
-          b = index >= 2 ? 1 : 0
-        positions.push(x + Math.cos(a) * m * w, b * h - 0.036, z + Math.sin(a) * m * w)
+    const w = h * (palm ? 0.69 : 0.88 + r() * 0.47),
+      rot = r() * PI,
+      color = new T.Color(detail() < 0.18 ? 0xf4f2e6 : 0xd1e2f5).multiplyScalar(0.64 + r() * 0.47)
+    // Side projections and a separate view of the crown from above. These
+    // retain their orientation during flight, even over the top of a tree.
+    const lean = detail() * 0.065 - 0.032
+    for (let j = 0; j < 3; j++) {
+      const cap = j === 2,
+        a = rot + j * PI * 0.5,
+        slot = cap ? (palm ? 11 : 8 + Math.floor(detail() * 3)) : palm ? 7 : Math.floor(r() * 7)
+      const u = (slot % 4) * 0.25,
+        v = (2 - Math.floor(slot / 4)) / 3
+      const offset = positions.length / 3
+      for (let i = 0; i < 4; i++) {
+        const m = i === 1 || i === 2 ? 0.5 : -0.5,
+          b = i >= 2 ? 1 : 0,
+          n = cap ? b - 0.5 : 0.0
+        const dx = Math.cos(a) * m - Math.sin(a) * n,
+          dz = Math.sin(a) * m + Math.cos(a) * n
+        const y = cap ? (palm ? 0.82 : 0.66) + (0.5 - b) * 0.176 + m * 0.125 : b
+        positions.push(x + dx * w + lean * y * h, y * h - 0.036, z + dz * w - lean * y * h * 0.53)
         colors.push(color.r, color.g, color.b)
-        normal.push(0, 1, 0)
-        uv.push(u + (m + 0.5) * 0.25, v + b * 0.5)
+        if (cap) axis.push(0, 1, 0)
+        else axis.push(-Math.sin(a), 0, Math.cos(a))
+        normal.push(dx, cap ? 1 : 0.62, dz)
+        uv.push(u + (0.5 + m * 0.979) * 0.25, v + (0.005 + b * 0.978) / 3)
       }
+      indices.push(offset, offset + 1, offset + 3, offset + 1, offset + 2, offset + 3)
     }
     feet.push([x, z, w])
   }
@@ -314,18 +432,27 @@ export function woodland() {
     const z = r() * 465 - 245
     plant(-75 - r() * 39 - 12 * (1 + Math.sin(z * 0.16)), z, 1.92 + r() * 4.61)
   }
+  // A more continuous woodland margin at the foot of the western spur,
+  // well outside the walkable campus. Keep every stem in the level patch.
+  for (let i = 0; i < 870; i++) {
+    const z = r() * 1300 - 630,
+      x = -341 + r() * 142 + 12 * Math.sin(z * 0.032),
+      cover = 0.54 + 0.24 * Math.sin(z * 0.064) + 0.17 * Math.cos(x * 0.058 + z * 0.039)
+    plant(x, z, (9.2 + r() * 10.1) * (0.68 + cover * 0.56))
+  }
   function finish(g: T.Group) {
     const geo = new T.BufferGeometry()
     geo.setAttribute('position', new T.Float32BufferAttribute(positions, 3))
     geo.setAttribute('normal', new T.Float32BufferAttribute(normal, 3))
     geo.setAttribute('uv', new T.Float32BufferAttribute(uv, 2))
     geo.setAttribute('color', new T.Float32BufferAttribute(colors, 3))
-    material.vertexColors = true
+    geo.setAttribute('axis', new T.Float32BufferAttribute(axis, 3))
+    geo.setIndex(indices)
     const trees = new T.Mesh(geo, material)
     trees.castShadow = true
     g.add(trees)
-    // Soft occlusion under each crown, including in the low-cost shadow mode.
-    const smudge = shade(0, 0, 1, 1, 0.57)
+    // Small permanent occlusion halo under trunks.
+    const smudge = shade(0, 0, 1, 1, 0.38)
     const shadows = new T.InstancedMesh(smudge.geometry, smudge.material, feet.length)
     const matrix = new T.Matrix4(),
       s = new V()
@@ -334,14 +461,61 @@ export function woodland() {
         i,
         matrix
           .makeRotationX(-PI / 2)
-          .scale(s.set(w * 2.32, w * 2.32, 1))
+          .scale(s.set(w * 1.55, w * 1.55, 1))
           .setPosition(x, 0.013, z),
       ),
     )
     g.add(shadows)
+
+    // Outside the high-resolution shadow map we reuse the same silhouettes
+    // projected onto the campus plane. Projection weakens at low sun angles
+    // to avoid very long raster triangles. This layer has no baked hour.
+    const shadeMaterial = new T.MeshBasicMaterial({
+      map: material.map,
+      color: 0x0b130e,
+      side: T.DoubleSide,
+      transparent: true,
+      depthWrite: false,
+    })
+    shadeMaterial.forceSinglePass = true
+    const dir = { value: new V() }
+    shadeMaterial.onBeforeCompile = (shader) => {
+      shader.uniforms.solarVector = dir
+      shader.vertexShader =
+        'uniform vec3 solarVector; varying float amount;\n' +
+        shader.vertexShader.replace(
+          '#include <begin_vertex>',
+          `#include <begin_vertex>
+        amount = smoothstep(28.,53.,length(position.xz - cameraPosition.xz));
+        transformed.xz -= position.y * solarVector.xz / max(0.31,solarVector.y);
+        transformed.y = 0.018;`,
+        )
+      shader.fragmentShader =
+        'varying float amount;\n' +
+        shader.fragmentShader.replace(
+          '#include <map_fragment>',
+          '#include <map_fragment>\ndiffuseColor.a *= amount;',
+        )
+    }
+    const projected = new T.Mesh(geo, shadeMaterial)
+    projected.onBeforeRender = (_, scene) => {
+      const sun = scene.children.find((o) => o instanceof T.DirectionalLight)
+      if (!sun) return
+      dir.value.subVectors(sun.position, sun.target.position).normalize()
+      shadeMaterial.opacity =
+        0.188 * Math.min(1, sun.intensity * 0.49) * T.MathUtils.clamp(dir.value.y * 4, 0, 1)
+    }
+    g.add(projected)
   }
   finish(g)
-  positions.length = normal.length = uv.length = colors.length = feet.length = 0
+  positions.length =
+    axis.length =
+    normal.length =
+    uv.length =
+    colors.length =
+    feet.length =
+    indices.length =
+      0
   contemporary = true
   const canopy = new T.Group()
   for (const [x, z, h, palm] of planting()) plant(x, z, h, !!palm)

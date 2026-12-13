@@ -4,7 +4,10 @@ import { Forms, surface, random, pavers, PI, texture } from './forms'
 import { grove } from './grove'
 // Decorrelate periodic ground detail while preserving continuous UVs.
 export function groundMaterial(m: T.MeshStandardMaterial) {
+  const meadow = m.map === texture('meadow')
+  m.customProgramCacheKey = () => (meadow ? 'meadow' : 'path')
   m.onBeforeCompile = (shader) => {
+    if (meadow) shader.uniforms.mulch = { value: texture('tilth') }
     shader.vertexShader =
       'varying vec2 groundPos;\n' +
       shader.vertexShader.replace(
@@ -12,6 +15,7 @@ export function groundMaterial(m: T.MeshStandardMaterial) {
         '#include <begin_vertex>\ngroundPos=(modelMatrix*vec4(position,1.)).xz;',
       )
     shader.fragmentShader =
+      (meadow ? 'uniform sampler2D mulch;\n' : '') +
       'varying vec2 groundPos;\n' +
       shader.fragmentShader.replace(
         '#include <map_fragment>',
@@ -27,6 +31,19 @@ export function groundMaterial(m: T.MeshStandardMaterial) {
    float distanceFade=smoothstep(34.,188.,length(cameraPosition.xz-q));
    vec3 broad=mix(coarse,cover,.66);
    diffuseColor.rgb=mix(diffuseColor.rgb,broad*diffuse*vec3(.77,.92,.84),distanceFade*.89);
+   ${
+     meadow
+       ? `
+   // A finer, independent layer of litter softens turf repetition. Under the
+   // dense western canopy the ground turns darker and less yellow.
+   vec3 thatch=texture2D(mulch,mat2(.37,.23,-.23,.37)*q).rgb;
+   float fringe=1.-smoothstep(-320.,-141.,q.x+27.*sin(q.y*.03));
+   vec3 turf=diffuseColor.rgb*vec3(.71,.70,1.92);
+   turf=mix(turf,thatch*vec3(.50,.66,.52),.29+.16*distanceFade);
+   diffuseColor.rgb=turf*mix(vec3(1.),vec3(.44,.57,.78),fringe);
+   `
+       : ''
+   }
   `,
       )
   }
@@ -139,7 +156,10 @@ export function field() {
   const axis = (c: number) =>
     Array.from({ length: 109 }, (_, i) => {
       const d = Math.abs(i - 54)
-      return c + Math.sign(i - 54) * (d * 0.84 + Math.max(0, d - 34) ** 3 * 0.2)
+      return (
+        c +
+        Math.sign(i - 54) * (d * 1.22 + Math.max(0, d - 28) ** 2 * 0.18 + Math.max(0, d - 44) ** 3 * 1.45)
+      )
     })
   const xs = axis(46),
     zs = axis(-25),
@@ -147,9 +167,9 @@ export function field() {
   const p = mesh.attributes.position,
     uv = mesh.attributes.uv
   const tint = new Float32Array(p.count * 3)
-  const mud = new T.Color(0x986546),
-    dry = new T.Color(0x918158),
-    green = new T.Color(0x627142)
+  const mud = new T.Color(0x9a765d),
+    dry = new T.Color(0x968669),
+    green = new T.Color(0x757b59)
   const c = new T.Color()
   for (let i = 0; i < p.count; i++) {
     const x = xs[i % 109],
@@ -158,7 +178,7 @@ export function field() {
     const relief = noise(x * 0.8, z * 0.8)
     const height = 0.008 + 0.004 * relief
     p.setXYZ(i, x, -z, height)
-    uv.setXY(i, x / 4.6 + relief * 0.18, z / 4.6 + noise(z, x) * 0.18)
+    uv.setXY(i, x / 3.8 + relief * 0.09, z / 3.8 + noise(z, x) * 0.09)
     let light = 0.84 + relief * 0.27
     for (const [tx, tz, h, palm] of trees) {
       const radius = h * (palm ? 0.31 : 0.77),
@@ -169,51 +189,28 @@ export function field() {
     c.copy(mud)
       .lerp(dry, clamp(cover * 2))
       .lerp(green, clamp(cover * 2 - 1))
-    tint.set([c.r * 3.05 * light, c.g * 3.57 * light, c.b * 4.33 * light], 3 * i)
+    tint.set([c.r * 3.42 * light, c.g * 4.07 * light, c.b * 5.34 * light], 3 * i)
   }
   mesh.setAttribute('color', new T.BufferAttribute(tint, 3))
-  const earth = new T.Mesh(mesh, new T.MeshLambertMaterial({ map: texture('granite'), vertexColors: true }))
+  const soil = new T.MeshLambertMaterial({ map: texture('tilth'), vertexColors: true })
+  soil.onBeforeCompile = (shader) => {
+    shader.fragmentShader = shader.fragmentShader.replace(
+      '#include <map_fragment>',
+      `#include <map_fragment>
+        vec2 p = vMapUv;
+        vec3 drift = texture2D(map,mat2(.125,-.13,.13,.125)*p).rgb;
+        vec3 bed = texture2D(map,p * .019 + drift.xy*.039).rgb;
+        diffuseColor.rgb *= (.62 + drift*1.32 + bed*1.56);`,
+    )
+  }
+  const earth = new T.Mesh(mesh, soil)
   earth.rotation.x = -PI / 2
   earth.receiveShadow = true
   field.add(earth)
 
-  // Tapered, arching blades and occasional seed heads in four separate tufts.
-  const atlas = document.createElement('canvas')
-  atlas.width = 1024
-  atlas.height = 256
-  const ctx = atlas.getContext('2d')!
-  for (let j = 0; j < 4; j++) {
-    const x0 = 128 + 256 * j,
-      stem = j === 2 || j === 0
-    for (let k = 0; k < (stem ? 36 : 68); k++) {
-      const x = x0 + (rand() - 0.5) * 138,
-        side = (x - x0) * 0.43 + (rand() - 0.5) * 56 + 18 * Math.sin(j * 2.6)
-      const flower = stem && rand() < 0.16
-      const h = flower ? 132 + rand() * 104 : (0.36 + rand() * 0.64) * (stem ? 146 : 203)
-      const w = flower ? 0.98 : 0.85 + rand() * 1.49
-      const t = rand()
-      ctx.fillStyle = t > 0.84 ? '#d7bb79' : t > 0.54 ? '#ae9f5b' : t > 0.2 ? '#858847' : '#69753a'
-      ctx.beginPath()
-      ctx.moveTo(x - w, 256)
-      ctx.quadraticCurveTo(x + side * 0.28 - w, 251 - h * 0.87, x + side, 251 - h)
-      ctx.quadraticCurveTo(x + side * 0.28 + w, 251 - h * 0.76, x + w, 256)
-      ctx.fill()
-      if (flower) {
-        ctx.beginPath()
-        ctx.ellipse(x + side, 251 - h, 1.8, 11, Math.atan2(side, h), 0, PI * 2)
-        ctx.fillStyle = '#d6ba82'
-        ctx.fill()
-      }
-    }
-  }
-  const root = ctx.createLinearGradient(0, 80, 0, 256)
-  root.addColorStop(0, 'rgba(40,18,5,0)')
-  root.addColorStop(1, 'rgba(40,23,12,.70)')
-  ctx.globalCompositeOperation = 'source-atop'
-  ctx.fillStyle = root
-  ctx.fillRect(0, 0, 1024, 256)
-  const map = new T.CanvasTexture(atlas)
-  map.colorSpace = T.SRGBColorSpace
+  // Thin sprays of grass and seed heads, shared from generate-canopy.py.
+  const map = texture('pasture')
+  map.anisotropy = 2
   const shadeTex = document.createElement('canvas')
   shadeTex.width = shadeTex.height = 32
   const pen = shadeTex.getContext('2d')!
@@ -223,15 +220,16 @@ export function field() {
   fade.addColorStop(1, '#10090200')
   pen.fillStyle = fade
   pen.fillRect(0, 0, 32, 32)
+  const limit = 8120
   const shade = new T.InstancedMesh(
     new T.PlaneGeometry(1, 1),
     new T.MeshBasicMaterial({ map: new T.CanvasTexture(shadeTex), transparent: true, depthWrite: false }),
-    6200,
+    limit,
   )
   const mat2 = new T.Matrix4()
   const grass = new T.MeshLambertMaterial({
     map,
-    alphaTest: 0.24,
+    alphaTest: 0.43,
     side: T.DoubleSide,
     alphaToCoverage: true,
   })
@@ -244,6 +242,12 @@ export function field() {
     shader.fragmentShader = shader.fragmentShader.replace(
       '#include <map_fragment>',
       '#include <map_fragment>\ndiffuseColor.rgb *= 1.0 + 0.34 * (1.0 - diffuseColor.a);',
+    )
+    shader.fragmentShader = shader.fragmentShader.replace(
+      '#include <alphatest_fragment>',
+      `float incidence = abs(dot(normalize(vViewPosition), normalize(cross(dFdx(vViewPosition),dFdy(vViewPosition)))));
+       diffuseColor.a *= smoothstep(0.09,0.25,incidence);
+       #include <alphatest_fragment>`,
     )
     shader.vertexShader = shader.vertexShader.replace(
       '#include <uv_vertex>',
@@ -266,31 +270,31 @@ export function field() {
           b = i >= 2 ? 1 : 0
         pos.push(j ? 0 : a, b, j ? a : 0)
         normal.push(0, 1, 0)
-        tex.push(u + (a + 0.5) * 0.25, b)
+        tex.push(u + (a + 0.5) * 0.25, 0.007 + b * 0.986)
       }
   }
   geo.setAttribute('position', new T.Float32BufferAttribute(pos, 3))
   geo.setAttribute('uv', new T.Float32BufferAttribute(tex, 2))
   geo.setAttribute('normal', new T.Float32BufferAttribute(normal, 3))
-  const tuft = new T.InstancedMesh(geo, grass, 6200)
+  const tuft = new T.InstancedMesh(geo, grass, limit)
   const mat = new T.Matrix4(),
     scale = new T.Vector3()
-  const variants = new T.InstancedBufferAttribute(new Float32Array(6200), 1)
+  const variants = new T.InstancedBufferAttribute(new Float32Array(limit), 1)
   geo.setAttribute('variant', variants)
   let written = 0
-  for (let i = 0; i < 11200 && written < 6200; i++) {
+  for (let i = 0; i < 18800 && written < limit; i++) {
     const a = rand() * PI * 2,
-      r = 1 + rand() ** 1.73 * 63
+      r = rand() ** 1.27 * 42
     const x = 49 + r * Math.sin(a),
       z = -26 + r * Math.cos(a),
       cover = growth(x, z)
-    if (rand() > 0.012 + 0.995 * Math.pow(cover, 1.65)) continue
+    if (rand() > 0.19 + 0.79 * Math.pow(cover, 1.22)) continue
     const thick = rand()
-    const h = (0.085 + thick * thick * 0.345) * (0.58 + 0.62 * cover)
+    const h = (0.121 + thick ** 1.7 * 0.322) * (0.58 + 0.59 * cover)
     mat
       .makeRotationY(rand() * PI)
-      .scale(scale.set(h * (1.33 + thick), h, h * 1.66))
-      .setPosition(x, 0.001, z)
+      .scale(scale.set(h * (0.95 + 0.32 * thick), h, h * 1.19))
+      .setPosition(x, -0.004, z)
     tuft.setMatrixAt(written, mat)
     shade.setMatrixAt(
       written,
@@ -300,7 +304,7 @@ export function field() {
         .setPosition(x, 0.014, z),
     )
     variants.setX(written, (written % 2) * 0.5)
-    c.set(cover > 0.62 ? 0xbdcca1 : 0xeadeb5).multiplyScalar(0.68 + rand() * 0.56)
+    c.set(cover > 0.59 ? 0xcdd3de : 0xe9e2e9).multiplyScalar(0.68 + rand() * 0.59)
     tuft.setColorAt(written++, c)
   }
   tuft.count = shade.count = written

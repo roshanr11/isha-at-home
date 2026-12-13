@@ -80,10 +80,11 @@ export function terrain(): THREE.Group {
   const colours = new Float32Array(3 * count)
   const normal = new THREE.Vector3(),
     colour = new THREE.Color()
-  const forest = new THREE.Color('#455b4c'),
-    scrub = new THREE.Color('#80905c')
+  const forest = new THREE.Color('#4a6054'),
+    scrub = new THREE.Color('#798863')
   const stone = new THREE.Color('#7f8070'),
     haze = new THREE.Color('#64839a')
+  const fringe = new THREE.Color('#5d714b')
   const saturate = (v: number) => Math.min(1, Math.max(0, v))
   for (let i = 0; i < count; i++) {
     const offset = 8 + i * 10
@@ -103,7 +104,10 @@ export function terrain(): THREE.Group {
     const growth = saturate(0.13 + 0.15 * patch + ambient + (y - 590) / 1430)
     colour.copy(forest).lerp(scrub, growth)
     colour.lerp(stone, saturate((0.8 - normal.y) * 5.2 + patch * 0.14))
-    colour.multiplyScalar(1.1 + ambient + patch * 0.11)
+    // Blend the level foreground into the toe of the measured spur, where
+    // dense tree cover is unresolved by the district surface.
+    colour.lerp(fringe, 1 - saturate((y - 8) / 74))
+    colour.multiplyScalar(1.04 + ambient * 0.83 + patch * 0.084)
     colour.lerp(haze, 0.48 * saturate((Math.hypot(x, z) - 340) / 4310))
     colour.toArray(colours, 3 * i)
   }
@@ -117,19 +121,29 @@ export function terrain(): THREE.Group {
   // Skylight scattered across kilometres is cooler than the immediate haze.
   // Keep the same scene density control for mist and nocturnal lighting.
   material.onBeforeCompile = (shader) => {
-    shader.fragmentShader = shader.fragmentShader.replace(
-      '#include <fog_fragment>',
-      `
+    shader.fragmentShader = shader.fragmentShader
+      .replace(
+        '#include <map_fragment>',
+        `
+      vec2 p = vMapUv;
+      vec3 ravine = texture2D(map, mat2(.39,-.22,.22,.39)*p).rgb;
+      vec3 leaf = texture2D(map, mat2(1.53,.7,-.7,1.53)*p + .033*ravine.rg).rgb;
+      vec3 stand = texture2D(map, p + .028*ravine.rg).rgb;
+      diffuseColor.rgb *= (leaf*.54 + stand*.46) * (.6 + ravine*.55);`,
+      )
+      .replace(
+        '#include <fog_fragment>',
+        `
       #if defined(USE_FOG) && defined(FOG_EXP2)
         float optical = fogDensity * vFogDepth;
-        float strength = 1. - exp(-0.43 * optical * optical);
-        vec3 tint = mix(vec3(0.61,0.76,0.91),vec3(1.0),smoothstep(0.0003,0.0015,fogDensity));
+        float strength = 1. - exp(-0.92 * optical - 0.14 * optical * optical);
+        vec3 tint = mix(vec3(0.57,0.77,1.03),vec3(1.0),smoothstep(0.0003,0.0015,fogDensity));
         gl_FragColor.rgb = mix(gl_FragColor.rgb, fogColor * tint, strength);
       #else
         #include <fog_fragment>
       #endif
     `,
-    )
+      )
   }
   const hills = new THREE.Mesh(geometry, material)
   hills.name = 'Velliangiri · Copernicus GLO-30'

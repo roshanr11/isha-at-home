@@ -78,3 +78,34 @@ SITE=http://localhost:5173/ node scripts/capture.mjs terrain/2026-12-14-margin '
 ## Current vegetation review
 
 The first [elevated campus view](../renders/2026-12-14/foothills-before.png) exposed a repeated ground pattern and a nearly empty yellow rectangle. The broad reserve around the walking network had excluded every foreground tree outside individually modeled gardens. This contradicts the general impression of canopy in the undated aerial overview. The [revision](../renders/2026-12-14/foothills.png) blends two differently scaled meadow textures at distance and adds an illustrative planting layer with 2,419 stems. Its irregular western planting and planted rows convey density. It does not trace trees from imagery. Tree species, dates, exact locations, gaps between fields and row orientation are unknown. The layer exists only in the present composite. The test in scripts/test-geo.mjs computes minimum distance to every route segment for the added stems. The nearest stem is 6.02 m outside a modeled path edge. Crowns can overhang paths. Ground-level crossed cutouts and low-density private areas remain visible compromises.
+
+## Canopy and surface revision
+
+Four checks use the same camera, lens, hour and viewport within each pair. They are live WebGL captures from Chromium on SwiftShader at 1000 × 600. Concurrent work changed several buildings between captures. Only compare the landscape in these images.
+
+| Camera and IST | Earlier | Revised |
+| --- | --- | --- |
+| Dhyanalinga approach, 1995-01-01, 09:00 | [Earlier](../renders/canopy/early-before.png) | [Revised](../renders/canopy/early-after.png) |
+| Above the dome, 09:00 | [Earlier](../renders/canopy/day-before.png) | [Revised](../renders/canopy/day-after.png) |
+| Nandi, 10:00 | [Earlier](../renders/canopy/nandi-before.png) | [Revised](../renders/canopy/nandi-after.png) |
+| Foothills, 08:00 | [Earlier](../renders/canopy/foothills-before.png) | [Revised](../renders/canopy/foothills-after.png) |
+
+The first trees had straight, regularly radiating branches, blunt leaf clusters and spiky palms. Bent, continuously tapering trunks now support asymmetrical forks, root flares and individually oriented sprays of leaves. The palms carry arching leaves with a raised central rib and drooping ranks of leaflets. A projected silhouette follows the solar vector beyond the local shadow camera. Its opacity falls off at low light and the projection length is limited near the horizon. It assumes level ground.
+
+In flight, the original crossed outlines were conspicuous from above. The revision uses a separate crown projection and several variants of procedurally generated trees. One intermediate pass left straight streaks where the projections were nearly edge-on. The final shader attenuates those edges. The western woodland extends to the foot of the spur. The softer ridge colours come from two scales of texture and additional atmospheric scattering. The terrain elevations and skyline samples did not change. The broad distinction between denser woodland, open lawn and planted rows draws on the undated campus overview. Exact species, locations and growth over time remain unverified. At close range the cheaper distant trees and grass sprays can still reveal their flat construction.
+
+The early view keeps its original eleven tree positions. The foreground uses irregular stem groups and a grit and straw surface. An intermediate soil pass showed green triangular intrusions at low points. Raising the thin layer clear of the base surface removed that seam. The revised early frame used 316,587 triangles and 20 draw calls, compared with 283,505 and 26 in the earlier frame. Instancing trunk shadows reduced draw calls. Additional ground cover, canopy projections and shadows account for the extra triangles. Hardware frame rates have not been measured.
+
+The five new texture assets total 1,264,026 bytes. The generator uses seeded branch, blade and grain distributions. All pixels are synthesized. The linked screenshots are evaluation records only.
+
+```sh
+.venv/bin/python scripts/generate-canopy.py
+node scripts/test-geo.mjs
+node scripts/test-terrain.mjs
+# With the development server running
+export SITE=http://localhost:5173/
+node scripts/capture.mjs canopy/early-after 'date=1995-01-01&hour=9'
+node scripts/capture.mjs canopy/day-after 'v=3&hour=9'
+node scripts/capture.mjs canopy/nandi-after 'v=9&hour=10'
+node scripts/capture.mjs canopy/foothills-after 'v=18&hour=8'
+```
