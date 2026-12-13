@@ -1,14 +1,15 @@
 # Checkpoint · 14 December 2026 IST
 
-**Local branch** `work`. The final tested scene revision is `097c5d5`. The subsequent review commit adds documentation, render checksums, browser evidence and the release script. The delivered archive revision is recorded in `release/revision.txt` and can be checked with `git rev-parse HEAD`. All commits are local. Nothing has been pushed, merged or published.
+Local branch `work`. The integrated temple geometry, optics and site were last committed at `c80bc58`. Subsequent commits record browser checks, standalone comparisons, research and review artifacts. The complete archive revision is in `release/revision.txt`. The Git bundle contains every local checkpoint. Nothing has been pushed, merged or published.
 
 ## Restore and start
 
-If the checkout is missing, extract `isha-source.zip` into an empty folder or use the complete local history with the following commands.
+For a new task, confirm that `SPEC.md`, `src/lighting.json`, the source registers, the textures and `renders/realism` are present. If needed, restore from the source zip or clone the complete bundle below. A bundle checkout uses the local bundle as its Git remote. It has no GitHub credentials.
 
 ```sh
 git clone --branch work checkpoints.bundle isha-at-home
 cd isha-at-home
+git status -sb
 npm ci --cache=/tmp/npm-cache --no-audit --no-fund
 npm run verify
 npm run portable
@@ -16,21 +17,30 @@ npm test
 npm run preview -- --host 0.0.0.0 --port 4173 --strictPort
 ```
 
-For an already restored checkout, begin with `git status -sb` and skip the clone. Source zip users can run the project without Git. The bundle includes history and points its clone remote at the bundle file. It does not configure GitHub. See [setup](SETUP.md) for system browser selection, the one-document viewer, Python authoring and test commands.
+Skip cloning when the repository is present. With the extracted source zip omit both Git commands. See [SETUP.md](SETUP.md) for browser selection and the other tests. With local hosting, open `/?v=0`, `/?v=2` and `/?v=19` for the fitted cameras. The standalone viewer embeds all runtime data. The second document, `release/Compare.html`, puts six pairs of real browser captures behind draggable dividers.
 
-The cloud setup draft contains npm installation, startup instructions and proposed research hosts. These settings require publication for future instances. The current instance retained its restricted network and SSH-only portal. The remote repository was initially empty. Keep the source archive or bundle available for a fresh task.
+## Evidence and current implementation
 
-## Completed and checked
+- [Dhyanalinga](research/realism.md) has split masonry, tile soffits, six displaced reliefs, raised aisles, an articulated hood, an elliptical shell, an adjusted arch rim, three treads, a copper base, barrier and chamber. Embree supplies baked direct light, visibility and one bounce. A second camera provides the paving reflection. The [third camera](research/oblique-search.md) informed the spacing of the rear openings and the separate night lamp arrangement. Cycles plates preserve the earlier geometry. The authoritative latest views are the [browser captures](renders/realism).
+- [Adiyogi](research/adiyogi.md) has a refitted Yogeshwar pavilion and paving. [Devi](research/devi.md) has a revised roof and separate date-gated planting. The [Nandi court](research/forecourt.md), twin [pond decks](research/geo.md), water polygons and paths use recent archive and map checks. The [vegetation audit](research/terrain.md) separates the forest margin from later plantations. The pond outlines are mapped OSM features with unknown survey accuracy.
+- [Chronology](research/chronology-check.md) distinguishes the 1999 central form, provisional dome at public opening and 2018 archive of the entrance hall. The 2026 endpoint uses a present composite with routes, later planting, undated details and optional matched lighting. Labels and collisions change with the site version. Dates of publication, first available copy and photographic exposure are distinct.
+- The index has 66 entries including 14 leads and one indirect account. There are 27 places, 20 cameras, eight paths, 14 chronological events plus present, nine version rules and ten daily stops. The [audit](ACCURACY_AUDIT.md) records image errors and caveats. The WebGL app supports walking, orbit, flight, touch, a map fallback, time travel, split comparison, camera links, a bookmark, light, weather, daily stops, festival notes and optional spatial sound.
 
-- A photograph-informed approach, lateral move, second threshold camera, versioned visibility and collisions, mouse and touch navigation, a map, field notes, historical chapters, a dated schedule, ordinary and festival states, seasonal light, weather and original optional sound.
-- Original procedural architecture and sculpture, a modified Copernicus terrain surface, planted context, a current-only tree layer, a nearby reflective pond surface and a CPU-baked occlusion and illumination atlas. The two [Cycles views](research/cycles.md) use exported triangles. They are offline comparisons.
-- 27 inventory entries, 19 viewpoints, eight connected paths, 14 historical events plus present, eight model states, ten schedule stops and 57 indexed records including leads. The detailed [research log](RESEARCH_LOG.md) and [accuracy audit](ACCURACY_AUDIT.md) identify sources and uncertainties.
-- Clean npm installation, TypeScript production build and exact-match standalone document from a fresh extraction. The principal browser test went backward and forward through 30 timeline selections. The isolated document test passed after the server response with further networking disabled. The remaining suites checked map fallback, portrait and landscape touch, motion reduction, source links, audio toggles, travel, rain, solar month, orbit, flight, daily stops, camera matching, geometry and route connectivity. Scripted history replay matched the downloaded Tamil passages, four Coimbatore rows, transcript and channel metadata. See [performance data](research/benchmark.json).
+## Verification
 
-## Unfinished and next action
+The primary production replay exercised 30 chronological selections and compared the full canvas on return. Tests cover place visibility, 15 dates for each camera, 72 collision transition probes, 20,624 route samples, shoreline clearance, joined bridge decks, mobile layouts, date-specific labels, the independent chamber camera, map fallback and offline controls. Use [setup commands](SETUP.md) to reproduce. Hardware GPU and physical phone results remain unknown. The software benchmark is [separately recorded](research/benchmark.json).
 
-The first release is limited by evidence. Missing items include a licensed early photograph at the same camera, independent as-built sections, a calibrated Devi exterior, verified construction stages for Adiyogi, surveyed site grades and routes, both tanks' chronology, detailed festival footprints and georeferenced visits to the remaining notes-only locations. Seven entries lack even a defensible point. No personal or restricted spaces were reconstructed. The model keeps the distant landscape stable and omits unsupported earlier context. CPU software rendering is slow. Actual mobile and laptop GPU performance is unknown.
+## Remaining limits and next action
 
-The primary-source and web-search domains remained blocked despite retries. The Modal onboarding skill could not run in this host. No paid jobs ran. A further pass needs primary access or authorized reference uploads. The most valuable input is a dated oblique of the Dhyanalinga approach showing the stone arch, roof returns and ground. Start with `node scripts/cycles/export.mjs && node scripts/cycles/measure.mjs`, then compare the two fixed views with that new evidence before editing `src/dhyanalinga.ts`. Follow [the prioritized queue](NEXT_STEPS.md).
+The unsolved challenge is reliable historical and spatial evidence. A calibrated, dated oblique showing the approach, its right-hand roof return and the ground connection is the highest priority. Keep it independent until the first projected residuals have been saved. Then use the following commands from the checkout after the optional Python install.
 
-After a reviewed change run `npm run manifest`, commit the reviewed files and use `sh scripts/release.sh` on a clean branch. It creates the HTML, production zip, source zip, restorable Git bundle, revision and SHA-256 list under the ignored `release/` directory.
+```sh
+node scripts/cycles/export.mjs
+node scripts/check-lighting.mjs
+node scripts/cycles/measure.mjs
+.venv/bin/python scripts/fit-clearance.py
+```
+
+Compare any new angle with [the current registration](research/clearance.json) before altering `src/dhyanalinga.ts` and `src/masonry.ts`. Rebuild the bake after edits. [NEXT_STEPS.md](NEXT_STEPS.md) prioritizes missing records, ground measurements, independent Devi angles and early layouts. No dated same-lens photograph of 1995 was available. The campus floor is level, seven records lack defensible geographic points and later architecture still stands in for earlier periods in several entries. Wood, metal, stone, lamps and foliage remain visible approximations.
+
+The remote repository was initially empty. Keep this archive or bundle when changing environments. Cloud setup is saved as a draft. The live instance had a restricted web proxy and only an SSH portal. Primary Isha pages, Commons and search still returned 403 after an escalated retry. Public GitHub archives supplied photographs and data. The environment lacked the Modal onboarding prerequisites. No paid jobs ran. To rebuild the distribution, run `npm run manifest`, commit reviewed changes and use `sh scripts/release.sh` on a clean branch. Compare the revision and hashes under `release/`.

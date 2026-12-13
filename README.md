@@ -2,7 +2,9 @@
 
 An independent, explorable reconstruction of the public campus in the Velliangiri foothills near Coimbatore. The first view looks along the Dhyanalinga colonnade. The year changes around one camera, so a column, roof or tree can be compared against a fixed ridge. The early landscape is illustrative.
 
-[![The actual browser view along the Dhyanalinga colonnade](renders/interface.png)](renders/interface.png)
+[![The actual browser view along the Dhyanalinga colonnade](renders/realism/interface.png)](renders/realism/interface.png)
+
+The latest [browser comparison](research/realism.md) covers the night approach, a 1.9 m side step and a second lens at the arch. The source archive includes twelve browser captures for six comparisons. The [third photographic angle](research/oblique-search.md) tests the chamber from a lower, wider lens. Run `node scripts/before-after.mjs` to generate the offline divider in `release/Compare.html`. The independent [Cycles studies](research/cycles-detail.md) record two earlier camera fits and model revisions.
 
 ## Start locally
 
@@ -18,7 +20,7 @@ Open the address printed by Vite. For a production preview run `npm run build` a
 ## Try these views
 
 1. Open **Light and atmosphere** and choose **Morning**. Press **Compare** to reveal 1995 on the left. Drag the seam. Use the year at bottom left to set either date. Both sides use the same lens, sun and eye point.
-2. Choose **History** to step through the stone-working study, the June 1999 consecration and the November public opening. Click the place name for architectural notes, sources and the two camera matches. The linked photographs are undated.
+2. Choose **History** to step through the stone-working study, the June 1999 consecration and the November public opening. Click the place name for architectural notes, sources and the three camera matches. The linked photographs are undated.
 3. Choose **Explore** to visit Linga Bhairavi, the ponds, the halls or the outdoor Adiyogi. In **Viewing controls** select another angle. Try **A day at Isha** under History to visit ten moments drawn from a September 2026 timetable.
 4. In **Viewing controls** enable the festival layer and choose 24 February 2017 at Adiyogi. Compare the garland with an ordinary day. Other festival entries carry notes where staging remains unknown.
 
@@ -26,19 +28,24 @@ Drag or swipe to turn. Tap paving or open ground to move up to 18 m. Tap a build
 
 | Link suffix | Scene |
 | --- | --- |
-| `/?hour=9&compare=0.5&past=1995-01-01` | [One place across time](renders/2026-12-14/compare-ui.png) |
-| `/?v=2` | [Through the stone arch](renders/2026-12-14/threshold.png) |
-| `/?v=4&hour=9` | [Linga Bhairavi exterior study](renders/2026-12-14/devi.png) |
-| `/?v=6&hour=10` | [Adiyogi in its landscape](renders/2026-12-14/adiyogi.png) |
-| `/?v=18&hour=8` | [Velliangiri terrain study](renders/2026-12-14/foothills.png) |
+| `/?hour=9&compare=0.5&past=1995-01-01` | [One place across time](renders/realism/wipe.png) |
+| `/?v=2` | [Through the stone arch](renders/realism/threshold.png) |
+| `/?v=19&hour=20` | [Chamber lights](renders/realism/chamber.png) from an [undated photograph](https://github.com/prakr/wedding_nov_coimbatore/blob/3ab1f3b1ca1968281e4d5c34ff870d26a024a2f9/assets/images/isha2.jpg) |
+| `/?v=0&hour=9&date=1999-11-23` | [Dome study at the public opening](renders/realism/opening-after.png) |
+| `/?v=10&hour=9` | [Walk across the ponds](renders/realism/bridge.png) |
+| `/?v=4&hour=9` | [Linga Bhairavi exterior study](renders/realism/devi.png) |
+| `/?v=6&hour=10` | [Adiyogi in its landscape](renders/realism/adiyogi.png) |
+| `/?v=18&hour=8` | [Velliangiri terrain study](renders/canopy/foothills-after.png) |
 
 ## Evidence and scope
 
+The special chamber lighting is confined to the present study at night in camera 19. It depicts one undated arrangement. The low camera is an observation position in flight mode. Ordinary walking stops at the visitor threshold.
+
 The timeline runs from 1993 to 14 December 2026 in India. The latest dated historical publication used is 25 November 2026. The endpoint combines observations from different dates. A blank site can indicate missing evidence. Undated present-day scenery appears only at the endpoint. The model is unsuitable for physical navigation.
 
-The [source index](data/source-index.json) includes both inspected evidence and unavailable leads. Its editable registers are `data/sources.json` and `data/*-sources.json`. Place IDs connect [27 records](data/landmarks.json), [routes](data/routes.json), [14 events](data/timeline.json), [8 modeled states](data/versions.json) and [daily stops](data/daily.json). The [research log](RESEARCH_LOG.md) explains contradictions. See the [accuracy audit](ACCURACY_AUDIT.md) for camera measurements, the [checkpoint](PROJECT_STATE.md) and [next work](NEXT_STEPS.md).
+The [source index](data/source-index.json) contains 66 entries, including 14 leads and one indirect account. The [chronology review](research/chronology-check.md) explains the changes between eras. Its editable registers are `data/sources.json` and `data/*-sources.json`. Place IDs connect [27 records](data/landmarks.json), [routes](data/routes.json), [14 events](data/timeline.json), [9 modeled states](data/versions.json) and [daily stops](data/daily.json). The [research log](RESEARCH_LOG.md) explains contradictions. See the [accuracy audit](ACCURACY_AUDIT.md) for camera measurements, the [checkpoint](PROJECT_STATE.md) and [next work](NEXT_STEPS.md).
 
-The [axial](renders/cycles/axial-film.png) and [threshold](renders/cycles/portal-film.png) Cycles images use the exported geometry with offline lighting and lens treatment. Browser captures show the real-time result. All are generated reconstructions. No archival photographs, proprietary map images, recordings or bystander likenesses are included.
+The [axial](renders/cycles/detail/calibrated-axial-film.png) and [threshold](renders/cycles/detail/calibrated-portal-film.png) Cycles images use earlier exported geometry with offline lighting and lens treatment. Browser captures show the real-time result. All are generated reconstructions. Two AI-generated material masters supply stone and carving detail. Their patterns and poses are illustrative. The AI appearance study in the research archive is never displayed in the walk. No archival photographs, proprietary map images, recordings or bystander likenesses are included.
 
 ## Credits
 

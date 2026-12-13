@@ -1,0 +1,851 @@
+{
+  "reference": "dh-portal-close",
+  "digest": "7adbf912012e7993f030353ada5c841bf36301bc10cc01be7230c695021ebd12",
+  "renders": {
+    "revised": "renders/realism/threshold.png",
+    "variant": "renders/realism/before-raking.png"
+  },
+  "units": "Mean 8-bit sRGB, rounded. Upper-left origin, exclusive lower-right edges. Reference boxes use nearest edges at 10/7 scale. These are not linear luminances.",
+  "regions": [
+    {
+      "name": "outer arch",
+      "box": [
+        75,
+        23,
+        195,
+        115
+      ],
+      "referenceBox": [
+        107,
+        33,
+        279,
+        164
+      ],
+      "reference": [
+        37,
+        4,
+        2
+      ],
+      "revised": [
+        24,
+        1,
+        0
+      ],
+      "variant": [
+        95,
+        47,
+        37
+      ]
+    },
+    {
+      "name": "inner arch",
+      "box": [
+        540,
+        6,
+        787,
+        38
+      ],
+      "referenceBox": [
+        771,
+        9,
+        1124,
+        54
+      ],
+      "reference": [
+        122,
+        52,
+        8
+      ],
+      "revised": [
+        88,
+        30,
+        15
+      ],
+      "variant": [
+        69,
+        23,
+        18
+      ]
+    },
+    {
+      "name": "left spring",
+      "box": [
+        271,
+        208,
+        341,
+        276
+      ],
+      "referenceBox": [
+        387,
+        297,
+        487,
+        394
+      ],
+      "reference": [
+        129,
+        51,
+        8
+      ],
+      "revised": [
+        126,
+        49,
+        16
+      ],
+      "variant": [
+        131,
+        59,
+        36
+      ]
+    },
+    {
+      "name": "right spring",
+      "box": [
+        1017,
+        208,
+        1087,
+        276
+      ],
+      "referenceBox": [
+        1453,
+        297,
+        1553,
+        394
+      ],
+      "reference": [
+        106,
+        36,
+        3
+      ],
+      "revised": [
+        130,
+        51,
+        16
+      ],
+      "variant": [
+        128,
+        56,
+        33
+      ]
+    },
+    {
+      "name": "left wall near",
+      "box": [
+        60,
+        322,
+        173,
+        597
+      ],
+      "referenceBox": [
+        86,
+        460,
+        247,
+        853
+      ],
+      "reference": [
+        16,
+        2,
+        2
+      ],
+      "revised": [
+        17,
+        4,
+        3
+      ],
+      "variant": [
+        26,
+        6,
+        4
+      ]
+    },
+    {
+      "name": "right wall near",
+      "box": [
+        1170,
+        322,
+        1284,
+        597
+      ],
+      "referenceBox": [
+        1671,
+        460,
+        1834,
+        853
+      ],
+      "reference": [
+        13,
+        1,
+        1
+      ],
+      "revised": [
+        7,
+        0,
+        0
+      ],
+      "variant": [
+        15,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "left wall inner",
+      "box": [
+        287,
+        326,
+        347,
+        517
+      ],
+      "referenceBox": [
+        410,
+        466,
+        496,
+        739
+      ],
+      "reference": [
+        82,
+        25,
+        7
+      ],
+      "revised": [
+        77,
+        19,
+        12
+      ],
+      "variant": [
+        95,
+        45,
+        27
+      ]
+    },
+    {
+      "name": "right wall inner",
+      "box": [
+        1010,
+        326,
+        1070,
+        517
+      ],
+      "referenceBox": [
+        1443,
+        466,
+        1529,
+        739
+      ],
+      "reference": [
+        74,
+        21,
+        7
+      ],
+      "revised": [
+        76,
+        19,
+        11
+      ],
+      "variant": [
+        92,
+        43,
+        24
+      ]
+    },
+    {
+      "name": "upper brick",
+      "box": [
+        567,
+        65,
+        786,
+        121
+      ],
+      "referenceBox": [
+        810,
+        93,
+        1123,
+        173
+      ],
+      "reference": [
+        250,
+        169,
+        55
+      ],
+      "revised": [
+        253,
+        175,
+        72
+      ],
+      "variant": [
+        254,
+        198,
+        113
+      ]
+    },
+    {
+      "name": "left brick",
+      "box": [
+        420,
+        174,
+        590,
+        248
+      ],
+      "referenceBox": [
+        600,
+        249,
+        843,
+        354
+      ],
+      "reference": [
+        250,
+        115,
+        27
+      ],
+      "revised": [
+        249,
+        121,
+        42
+      ],
+      "variant": [
+        251,
+        151,
+        72
+      ]
+    },
+    {
+      "name": "right brick",
+      "box": [
+        744,
+        174,
+        914,
+        248
+      ],
+      "referenceBox": [
+        1063,
+        249,
+        1306,
+        354
+      ],
+      "reference": [
+        250,
+        143,
+        41
+      ],
+      "revised": [
+        249,
+        121,
+        42
+      ],
+      "variant": [
+        251,
+        151,
+        72
+      ]
+    },
+    {
+      "name": "crown",
+      "box": [
+        648,
+        139,
+        689,
+        161
+      ],
+      "referenceBox": [
+        926,
+        199,
+        984,
+        230
+      ],
+      "reference": [
+        236,
+        207,
+        165
+      ],
+      "revised": [
+        216,
+        186,
+        156
+      ],
+      "variant": [
+        181,
+        137,
+        100
+      ]
+    },
+    {
+      "name": "shaft",
+      "box": [
+        639,
+        179,
+        696,
+        248
+      ],
+      "referenceBox": [
+        913,
+        256,
+        994,
+        354
+      ],
+      "reference": [
+        59,
+        10,
+        5
+      ],
+      "revised": [
+        53,
+        16,
+        12
+      ],
+      "variant": [
+        58,
+        20,
+        15
+      ]
+    },
+    {
+      "name": "left post",
+      "box": [
+        587,
+        350,
+        602,
+        454
+      ],
+      "referenceBox": [
+        839,
+        500,
+        860,
+        649
+      ],
+      "reference": [
+        127,
+        45,
+        7
+      ],
+      "revised": [
+        127,
+        46,
+        12
+      ],
+      "variant": [
+        122,
+        86,
+        70
+      ]
+    },
+    {
+      "name": "right post",
+      "box": [
+        742,
+        350,
+        756,
+        454
+      ],
+      "referenceBox": [
+        1060,
+        500,
+        1080,
+        649
+      ],
+      "reference": [
+        134,
+        50,
+        9
+      ],
+      "revised": [
+        127,
+        46,
+        12
+      ],
+      "variant": [
+        120,
+        83,
+        67
+      ]
+    },
+    {
+      "name": "copper coils",
+      "box": [
+        616,
+        322,
+        724,
+        369
+      ],
+      "referenceBox": [
+        880,
+        460,
+        1034,
+        527
+      ],
+      "reference": [
+        95,
+        27,
+        6
+      ],
+      "revised": [
+        95,
+        29,
+        13
+      ],
+      "variant": [
+        118,
+        62,
+        29
+      ]
+    },
+    {
+      "name": "center lights",
+      "box": [
+        618,
+        374,
+        720,
+        400
+      ],
+      "referenceBox": [
+        883,
+        534,
+        1029,
+        571
+      ],
+      "reference": [
+        153,
+        90,
+        42
+      ],
+      "revised": [
+        152,
+        85,
+        46
+      ],
+      "variant": [
+        172,
+        125,
+        82
+      ]
+    },
+    {
+      "name": "left lamps",
+      "box": [
+        450,
+        393,
+        557,
+        413
+      ],
+      "referenceBox": [
+        643,
+        561,
+        796,
+        590
+      ],
+      "reference": [
+        246,
+        207,
+        128
+      ],
+      "revised": [
+        233,
+        188,
+        132
+      ],
+      "variant": [
+        223,
+        189,
+        143
+      ]
+    },
+    {
+      "name": "right lamps",
+      "box": [
+        787,
+        393,
+        894,
+        413
+      ],
+      "referenceBox": [
+        1124,
+        561,
+        1277,
+        590
+      ],
+      "reference": [
+        247,
+        211,
+        128
+      ],
+      "revised": [
+        236,
+        191,
+        135
+      ],
+      "variant": [
+        226,
+        193,
+        145
+      ]
+    },
+    {
+      "name": "rear band",
+      "box": [
+        376,
+        308,
+        555,
+        338
+      ],
+      "referenceBox": [
+        537,
+        440,
+        793,
+        483
+      ],
+      "reference": [
+        237,
+        125,
+        43
+      ],
+      "revised": [
+        169,
+        100,
+        50
+      ],
+      "variant": [
+        132,
+        72,
+        41
+      ]
+    },
+    {
+      "name": "rear wall left",
+      "box": [
+        381,
+        346,
+        553,
+        366
+      ],
+      "referenceBox": [
+        544,
+        494,
+        790,
+        523
+      ],
+      "reference": [
+        157,
+        73,
+        17
+      ],
+      "revised": [
+        165,
+        91,
+        41
+      ],
+      "variant": [
+        170,
+        107,
+        59
+      ]
+    },
+    {
+      "name": "rear wall right",
+      "box": [
+        795,
+        346,
+        974,
+        366
+      ],
+      "referenceBox": [
+        1136,
+        494,
+        1391,
+        523
+      ],
+      "reference": [
+        168,
+        84,
+        23
+      ],
+      "revised": [
+        159,
+        86,
+        38
+      ],
+      "variant": [
+        165,
+        103,
+        56
+      ]
+    },
+    {
+      "name": "inner floor",
+      "box": [
+        404,
+        472,
+        945,
+        517
+      ],
+      "referenceBox": [
+        577,
+        674,
+        1350,
+        739
+      ],
+      "reference": [
+        254,
+        197,
+        98
+      ],
+      "revised": [
+        250,
+        198,
+        112
+      ],
+      "variant": [
+        246,
+        209,
+        143
+      ]
+    },
+    {
+      "name": "threshold lip",
+      "box": [
+        373,
+        542,
+        974,
+        562
+      ],
+      "referenceBox": [
+        533,
+        774,
+        1391,
+        803
+      ],
+      "reference": [
+        150,
+        90,
+        48
+      ],
+      "revised": [
+        221,
+        112,
+        38
+      ],
+      "variant": [
+        224,
+        164,
+        84
+      ]
+    },
+    {
+      "name": "floor near lip",
+      "box": [
+        399,
+        577,
+        943,
+        625
+      ],
+      "referenceBox": [
+        570,
+        824,
+        1347,
+        893
+      ],
+      "reference": [
+        246,
+        148,
+        69
+      ],
+      "revised": [
+        239,
+        156,
+        79
+      ],
+      "variant": [
+        240,
+        184,
+        122
+      ]
+    },
+    {
+      "name": "near floor",
+      "box": [
+        401,
+        676,
+        940,
+        745
+      ],
+      "referenceBox": [
+        573,
+        966,
+        1343,
+        1064
+      ],
+      "reference": [
+        221,
+        127,
+        61
+      ],
+      "revised": [
+        210,
+        118,
+        53
+      ],
+      "variant": [
+        167,
+        92,
+        51
+      ]
+    },
+    {
+      "name": "left floor",
+      "box": [
+        254,
+        654,
+        357,
+        734
+      ],
+      "referenceBox": [
+        363,
+        934,
+        510,
+        1049
+      ],
+      "reference": [
+        180,
+        91,
+        36
+      ],
+      "revised": [
+        176,
+        84,
+        33
+      ],
+      "variant": [
+        152,
+        80,
+        43
+      ]
+    },
+    {
+      "name": "right floor",
+      "box": [
+        997,
+        654,
+        1100,
+        734
+      ],
+      "referenceBox": [
+        1424,
+        934,
+        1571,
+        1049
+      ],
+      "reference": [
+        156,
+        82,
+        35
+      ],
+      "revised": [
+        183,
+        89,
+        36
+      ],
+      "variant": [
+        162,
+        89,
+        49
+      ]
+    }
+  ]
+}

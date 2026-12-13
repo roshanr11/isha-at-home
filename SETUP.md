@@ -32,7 +32,10 @@ npm run portable
 npm run verify
 npm run check
 npm test
+node scripts/test-chronology.mjs
+node scripts/test-vegetation.mjs
 node scripts/test-experience.mjs
+node scripts/test-lamp-era.mjs
 node scripts/test-portable.mjs
 node scripts/test-mobile.mjs
 node scripts/bench.mjs
@@ -46,14 +49,16 @@ Only the mobile script above requires the separate preview server on 4173. Set `
 ```sh
 SITE=http://localhost:4173/ node scripts/capture.mjs study 'v=2&hour=19' 1344 756
 SITE=http://localhost:4173/ node scripts/capture.mjs study-ui 'hour=9&compare=.5&showUI=1' 1440 900
-sh scripts/plates.sh
+sh scripts/realism.sh
+node scripts/before-after.mjs
+node scripts/test-comparison.mjs
 ```
 
-The first two commands write `renders/study.png` and `renders/study-ui.png`. The last regenerates the delivery set. With no SITE variable, capture.mjs uses development port 5173, while plates.sh uses 4173.
+The first two commands write `renders/study.png` and `renders/study-ui.png`. The last three commands regenerate the walk captures, build the offline comparison and test it at four display sizes. The older plates.sh command targets the previous archive paths. Preserve them when comparing versions. With no SITE variable, capture.mjs uses development port 5173, while plates.sh uses 4173.
 
 ## Optional authoring tools
 
-Python, raw terrain, Blender and the denoiser are unnecessary for the web build. All runtime meshes are procedural or included. The following commands rebuild derivative assets in the working tree. Keep a Git checkpoint before regenerating comparison data.
+Python, raw terrain, Blender and the denoiser are unnecessary for the web build. The [lighting workflow](research/realism.md) retains two AI-generated WebP masters under public/materials. ImageMagick 6 provides convert for optional relief sampling. See the [calibrated Cycles commands](research/cycles-detail.md#reproduction) for the high-detail renderer. All runtime meshes are procedural or included. The following commands rebuild derivative assets in the working tree. Keep a Git checkpoint before regenerating comparison data.
 
 ```sh
 python3 -m venv .venv
@@ -62,9 +67,13 @@ python3 -m venv .venv
 .venv/bin/python scripts/fit-camera.py --input research/dhyanalinga-fit-04.json --fixed
 .venv/bin/python scripts/fit-camera.py --input research/threshold-fit.json
 .venv/bin/python scripts/materials.py
+.venv/bin/python scripts/generate-canopy.py
+node scripts/relief.mjs
 node scripts/cycles/export.mjs
 node scripts/cycles/measure.mjs
 .venv/bin/python scripts/bake.py
+OPENBLAS_NUM_THREADS=1 .venv/bin/python scripts/transport.py
+node scripts/check-lighting.mjs
 node scripts/generate-geo.mjs
 .venv/bin/python -m pip install -r scripts/terrain-requirements.txt
 .venv/bin/python scripts/generate-terrain.py
@@ -78,3 +87,20 @@ npm run portable
 The material pipeline uses seeded NumPy noise, SciPy sampling and Pillow WebP. The export serves only a local helper page, checks actual browser geometry and writes temporary triangle buffers. Embree traces area and sky visibility into a lossless atlas. Export again before baking any changed geometry. The [terrain script](research/terrain.md) needs the checksum-verified district TIFF, automatically retrieved if absent. Rasterio, pyproj and Delatin are used only for this conversion. The [history replay](research/history.md) optionally accepts five external files with `python3 scripts/check-history.py --archives PATH`. No downloaded code from the historical source archives is executed.
 
 Use `sh scripts/cycles/build.sh` on Linux x86-64 with Blender 4.3.2 to rebuild high-quality offline plates. It fetches a pinned Intel Open Image Denoise binary and verifies its published hash. [Cycles notes](research/cycles.md) give a smaller, denoiser-free render command. The file hashes identify observed outputs. Different CPUs, browser versions and image codecs can change exact bytes. Keep caches, raw imagery, source archives and EXR buffers out of Git.
+
+
+### Latest archive and camera tests
+
+The [camera clearance notes](research/oblique-search.md) describe the fixed landmarks and the withheld openings. The [pond checks](research/geo.md) use a compact OSM extract from pinned files. Their map records are available offline. Fetching the original files is optional. The [Yogeshwar registration](research/adiyogi.md) applies a separate test from the right.
+
+```sh
+.venv/bin/python scripts/fit-interior.py
+.venv/bin/python scripts/fit-clearance.py
+node scripts/test-adiyogi.mjs .cache/adiyogi-registered --registration
+.venv/bin/python scripts/measure-adiyogi.py
+node scripts/capture-ponds.mjs review court
+```
+
+The test harness for the standalone comparison parses the exact document offline. Managed Chromium forbids direct file URLs here. After intentional changes, rebuild the two manifests, review the diff and commit before running `sh scripts/release.sh`. It archives one committed revision, including a Git bundle and both HTML files, and checks the SHA-256 list. The source zip can be built outside Git. The release script itself needs a checkout.
+
+The [Spanda post study](research/spanda-study.md) can be checked with `node scripts/spanda-study.mjs --check` and regenerated with `node scripts/spanda-study.mjs`. It uses a freestanding scene and is outside the ordinary web build.
