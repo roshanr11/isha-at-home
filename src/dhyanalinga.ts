@@ -69,7 +69,7 @@ export function stambha(){
 // Procedural pools of indirect and lamp light in local metres, evaluated before tone mapping.
 // All Forms geometry here has its transforms baked into the vertex positions.
 export const illumination={value:1}
-const irradiance=texture('arcade')
+const irradiance=location.pathname==='/cycles-capture'?new T.Texture():texture('arcade')
 irradiance.colorSpace=T.NoColorSpace
 irradiance.wrapS=irradiance.wrapT=T.ClampToEdgeWrapping
 function lit(group:T.Group,shell=0){
@@ -215,6 +215,58 @@ function lit(group:T.Group,shell=0){
       outgoingLight+=lamp*vec3(.058,.019,.006)*max(0.,(12.8-z)*.41);
     if(${shell}.<.5 && y>2.75 && y<4.67 && z>12.3 && abs(x)<1.26)
       outgoingLight+=lamp*vec3(.021,.008,.004)*(.68+.32*axisNormal.y);
+    // Warmer bounce from the gallery lamps than from the sky.
+    if(${shell}.<.5){
+     float litBay=exp(-.053*(z-18.)*(z-18.));
+     if(y<.28 && x>2.83 && x<8.68 && axisNormal.y>.8){
+      pool*=.79+1.25*key;
+      ao*=.48+.52*smoothstep(2.8,4.8,x);
+      glow=vec3(1.24,.69,.29);
+      albedo=mix(albedo,vec3(.53,.399,.244),.49);
+     }
+     if(y<.12 && x<2.83 && z>13.){
+      pool*=1.27+.46*litBay;
+      float shaftShadow=exp(-1.65*abs(dz+.53)-.88*max(0.,1.36-x));
+      ao*=1.-.57*lamp*shaftShadow;
+      glow=vec3(1.29,.46,.17);
+     }
+     if(y>.22 && y<3.76 && x>2.78 && x<3.43 && z>13.){
+      glow*=vec3(1.19,.79,.69);
+      pool*=1.32+.36*axisNormal.x*sign(local.x);
+      outgoingLight*=1.-.68*lamp;
+     }
+     if(z<11.17 && y>.28 && y<.38 && axisNormal.y>.8){
+      pool=2.86-1.97*exp(-.44*(x*x+z*z));
+      glow=vec3(1.2,.448,.093);
+      outgoingLight*=.46;
+     }
+     if(z>=10. && z<14.66 && y<.34 && x<1.72 && axisNormal.y>.8){
+       pool=1.16+1.9*exp(-.26*(z-10.6)*(z-10.6));
+       ao*=.41+.59*smoothstep(0.,.73,1.63-x);
+       if(z>10.51 && z<10.991)ao*=.3;
+       glow=vec3(1.16,.394,.102);
+     }
+     if(z>10. && z<13.3 && x<1.91 && y>1.68 && y<3.1){
+       pool+=.62*exp(-.72*(z-10.)*(z-10.));
+     }
+     if(x>8.65 && y>.68 && y<3.9){
+       pool*=1.64;
+       glow=vec3(1.12,.49,.166);
+     }
+     if(z>13. && y>3.43 && x>2.79 && x<8.72)glow=vec3(1.,.465,.26);
+     if(z<2. && z>-2. && x<1.48 && y>.42)pool*=1.32;
+     if(y<.36 && axisNormal.y<.5){
+       if(z>10. && z<14.3 && x<1.94)pool=.16;
+       if(x>2.83 && x<8.77 && z>10.)pool=.29;
+     }
+     if(x<.62 && z<.8 && z>-.8 && y>3.91)
+       outgoingLight+=lamp*vec3(2.6,1.26,.53)*pow(max(0.,dot(axisNormal,normalize(vec3(-.46,1.,.47)))),8.);
+     if(z>10. && z<13.3 && x<2.7 && y>1.68 && y<3.18)pool+=.09;
+     if(z>10. && z<13.3 && x<2.7 && y<1.68 && x>1.56)pool*=.57;
+    }else if(z<0.){
+      glow*=vec3(1.68,.96,.73);
+      pool*=.96+1.12*smoothstep(3.,8.,y);
+    }
     outgoingLight=(outgoingLight+lamp*albedo*glow*pool)*ao*contact;
     #include <opaque_fragment>`)
   }

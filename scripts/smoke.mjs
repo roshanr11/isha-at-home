@@ -2,7 +2,7 @@ import {open} from './browser.mjs'
 import {createServer} from 'vite'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
-const server=await createServer({server:{port:5180}}); await server.listen()
+const server=await createServer({cacheDir:'.cache/smoke-vite',server:{port:5180}}); await server.listen()
 const {instance,page,errors}=await open(480,300)
 try{
  await page.goto(server.resolvedUrls.local[0]+'smoke.html')

@@ -2,6 +2,7 @@ import {open} from './browser.mjs'
 import {preview} from 'vite'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
+fs.mkdirSync('.cache',{recursive:true})
 const entries=n=>JSON.parse(fs.readFileSync('data/'+n+'.json'))
 const evidence=fs.readdirSync('data').filter(n=>n.endsWith('sources.json')).flatMap(n=>entries(n.slice(0,-5)))
 const events=entries('timeline'),versions=entries('versions')
