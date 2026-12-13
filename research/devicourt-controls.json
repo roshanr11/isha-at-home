@@ -156,7 +156,21 @@
         "basis": "Bilateral starting form adjusted at the raised foreleg. Lacks independent close control.",
         "confidence": "illustrative"
       }
-    ]
+    ],
+    "postShadows": {
+      "basis": "Hand-read tip centres of the four pale-pavement shadows. Bases use groundPostPixels in the same order. EXIF time-zone and post dimensions are uncertain.",
+      "tips": [
+        [439, 1012],
+        [741, 1062],
+        [1294, 1160],
+        [1443, 980]
+      ],
+      "assumedPostHeight": 0.8265,
+      "representativeDate": "2026-08-15",
+      "alternativeHour": 8.6036,
+      "datedAlternativeHour": 8.6925,
+      "hours": "Fitted daylight hypotheses in hours IST, first for the representative August sky and second for solarDate equal to the recorded day. Neither determines the EXIF time-zone."
+    }
   },
   "devi": [
     {

@@ -47,7 +47,7 @@ export const views = [
   view('dhyanalinga', 'Chamber lamps', [0, 1.25533712, 11.07878651], [0, 4.7347103, 0], 64.00345087, 20, true),
   view('dhyanalinga','Above the water', [0,6.2884584,8.96175],[0,1.6112731266,0],55.07318,20,true),
   view('dhyanalinga','Copper coils',[-5.56873,1.27939,0],[0,2.49452826,0],60.37015,20,true),
-  view('nandi','From the palm grove',[-10.15,1.554,13.536],[.917,2.326,0],24.81480851,11.36556),
+  view('nandi','From the palm grove',[-10.15,1.554,13.536],[.917,2.326,0],24.81480851,8.6925),
   view('dhyanalinga','September 2009', reverse.eye,reverse.aim,reverse.vfov,23.2275,true),
   view('dhyanalinga','Sarva Dharma pillar',[4.039,1.741,40.317],[0,2.168,37.984],65.967,16.8796),
   view('chandrakund','Stone courses',[-2.11018,-6.05718,-2.4446],[-4.76828,-7.50536,-8.75628],47.638,10,true),

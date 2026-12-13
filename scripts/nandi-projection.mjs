@@ -62,6 +62,62 @@ try {
         .cross(new V(0, 1, 0))
         .normalize()
       const up = r.clone().cross(d)
+      // Cross-check the independent inverse-light study on the actual
+      // cap centres and the real solar driver. This permits post drift to
+      // be detected without reusing the control positions as predictions.
+      const light = []
+      if (!base) {
+        const { solarDirection } = await import('/src/solar.ts')
+        const { site } = await import('/src/views.ts')
+        const { toYaw } = await import('/src/geo.ts')
+        const yaw = toYaw(site('nandi').bearing)
+        const rail = model.getObjectByName('nandi-rail')
+        const centers = []
+        for (const mesh of rail.children) {
+          const p = mesh.geometry.attributes.position
+          for (let i = 0; i < p.count; i++) {
+            if (Math.abs(p.getY(i) - 0.853) > 1e-6) continue
+            const x = p.getX(i),
+              z = p.getZ(i)
+            let group = centers.find((g) => Math.hypot(x - g[0], z - g[1]) < 0.34)
+            if (!group) {
+              group = [x, z, new V(), 0]
+              centers.push(group)
+            }
+            group[2].add(new V(x, 0.0265, z))
+            group[3]++
+          }
+        }
+        if (centers.length !== 4) throw Error('Four 2012 post caps expected')
+        const project = (p) => {
+          const q = p.clone().sub(eye)
+          return [800 + (fx * q.dot(r)) / q.dot(d), 600 - (fx * q.dot(up)) / q.dot(d)]
+        }
+        const roots = centers
+          .map(([, , p, n]) => p.divideScalar(n))
+          .sort((a, b) => project(a)[0] - project(b)[0])
+        const { tips, assumedPostHeight, datedAlternativeHour, alternativeHour } = profile.postShadows
+        for (const hour of [profile.hour, datedAlternativeHour, alternativeHour]) {
+          const date = hour === alternativeHour ? undefined : profile.capture
+          const sun = solarDirection(hour, 8, date)
+          const azimuth = ((Math.atan2(sun.x, -sun.z) * 180) / Math.PI + 360) % 360,
+            elevation = (Math.asin(sun.y) * 180) / Math.PI
+          sun.applyAxisAngle(new V(0, 1, 0), -yaw)
+          const error = roots.map((foot, i) => {
+            let p = foot.clone().addScaledVector(sun, -assumedPostHeight / sun.y)
+            p.y = foot.y
+            const [x, y] = project(p)
+            return Math.hypot(x - tips[i][0], y - tips[i][1])
+          })
+          light.push({
+            date: date ?? 'August',
+            hour,
+            azimuth,
+            elevation,
+            mean: error.reduce((a, b) => a + b) / 4,
+          })
+        }
+      }
       const top = new Float32Array(1600).fill(Infinity)
       const left = new Float32Array(1200).fill(Infinity)
       const right = new Float32Array(1200).fill(-Infinity)
@@ -157,6 +213,7 @@ try {
       const n = errors.length
       return {
         generationMs,
+        light,
         triangles,
         samples,
         summary: {
@@ -173,8 +230,11 @@ try {
   console.table(report.samples)
   console.log(report.summary, 'model generation ms', report.generationMs, 'all triangles', report.triangles)
   if (!base) {
+    console.table(report.light)
+    assert(report.light[1].mean < 18 && report.light[2].mean < 22)
+    assert(report.light[0].mean > report.light[1].mean + 100)
     const metrics = await page.evaluate(async () => {
-      const { nandiPlants } = await import('/src/nandi-grove.ts')
+      const { nandiPlants, awningSupports } = await import('/src/nandi-grove.ts')
       const { nandiBlocked } = await import('/src/nandi.ts')
       const { at, local } = await import('/src/views.ts')
       const { waterDistance } = await import('/src/shore.ts')
@@ -187,7 +247,7 @@ try {
         walk = Infinity,
         bath = Infinity,
         nearWalk = []
-      for (const [u, v] of nandiPlants) {
+      for (const [u, v] of [...nandiPlants, ...awningSupports]) {
         const { x, z } = at('nandi', u, 0, v)
         const [tx, tz] = local('suryakund', x, z)
         bath = Math.min(
@@ -211,6 +271,7 @@ try {
       }
       for (const [u, v] of [
         ...nandiPlants,
+        ...awningSupports,
         [-2.86, -0.21],
         [-2.91, 2.57],
         [-3.07, 6],

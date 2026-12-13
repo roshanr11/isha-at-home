@@ -945,6 +945,16 @@
     "type": "WebGL reconstruction"
   },
   {
+    "path": "renders/devicourt/nandi-clock.jpg",
+    "sha256": "57fdd74c60ccb59b924ce07ad722cf6e3d6ee3eb58d6a8e21fdd44fd7802a5d9",
+    "type": "WebGL reconstruction"
+  },
+  {
+    "path": "renders/devicourt/nandi-depth-trial.jpg",
+    "sha256": "5fd210db3f72163d667132ed19b5dabf427123f79ba2aaea6d4b1402ff7a96f5",
+    "type": "WebGL reconstruction"
+  },
+  {
     "path": "renders/devicourt/nandi-edge.jpg",
     "sha256": "65f28151a14873c14687edb857c137e0bdb53c432496f33598cf409b3e670175",
     "type": "WebGL reconstruction"
@@ -965,6 +975,16 @@
     "type": "WebGL reconstruction"
   },
   {
+    "path": "renders/devicourt/nandi-lower-initial.jpg",
+    "sha256": "59dc9ad7a35c07e07d1a504fe3827ea636bfac735a60df22c816b5b952534906",
+    "type": "WebGL reconstruction"
+  },
+  {
+    "path": "renders/devicourt/nandi-material-trial.jpg",
+    "sha256": "c2e03ab11aeeaa339d1b0a0dcb90f11d63e18abca9db388c318c44ba6ebff8c9",
+    "type": "WebGL reconstruction"
+  },
+  {
     "path": "renders/devicourt/nandi-no-grove.jpg",
     "sha256": "040e24b67c43d9656699c95fa1f4cf75038e9113e9a8831c67ea56f3f14480bb",
     "type": "WebGL reconstruction"
@@ -977,6 +997,31 @@
   {
     "path": "renders/devicourt/nandi-prior.jpg",
     "sha256": "4acb97bbda947e5d42bb4f7b7ea9bcfdd13d86b871d068d99d8847281a736621",
+    "type": "WebGL reconstruction"
+  },
+  {
+    "path": "renders/devicourt/nandi-representative.jpg",
+    "sha256": "650d7baecd26b7bac55437af7ed77facc5f01fc52b706038bc2e687c65489b00",
+    "type": "WebGL reconstruction"
+  },
+  {
+    "path": "renders/devicourt/nandi-shadow-trial.jpg",
+    "sha256": "ad0af3807fdf1ce4bdc8c9df3044ccf563041bcb39c614552efc576180904e1e",
+    "type": "WebGL reconstruction"
+  },
+  {
+    "path": "renders/devicourt/nandi-sun-edge.jpg",
+    "sha256": "bee063a2bbd4455cd3f55ae880c672c6f93a54289c71063efa8c06444775ea8d",
+    "type": "WebGL reconstruction"
+  },
+  {
+    "path": "renders/devicourt/nandi-sun-fit.jpg",
+    "sha256": "3ae9077dc547897b45e970c883f0544e993a885896c2dc1a67fe0c8df0a2089c",
+    "type": "WebGL reconstruction"
+  },
+  {
+    "path": "renders/devicourt/nandi-sun-modern.jpg",
+    "sha256": "f6fdf586daac41385ebdf97f4b26d466b9f7d1a318d0f5f3059f1339751e6840",
     "type": "WebGL reconstruction"
   },
   {
@@ -1162,6 +1207,61 @@
   {
     "path": "renders/landscape-depth/southwest-before.png",
     "sha256": "1fab4e9bc75b3051d2297cd3a07d391b1e46e76e4636ec88481819c42d70b8b1",
+    "type": "WebGL reconstruction"
+  },
+  {
+    "path": "renders/landscape-depth/twilight/after/defaultDay.png",
+    "sha256": "47c395be2ef9e86104277a40040609117f785ea5f323f0e4e05bfe0e9c4de84a",
+    "type": "WebGL reconstruction"
+  },
+  {
+    "path": "renders/landscape-depth/twilight/after/defaultNight.png",
+    "sha256": "cdc387f196fb4a3d1e56384be0a2f9b9a1aad88e5de6db38a0a50f400fc7effe",
+    "type": "WebGL reconstruction"
+  },
+  {
+    "path": "renders/landscape-depth/twilight/after/early.png",
+    "sha256": "6e034481baf91f674c731f07affecf7f5afcdf42a44fd1f02a38ffad97aed7ff",
+    "type": "WebGL reconstruction"
+  },
+  {
+    "path": "renders/landscape-depth/twilight/after/later.png",
+    "sha256": "7ed086a38749ba63745234cf265481e43e4d6725ebf30b9eb869f9c4eba3c042",
+    "type": "WebGL reconstruction"
+  },
+  {
+    "path": "renders/landscape-depth/twilight/after/match.png",
+    "sha256": "1dc70020654ad812312528622951f06eb7b52bcd3708e079751e5f3f048491ca",
+    "type": "WebGL reconstruction"
+  },
+  {
+    "path": "renders/landscape-depth/twilight/after/midmonth.png",
+    "sha256": "026a5da5d06ca5630ae55346fbaa0c310aacbc7f6e40c585a7dc170d5444bec9",
+    "type": "WebGL reconstruction"
+  },
+  {
+    "path": "renders/landscape-depth/twilight/after/monsoon.png",
+    "sha256": "86cd40374f31e9ab3c955cd805ffa30ace07e416caf20711c2758ab1be65172c",
+    "type": "WebGL reconstruction"
+  },
+  {
+    "path": "renders/landscape-depth/twilight/after/sunset.png",
+    "sha256": "4308b432328117408b9c6dab2a8cf66e407cc4dc2480edd941ce9e08823f47bd",
+    "type": "WebGL reconstruction"
+  },
+  {
+    "path": "renders/landscape-depth/twilight/after/west.png",
+    "sha256": "ac55be518c256591510c4a566e038004d1e1bcc7d456ae5f8200d697b2400b84",
+    "type": "WebGL reconstruction"
+  },
+  {
+    "path": "renders/landscape-depth/twilight/before/match.png",
+    "sha256": "4c8001435f96247340219b7c146a9e3ec08e71d4a71447357f108ee6c9715dd3",
+    "type": "WebGL reconstruction"
+  },
+  {
+    "path": "renders/landscape-depth/twilight/before/west.png",
+    "sha256": "72ab53e61647d25376e742b3c3a5c1c916ca7f7f908a8ecd12a0046079c0fe89",
     "type": "WebGL reconstruction"
   },
   {

@@ -89,8 +89,15 @@ function blackSurface() {
      float metalMacro=texture2D(skinTexture,uvA*.54).r;
      float metalGrain=texture2D(skinTexture,uvB*2.7).r;
      float pepper=texture2D(skinTexture,uvA*8.7).r;
-     roughnessFactor=clamp(.226+.13*metalMacro+.085*metalGrain,.238,.41);
-     diffuseColor.rgb*=.68+.32*metalMacro+.18*metalGrain;
+     float scaleWear=texture2D(skinTexture,uvB*vec2(.917,1.317)+metalMacro*.041).r;
+     float scuff=smoothstep(.149,.409,texture2D(skinTexture,uvA*vec2(1.86,.71)+uvB*.51).r);
+     float pits=smoothstep(.314,.46,metalGrain*.54+pepper*.46);
+     float castMark=texture2D(skinTexture,uvB*vec2(1.76,.33)+scaleWear*.107).r;
+     float panel=smoothstep(.121,.374,castMark);
+     float chip=smoothstep(.388,.604,metalGrain*1.15+scaleWear*.29);
+     float oxidized=1.-smoothstep(.031,.106,castMark);
+     roughnessFactor=clamp(.222+.153*scaleWear+.123*metalGrain+.178*pits+.034*scuff+.16*oxidized,.225,.537);
+     diffuseColor.rgb*=.84+.44*metalMacro+.34*metalGrain+.48*chip;
     `,
         )
         .replace(
@@ -99,7 +106,7 @@ function blackSurface() {
      #include <normal_fragment_maps>
      // Differential normal from the actual projected metric. The same
      // continuous coordinates hold across the body, ears, horns and legs.
-     float emboss=metalMacro*.00275+metalGrain*.00038+pepper*.000066;
+     float emboss=metalMacro*.00241+metalGrain*.00047+pepper*.000092+scuff*.00031-pits*.00048+scaleWear*.0013+.00061*panel-.00034*chip;
      vec3 qx=dFdx(-vViewPosition), qy=dFdy(-vViewPosition);
      vec3 c1=cross(qy,normal), c2=cross(normal,qx);
      float det=dot(qx,c1);
@@ -125,7 +132,7 @@ function blackSurface() {
       // and bent knee. Approximate the bright eastern opening in the sky
       // hemisphere by a blurred source. Do not bake a highlight into skin.
       float opening=max(.0,dot(mirrored,normalize(vec3(.882,.284,-.376))));
-      float windowLight=2.78*pow(opening,6.)+4.44*pow(opening,28.);
+      float windowLight=2.61*pow(opening,5.)+4.86*pow(opening,23.);
       float scattering=(1.-smoothstep(.31,.562,roughnessFactor))*(.61+.58*metalMacro+.24*metalGrain);
       // Soften the lower reflection in the incised details.
       vec3 eyeRecess=(vec3(abs(skinPoint.x),skinPoint.yz)-vec3(.566,3.291,2.761))/vec3(.185,.172,.242);
@@ -134,7 +141,20 @@ function blackSurface() {
       env+=vec3(.81,.89,1.)*windowLight*scattering*admitted;
       float polished=.092+.35*pow(edge,4.);
       float grounded=smoothstep(.004,.44,skinPoint.y);
-      outgoingLight+=env*polished*(.04+.96*exposure)*(.84+.26*metalMacro);
+      float torso=1.-smoothstep(2.48,3.08,skinPoint.y);
+      float toolmarks=mix(.68,1.36,scuff)*(.71+.82*scaleWear)*(.69+.68*panel);
+      toolmarks*=mix(.81,1.16,torso);
+      float smoothWear=1.-smoothstep(.012,.057,max(length(dFdx(skinPoint)),length(dFdy(skinPoint))));
+      float burnished=smoothstep(.63,1.18,abs(skinPoint.x))*(1.-smoothstep(1.64,2.32,skinPoint.y));
+      float cheek=1.-smoothstep(2.69,3.23,skinPoint.z);
+      float collar=1.-.51*cheek*smoothstep(1.79,2.49,skinPoint.y)*(1.-smoothstep(2.995,3.47,skinPoint.y));
+      vec3 ret=env*polished*(.04+.96*exposure)*(1.+.48*burnished)*collar;
+      float edgeLight=pow(max(0.,dot(mirrored,normalize(vec3(.866,.312,-.416)))),17.);
+      ret+=edgeLight*vec3(.368,.402,.525)*exposure*smoothWear*scuff*(1.-pits)*(.45+.55*torso)*collar;
+      outgoingLight+=ret*mix(.98,toolmarks,smoothWear*.643);
+      outgoingLight*=1.+smoothWear*(.135*metalGrain-.31*pits+.309*chip-.234*oxidized);
+      // Weak diffuse return from the pale ground softens the brisket.
+      outgoingLight+=vec3(.006,.007,.008)*(.5+scaleWear)*exposure*(1.-smoothstep(.47,2.42,skinPoint.y));
       outgoingLight*=pocket*(.59+.41*grounded);
       #include <opaque_fragment>
     `,
@@ -251,14 +271,155 @@ function offering(f: Forms) {
   }
 }
 
-function archivePaving() {
+// The scene's PCF footprint softens shadows of 20 cm posts considerably.
+// Project this small set of actual casters along the shared directional
+// light onto the historical paving. Rasterize only when the light moves.
+// The sun, camera, shadow lengths and global lighting are never overridden.
+function courtShadow(receiver: T.Mesh, casters: T.Mesh[]) {
+  const size = 832,
+    apron = 0.0265
+  const bytes = new Uint8Array(size * size)
+  const shadow = new T.DataTexture(bytes, size, size, T.RedFormat)
+  shadow.generateMipmaps = true
+  shadow.minFilter = T.LinearMipmapLinearFilter
+  shadow.magFilter = T.LinearFilter
+  const projected = casters.map((mesh) => {
+    const g = mesh.geometry
+    return {
+      positions: g.getAttribute('position').array,
+      indices: g.index?.array,
+      uv: new Float32Array(g.getAttribute('position').count * 2),
+    }
+  })
+  function triangle(x0: number, y0: number, x1: number, y1: number, x2: number, y2: number) {
+    let t: number
+    if (y0 > y1) {
+      t = y0
+      y0 = y1
+      y1 = t
+      t = x0
+      x0 = x1
+      x1 = t
+    }
+    if (y1 > y2) {
+      t = y1
+      y1 = y2
+      y2 = t
+      t = x1
+      x1 = x2
+      x2 = t
+    }
+    if (y0 > y1) {
+      t = y0
+      y0 = y1
+      y1 = t
+      t = x0
+      x0 = x1
+      x1 = t
+    }
+    const first = Math.max(0, Math.ceil(y0)),
+      stop = Math.min(size, Math.ceil(y2))
+    if (stop <= first) return
+    const edge = (x2 - x0) / (y2 - y0),
+      a = y1 > y0 ? (x1 - x0) / (y1 - y0) : 0,
+      b = y2 > y1 ? (x2 - x1) / (y2 - y1) : 0
+    for (let i = first; i < stop; i++) {
+      const x = x0 + (i - y0) * edge,
+        y = i < y1 ? x0 + (i - y0) * a : x1 + (i - y1) * b
+      const l = Math.max(0, Math.ceil(Math.min(x, y))),
+        r = Math.min(size, Math.ceil(Math.max(x, y)))
+      if (l < r) bytes.fill(255, i * size + l, i * size + r)
+    }
+  }
+  const last = new V(),
+    ray = new V(),
+    target = new V(),
+    q = new T.Quaternion()
+  receiver.onBeforeRender = (_renderer, scene) => {
+    const sun = scene.getObjectByProperty('isDirectionalLight', true) as T.DirectionalLight | undefined
+    if (!sun) return
+    sun.getWorldPosition(ray)
+    sun.target.getWorldPosition(target)
+    ray.sub(target).normalize().applyQuaternion(receiver.getWorldQuaternion(q).invert())
+    if (last.distanceToSquared(ray) < 1e-10) return
+    last.copy(ray)
+    bytes.fill(0)
+    const dx = ray.x / Math.max(0.09, ray.y),
+      dz = ray.z / Math.max(0.09, ray.y)
+    for (const { positions: p, indices: ids, uv } of projected) {
+      for (let i = 0, k = 0; i < p.length; i += 3, k += 2) {
+        const h = Math.max(0, p[i + 1] - apron)
+        uv[k] = ((p[i] - h * dx + 7.5) * size) / 18.5 - 0.5
+        uv[k + 1] = ((p[i + 2] - h * dz + 11.25) * size) / 21.25 - 0.5
+      }
+      const count = ids?.length ?? p.length / 3
+      for (let j = 0; j < count; j += 3) {
+        const a = ids ? ids[j] : j,
+          b = ids ? ids[j + 1] : j + 1,
+          c = ids ? ids[j + 2] : j + 2
+        if (Math.max(p[3 * a + 1], p[3 * b + 1], p[3 * c + 1]) <= apron) continue
+        triangle(uv[2 * a], uv[2 * a + 1], uv[2 * b], uv[2 * b + 1], uv[2 * c], uv[2 * c + 1])
+      }
+    }
+    shadow.needsUpdate = true
+  }
+  const material = receiver.material as T.MeshStandardMaterial
+  material.customProgramCacheKey = () => 'nandi-shadow'
+  material.onBeforeCompile = (shader) => {
+    shader.uniforms.courtSilhouette = { value: shadow }
+    shader.vertexShader =
+      'varying vec2 slab;\n' +
+      shader.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nslab=position.xz;')
+    shader.fragmentShader =
+      'uniform sampler2D courtSilhouette; varying vec2 slab;\n' +
+      shader.fragmentShader
+        .replace(
+          '#include <map_fragment>',
+          `
+         #include <map_fragment>
+         // Paler, less mottled than the darker stone beneath the posts.
+         float mineral=texture2D(map,slab*.89).r;
+         float broad=texture2D(map,slab*.133).r;
+         diffuseColor.rgb=mix(diffuseColor.rgb,vec3(1.16,1.138,1.08),.41)*(.851+.36*mineral+.23*broad);
+      `,
+        )
+        .replace(
+          '#include <opaque_fragment>',
+          `
+       vec2 surfaceUV=(slab+vec2(7.5,11.25))/vec2(18.5,21.25);
+       float occ=texture2D(courtSilhouette,surfaceUV).r;
+       // The narrowest shadows retain a hard core in the August light.
+       // Additional ambient occlusion stays at the ground contact.
+       float chest=length((slab-vec2(-.097,-.38))/vec2(1.515,2.887));
+       float leg=length((slab-vec2(.982,3.19))/vec2(.303,.32));
+       float fore=length((slab-vec2(-1.04,1.13))/vec2(.438,1.038));
+       float hoof=min(leg,min(fore,chest));
+       float foot=1.-smoothstep(.68,1.36,hoof);
+       float daylight=1.;
+       #if NUM_DIR_LIGHTS>0
+          daylight=smoothstep(.16,2.,directionalLights[0].color.r);
+       #endif
+       outgoingLight*=mix(vec3(1.),vec3(.37,.418,.49),occ*(.26+.74*daylight));
+       outgoingLight*=1.-.54*foot;
+       #include <opaque_fragment>
+      `,
+        )
+  }
+  material.addEventListener('dispose', () => shadow.dispose())
+}
+
+function archivePaving(body: T.Group) {
   const f = new Forms()
-  const post = surface('granite', 0x877b75, 0.68)
+  const post = surface('granite', 0x7f838c, 0.68)
   const cap = surface('granite', 0x3a3839, 0.48)
-  const base = surface('granite', 0xe6dfd1)
+  const base = surface('granite', 0xe0e5ee)
+  base.color.multiplyScalar(2.46)
+  post.color.multiplyScalar(1.85)
   const cream = surface('', 0xe8dcc3)
   const sand = surface('granite', 0xf6f2ef, 0.765)
-  sand.color.multiplyScalar(2.11)
+  sand.color.multiplyScalar(2.41)
+  sand.bumpMap = sand.map
+  sand.bumpScale = 0.0021
   // Restrict pale paving to the small area visible in prem-nandi.
   // Mortar and the cut-stone joints are flush with the ground.
   f.box(base, 1.75, -0.019, -0.625, 18.5, 0.08, 21.25)
@@ -274,7 +435,7 @@ function archivePaving() {
         (x + next) * 0.5,
         0.021,
         -10.625 + 1.25 * j,
-        next - x - 0.007,
+        next - x - 0.011,
         0.011,
         1.244,
         1.03 + rng() * 0.85,
@@ -312,6 +473,12 @@ function archivePaving() {
   }
   offering(f)
   const rail = f.finish()
+  const stone = rail.children.find((m) => (m as T.Mesh).material === sand) as T.Mesh
+  const supports = rail.children.filter((m) => {
+    const finish = (m as T.Mesh).material
+    return finish === post || finish === cap || finish === base
+  })
+  courtShadow(stone, [...body.children, ...supports] as T.Mesh[])
   rail.name = 'nandi-rail'
   return rail
 }
@@ -462,7 +629,8 @@ export function nandi(): T.Group {
   for (const part of group.children) {
     if ((part as T.Mesh).material === dark) part.name = 'Nandi · recess'
   }
-  group.add(body, archivePaving(), nandiGrove())
+  group.add(body)
+  group.add(archivePaving(group), nandiGrove())
   group.add(
     shade(0, -0.39, 5.94, 9.08, 0.91, 0.058),
     shade(-0.35, 0.191, 4.39, 7.14, 0.79, 0.061),

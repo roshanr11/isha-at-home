@@ -2,7 +2,7 @@
  * occluders and emitters for bake-devicourt.py. All poses use metres.
  *   node scripts/devicourt.mjs geometry
  *   node scripts/devicourt.mjs review [front,portico,side,lamp,dusk,...]
- *   node scripts/devicourt.mjs nandi [archive,today,angle,edge,overview,prior,return]
+ *   node scripts/devicourt.mjs nandi [archive,lower,representative,today,angle,edge,overview,prior,return]
  * Captures go to .cache/devicourt, leaving earlier review images intact.
  */
 import controls from '../research/devicourt-controls.json' with { type: 'json' }
@@ -19,13 +19,15 @@ const { eye, aim, vfov, hour, capture } = controls.archive
 const historical = [...eye, ...aim, vfov, hour]
 const frames = nandi
   ? {
-      archive: [...historical, capture],
-      today: historical,
+      archive: [...historical, capture, capture],
+      lower: [...eye, ...aim, vfov, controls.archive.postShadows.datedAlternativeHour, capture, capture],
+      representative: [...eye, ...aim, vfov, controls.archive.postShadows.alternativeHour, capture],
+      today: [...historical, undefined, capture],
       angle: [6, 1.68, 11, 0, 2.24, 0, 48, 10],
       edge: [6, 1.68, 11, 0, 2.24, 0, 48, 10, '2012-08-02'],
       overview: [45, 74, 48, 27, 0, -44, 60, 10, '2012-08-02'],
-      prior: [...historical, '2012-08-01'],
-      return: [...historical, capture],
+      prior: [...historical, '2012-08-01', capture],
+      return: [...historical, capture, capture],
     }
   : {
       front: [3, 1.65, 30, 0, 2.6, 14, 53, 9],
@@ -121,13 +123,26 @@ try {
         if (!missing.length && performance.now() - t0 > 650) break
         if (performance.now() - t0 > 20000) throw Error('Unresolved materials ' + missing)
       } while (true)
-      window.capture = ([x, y, z, u, v, w, fov, hour, date = end]) => {
+      window.capture = ([x, y, z, u, v, w, fov, hour, date = end, solarDate]) => {
         const name = nandi ? 'nandi' : 'devi'
         cam.position.copy(at(name, x, y, z))
         cam.lookAt(at(name, u, v, w))
         cam.fov = fov
         cam.updateProjectionMatrix()
-        world.draw(date, hour, 0, undefined, false, false, false, false, nandi ? 8 : 12)
+        world.draw(
+          date,
+          hour,
+          0,
+          undefined,
+          false,
+          false,
+          false,
+          false,
+          nandi ? 8 : 12,
+          false,
+          false,
+          solarDate,
+        )
         const architecture = scene.children.find((o) => o.name === name)
         const planting = architecture.getObjectByName('devi-planting')
         if (architecture.visible !== date >= (nandi ? '2012-08-02' : '2010-01-30'))
@@ -145,6 +160,7 @@ try {
           pose,
           date,
           hour,
+          solarDate,
           triangles: window.stats.triangles,
           calls: window.stats.drawCalls,
           visible: architecture.visible,

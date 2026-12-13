@@ -408,8 +408,8 @@
   {
     "path": "src/nandi.ts",
     "kind": "Procedural scene source",
-    "bytes": 15472,
-    "sha256": "ad835fc25c542e689d3182b55b715cb570f83519f2c122fb712a9c860f8151c6",
+    "bytes": 22697,
+    "sha256": "acfe1255d56e3cf16f6bb0591ba8366c59377dc415a6f856695367fb6903a269",
     "generate": "npm run build",
     "rights": "Original project work, supplied as editable source and assets. No third-party image pixels or audio recordings included. No separate public licence granted here.",
     "sources": [
@@ -433,8 +433,8 @@
   {
     "path": "src/nandi-grove.ts",
     "kind": "Procedural scene source",
-    "bytes": 6025,
-    "sha256": "69586d67d084e5e569101e19c5486e52084dc76787099da3751973d0797c69df",
+    "bytes": 15118,
+    "sha256": "a642d1566bfd9cc26273b11c3c2325fce09ccd0e2dcb2070b18079148892f5b2",
     "generate": "npm run build",
     "rights": "Original project work, supplied as editable source and assets. No third-party image pixels or audio recordings included. No separate public licence granted here.",
     "sources": [
