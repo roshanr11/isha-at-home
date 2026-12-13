@@ -11,8 +11,8 @@
   {
     "path": "public/materials/arcade.webp",
     "kind": "Area light visibility, occlusion and open-sky atlas",
-    "bytes": 339238,
-    "sha256": "b166e60fc1482b9ca1b96be963052b18ffed26af27465ad553412a4f984d65a2",
+    "bytes": 338422,
+    "sha256": "b176ffde91ce6ac362c896845f7b8a31e247afe96cffd1118788b9b813acfbb9",
     "generate": "node scripts/cycles/export.mjs && .venv/bin/python scripts/bake.py",
     "rights": "Original project work, supplied as editable source and assets. No third-party image pixels or audio recordings included. No separate public licence granted here.",
     "sources": []
@@ -38,8 +38,8 @@
   {
     "path": "public/materials/bounce.webp",
     "kind": "Direct irradiance, diffuse bounce and visibility",
-    "bytes": 947382,
-    "sha256": "31e11711ba8b603b12f010b5e57a2298ff03bbcb362fa8330a61607532742983",
+    "bytes": 956730,
+    "sha256": "59c039d9c4655356440251cce62abc84b015a865e466ad9b94df0f1166a9fd6b",
     "generate": "node scripts/cycles/export.mjs && .venv/bin/python scripts/transport.py",
     "rights": "Original project work, supplied as editable source and assets. No third-party image pixels or audio recordings included. No separate public licence granted here.",
     "sources": []
@@ -74,8 +74,8 @@
   {
     "path": "public/materials/court.webp",
     "kind": "Direct irradiance, diffuse bounce and visibility",
-    "bytes": 246120,
-    "sha256": "b1d404b4de8ad1e8ab69748a47a73b7e42bbd3311fe89e9d423c482a60ddab2d",
+    "bytes": 242960,
+    "sha256": "0f7b2f677a46424fd215a121f799f73d7ccefe4fac4163316982583fe3f9def3",
     "generate": "node scripts/cycles/export.mjs && .venv/bin/python scripts/transport.py",
     "rights": "Original project work, supplied as editable source and assets. No third-party image pixels or audio recordings included. No separate public licence granted here.",
     "sources": []
@@ -220,8 +220,8 @@
   {
     "path": "src/lighting.json",
     "kind": "Bake mesh digest and batch offsets",
-    "bytes": 476,
-    "sha256": "478a9168db257c74b6e3d915ac068dd34ca6216055f8857ba9d33b247f6c02ea",
+    "bytes": 520,
+    "sha256": "f6debd51246532e161b6a7337e282be32de3141c70c71f92f1f25b07137b05f4",
     "generate": "node scripts/cycles/export.mjs && .venv/bin/python scripts/transport.py",
     "rights": "Original project work, supplied as editable source and assets. No third-party image pixels or audio recordings included. No separate public licence granted here.",
     "sources": []
@@ -266,8 +266,8 @@
   {
     "path": "src/arcade.ts",
     "kind": "Procedural scene source",
-    "bytes": 27060,
-    "sha256": "47d8c00213625bc19dc62abae7445a08fe4b106d7c79569924cd42c29bab4931",
+    "bytes": 27612,
+    "sha256": "2614f3f7d408ac1a7ea8b920dc2c486832e0b8e67dc0ad768831444851503175",
     "generate": "npm run build",
     "rights": "Original project work, supplied as editable source and assets. No third-party image pixels or audio recordings included. No separate public licence granted here.",
     "sources": [

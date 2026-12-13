@@ -126,8 +126,8 @@ const gallery = `
      float seam=max(abs(fract(bed.x)-.5),abs(fract(bed.y)-.5));
      float archStone=(.71+.56*variation(floor(bed)))*(1.-.49*smoothstep(.441,.499,seam));
      float high=exp(-.94*distanceIn)*(.36+.64*overhead);
-     outgoingLight+=lamp*vec3(.685,.177,.009)*rough*high*archStone;
-     outgoingLight+=lamp*vec3(.324,.093,.004)*rough*archStone*overhead*exp(-1.44*x*x);
+     outgoingLight+=lamp*vec3(.289,.087,.009)*rough*high*archStone;
+     outgoingLight+=lamp*vec3(.097,.026,.005)*rough*archStone*overhead*exp(-1.44*x*x);
      outgoingLight*=vec3(1.,.88,.35);
      outgoingLight+=lamp*vec3(.092,.029,.011)*exp(-.61*(z-10.))*rough;
    }
@@ -157,7 +157,7 @@ const gallery = `
     float bed=1.-.25*smoothstep(.432,.493,abs(fract(atan(x,y-.381)*11.8)-.5));
     float under=smoothstep(.21,.77,-axisNormal.y)*smoothstep(1.98,2.26,y);
     vec3 lip=vec3(.124,.034,.006)*under*contrast;
-    pier*=mix(vec3(.942,.677,.509),vec3(.071,.041,.022),rim);
+    pier*=mix(vec3(.942,.677,.509),vec3(.48,.348,.272),rim);
     pier*=1.-.51*line;
     vec3 returned=lip+face*pier*mix(1.,bed,smoothstep(1.86,2.33,y));
     outgoingLight=mix(outgoingLight,base+returned,lamp);
@@ -334,11 +334,11 @@ const gallery = `
        float center=min(abs(z-23.36),min(abs(z-17.78),abs(z-12.54)));
        direct*=.71+.39*exp(-.34*center*center);
        returned+=.17*exp(-.68*center*center);
-       float foot=length(max(vec2(abs(aisleX-3.04)-.19,
-        abs(mod(z-26.031459+2.5683875,5.136775)-2.5683875)-.207),0.));
+       float station=min(abs(z-11.74),min(abs(z-15.7579),min(abs(z-20.8947),abs(z-26.0315))));
+       float foot=length(max(vec2(abs(aisleX-3.04)-.19,station-.207),0.));
        surfaceColor*=.54+.46*smoothstep(0.,.208,foot);
        surfaceColor*=.55+.45*smoothstep(0.,.74,8.56-x);
-       fill=.178;
+       fill=.132;
      }
      solar*=.79+.28*quartz;
    }else if(galleryWall){
@@ -392,9 +392,9 @@ const gallery = `
    }else if(ceiling){
      surfaceColor=mix(original,vec3(.41,.199,.128),smoothstep(.06,.245,original.r)*.41);
      incidence=vec3(1.,.52,.285);
-     returned*=2.64;
-     direct=min(direct*.6,1.14);
-     fill=.77;
+     returned*=.865;
+     direct=min(direct*.23,.63);
+     fill=.285;
      float roofX=x+(3.04-axisSpan)*innerRoof;
      float tiles=3.94-.093*(roofX-3.24)-localY;
      if(tiles<.058 && aisleX>3.237){
@@ -402,11 +402,14 @@ const gallery = `
        float darkBed=smoothstep(.457,.505,gap);
        float mottled=stoneSample(local.xz*.51,footprint*0.51).g;
        mottled*=.63+.61*variation(vec2(floor((roofX-3.17)/.315),floor((z-9.96)/1.876)));
-       surfaceColor=mix(original,vec3(.477,.241,.165),.69)*(.84+.51*mottled);
+       surfaceColor=mix(original,vec3(.406,.165,.118),.66)*(.84+.51*mottled);
        surfaceColor*=1.-.65*darkBed;
-       returned+=.13;
-       fill=2.87;
-       bounceHue=vec3(1.,.619,.468);
+       float support=abs(fract((z-10.01)/1.49)-.5);
+       float vignetting=1.-.56*smoothstep(.32,.5,support);
+       surfaceColor*=vignetting*vec3(.8,.58,.47);
+       returned*=local.x<0.?.58:.87;
+       fill=(.08+.51*smoothstep(14.9,27.35,z))*(local.x<0.?.63:1.);
+       bounceHue=vec3(1.,.559,.456);
      }
    }else if(y<.28 && aisleX>2.775 && aisleX<2.93){
      float face=stoneSample(vec2(z*.69,y*.96),footprint*0.8).r;
@@ -449,16 +452,22 @@ const gallery = `
           vec2((patina-.32)*.042,(wear-.31)*.177);
         tilt.y+=.022*(variation(floor(grid+.5))-.5);
         vec2 probe=vec2(t.x,1.-t.y)+tilt;
-        float blur=mix(2.72,1.44,clamp(polish*.61,0.,1.));
+        float blur=mix(3.48,2.71,clamp(polish*.61,0.,1.));
         vec3 bounced=textureLod(mirrorRadiance,probe,blur).rgb;
         float fresnel=.15+.85*pow(1.-min(1.,abs(viewRay.y)),3.);
-        float energy=mirrorStrength*polish*fresnel*(1.-.72*joint);
+        float energy=mirrorStrength*polish*fresnel*(1.-.72*joint)*.51;
         total+=energy*(bounced*vec3(1.05,.889,.752)-total*.33);
      }
    }
    if(pillar || (aisleX>2.85 && aisleX<3.27 && localY>3.6)){
      float edge=pow(1.-clamp(abs(dot(axisNormal,viewRay)),0.,1.),4.);
      total+=lamp*vec3(.082,.049,.037)*(.28+.82*edge)*(.44+surfaceColor.r);
+   }
+   if(z<11.99 && x>2.046 && x<8.61 && abs(axisNormal.z)>.6 && y>.26){
+      float shadow=1.-.79*smoothstep(.51,1.58,y);
+      float shelf=1.-.67*exp(-8.*abs(y-2.39));
+      vec3 bleed=vec3(.029,.008,.004)*exp(-max(0.,y-.26)*2.1);
+      total=(total*shadow*.28+bleed)*shelf;
    }
    float confidence=smoothstep(9.99,10.39,z)*(1.-smoothstep(31.95,33.11,z));
    outgoingLight=mix(outgoingLight,total,confidence);

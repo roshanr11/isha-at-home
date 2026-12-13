@@ -1190,6 +1190,21 @@
     "type": "WebGL reconstruction"
   },
   {
+    "path": "renders/registration/closure-front.png",
+    "sha256": "9cafd930e221a4bce16399de84b3505dbc5fc13b0bf03a7cec0d9d568dd0cc37",
+    "type": "WebGL reconstruction"
+  },
+  {
+    "path": "renders/registration/closure-near.png",
+    "sha256": "1d5dffaf2b850ec9a54736b7e1927dc71c652e9af961fca2aa5b685f65c5e32c",
+    "type": "WebGL reconstruction"
+  },
+  {
+    "path": "renders/registration/closure-side.png",
+    "sha256": "c8552c81a73ff5af0d7aacfbaf8a945fb1502dd2e2be48105eb37a31b5fda2ca",
+    "type": "WebGL reconstruction"
+  },
+  {
     "path": "renders/registration/fitted-before.png",
     "sha256": "02742a79c244a83e17a48acec56063a09867c9e2921dd9e3da66554da621eaf3",
     "type": "WebGL reconstruction"

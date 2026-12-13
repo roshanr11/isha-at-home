@@ -6,9 +6,12 @@ import { dress } from './masonry'
 // constrain the soffit independently. Depth and hidden bond are estimates.
 const inside = 10.015, outside = 13.617
 const spring = (t: number) => 2.024 - .197 * t
-const half = (t: number) => 1.763 - .313 * t
+const half = (t: number) => 1.763 - .354 * t
 const face = surface('granite', 0xd6c7b2)
 const heart = surface('basalt', 0x776c62)
+const recess = surface('basalt',0x403733)
+const timber = surface('bark',0x4b382f)
+const passageLight = new T.MeshBasicMaterial({color:0xffebce})
 const split = surface('granite', 0xe3dfdc)
 const section = (t: number) => {
   const rise = 3.016 - .577 * t - spring(t)
@@ -73,10 +76,10 @@ function arch(f: Forms) {
     dress(f, heart, s*1.82, 1.967,12.386,.276,.86,1.83,.01)
     for (let j=0;j<6;j++) {
       const base = .313 + j*.252
-      dress(f, j===5?dark:face, s*1.628,base+.125,13.492,
+      dress(f, j===5?dark:face, s*1.58,base+.125,13.492,
         j===5?.424:.366,.249,.364,.008,.87,.21)
     }
-    dress(f, dark, s*1.65,1.861,13.511,.482,.087,.437,.006)
+    dress(f, dark, s*1.61,1.861,13.511,.482,.087,.437,.006)
   }
 }
 
@@ -85,7 +88,7 @@ function arch(f: Forms) {
 function lining(f: Forms) {
   const rng = random(4862)
   const beds = [.3,.535,.814,1.057,1.364,1.638]
-  const slope = .313/(outside-inside)
+  const slope = .354/(outside-inside)
   for (const s of [-1,1]) {
     f.box(black, s*(half(.5)+.208), .975, (inside+outside)/2, .376,1.33,3.56).rotation.y = -s*Math.atan(slope)
     for (let i = 0; i < beds.length-1; i++) {
@@ -127,12 +130,20 @@ function lining(f: Forms) {
       g.computeVertexNormals()
       f.add(g,stone)
     }
-    // Inferred dark recess behind the end of each row. It does not run
-    // through the stone posts or down the center of the arch.
-    f.box(heart,s*4.46,1.934,10.146,4.82,3.61,.28,2.1)
-    f.box(black,s*4.62,1.51,10.318,3.27,2.57,.065,1.8)
-    dress(f,heart,s*4.62,2.867,10.455,3.61,.177,.325,.011,1.58,.43)
-    for (const jamb of [2.906,6.334]) dress(f,heart,s*jamb,1.516,10.39,.149,2.56,.238,.009,1.62,.35)
+    // Projecting the unbroken ellipse through the side rooms had exposed
+    // two more bright portions of the dome. The ends of both aisles show
+    // dark transoms instead. One vertical slit admits light on image right.
+    const fascia = surface('clay',0x824332)
+    const end=11.551
+    f.box(fascia,s*5.335,2.991,end,6.606,.966,.205,1.93)
+    f.box(recess,s*6.985,1.398,end,3.351,2.316,.214,1.79)
+    f.box(recess,s*3.685,1.394,end-.02,3.325,2.303,.174,1.4)
+    dress(f, timber,s*4.314,2.469,end+.067,4.407,.129,.122,.009)
+    dress(f, timber,s*5.974,.711,end+.076,2.035,.978,.13,.008)
+    dress(f, heart,s*6.142,1.182,end+.188,2.375,.077,.344,.01)
+    for(const x of [3.283,4.21,5.14,6.943])dress(f,timber,s*x,1.401,end+.09,.066,2.254,.103,.008)
+    if (s>0) f.box(passageLight,3.754,1.212,end+.078,.274,1.331,.012)
+
   }
 }
 
@@ -161,9 +172,9 @@ function fan(f: Forms) {
   geo.computeVertexNormals()
   f.add(geo,basalt)
   for (let i=-3;i<=3;i++) {
-    const x = .86*Math.sin(i*.367)
+    const x = .86*Math.sin(i*.328)
     const path = Array.from({length:10},(_,j)=>{
-      const t=j/9, h=1.09-.36*x*x
+      const t=j/9, h=1.047-.575*x*x
       return [x*t**1.27,3.47+h*t,z+.35+.237*Math.sin(PI*t*.85)-.2*x*x]
     })
     f.rope(basalt,path,.042)
