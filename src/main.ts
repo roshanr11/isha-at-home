@@ -1,13 +1,321 @@
-import {create} from './world'
-import {views} from './views'
+import '@fontsource/libre-caslon-display/latin-400.css'
+import './style.css'
 import * as T from 'three'
-const w=create(document.querySelector('canvas')!)
+import {Compass,BookOpenText,Volume2,VolumeX,Focus,Sun,Moon,Expand,Minimize,Settings2,Play,Pause,ChevronLeft,ChevronRight,ChevronDown,ChevronsLeftRight,ArrowUpRight,Columns2,Info,X,MapPinned,Bookmark,Share2,EyeOff,Footprints,LocateFixed,Clock3,RotateCcw,MoveUpRight,Plus,Minus} from 'lucide'
+import {views,site} from './views'
+import {create,height,blocked} from './world'
+import {events,iso,start,end,milestone,visible,phase,asYear} from './years'
+import {record,directory,book,eventPanel,dateFields,human,credits,icon,mapSVG} from './panels'
+const $=<E extends HTMLElement=HTMLElement>(id:string)=>document.getElementById(id)! as E
+const clamp=T.MathUtils.clamp
 const q=new URLSearchParams(location.search)
-const v=views[Number(q.get('v'))||0]
+const num=(k:string,n:number,lo:number,hi:number)=>q.has(k)&&Number.isFinite(Number(q.get(k)))?clamp(Number(q.get(k)),lo,hi):n
+const day=(s:string|null,def:string)=>s&&/^\d{4}-\d\d-\d\d$/.test(s)&&s>=start&&s<=end&&isFinite(Date.parse(s))?s:def
+let date=day(q.get('date'),end),past=day(q.get('past'),'1995-01-01'),idx=Math.round(num('v',0,0,views.length-1))
+let hour=num('hour',views[idx].hour,0,23.99),wipe=num('compare',0,0,.97),speed=1
+let panel='',playTimer=0,mist=q.get('mist')==='1',highlight=q.get('changes')==='1',quiet=false,wide=idx>=6&&idx<=8
+let mode=views[idx].fly?'fly':'walk',selected=views[idx].id,festival=false
+const canvas=$<HTMLCanvasElement>('world')
+const noGL=q.get('map')==='1'||!canvas.getContext('webgl2',{antialias:true,preserveDrawingBuffer:true,alpha:false})
+const w=noGL?null:create(canvas)
+const cam=w?.cam??new T.PerspectiveCamera()
+cam.rotation.order='YXZ'
+let pivot=views[idx].aim.clone()
+function setPose(i:number){
+ const v=views[i];idx=i;selected=v.id
+ cam.position.copy(v.eye);cam.lookAt(v.aim);pivot.copy(v.aim)
+ cam.fov=v.fov+(innerWidth/innerHeight<.74&&!v.fly?Math.min(35,(.95-innerWidth/innerHeight)*58):0)
+ cam.updateProjectionMatrix();mode=v.fly?'fly':'walk'
+}
+setPose(idx)
+const custom=q.get('cam')?.split(',').map(Number)
+if(custom?.length===6&&custom.every(x=>isFinite(x)&&Math.abs(x)<10000)){
+ cam.position.fromArray(custom);cam.rotation.set(clamp(custom[3],-1.55,1.55),custom[4],0,'YXZ')
+ cam.fov=clamp(custom[5],24,96);cam.updateProjectionMatrix()
+}
+if(['walk','orbit','fly'].includes(q.get('mode')!))mode=q.get('mode')!
+const first=Date.parse(start),last=Date.parse(end),days=(d:string)=>(Date.parse(d)-first)/86400000,total=days(end)
+const mark=(d:string)=>days(d)/total*100
+const button=(id:string,i:typeof X,title:string,text='')=>`<button id="${id}" title="${title}" aria-label="${title}">${icon(i)}${text?'<span>'+text+'</span>':''}</button>`
+const logo=`<svg viewBox="0 0 60 54" width="52" height="46" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M30 43C19 33 19 19 30 5C41 19 41 33 30 43ZM30 43Q11 41 9 15Q29 20 30 43ZM30 43Q49 41 51 15Q31 20 30 43ZM30 43Q13 48 2 28Q22 28 30 43ZM30 43Q47 48 58 28Q38 28 30 43M12 49Q30 46 48 49"/><circle cx="30" cy="25" r="2" fill="currentColor"/></svg>`
+const ticks=['1993-01-01','1999-06-24','2005-01-01','2010-01-30','2017-02-24','2021-01-01',end]
+$('ui').innerHTML=`
+<div id="fallback" hidden></div><div class="vignette"></div>
+<header><button id="home" aria-label="Home viewpoint">${logo}<span>Isha Yoga Center<small>THROUGH TIME</small></span></button>
+<nav>${button('map',Compass,'Explore places','Explore')}${button('sound',VolumeX,'Ambient sound')}${button('sun',Sun,'Light and atmosphere')}${button('settings',Settings2,'Viewing controls')}${button('full',Expand,'Fullscreen')}</nav></header>
+<div id="divider" hidden><button id="drag" role="slider" aria-label="Comparison divider" aria-valuemin="3" aria-valuemax="97">${icon(ChevronsLeftRight)}</button></div>
+<div id="pair" hidden><button id="then"></button><button id="now"></button></div>
+<div id="safe" hidden>New geometry overlaps this position. <button id="move">Move to safety</button></div>
+<div id="festival" hidden></div>
+<div id="tools">${button('center',LocateFixed,'Reset camera')}${button('plus',Plus,'Zoom in')}${button('minus',Minus,'Zoom out')}</div>
+<section id="bottom">
+<div class="caption"><div><button id="tag"></button><button id="place" title="Open field notes"><span></span>${icon(Info)}</button></div>
+<div class="actions">${button('history',BookOpenText,'Open historical chapters','History')}${button('compare',Columns2,'Compare dates','Compare')}</div></div>
+<div class="timeline">
+<button id="year" title="Choose a date"></button><div class="play">${button('back',ChevronLeft,'Previous change')}${button('play',Play,'Play timeline')}${button('next',ChevronRight,'Next change')}</div>
+<div class="track"><div id="ruler"></div><div id="progress"></div>
+${events.map(e=>`<i style="left:${mark(iso(e.date))}%"></i>`).join('')}
+<input id="timeline" type="range" min="0" max="${total}" aria-label="Historical timeline">
+${ticks.map((d,i)=>`<button style="left:${mark(d)}%" class="tick t${i}" data-jump="${d}">${asYear(d)}</button>`).join('')}</div>
+</div></section>
+<div id="toast" role="status" hidden></div>
+<div id="scrim" hidden></div><section role="dialog" aria-modal="true" aria-label="Explore" id="drawer" hidden><button id="close" aria-label="Close">${icon(X)}</button><div id="content"></div></section>
+${button('restore',Focus,'Show controls')}
+`
+const slider=$<HTMLInputElement>('timeline')
+let toastTimer=0
+function notify(s:string){$('toast').textContent=s;$('toast').hidden=false;clearTimeout(toastTimer);toastTimer=window.setTimeout(()=>$('toast').hidden=true,3400)}
+function pose(){return [...cam.position.toArray(),cam.rotation.x,cam.rotation.y,cam.fov].map(v=>+v.toFixed(8)).join(',')}
+function address(){
+ const link=new URL(location.pathname,location.origin)
+ for(const [k,v] of Object.entries({date,v:idx,cam:pose(),hour,mode,compare:wipe,past,changes:+highlight,mist:+mist}))link.searchParams.set(k,String(v))
+ if(noGL)link.searchParams.set('map','1')
+ return link.href
+}
+const heading=()=>-cam.rotation.y*180/Math.PI
+let pending=false,isMoving=false,settle=0
 function paint(){
- w.cam.position.copy(v.eye)
- w.cam.lookAt(v.aim);w.cam.fov=v.fov;w.cam.updateProjectionMatrix()
- w.draw(q.get('date')||'2026-12-14',Number(q.get('hour')||v.hour),Number(q.get('compare')))
+ pending=false
+ w?.draw(date,hour,wipe,past,mist,isMoving,highlight)
+ if(noGL){
+  $('fallback').hidden=false
+  $('fallback').innerHTML=mapSVG(date,cam.position.x,cam.position.z,heading(),wide)+'<div>Map mode · <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a></div>'
+ }
+ if(!isMoving)history.replaceState(null,'',address())
  document.body.dataset.ready='true'
 }
-T.DefaultLoadingManager.onLoad=paint
+function draw(moving=false){
+ if(moving){
+  isMoving=true;clearTimeout(settle);settle=window.setTimeout(()=>{isMoving=false;draw()},240)
+ }
+ if(!pending){pending=true;requestAnimationFrame(paint)}
+}
+function update(){
+ const v=views[idx],e=milestone(date),current=date===end
+ $('place').querySelector('span')!.textContent=idx===18?'Velliangiri foothills':site(selected).name
+ $('tag').textContent=current?(idx===18?'Terrain study':v.name)+(selected==='devi'?' · Illustrative':' · Reconstruction'):(e.id==='msr-1995'?'1995 gathering · Illustrative':!visible(date,selected)?'Site only · Layout unknown':e.title)
+ $('tag').title=e.title+' · '+human(e.date)
+ $('year').innerHTML=asYear(date)+' '+icon(ChevronDown)
+ $('year').ariaLabel='Choose date, '+human(date)
+ slider.value=String(days(date));slider.ariaValueText=human(date)
+ $('progress').style.width=mark(date)+'%'
+ $('back').toggleAttribute('disabled',date===start);$('next').toggleAttribute('disabled',current)
+ $('sun').innerHTML=icon(hour>=18||hour<6?Moon:Sun)
+ $('compare').setAttribute('aria-pressed',String(!!wipe))
+ $('pair').hidden=$('divider').hidden=!wipe
+ $('then').textContent=asYear(past)+(past<'1999-06-24'?' · Illustrative':'')
+ $('now').textContent=String(asYear(date));$('divider').style.left=wipe*100+'%'
+ $('drag').ariaValueNow=String(Math.round(wipe*100))
+ $('safe').hidden=mode!=='walk'||!blocked(date,cam.position.x,cam.position.z)
+ $('festival').hidden=!festival||!['msr-1995','adiyogi','msr-2026'].includes(e.id)
+ $('festival').textContent=e.id==='msr-1995'?'First gathering · Layout unverified':e.id==='adiyogi'?'Mahashivratri · Unveiling, 24 Feb 2017':'Mahashivratri · Announced for 18:00 IST'
+ $('ui').classList.toggle('flat',noGL)
+}
+function close(){
+ $('drawer').hidden=$('scrim').hidden=true;panel=''
+ $('bottom').inert=$('tools').inert=document.querySelector('header')!.inert=false
+}
+function visit(i:number){
+ setPose(i);hour=views[i].hour
+ wide=i>=6&&i<=8;close();update();draw()
+ if(!visible(date,selected))notify('Site only at this date. Open History for the next change.')
+}
+function change(d:string){
+ date=day(d,date);update();draw()
+ if(panel==='map')open('map')
+}
+function stop(){
+ clearInterval(playTimer);playTimer=0;$('play').innerHTML=icon(Play);$('play').ariaLabel='Play timeline'
+}
+function step(dir:number){
+ const ds=events.map(e=>iso(e.date))
+ const next=dir>0?ds.find(t=>t>date):ds.reverse().find(t=>t<date)
+ if(next)change(next);else stop()
+}
+function play(){
+ if(playTimer){stop();return}
+ if(date===end)change(start)
+ $('play').innerHTML=icon(Pause);$('play').ariaLabel='Pause timeline'
+ playTimer=window.setInterval(()=>{step(1);if(date===end)stop()},3600/speed)
+}
+function bookmark(){try{return localStorage.getItem('isha-view')}catch{return null}}
+function settings(){
+ return `<div class="kicker">Navigation</div><h2>Viewing controls</h2>
+ <div class="options">${['walk','orbit','fly'].map(m=>`<button data-mode="${m}" aria-pressed="${mode===m}">${m}</button>`).join('')}</div>
+ <p>Drag to look around. Tap a building for its record or tap open ground to move. Use the arrow keys or WASD to travel. Hold Shift to move faster. In fly mode, use Q and E to go down and up. Scroll to zoom.</p>
+ <h3>Viewpoints</h3><select id="view" aria-label="Choose camera">${views.map((v,i)=>`<option value="${i}" ${i===idx?'selected':''}>${site(v.id).name} · ${v.name}</option>`).join('')}</select>
+ <button class="line" id="share">${icon(Share2)}Copy view link</button>
+ <button class="line" id="save">${icon(Bookmark)}Save this view</button>
+ ${bookmark()?'<button id="load" class="line">Restore bookmark</button>':''}
+ <button class="line" id="hide">${icon(EyeOff)}Quiet mode · H</button>
+ <label class="row"><input type="checkbox" id="highlight" ${highlight?'checked':''}>Outline additions since ${human(past)}</label>
+ <label class="row"><input type="checkbox" id="fest" ${festival?'checked':''}>Show festival notes at festival stops</label>
+ <button class="line" data-panel="credits">Evidence & credits ${icon(ChevronRight)}</button>`
+}
+function sunPanel(){
+ return `<div class="kicker">India standard time</div><h2>Light & atmosphere</h2><p>Solar direction uses mid-December in Coimbatore. The lighting stays fixed across dates.</p>
+ <div class="options">${[6,9,12,16,18,20].map((h,i)=>`<button data-hour="${h}" aria-pressed="${h===hour}">${['Dawn','Morning','Noon','Afternoon','Dusk','Night'][i]}</button>`).join('')}</div>
+ <label class="row"><input id="mist" type="checkbox" ${mist?'checked':''}>Foothill mist</label>
+ <h3>A day at Isha</h3><p>The March 2026 schedule at Kalabhairava Sthanam lists arati at 6 am, noon and 6 pm. Use these light settings from any viewpoint.</p>
+ <button class="line" data-date="2026-03-05">See the schedule and source ${icon(ArrowUpRight)}</button>`
+}
+function open(id:string){
+ stop()
+ panel=id
+ $('drawer').hidden=$('scrim').hidden=false
+ $('bottom').inert=$('tools').inert=document.querySelector('header')!.inert=true
+ const pos=cam.position
+ $('content').innerHTML=id==='map'?directory(date,pos.x,pos.z,heading(),wide):id==='history'?book():id==='event'?eventPanel(milestone(date),date):id==='settings'?settings():id==='sun'?sunPanel():id==='date'?dateFields(date,past,speed):id==='credits'?credits():record(id,date)
+ $('drawer').scrollTop=0;$('close').focus({preventScroll:true})
+ if(id==='map'){
+  $('scale').onclick=()=>{wide=!wide;open('map')}
+  $<HTMLInputElement>('find').oninput=()=>document.querySelectorAll<HTMLElement>('[data-name]').forEach(el=>el.hidden=!el.dataset.name!.includes($<HTMLInputElement>('find').value.toLowerCase()))
+ }
+ if(id==='date'){
+  $<HTMLInputElement>('exact').onchange=e=>change((e.target as HTMLInputElement).value)
+  $<HTMLInputElement>('past').onchange=e=>{past=day((e.target as HTMLInputElement).value,past);wipe=wipe||.5;update();draw()}
+  $('speed').onchange=e=>speed=Number((e.target as HTMLSelectElement).value)
+ }
+ if(id==='sun')$('mist').onchange=()=>{mist=!mist;draw()}
+ if(id==='settings'){
+  $('view').onchange=e=>visit(Number((e.target as HTMLSelectElement).value))
+  $('share').onclick=async()=>{try{await navigator.clipboard.writeText(address());notify('View link copied')}catch{const t=document.createElement('input');t.value=address();$('share').after(t);t.select()}}
+  $('hide').onclick=toggleQuiet
+  $('save').onclick=()=>{try{localStorage.setItem('isha-view',address());open('settings');notify('View saved on this device')}catch{notify('Local storage unavailable')}}
+  if(bookmark())$('load').onclick=()=>{const url=new URL(bookmark()!);if(url.origin===location.origin)location.assign(url.href)}
+  $('highlight').onchange=()=>{highlight=!highlight;draw()}
+  $('fest').onchange=()=>{festival=!festival;update();if(festival)open('history')}
+ }
+}
+$('content').onclick=ev=>{
+ const b=(ev.target as Element).closest('button')
+ if(!b)return
+ const a=b.dataset
+ if(a.go)visit(+a.go)
+ if(a.date){change(a.date);open('event')}
+ if(a.panel)open(a.panel)
+ if(a.record)open(a.record)
+ if(a.hour){hour=+a.hour;update();draw();close()}
+ if(a.mode){
+  mode=a.mode
+  if(mode==='walk')cam.position.y=1.69+height(date,cam.position.x,cam.position.z)
+  if(mode==='orbit')pivot=views[idx].aim.clone()
+  close();update();draw();notify(mode[0].toUpperCase()+mode.slice(1)+' mode')
+ }
+}
+for(const id of ['history','settings','map','sun'])$(id).onclick=()=>open(id)
+$('place').onclick=()=>open(idx===18?'credits':selected)
+$('tag').onclick=()=>open(date===end?selected:'event')
+$('close').onclick=$('scrim').onclick=close
+$('year').onclick=$('then').onclick=$('now').onclick=()=>open('date')
+$('center').onclick=()=>{setPose(idx);update();draw()}
+$('home').onclick=()=>{date=end;wipe=0;visit(0)}
+$('compare').onclick=()=>{wipe=wipe?0:.5;if(wipe&&past===date)past=end;update();draw()}
+$('back').onclick=()=>{stop();step(-1)}
+$('next').onclick=()=>{stop();step(1)}
+$('play').onclick=play
+slider.oninput=()=>{stop();change(new Date(first+Number(slider.value)*86400000).toISOString().slice(0,10))}
+document.querySelectorAll<HTMLElement>('[data-jump]').forEach(b=>b.onclick=()=>{stop();change(b.dataset.jump!)})
+$('full').onclick=async()=>{try{if(!document.fullscreenElement)await document.documentElement.requestFullscreen();else await document.exitFullscreen()}catch{notify('Fullscreen is unavailable here')}}
+document.onfullscreenchange=()=>$('full').innerHTML=icon(document.fullscreenElement?Minimize:Expand)
+if(!document.fullscreenEnabled)$('full').hidden=true
+function toggleQuiet(){close();quiet=!quiet;document.body.classList.toggle('quiet',quiet)}
+$('restore').onclick=toggleQuiet
+let audio:AudioContext|undefined
+$('sound').onclick=async()=>{
+ if(!audio){
+  audio=new AudioContext()
+  const buffer=audio.createBuffer(1,audio.sampleRate*5,audio.sampleRate)
+  const samples=buffer.getChannelData(0)
+  for(let i=0;i<samples.length;i++)samples[i]=(Math.random()-.5)*.2
+  const src=audio.createBufferSource(),filter=audio.createBiquadFilter(),gain=audio.createGain(),wind=audio.createOscillator()
+  src.buffer=buffer;src.loop=true;filter.frequency.value=520;gain.gain.value=170;wind.frequency.value=.14
+  wind.connect(gain).connect(filter.frequency);src.connect(filter).connect(audio.destination);wind.start();src.start()
+ }else if(audio.state==='running')await audio.suspend();else await audio.resume()
+ $('sound').innerHTML=icon(audio.state==='running'?Volume2:VolumeX)
+ $('sound').setAttribute('aria-pressed',String(audio.state==='running'))
+}
+$('drag').onpointerdown=e=>$('drag').setPointerCapture(e.pointerId)
+function split(value:number){wipe=clamp(value,.03,.97);update();draw(true)}
+$('drag').onpointermove=e=>{if($('drag').hasPointerCapture(e.pointerId))split(e.clientX/innerWidth)}
+$('drag').onkeydown=e=>{if(e.key.startsWith('Arrow')){e.preventDefault();split(wipe+(e.key==='ArrowLeft'?-.05:.05))}}
+function zoom(delta:number){cam.fov=clamp(cam.fov+delta,24,96);cam.updateProjectionMatrix();draw(true)}
+$('plus').onclick=()=>zoom(-6);$('minus').onclick=()=>zoom(6)
+canvas.onwheel=e=>{e.preventDefault();zoom(e.deltaY*.034)}
+function travel(delta:T.Vector3){
+ if(mode==='fly'){
+  cam.position.add(delta);cam.position.y=clamp(cam.position.y,1,350)
+  cam.position.x=clamp(cam.position.x,-160,900);cam.position.z=clamp(cam.position.z,-510,1250)
+ }else{
+  const p=cam.position
+  const steps=Math.max(1,Math.ceil(delta.length()/.16))
+  for(let i=0;i<steps;i++){
+   const dx=delta.x/steps,dz=delta.z/steps
+   if(!blocked(date,p.x+dx,p.z))p.x+=dx
+   if(!blocked(date,p.x,p.z+dz))p.z+=dz
+  }
+  p.y=1.69+height(date,p.x,p.z)
+ }
+ update();draw(true)
+}
+$('move').onclick=()=>{
+ const p=cam.position
+ for(let r=.5;r<100;r+=.5)for(let j=0;j<36;j++){
+  const x=p.x+r*Math.cos(j*Math.PI/18),z=p.z+r*Math.sin(j*Math.PI/18)
+  if(!blocked(date,x,z)){p.set(x,height(date,x,z)+1.69,z);update();draw();return}
+ }
+}
+let drag:number[]|undefined
+canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY,0]}
+canvas.onpointermove=e=>{
+ if(!drag)return
+ const dx=e.clientX-drag[0],dy=e.clientY-drag[1];drag=[e.clientX,e.clientY,drag[2]+Math.abs(dx)+Math.abs(dy)]
+ if(mode==='orbit'){
+  const s=new T.Spherical().setFromVector3(cam.position.clone().sub(pivot))
+  s.theta-=dx*.006;s.phi=clamp(s.phi-dy*.006,.06,1.58)
+  cam.position.setFromSpherical(s).add(pivot);cam.position.y=Math.max(1.48,cam.position.y);cam.lookAt(pivot)
+ }else{cam.rotation.y+=dx*.0032;cam.rotation.x=clamp(cam.rotation.x+dy*.0032,-1.43,1.43)}
+ draw(true)
+}
+canvas.onpointercancel=()=>drag=undefined
+canvas.onpointerup=e=>{
+ const click=drag&&drag[2]<6;drag=undefined
+ if(!click||quiet)return
+ const target=w?.pick(e.clientX,e.clientY)
+ if(typeof target==='string'){if(site(target))open(target);return}
+ if(target){
+  const delta=target.sub(cam.position);delta.y=0
+  travel(delta.clampLength(0,18))
+ }
+}
+const keys=new Set<string>()
+function walk(dt:number){
+ const forward=cam.getWorldDirection(new T.Vector3()),side=new T.Vector3().crossVectors(forward,cam.up).normalize()
+ if(mode!=='fly')forward.setY(0).normalize()
+ const hit=(...k:string[])=>+k.some(s=>keys.has(s))
+ const delta=forward.multiplyScalar(hit('w','arrowup')-hit('s','arrowdown')).addScaledVector(side,hit('d','arrowright')-hit('a','arrowleft'))
+ if(mode==='fly')delta.y+=hit('e')-hit('q')
+ travel(delta.normalize().multiplyScalar((mode==='fly'?14:1.65)*(hit('shift')?4:1)*dt))
+}
+let walking=false,previous=0
+function loop(t:number){
+ if(!keys.size||panel){walking=false;keys.clear();return}
+ walk(clamp((t-previous)/1000,.014,.13));previous=t;requestAnimationFrame(loop)
+}
+window.onkeydown=e=>{
+ if(e.key==='Escape'){if(quiet)toggleQuiet();else close();return}
+ if(panel||e.target instanceof HTMLInputElement||e.defaultPrevented)return
+ const k=e.key.toLowerCase()
+ if(k==='h')toggleQuiet()
+ if(k==='m')open('map')
+ if(k==='r')$('center').click()
+ if(!['w','a','s','d','arrowup','arrowleft','arrowdown','arrowright','q','e','shift'].includes(k))return
+ e.preventDefault();keys.add(k)
+ if(!walking){previous=performance.now();walking=true;loop(previous+45)}
+}
+window.onkeyup=e=>keys.delete(e.key.toLowerCase())
+window.onblur=()=>keys.clear()
+window.onresize=()=>{w?.resize();draw()}
+update()
+if(noGL)draw()
+else T.DefaultLoadingManager.onLoad=()=>draw()

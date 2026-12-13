@@ -39,7 +39,7 @@ The [route data](../data/routes.json) represent a contemporary walk study. The w
 | Northern branch toward Bhiksha Hall | 257 m |
 | South promenade along the grounds | 415 m |
 
-These are lengths of polylines rounded to the nearest metre. They do not include walking within courtyards. Points shared by different lines form the 52 nodes of a single connected graph. Only the endpoints and bends of each line are represented. More than 20,000 centerline samples were checked at intervals no larger than 10 cm against the eight context structures. The check excludes the other model modules and live path obstructions.
+These are lengths of polylines rounded to the nearest metre. They do not include walking within courtyards. Points shared by different lines form the 52 nodes of a single connected graph. Only the endpoints and bends of each line are represented. The context test checked 20,610 centerline samples at intervals no larger than 10 cm against the eight context structures. A separate integrated navigation test checked the same positions against the full world collision and height functions. The largest step in the modeled ground height was 7 cm. Neither check verifies real-world access, path edges, foliage clearance or conditions on the ground.
 
 ## Exterior studies
 
@@ -68,9 +68,10 @@ Run from the checkout root with Node 24, the locked packages and Chromium.
 node scripts/generate-geo.mjs
 node scripts/test-geo.mjs
 node scripts/test-campus.mjs
+node scripts/test-navigation.mjs
 ```
 
-The first command regenerates the inventory and route data from the listed control points, offsets, selected shape notes and current event metadata. The second checks 625 projection round trips, source identifiers, axis relationships, rounded offsets and graph connectivity. The third starts a temporary Vite server, renders seven views to `.cache/review-*.png`, tests the bridge height and checks route clearance. It also samples a water location and a gate pier to verify that the collision tests can reject a position.
+The first command regenerates the inventory and route data from the listed control points, offsets, selected shape notes and current event metadata. The second checks 625 projection round trips, source identifiers, axis relationships, rounded offsets and graph connectivity. The third starts a temporary Vite server, renders seven views to `.cache/review-*.png`, tests the bridge height and checks route clearance. It also samples a water location and a gate pier to verify that the collision tests can reject a position. The fourth command checked 19 cameras across 11 dates, 64 before/after collision probes and four raised surfaces. Fly views are checked for altitude and valid framing only. Walk views must have a clear position and eye level between 1.4 and 2 m above the rendered surface height.
 
 To verify against current OSM data when the platform allows the required destination, request a small extract once. The optional parser was tested on synthetic XML only.
 

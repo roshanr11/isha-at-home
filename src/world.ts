@@ -49,7 +49,7 @@ export function create(canvas:HTMLCanvasElement){
  const temple=place('dhyanalinga',sanctuary(),stambha()),first=place('dhyanalinga',core())
  const trees=place('dhyanalinga',gardens()),early=field(),remote=woodland(),mountains=terrain()
  scene.add(temple,first,trees,base.group,remote,mountains,early)
- const context=campus(),routes=paths(),bull=place('nandi',nandi()),deity=place('devi',devi(illumination)),bust=place('adiyogi',adiyogi())
+ const context=campus(),routes=paths(),bull=place('nandi',nandi()),deity=place('devi',devi(illumination)),bust=place('adiyogi',adiyogi(illumination))
  scene.add(routes,context,deity,bust,bull)
  const hardware=renderer.getContext(),dbg=hardware.getExtension('WEBGL_debug_renderer_info')
  const gpu=dbg?hardware.getParameter(dbg.UNMASKED_RENDERER_WEBGL):'unknown'

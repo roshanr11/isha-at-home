@@ -4,7 +4,7 @@ import {createServer} from 'vite'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
 
-const server=await createServer({server:{port:5188},plugins:[{
+const server=await createServer({cacheDir:'.cache/vite-campus',server:{port:5188,hmr:false},plugins:[{
   name:'campus-review',
   resolveId(id){if(id==='/review-three.js')return id},
   load(id){if(id==='/review-three.js')return 'export * from "three"'},
@@ -16,8 +16,6 @@ try{
   const result=await page.evaluate(async()=>{
     const T=await import('/review-three.js')
     const {campus,campusBlocked,campusHeight}=await import('/src/campus.ts')
-    const {blocked:worldBlocked}=await import('/src/world.ts')
-    const {end}=await import('/src/years.ts')
     const {default:routes}=await import('/data/routes.json')
     const renderer=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true})
     renderer.setSize(800,500)
@@ -55,7 +53,7 @@ try{
         const steps=Math.ceil(Math.hypot(dx,dz)*10)
         for(let j=0;j<=steps;j++){
           count++
-          if(worldBlocked(end,x+dx*j/steps,z+dz*j/steps)){
+          if(campusBlocked(x+dx*j/steps,z+dz*j/steps)){
             blocked.push([id,i,x+dx*j/steps,z+dz*j/steps])
             break
           }

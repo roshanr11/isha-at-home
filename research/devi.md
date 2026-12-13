@@ -1,0 +1,45 @@
+# Linga Bhairavi at Coimbatore
+
+## Scope and evidence
+
+The current exterior is an **illustrative** study. The available aerial view supports a cluster southwest of the dome with a pointed roof plan and adjoining rectangular cover. `dh-campus-aerial` provides a qualitative check only, with the roof partly obscured. Its provider, date and redistribution rights are unknown. No aerial image was traced, packaged or used as a texture.
+
+The principal architectural lead is `osm-campus`, lines 6069–6070, 6105–6146 and 6360–6414, together with the English and Tamil descriptions in `tour-locales`. These refer to a single AI-assisted secondary tour. They suggest a triangle behind a broad covered hall, a triangular roof light, pale walls under red masonry, dark posts on a carved plinth, timber lattice, front lamps and a central emblem. This geometry has no independent dimensional verification. The mesh and finishes are generated locally by `src/devi.ts`. See [the source notice](isha-tour-MIT.txt) and [geographic notes](geo.md).
+
+| Claim | Evidence and limitations |
+| --- | --- |
+| Consecration | `ta-biography` places it on **30 January 2010**. The Tamil archive `ta-corpus` retains the month. The weak secondary sources `devi-puzzle` and `tour-locales` mention the year. No contemporary original event report has been obtained. |
+| Earlier ritual photograph | `devi-ritual` shows a red-wrapped inclined shaft, basin, stepped pale stone and suspended garlands. The filename suggests 28 January 2010. The setting resembles an interior described by the secondary model. Both location and date are unconfirmed. No geometry or dated transition follows from it. |
+| Adornment | The shrine close-up in `devi-sanctum` shows small lights, red cloth with gold edging and red and pale flowers. The credit points to a Coimbatore article. Other thumbnails in the set show different decoration. Interior details cannot establish what was displayed in the forecourt. |
+| Thaipusam | `ta-corpus`, line 35506, describes a procession involving trays of sprouted grains. Its year and route are unresolved. No permanent festival installations have been inferred. |
+| Earlier landscape | The date switch marks the available consecration record. Prior states omit the unverified construction sequence. Open ground signifies missing evidence. No completion date for the forehall, paths, planting or lamp towers has been established. |
+
+The supplemental source records live in [devi-sources.json](../data/devi-sources.json). SHA-256 checksums there refer to the named files in the linked revisions. The publisher retains the rights to each reference. The release contains only original renderings.
+
+## Model assumptions
+
+The coordinate origin is the intersection of the entrance axis and the triangular enclosure's front wall. The axis toward the approach, local +Z, is provisionally 55.2° clockwise from north. The site position is inferred from relative offsets to the dome. The following lengths are model inputs in metres, with unquantified uncertainty.
+
+| Feature | Local geometry |
+| --- | --- |
+| Enclosure | 23 m wide, 24 m deep toward −Z, about 7.4 m high. A patterned opaque roof surface suggests the skylight described in the secondary tour. |
+| Forehall | About 15 m square inside a projecting 19.56 m wide canopy. Three transverse rows of posts, rectangular lattice at the rear sides, raised floor 0.60 m above the site plane. |
+| Arrival | Three 0.18 m rises from 0.06 m paving. Proposed lamp stands at x = ±3.6 m and z = 19.6 m. The forecourt edge, slab sizes, planting, relief, lamp and flower patterns are illustrative. |
+| Interior boundary | Closed threshold represented by an illustrative fabric screen. Colours refer to the secondary description. The screen prevents views into the unknown interior. The shrine and deity are excluded. |
+
+## Render review on 14 December 2026 IST
+
+The [render sequence](../renders/devi/2026-12-14) compares model revisions. These are synthetic studies, separate from historical photographs.
+
+1. [Before](../renders/devi/2026-12-14/before.jpg) places the first triangular mass at the joined-wall origin. The red front elevation filled too little of the view and had no covered approach. The secondary plan prompted a wider triangle and deep forehall.
+2. [Form](../renders/devi/2026-12-14/form.jpg) adds the canopy, stairs, pale lower walls and tall lamps. The trial produced heavy dark posts, thick lamp bases and a very dark threshold.
+3. [Front](../renders/devi/2026-12-14/front.jpg) refines the bases, silhouettes, fabric, carved panels, shadow contacts and foliage. The three studies share eye (3, 1.65, 30), aim (0, 2.6, 14), vertical field of view 53°, 1280 × 800. The [side](../renders/devi/2026-12-14/side.jpg), [plan](../renders/devi/2026-12-14/plan.jpg) and [dusk](../renders/devi/2026-12-14/dusk.jpg) views check occlusion, geometry and lamp pools.
+4. The integrated scene at 1024 × 640 shows the [morning](../renders/devi/2026-12-14/campus-am.jpg) and [night](../renders/devi/2026-12-14/campus-pm.jpg) forecourt. [Prior](../renders/devi/2026-12-14/campus-prior.jpg) uses the same pose and morning light at the 29 January 2010 timeline position. The meadow is an explicit evidence gap. Morning and prior keep the exposed left ridge aligned. The model cannot establish the actual scene that day.
+
+Run `node scripts/test-devi.mjs` after installing project dependencies. The isolated review writes current captures to `.cache/devi/`. The first two revision images are retained records. Chromium using ANGLE SwiftShader returned no console errors. The camera repeated a byte-identical front JPG after side, overhead, distant and low-light views. The submitted triangle count, including shadow and ground passes, fell from 128,950 to 608 in the distant test. The script checked 1,273 samples from the proposed Nandi path to the screened entrance against local Devi colliders. The maximum step was 0.18 m. A separate integrated check found no collision on 300 samples from the forecourt camera to the screen. These checks validate walkability in the model only.
+
+## Unresolved references
+
+The official `isha-devi` page returned HTTP 403 from the cloud proxy. Searches on GitHub included “Linga Bhairavi”, “lingabhairavi”, “லிங்க பைரவி”, “लिंग भैरवी”, “Coimbatore” and “2010”. Reviewed the public shrine wallpaper credits and images, the Siddhiamup gallery, the Tamil records, a design-study PDF from shubhamdesigns/LingaBhairavi and vishwaraja/lingabhairavi devotional cards. The latter two provided no reliable exterior controls. Do not transfer material from Salem or Nepal.
+
+The highest-value next evidence is a dated full-width Coimbatore forecourt photograph, a left or right oblique showing how the roof meets the triangle and one withheld lateral angle. Check the wall colours, lamp count, roof-to-step depth ratio and canopy height first. Then locate a plan or reliable length reference and calibrate the camera against corresponding post bases and roof corners. No defensible photographic camera fit or residual is available yet.

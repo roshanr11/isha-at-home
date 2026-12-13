@@ -404,11 +404,56 @@ function model(fine:boolean):T.Group {
   return group
 }
 
-export function adiyogi():T.Group {
+// Approximate the warm pavilion and blue fill seen in kovai-front. Analytic
+// falloff avoids adding point lights to distant structures or comparison eras.
+function lighting(root:T.Group,intensity:{value:number}){
+  root.traverse(mesh=>{
+    if(!(mesh instanceof T.Mesh) || !(mesh.material instanceof T.MeshStandardMaterial))return
+    const material=mesh.material=mesh.material.clone()
+    const steel=mesh.name.startsWith('Adiyogi')
+    material.customProgramCacheKey=()=>steel?'bust-wash':'pavilion-wash'
+    material.onBeforeCompile=(shader:T.WebGLProgramParametersWithUniforms)=>{
+      shader.uniforms.bustLamp=intensity
+      shader.vertexShader='varying vec3 plazaP; varying vec3 plazaN;\n'+shader.vertexShader.replace(
+        '#include <begin_vertex>','#include <begin_vertex>\n plazaP=position; plazaN=normal;')
+      const wash=steel?`
+        vec3 N=normalize(plazaN);
+        float leftFill=max(0.,dot(N,vec3(-.74,.51,.44)));
+        float rightFill=max(0.,dot(N,vec3(.76,.05,.63)));
+        float spot=exp(-1.49*length(vec3(q.x-5.3,q.y-17.8,q.z-3.6)));
+        vec3 reflected=vec3(.32,.48,.85)*(.12+leftFill*1.58+rightFill*.51);
+        reflected+=vec3(.43,.72,.91)*pow(leftFill,8.)*2.55;
+        vec3 aureole=vec3(1.,.57,.22)*spot;
+        outgoingLight+=night*(diffuseColor.rgb*reflected+sqrt(diffuseColor.rgb)*aureole*1.68);
+      `:`
+        float dz=q.z-33.;
+        vec2 p=vec2(q.x,dz);
+        float falloff=exp(-.193*dot(p,p));
+        float lamp=exp(-2.9*length(p-vec2(1.34,1.42)));
+        float pillar=exp(-1.92*length(p-vec2(2.16,1.19)));
+        float indirect=.25*exp(-.13*abs(dz)-.18*q.x);
+        float pool=(1.71*falloff+3.22*lamp+2.26*pillar)*smoothstep(.01,.69,q.y);
+        pool*=1.-smoothstep(2.25,2.56,q.y);
+        vec3 blue=vec3(.051,.098,.23)*(.51+.49*abs(plazaN.y));
+        vec3 amber=vec3(1.,.52,.18)*(indirect+pool);
+        outgoingLight+=night*(blue*diffuseColor.rgb+amber*pow(diffuseColor.rgb,vec3(.71))*(.64+.48*abs(plazaN.y)));
+      `
+      shader.fragmentShader='uniform float bustLamp; varying vec3 plazaP; varying vec3 plazaN;\n'+
+        shader.fragmentShader.replace('#include <opaque_fragment>',`
+          vec3 q=vec3(abs(plazaP.x),plazaP.y,plazaP.z);
+          float night=smoothstep(.16,1.,bustLamp);
+          ${wash}
+          #include <opaque_fragment>`)
+    }
+  })
+}
+
+export function adiyogi(intensity={value:.16}):T.Group {
   const group=new T.Group()
   const lod=new T.LOD()
   lod.addLevel(model(true),0)
   lod.addLevel(model(false),108,.08)
   group.add(lod)
+  lighting(group,intensity)
   return group
 }

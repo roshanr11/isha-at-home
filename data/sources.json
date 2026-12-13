@@ -792,5 +792,55 @@
       "The upload date does not establish the time of the ceremony."
     ],
     "sha256": "2ef08f721e6d04911fa54e50c375fd0217c73d01f64916274f4ccc31f67d2324"
+  },
+  {
+    "id": "ta-construction",
+    "title": "TamilRing58M • Making the stone and the steel face",
+    "publisher": "TamilCorpus, ajithalbus on GitHub",
+    "url": "https://github.com/ajithalbus/TamilCorpus/tree/c92f371464e028cd43ddad87b8de74180bb224a4/files",
+    "accessed": "2026-12-14",
+    "publicationDate": null,
+    "repositoryDate": "2018-03-01",
+    "eventDate": null,
+    "captureDate": null,
+    "location": "Velliangiri foothills, Coimbatore, Tamil Nadu, India",
+    "locator": "TamilRing58M, line 48439 near character 296924, line 31443 near 229680 and line 32688 near 30222. One-based lines, zero-based characters.",
+    "claims": [
+      "A first-person account recalls sculptors working on large rocks brought from Uthukuli for Dhyanalinga. The passage supplies no date.",
+      "A Tamil account attributes two and a half years of design work to Adiyogi. The month count for construction is missing. A separate report mentions the completed face ahead of the ceremony."
+    ],
+    "rights": "Content attributed to Tamil Wikipedia and The Hindu Tamil. Rights and dates of individual texts are unresolved.",
+    "status": "read",
+    "attribution": "TamilCorpus by ajithalbus. Descriptions translated and summarized for this project.",
+    "permittedUse": "Reference link and factual summaries only",
+    "conflicts": [
+      "The fragments lack original dates and bylines. The description of fabrication does not identify a construction start date."
+    ],
+    "sha256": "6524d8839ecc9195192f37573fc648fdb99061287b94d4e259e1f11dd3f3ac05"
+  },
+  {
+    "id": "ta-festival",
+    "title": "TamilRing58M • Unveiling night and the following festival",
+    "publisher": "TamilCorpus, ajithalbus on GitHub",
+    "url": "https://github.com/ajithalbus/TamilCorpus/tree/c92f371464e028cd43ddad87b8de74180bb224a4/files",
+    "accessed": "2026-12-14",
+    "publicationDate": null,
+    "repositoryDate": "2018-03-01",
+    "eventDate": null,
+    "captureDate": null,
+    "location": "Velliangiri foothills, Coimbatore, Tamil Nadu, India",
+    "locator": "TamilRing58M, line 23336 near character 321019 and line 48854 near 2422381. One-based lines, zero-based characters.",
+    "claims": [
+      "A Tamil account of the unveiling at Coimbatore describes song, dance, a stage and an offering at Yogeshwar Linga.",
+      "The next festival was announced in front of the sculpture. Its listing recalls a rudraksha garland on Adiyogi at the previous unveiling and announces a Linga Bhairavi procession."
+    ],
+    "rights": "Content attributed to Tamil Wikipedia and The Hindu Tamil. Rights and dates of individual texts are unresolved.",
+    "status": "read",
+    "attribution": "TamilCorpus by ajithalbus. Descriptions translated and summarized for this project.",
+    "permittedUse": "Reference link and factual summaries only",
+    "conflicts": [
+      "The passages support the sequence through the description of the unveiling. No separate stage dimensions, procession route or numeric event dates survive."
+    ],
+    "sha256": "6524d8839ecc9195192f37573fc648fdb99061287b94d4e259e1f11dd3f3ac05"
   }
 ]

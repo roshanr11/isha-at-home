@@ -20,7 +20,7 @@ export const views=[
  view('dhyanalinga','Stone threshold',[0,1.61,17.95],[0,1.7,0],49,19),
  view('dhyanalinga','Above the dome',[20,21,43],[0,3,5],49,9,true),
  view('devi','The forecourt',[3,1.65,30],[0,2.6,14],53,9),
- view('devi','Triangular plan',[-24,29,33],[0,1,0],54,15,true),
+ view('devi','Triangular plan',[5,51,24],[0,0,1],54,15,true),
  view('adiyogi','The unveiling',[0,1.65,49.1],[.35,13.99,0],44.41,10),
  view('adiyogi','Across the plaza',[34,1.65,47],[0,13,1],46,16),
  view('adiyogi','In profile',[57,6,4],[0,14,0],49,8,true),
