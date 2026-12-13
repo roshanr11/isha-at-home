@@ -1,7 +1,10 @@
+import { reflection } from './floor'
+import { lens } from './lens'
 import * as T from 'three'
 import { workshop, workshopBlocked } from './workshop'
 import { terrain } from './terrain'
 import { Forms, surface, V, random } from './forms'
+import { bays } from './masonry'
 import { illumination, sanctuary, stambha, core } from './dhyanalinga'
 import { gardens, woodland } from './grove'
 import { atmosphere } from './sky'
@@ -32,7 +35,8 @@ export function blocked(d: string, x: number, z: number) {
     if (a * a + b * b < 12 ** 2 || (u < 8.89 && b >= 9.6 && b <= 14.1)) return true
     if (u > 8.06 && u < 9.38 && b > 10 && b < 32.5) return true
     if (u > 9.22 && u < 10.53 && b > 27.8 && b < 48.2) return true
-    if (Math.abs(u - 3.04) < 0.45 && [25.84, 20.29, 14.74].some((p) => Math.abs(b - p) < 0.48)) return true
+    if (Math.abs(u - 3.04) < 0.45 && bays.some((p) => Math.abs(b - p) < 0.48)) return true
+    if (Math.hypot(a + 4.79, b - 25.06) < 0.67 || Math.hypot(a - 7.26, b - 23.53) < 0.842) return true
     if ((u < 2.1 && Math.abs(b - 36.6) < 2.1) || (Math.abs(u - 7.4) < 0.61 && Math.abs(b - 39.15) < 0.66))
       return true
   } else if (active(d, 'core') && u * u + b * b < 0.85) return true
@@ -95,6 +99,8 @@ export function create(canvas: HTMLCanvasElement) {
     dbg = hardware.getExtension('WEBGL_debug_renderer_info')
   const gpu = dbg ? hardware.getParameter(dbg.UNMASKED_RENDERER_WEBGL) : 'unknown'
   const low = /swiftshader|llvmpipe/i.test(gpu)
+  const film = lens(renderer)
+  const reflect = reflection(renderer, scene, temple, cam)
   let shadow = '',
     scale = 1
   function resize(moving = false) {
@@ -218,7 +224,9 @@ export function create(canvas: HTMLCanvasElement) {
           }
         }
       }
-      renderer.render(scene, cam)
+      reflect(arcade && !moving && Math.abs(u) < 8.71 && v > 15.1 && v < 42 && y < 6 && facing > 0.46, wet)
+      if (film && !day && !moving && Math.abs(u) < 56 && Math.abs(v) < 75 && y < 24) film(scene, cam)
+      else renderer.render(scene, cam)
       for (const obj of [...scene.children])
         if (obj instanceof T.BoxHelper) {
           scene.remove(obj)

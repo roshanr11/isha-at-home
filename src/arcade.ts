@@ -1,0 +1,338 @@
+import { specular, strength, viewSize } from './floor'
+import * as T from 'three'
+import { texture } from './forms'
+import baked from './lighting.json'
+
+// Lossless data textures. "bounce" stores one texel per non-indexed vertex
+// in export order. The larger planar surfaces use metric UVs per fragment.
+const stream = location.pathname === '/cycles-capture' ? new T.Texture() : texture('bounce')
+const court = location.pathname === '/cycles-capture' ? new T.Texture() : texture('court')
+for (const t of [stream, court]) {
+  t.flipY = false
+  t.colorSpace = T.NoColorSpace
+  t.wrapS = t.wrapT = T.ClampToEdgeWrapping
+  t.generateMipmaps = false
+  t.minFilter = t.magFilter = t === stream ? T.NearestFilter : T.LinearFilter
+}
+const uniforms = `
+varying vec3 bakedLight;
+varying vec3 eyeLocal;
+uniform sampler2D patchLighting;
+uniform sampler2D mineral;
+uniform sampler2D mirrorRadiance;
+uniform float mirrorStrength;
+uniform vec2 viewSize;
+float variation(vec2 p){
+ vec3 m=fract(vec3(p.xyx)*vec3(.1031,.1030,.0973));
+ m+=dot(m,m.yzx+33.33);
+ return fract((m.x+m.y)*m.z);
+}
+vec3 plate(vec3 c){return vec3(16.*c.r*c.r,2.25*c.g*c.g,c.b);}
+`
+export function assignLighting(group: T.Group) {
+  let index = 0,
+    offset = 0
+  for (const o of group.children) {
+    if (!(o instanceof T.Mesh)) continue
+    const n = o.geometry.attributes.position.count
+    o.userData.lightIndex = offset
+    o.userData.aligned =
+      n === baked.counts[index] && offset === baked.counts.slice(0, index).reduce((a, b) => a + b, 0)
+    offset += n
+    index++
+  }
+}
+export function illuminate(shader: T.WebGLProgramParametersWithUniforms, o: T.Mesh, shell: number) {
+  const layer = o.userData
+  if (!shell && !layer.aligned) return
+  shader.uniforms.mirrorRadiance = specular
+  shader.uniforms.mirrorStrength = strength
+  shader.uniforms.viewSize = viewSize
+  shader.uniforms.patchLighting = { value: court }
+  shader.uniforms.vertexLighting = { value: stream }
+  shader.uniforms.mineral = { value: texture('gneiss') }
+  shader.uniforms.batchOffset = { value: layer.lightIndex || 0 }
+  const vertex = `
+    eyeLocal=transpose(mat3(modelMatrix))*(cameraPosition-modelMatrix[3].xyz);
+    int idx=gl_VertexID+batchOffset;
+    vec3 flux=texelFetch(vertexLighting,ivec2(idx%1024,idx/1024),0).rgb;
+    bakedLight=vec3(flux.r*flux.r*16.,flux.g*flux.g*2.25,flux.b);
+ `
+  shader.vertexShader =
+    'varying vec3 bakedLight; varying vec3 eyeLocal; uniform highp sampler2D vertexLighting; uniform highp int batchOffset;\n' +
+    shader.vertexShader.replace(
+      '#include <begin_vertex>',
+      '#include <begin_vertex>\n' + (shell ? 'bakedLight=vec3(0.); eyeLocal=vec3(0.);' : vertex),
+    )
+  shader.fragmentShader =
+    uniforms +
+    shader.fragmentShader
+      .replace('float x=abs(local.x)', 'vec3 solar=outgoingLight; float x=abs(local.x)')
+      .replace('#include <opaque_fragment>', (shell ? crown : gallery) + '\n #include <opaque_fragment>')
+}
+
+const gallery = `
+ // Grazing highlights across the dressed voussoirs and recessed split faces.
+ if(z>9.94 && z<14.3 && y>.325 && x<2.76){
+   vec2 coord=abs(axisNormal.x)>.64?local.zy:local.xy;
+   float vein=texture2D(mineral,coord*1.49).g;
+   float salt=texture2D(mineral,coord*.43).r;
+   float ridges=texture2D(mineral,coord*3.2).r;
+   float rough=clamp(.19+vein*.98+salt*.51+ridges*.51,.46,1.62);
+   float graze=clamp(dot(normalize(vec3(.14,.81,-.48)),axisNormal),-.5,.54);
+   if(x<1.92 && x>1.48 && y<1.652 && z<13.311){
+     float fracture=max(.15,1.+(vein-.33)*2.82+(ridges-.37)*1.48);
+     float distant=smoothstep(.13,2.7,z-10.);
+     outgoingLight*=rough*fracture*(1.18-.59*distant);
+     outgoingLight+=lamp*vec3(.062,.022,.009)*rough*max(0.,graze+.08);
+   }else if(y>1.658 && y<3.17){
+     outgoingLight*=rough*(1.+.26*graze)*vec3(1.31,.8,.76);
+     outgoingLight+=lamp*vec3(.092,.029,.011)*exp(-.61*(z-10.))*rough;
+   }
+ }
+ // Burnished copper bands, split stone and the metallic glint from individual
+ // lamp cups are shaded in object coordinates. No image of the interior.
+ if(z> -2.35 && z<6.4 && x<2.85 && y>.363 && y<4.5){
+   vec3 e=normalize(eyeLocal-local);
+   vec3 ray=reflect(-e,normalize(axisNormal));
+   if(y>1.36 && x<.59 && abs(z)<.63 && diffuseColor.r<.065){
+     float spot=pow(max(0.,dot(ray,normalize(vec3(.14,.95,.28)))),13.);
+     float rim=pow(1.-min(1.,abs(dot(e,axisNormal))),3.);
+     float crown=smoothstep(4.02,4.43,y);
+     outgoingLight=outgoingLight*.19+lamp*vec3(.78,.331,.118)*
+       (.023+2.42*spot+.246*rim+1.58*crown*crown);
+   }
+   if(y>.462 && y<1.493 && abs(z)<1.446 && x<1.46){
+     float line=pow(.5+.5*cos(41.612*(y-.509)),4.);
+     float glow=pow(max(0.,ray.z),9.)+.55*pow(max(0.,ray.y),4.);
+     float pool=pow(.5+.5*cos(3.04*local.x),6.);
+     outgoingLight*=.31+.57*line;
+     outgoingLight+=lamp*vec3(.73,.248,.067)*(.22*glow+.35*line*(.4+.66*pool));
+   }
+   if(z>4.22 && z<5.42 && y<.604 && x<.674){
+     outgoingLight*=.5;
+     outgoingLight+=lamp*vec3(.65,.245,.064)*(.023+.56*pow(max(0.,ray.y),12.)+.22*pow(abs(ray.x),6.));
+   }
+ }
+ if(y>.3 && y<.35 && z<14.47 && z>5. && x<2.1){
+   float falloff=1.-.48*smoothstep(11.3,14.46,z);
+   float gleam=texture2D(mineral,local.xz*.67).g;
+   outgoingLight*=falloff*(.85+.45*gleam);
+ }
+
+ if(z>10. && z<33.98 && x<8.86 && (x>2.8 || z>14.93) && y<4.13){
+   bool galleryWall=abs(x-8.68)<.006 && abs(axisNormal.x)>.94 && y>.24;
+   bool path=y<.266 && y>.01 && x<8.71 && axisNormal.y>.88;
+   bool walkway=path && y<.09;
+   bool carving=x>8.32 && x<8.427 && y>.86 && y<2.69;
+   bool pillar=x>2.619 && x<3.399 && y>.25 && y<3.57;
+   bool ceiling=y>3.12 && x>3.28;
+   vec3 light=bakedLight;
+   if(path||galleryWall){
+     float u=path?local.x+9.:(local.x>0.?22.:18.)+y;
+     light=plate(textureLod(patchLighting,vec2(u/26.,(z-10.)/24.),0.).rgb);
+   }
+   float direct=light.r;
+   float returned=light.g;
+   float sky=clamp(light.b,0.,1.);
+   vec3 original=diffuseColor.rgb;
+   vec3 incidence=vec3(1.,.56,.217);
+   vec3 bounceHue=vec3(1.,.422,.186);
+   vec3 surfaceColor=original;
+   vec3 viewRay=normalize(eyeLocal-local);
+   float gloss=0.;
+   float fill=.073;
+   if(path){
+     vec2 p=local.xz/vec2(1.42,1.82);
+     vec2 id=floor(p+.5);
+     vec2 q=abs(fract(p)-.5);
+     vec2 fw=min(fwidth(p),.16);
+     float edge=min(q.x,q.y);
+     float aa=.001+min(fw.x,fw.y)*.31;
+     float grout=.23*(1.-smoothstep(.0001,.002+aa,edge))*.002/(aa+.0006);
+     float quartz=texture2D(mineral,local.xz*.196+id*.173).g;
+     float wear=.78+.72*quartz+.082*(variation(id)-.5);
+     surfaceColor=mix(original,walkway?vec3(.326,.242,.183):vec3(.48,.436,.352),.81)*wear*(1.-grout);
+     if(walkway){
+       incidence=vec3(.449,.165,.071);
+       direct*=.94-.12*smoothstep(24.,27.7,z);
+       direct*=mix(1.,smoothstep(.24,.945,direct),smoothstep(24.2,26.8,z));
+       direct*=1.16+.46*smoothstep(25.7,28.2,z);
+       direct+=.68*exp(-2.*abs(z-15.35));
+       fill=.035;
+       float edgeAO=.6+.4*smoothstep(0.,.23,2.81-x);
+       returned*=edgeAO;
+     }
+     vec3 R=reflect(-viewRay,vec3(.028*(quartz-.28),1.,.024*(original.r-.4)));
+     vec3 lampDir=normalize(vec3(4.98*sign(local.x)-local.x,3.39,23.54-z));
+     gloss=.031*pow(max(0.,dot(R,lampDir)),13.)*min(1.,direct);
+     gloss+=.029*pow(max(0.,R.y*.35-R.z*.934),17.)*smoothstep(0.,.4,direct);
+     if(!walkway){
+       incidence=vec3(.66,.298,.089);
+       direct*=.98;
+       fill=.178;
+     }
+     solar*=.79+.28*quartz;
+   }else if(galleryWall){
+     surfaceColor=mix(vec3(.37,.142,.071),original,.56);
+     incidence=vec3(.81,.514,.227);
+     float nearest=min(abs(z-20.42),min(abs(z-16.83),abs(z-11.99)));
+     float wash=exp(-1.09*nearest*nearest*pow(.52+.52*y,2.)-1.48*(y-2.41)*(y-2.41));
+     direct*=.65+.52*wash;
+     fill=.48+.88*wash;
+   }else if(carving){
+     incidence=vec3(1.,.681,.213);
+     surfaceColor=mix(original,original*vec3(1.25,1.35,1.61),.91);
+     returned+=.32;
+     direct*=.55;
+   }else if(pillar || (x<3.29 && y>3.5)){
+     vec2 slab=vec2((local.x+.98*local.z)*.814,local.y);
+     vec3 vein=texture2D(mineral,slab*.54).rgb;
+     vec3 mica=texture2D(mineral,slab*1.191+vein.rg*.057).rgb;
+     float stain=vein.r;
+     surfaceColor=mix(original,vec3(.312,.269,.242),.49)*(.74+.75*stain);
+     float flowing=exp(-10.*abs(y-3.094))+.89*exp(-6.8*abs(y-.261));
+     float pores=1.-smoothstep(.15,.28,mica.g);
+     float rust=1.-smoothstep(.15,.293,vein.g);
+     float deposits=rust*exp(-max(0.,3.124-y)*1.4);
+     surfaceColor*=1.-flowing*.27;
+     surfaceColor*=1.-.27*pores-.31*rust-.22*deposits;
+     surfaceColor+=.011*vec3(.79,.821,1.);
+     surfaceColor+=vec3(.092,.092,.096)*smoothstep(.52,.71,mica.r);
+     if(y<3.12){
+       float streak=texture2D(mineral,slab*vec2(1.3,.14)+.2*vein.r).g;
+       surfaceColor*=.82+.6*streak;
+     }
+     bounceHue=vec3(1.,.503,.421);
+     if(y>3.085 && y<3.6){
+        returned+=.157;
+        fill+=.22;
+     }
+     if(z>24.1 && y<3.63) {
+        direct*=local.x<0.?.55:1.24;
+        returned*=local.x<0.?.48:1.23;
+     }else if(y>3.53){
+        direct*=.24; returned*=.52;
+     }else{
+        direct*=.84; returned*=1.11;
+     }
+     incidence=vec3(1.,.462,.164);
+     direct*=1.03;
+     fill=y>3.07?.153:.046;
+   }else if(ceiling){
+     surfaceColor=mix(original,vec3(.41,.199,.128),smoothstep(.06,.245,original.r)*.41);
+     incidence=vec3(1.,.52,.285);
+     returned*=2.17;
+     direct=min(direct*.6,1.14);
+     fill=.77;
+     float tiles=3.94-.093*(x-3.24)-y;
+     if(tiles<.058 && x>3.237){
+       float gap=abs(fract((x-3.17)/.315)-.5);
+       float darkBed=smoothstep(.457,.505,gap);
+       float mottled=texture2D(mineral,local.xz*.51).g;
+       surfaceColor=mix(original,vec3(.417,.226,.159),.69)*(.84+.51*mottled);
+       surfaceColor*=1.-.65*darkBed;
+       returned+=.13;
+       fill=1.91;
+       bounceHue=vec3(1.,.619,.468);
+     }
+   }else if(y<.28 && x>2.775 && x<2.93){
+     float face=texture2D(mineral,vec2(z*.69,y*.96)).r;
+     surfaceColor=vec3(.32,.252,.194)*(.7+face);
+     returned+=.14;
+   }else if(x>3.3 && x<5.4 && z>24.4 && z<25.92){
+     returned+=.28;
+   }
+   if(x>8.51 && y<.811 && y>.26){
+     returned+=.39;
+     fill=.58;
+   }
+   if(x>3.2 && z<11.54 && y>.26)fill=.19;
+   float occ=.18+.82*smoothstep(.01,.78,sky);
+   vec3 warm=incidence*direct+bounceHue*(returned*1.33+fill*occ);
+   vec3 artificial=lamp*(surfaceColor*warm+gloss*vec3(1.,.59,.228));
+   vec3 daytime=solar*mix(occ,.13*occ,smoothstep(.16,.91,lamp));
+   vec3 total=artificial+daytime;
+   if(path){
+     vec2 p=local.xz;
+     float wear=texture2D(mineral,p*.37).g;
+     float patina=texture2D(mineral,p*.143+wear*.061).g;
+     vec2 pores=texture2D(mineral,p*1.15).rg;
+     vec2 grid=p/vec2(1.42,1.82);
+     vec2 under=abs(fract(grid)-.5);
+     float crack=min(under.x,under.y);
+     float width=clamp(.5*min(fwidth(grid.x),fwidth(grid.y)),.0005,.012);
+     float joint=1.-smoothstep(.0003,.0012+width,crack);
+     float polish=clamp(.88+(patina-.28)*2.61+(wear-.302)*2.12,.24,1.541);
+     total*=clamp(.82+.36*patina+.28*pores.x,.58,1.26)*(1.-joint*.15);
+     if(walkway && mirrorStrength>.0){
+        vec2 t=gl_FragCoord.xy/viewSize;
+        vec2 tilt=(pores-.37)*vec2(.021,.071)+
+          vec2((patina-.32)*.042,(wear-.31)*.177);
+        tilt.y+=.022*(variation(floor(grid+.5))-.5);
+        vec2 probe=vec2(t.x,1.-t.y)+tilt;
+        float blur=mix(3.5,1.91,clamp(polish*.61,0.,1.));
+        vec3 bounced=textureLod(mirrorRadiance,probe,blur).rgb;
+        float fresnel=.11+.89*pow(1.-min(1.,abs(viewRay.y)),3.);
+        float energy=mirrorStrength*polish*fresnel*(1.-.72*joint);
+        total+=energy*(bounced*vec3(1.05,.889,.752)-total*.33);
+     }
+   }
+   if(pillar || (x>2.85 && x<3.27 && y>3.6)){
+     float edge=pow(1.-clamp(abs(dot(axisNormal,viewRay)),0.,1.),4.);
+     total+=lamp*vec3(.089,.061,.046)*(.28+.82*edge)*(.44+surfaceColor.r);
+   }
+   float confidence=smoothstep(9.99,10.39,z)*(1.-smoothstep(31.95,33.11,z));
+   outgoingLight=mix(outgoingLight,total,confidence);
+ }
+`
+
+const crown = `
+ // The inner octant of the shell is drawn with a reverse-facing material.
+ #ifdef FLIP_SIDED
+ if(y>1.84 && y<9.86){
+   vec2 p=vec2(atan(local.x,-local.z)*11.13,y);
+   float noise=texture2D(mineral,p*.34).g;
+   float h=(y+.009*noise)/.081;
+   float course=abs(fract(h)-.5);
+   float mortar=smoothstep(.39,.49,course);
+   float joint=smoothstep(.42,.5,abs(fract(p.x/.277+.5*mod(floor(h),2.))-.5));
+   float burn=variation(vec2(floor(h),floor(p.x/.277)));
+   float textureValue=.76+.38*noise+.28*burn-.17*mortar-.06*joint;
+   vec3 terracotta=mix(vec3(1.33,.189,.034),vec3(2.61,.61,.087),smoothstep(2.38,6.26,y));
+   outgoingLight=(solar*.37+lamp*terracotta*textureValue)*(.91+.06*sin(3.1*y));
+ }else if(y<1.84 && y>.05 && z<1.){
+    vec2 q=vec2(atan(local.x,-local.z)*24.,y*4.1);
+    q.x+=mod(floor(q.y),2.)*.48;
+    vec2 e=abs(fract(q)-.5);
+    float joints=smoothstep(.429,.49,max(e.x,e.y));
+    float level=(.45+.89*variation(floor(q)))*(.31+.93*(1.-smoothstep(.25,1.61,y)));
+    outgoingLight=lamp*vec3(.482,.165,.047)*(level+.432*joints)+solar*.23;
+ }
+ #else
+
+ if(y>2.08 && y<9.86 && length(local.xz)>.17 && dot(axisNormal.xz,local.xz)>0. && diffuseColor.r>.036){
+   vec3 n=normalize(axisNormal);
+   vec3 p=local*.268;
+   vec3 weight=pow(abs(n),vec3(3.));
+   weight/=dot(weight,vec3(1.));
+   float fleck=dot(weight,vec3(texture2D(mineral,p.yz).g,texture2D(mineral,p.xz).g,texture2D(mineral,p.xy).g));
+   float age=dot(weight,vec3(texture2D(mineral,p.yz*.31).g,texture2D(mineral,p.xz*.31).g,texture2D(mineral,p.xy*.31).g));
+   float highlight=pow(max(0.,dot(n,normalize(vec3(sign(local.x)*.58,.72,.698)))),9.);
+   float shade=.65+.35*smoothstep(3.,8.,y);
+   vec3 flood=mix(vec3(1.44,.284,.067),vec3(1.79,.946,.174),highlight);
+   float grain=.57+.54*fleck+.38*age;
+   float streak=.95+.05*cos(local.x*1.42+age);
+   outgoingLight=(mix(solar*.18,solar*.88,1.-lamp)+lamp*flood*shade*(.77+.2*highlight)*streak)*grain;
+   outgoingLight*=1.+.23*(age-.31)+.18*(fleck-.31);
+ }
+
+ if(diffuseColor.r<.018 && z<0.)outgoingLight*=.06;
+ if(y>=9.87 && x<.69){
+   float rib=pow(abs(cos(atan(local.x,local.z)*5.)),8.);
+   float polish=pow(max(0.,dot(axisNormal,normalize(vec3(-.41,.24,1.)))),7.);
+   outgoingLight*=vec3(.78,.572,.61)*(.44+.49*rib+.63*polish);
+   outgoingLight+=lamp*vec3(.51,.274,.061)*polish;
+ }
+ #endif
+`

@@ -41,7 +41,7 @@ function cite(ids: string[]) {
 }
 const titles: Record<string, string> = {
   dhyanalinga:
-    'The colonnade frames a shallow stone arch beneath a hood of seven serpents. The apparent width of each bay and the dome profile were checked against a night photograph. A provisional 76 ft span sets the scale. The six relief panels stand in for the carvings.',
+    'The colonnade frames a shallow stone arch beneath a hood of seven serpents. The apparent width of each bay and the dome profile were checked against a night photograph. A provisional 76 ft span sets the scale. The six reliefs follow a Tamil account of the gallery. Their poses and the granite surface are AI-generated studies. The exact carvings and lamp positions remain unverified.',
   adiyogi:
     'The steel face rises about 34.14 m. The front silhouette and the ridge behind it were compared with photographs. The profile, hair and pavilion are less certain. The date records the unveiling, not the first appearance of the steelwork.',
   devi: 'The openwork triangle and the forehall are an interpretation of a secondary campus model. No surveyed plan or matched exterior photograph was available. The sanctum remains closed in this study.',

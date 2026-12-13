@@ -1,3 +1,5 @@
+import { assignLighting, illuminate } from './arcade'
+import { colonnade, edgeDetails, dress, hood } from './masonry'
 import * as T from 'three'
 import {
   Forms,
@@ -16,7 +18,6 @@ import {
   texture,
 } from './forms'
 const clay = surface('plaster', 0xfff3d9),
-  tiles = surface('brick', 0xe4a989),
   ashlar = surface('basalt'),
   ebony = surface('', 0x170f0b),
   cream = surface('granite')
@@ -172,6 +173,7 @@ const irradiance = location.pathname === '/cycles-capture' ? new T.Texture() : t
 irradiance.colorSpace = T.NoColorSpace
 irradiance.wrapS = irradiance.wrapT = T.ClampToEdgeWrapping
 function lit(group: T.Group, shell = 0) {
+  if (!shell) assignLighting(group)
   group.traverse((obj) => {
     if (!(obj instanceof T.Mesh) || !(obj.material instanceof T.MeshStandardMaterial)) return
     const m = (obj.material = obj.material.clone())
@@ -393,87 +395,10 @@ function lit(group: T.Group, shell = 0) {
     outgoingLight=(outgoingLight+lamp*albedo*glow*pool)*ao*contact;
     #include <opaque_fragment>`,
         )
+      illuminate(shader, obj, shell)
     }
   })
   return group
-}
-function reliefs(f: Forms, s: number, z: number, seed: number) {
-  const r = random(seed),
-    c = s * 8.49
-  f.box(cream, c, 1.77, z, 0.16, 1.84, 2.51)
-  for (const edge of [-1, 1]) {
-    f.box(stone, c - 0.09 * s, 1.77 + edge * 0.885, z, 0.11, 0.09, 2.55)
-    f.box(stone, c - 0.09 * s, 1.77, z + edge * 1.22, 0.11, 1.78, 0.085)
-  }
-  // Anonymised bas-relief studies of seated yogis beneath trees.
-  // The Tamil account supplies the subject and number, not individual poses.
-  const P = (u: number, h: number, b = 0.145) => [c - s * b, 1.75 + h, z + u]
-  const carve = (u: number, h: number, w: number, v: number, depth = 0.102, ax = 0) => {
-    const [x, y, k] = P(u, h)
-    f.ball(cream, x, y, k, depth, v, w, 12).rotation.x = ax
-  }
-  const curve = (pts: number[][], radius: number) =>
-    f.rope(
-      cream,
-      pts.map(([u, h]) => P(u, h, 0.115)),
-      radius,
-    )
-  const u = (r() - 0.5) * 0.6
-  carve(u, 0.055, 0.209, 0.354)
-  carve(u, 0.475, 0.141, 0.158, 0.127)
-  carve(u + 0.028, 0.615, 0.084, 0.084)
-  carve(u, -0.304, 0.419, 0.118, 0.145, 0.12)
-  carve(u, -0.375, 0.408, 0.096, 0.154, -0.15)
-  for (const d of [-1, 1]) {
-    curve(
-      [
-        [u + d * 0.119, 0.29],
-        [u + d * 0.256, 0.134],
-        [u + d * 0.321, -0.098],
-        [u + 0.232 * d, -0.24],
-      ],
-      0.06,
-    )
-    curve(
-      [
-        [u + d * 0.114, -0.32],
-        [u - 0.322 * d, -0.221],
-        [u - 0.389 * d, -0.277],
-      ],
-      0.053,
-    )
-    curve(
-      [
-        [u + d * 0.52, -0.56],
-        [d * 0.75, -0.22],
-        [d * 0.79, 0.32],
-        [d * 0.58, 0.56],
-        [d * 0.27, 0.67],
-      ],
-      0.047,
-    )
-    for (let i = 0; i < 22; i++) {
-      const t = r() * 1.49
-      carve(
-        d * (0.92 - 0.35 * Math.pow(t, 3) * 0.33) + r() * 0.169,
-        t * 0.73 - 0.36,
-        0.062,
-        0.13,
-        0.066,
-        d * (r() * 0.92 + 0.17),
-      )
-    }
-  }
-  curve(
-    [
-      [-1.1, -0.6],
-      [-0.35, -0.56],
-      [0.52, -0.61],
-      [1.1, -0.58],
-    ],
-    0.047,
-  )
-  f.box(cream, c - 0.3 * s, 0.53, z, 0.15, 0.65, 0.33).rotation.z = -s * 0.24
 }
 function threshold(f: Forms) {
   // Voussoirs on the shallow segmental arch
@@ -487,7 +412,8 @@ function threshold(f: Forms) {
       [2.97, 0.11, dark],
       [3.14, 0.2, stone],
     ] as const) {
-      const block = f.box(
+      const block = dress(
+        f,
         m,
         r * Math.sin(t),
         0.71 + r * Math.cos(t),
@@ -495,6 +421,9 @@ function threshold(f: Forms) {
         (r + 0.06) * (b - a) - 0.009,
         h,
         0.93,
+        0.008,
+        0.94,
+        0.34,
       )
       block.rotation.z = -t
     }
@@ -502,9 +431,9 @@ function threshold(f: Forms) {
   for (const s of [-1, 1]) {
     f.box(ashlar, s * 2.61, 1.46, 13.89, 0.83, 2.4, 0.87)
     f.box(dark, s * 2.61, 2.51, 13.89, 0.93, 0.17, 1.04)
-    for (let j = 0; j < 7; j++) f.box(stone, s * 2.64, 0.47 + j * 0.28, 13.93, 0.86, 0.257, 0.91)
+    for (let j = 0; j < 7; j++) dress(f, stone, s * 2.64, 0.47 + j * 0.28, 13.93, 0.86, 0.257, 0.91)
     f.ball(black, s * 1.45, 3.77, 13.81, 0.64, 0.253, 0.43)
-    f.box(ashlar, s * 3.12, 1.61, 12.44, 0.91, 2.9, 2.72, 1.56)
+    f.box(ashlar, s * 3.12, 1.748, 12.44, 0.91, 3.216, 2.72, 1.56)
   }
   f.lathe(black, 0, 3.91, 13.85, [
     [0, 0],
@@ -515,21 +444,7 @@ function threshold(f: Forms) {
     [0.31, 0.97],
     [0, 0.99],
   ])
-  for (let j = -3; j <= 3; j++) {
-    const x = 0.338 * j,
-      h = 5.11 - 0.037 * j * j
-    f.rope(
-      black,
-      [
-        [0, 3.9, 13.85],
-        [x * 0.42, 4.39, 13.87],
-        [x * 0.89, h - 0.05, 14],
-        [x, h, 14.28],
-      ],
-      0.168,
-    )
-    f.ball(black, x * 0.973, h, 14.27, 0.312, 0.37, 0.258).rotation.z = -j * 0.205
-  }
+  hood(f)
 }
 // Reconstruct only the visible axis from the approach and threshold references.
 function glimpse(f: Forms) {
@@ -627,7 +542,7 @@ function glimpse(f: Forms) {
   f.post(cloth, 0, 2.16, 0, 0.585, 0.091)
   f.box(cloth, 0, 1.79, 0.6, 0.19, 0.79, 0.061)
   for (const s of [-1, 1]) {
-    f.box(ashlar, s * 2.624, 1.72, 11.37, 1.36, 3.02, 1.32, 1.57)
+    f.box(ashlar, s * 2.624, 1.574, 11.37, 1.36, 2.728, 1.32, 1.57)
     f.box(ashlar, s * 4.85, 1.99, 10.48, 3.7, 3.53, 0.5)
     f.box(dark, s * 4.64, 1.89, 11.13, 3.29, 3.25, 0.37)
     f.box(ebony, s * 4.59, 1.56, 11.34, 2.76, 2.61, 0.085)
@@ -657,7 +572,7 @@ function glimpse(f: Forms) {
       ).rotation.z = angle
     }
   }
-  f.box(ashlar, 0, 3.32, 11.48, 3.7, 0.736, 1.72)
+  f.box(ashlar, 0, 3.074, 11.48, 3.7, 0.236, 1.72)
   // Low lamp plinth and descending garland seen in dh-portal-close.
   f.box(stone, 0, 0.387, 0.865, 5.29, 0.133, 4.72)
   f.box(cream, 0, 0.456, 0.865, 5.33, 0.026, 4.76)
@@ -737,7 +652,6 @@ function glimpse(f: Forms) {
 export function sanctuary() {
   const f = new Forms()
   const slab = surface('granite'),
-    wood = surface('bark', 0x573727),
     wall = surface('clay')
   slab.color.multiplyScalar(1.36)
   f.box(slab, 0, -0.055, 29.6, 18, 0.15, 36, 3.6)
@@ -747,20 +661,10 @@ export function sanctuary() {
   for (const s of [-1, 1]) {
     f.box(slab, s * 5.83, 0.142, 21.31, 6, 0.235, 22.02, 3.6)
     f.box(stone, s * 2.86, 0.14, 21.31, 0.11, 0.235, 22.02)
-    f.box(wall, s * 8.91, 1.98, 21.32, 0.46, 3.9, 22)
+    f.box(wall, s * 8.91, 1.703, 21.32, 0.46, 3.4, 22)
     f.box(ashlar, s * 8.68, 0.52, 21.32, 0.21, 0.54, 22, 2.71)
-    f.box(wall, s * 7.38, 1.98, 10.41, 3.14, 3.9, 0.33)
-    for (let i = 0; i < 4; i++) {
-      const z = 25.84 - i * 5.55
-      f.box(stone, s * 3.04, 1.72, z, 0.375, 2.94, 0.421)
-      f.box(stone, s * 3.04, 3.3, z, 0.64, 0.44, 0.65)
-      f.box(dark, s * 3.04, 3.071, z, 0.555, 0.061, 0.57)
-      if (i < 3) reliefs(f, s, [20.42, 16.83, 11.99][i], 17 + i * 21 + s)
-    }
-    f.box(stone, s * 3.04, 3.706, 21.21, 0.41, 0.48, 22.5)
-    f.box(tiles, s * 6.02, 3.89, 21.2, 6.11, 0.16, 22.5, 2.82)
-    for (let i = 0; i < 24; i++) f.box(wood, s * 6.04, 3.75, 10.4 + 0.935 * i, 5.72, 0.12, 0.11)
-    f.box(wood, s * 8.52, 3.62, 21.2, 0.24, 0.32, 22.47)
+    f.box(wall, s * 7.38, 1.692, 10.41, 3.14, 3.38, 0.33)
+    colonnade(f, s)
     for (let i = 0; i < 3; i++)
       f.box(stone, s * 6.06, 0.047 + i * 0.043, 32.91 - i * 0.27, 6.26, 0.086 * (i + 1), 0.3)
     f.box(ashlar, s * 9.88, 1.06, 38, 0.65, 2.12, 19.8, 2.75)
@@ -768,6 +672,7 @@ export function sanctuary() {
     f.box(dark, s * 9.88, 0.28, 38, 0.96, 0.55, 19.8)
     column(f, s * 7.4, 0.017, 39.15, 3.75, 0.56)
   }
+  edgeDetails(f)
   glimpse(f)
   const gate = new Forms()
   threshold(gate)
@@ -800,10 +705,10 @@ export function sanctuary() {
   ctx.fillRect(0, 0, 128, 128)
   const bloom = new T.CanvasTexture(c)
   for (const [x, y, z, w, h, alpha] of [
-    [0, 11.14, 0.64, 2.4, 2.4, 0.9],
+    [0, 11.14, 0.64, 1.96, 1.96, 0.31],
     [0, 11.14, 0.64, 1.6, 0.051, 0.92],
     [0, 11.14, 0.64, 0.058, 1.4, 0.94],
-    [0, 0.885, 2.15, 3.9, 1.15, 0.69],
+    [0, 0.885, 2.15, 2.91, 0.84, 0.136],
     [-6.52, 1.28, 18, 6.7, 4.9, 0.15],
     [6.52, 1.28, 18, 6.7, 4.9, 0.15],
   ]) {
@@ -820,6 +725,18 @@ export function sanctuary() {
     glow.position.set(x, y, z)
     glow.scale.set(w, h, 1)
     g.add(glow)
+    if (y > 11 && h < 0.09) {
+      for (const r of [PI / 3, (2 * PI) / 3]) {
+        const l = new T.Sprite(mat.clone())
+        l.material.rotation = r
+        l.onBeforeRender = () => {
+          l.material.opacity = 0.74 * illumination.value
+        }
+        l.position.copy(glow.position)
+        l.scale.set(1.22, 0.057, 1)
+        g.add(l)
+      }
+    }
   }
   return g
 }
