@@ -1,0 +1,422 @@
+{
+  "measuredAt": "2026-12-13T20:36:32.335Z",
+  "replay": "npm run build && node scripts/bench.mjs",
+  "method": [
+    "Fresh headless Chromium context, local Vite production preview, default camera and time.",
+    "First usable frame from navigation start until data-ready, gl.finish and nonuniform 64 × 48 center readback.",
+    "Chrome Resource Timing for same-origin navigation and loaded resources after fonts.ready. Transfer includes estimated headers.",
+    "After a real mouse press, each 8 px scripted drag is timed through the next animation frame, gl.finish and readback.",
+    "Warm-up excluded. Six samples, p95 by nearest rank equals the maximum. These timings are latency samples, not sustained FPS.",
+    "Heap values from CDP Runtime.getHeapUsage. They exclude GPU and total process memory."
+  ],
+  "summary": {
+    "chromium": "156.0.8078.79",
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "viewport": [
+      900,
+      540
+    ],
+    "dpr": 1,
+    "initialBuffer": [
+      900,
+      540
+    ],
+    "movingBuffer": [
+      432,
+      259
+    ],
+    "firstUsableMs": 6339.2,
+    "transferBytes": 5531194,
+    "encodedBodyBytes": 5525794,
+    "decodedBodyBytes": 6358571,
+    "sampleCount": 6,
+    "dragMs": [
+      355.7,
+      310,
+      347.7,
+      332.9,
+      297.7,
+      316.3
+    ],
+    "medianMs": 324.6,
+    "p95NearestRankMs": 355.7,
+    "initialUsedJsHeapBytes": 49047672,
+    "dragUsedJsHeapBytes": 16577596
+  },
+  "initial": {
+    "frame": {
+      "time": 6339.199999999721,
+      "buffer": [
+        900,
+        540
+      ],
+      "sampleRange": [
+        23,
+        628
+      ],
+      "hash": 3832297483,
+      "stats": {
+        "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "triangles": 555673,
+        "drawCalls": 81,
+        "geometries": 45,
+        "textures": 18,
+        "garland": false,
+        "active": [
+          "dhyanalinga",
+          "dhyanalinga",
+          "present-planting",
+          "dem-velliangiri",
+          "devi",
+          "adiyogi",
+          "nandi"
+        ]
+      }
+    },
+    "viewport": [
+      900,
+      540
+    ],
+    "dpr": 1,
+    "bytes": {
+      "resources": [
+        {
+          "path": "/",
+          "transferBytes": 1006,
+          "encodedBodyBytes": 706,
+          "decodedBodyBytes": 1142
+        },
+        {
+          "path": "/assets/index-AJiC3ocJ.js",
+          "transferBytes": 830630,
+          "encodedBodyBytes": 830330,
+          "decodedBodyBytes": 1655802
+        },
+        {
+          "path": "/assets/index-BSKz-pnS.css",
+          "transferBytes": 3867,
+          "encodedBodyBytes": 3567,
+          "decodedBodyBytes": 10436
+        },
+        {
+          "path": "/arrival.jpg",
+          "transferBytes": 83995,
+          "encodedBodyBytes": 83695,
+          "decodedBodyBytes": 83695
+        },
+        {
+          "path": "/materials/granite.webp",
+          "transferBytes": 549742,
+          "encodedBodyBytes": 549442,
+          "decodedBodyBytes": 549442
+        },
+        {
+          "path": "/materials/brick.webp",
+          "transferBytes": 374992,
+          "encodedBodyBytes": 374692,
+          "decodedBodyBytes": 374692
+        },
+        {
+          "path": "/materials/pavers.webp",
+          "transferBytes": 419394,
+          "encodedBodyBytes": 419094,
+          "decodedBodyBytes": 419094
+        },
+        {
+          "path": "/materials/plaster.webp",
+          "transferBytes": 272680,
+          "encodedBodyBytes": 272380,
+          "decodedBodyBytes": 272380
+        },
+        {
+          "path": "/materials/basalt.webp",
+          "transferBytes": 345572,
+          "encodedBodyBytes": 345272,
+          "decodedBodyBytes": 345272
+        },
+        {
+          "path": "/materials/arcade.webp",
+          "transferBytes": 315708,
+          "encodedBodyBytes": 315408,
+          "decodedBodyBytes": 315408
+        },
+        {
+          "path": "/materials/bark.webp",
+          "transferBytes": 316438,
+          "encodedBodyBytes": 316138,
+          "decodedBodyBytes": 316138
+        },
+        {
+          "path": "/materials/leaves.webp",
+          "transferBytes": 169912,
+          "encodedBodyBytes": 169612,
+          "decodedBodyBytes": 169612
+        },
+        {
+          "path": "/materials/palm.webp",
+          "transferBytes": 132268,
+          "encodedBodyBytes": 131968,
+          "decodedBodyBytes": 131968
+        },
+        {
+          "path": "/materials/clay.webp",
+          "transferBytes": 386206,
+          "encodedBodyBytes": 385906,
+          "decodedBodyBytes": 385906
+        },
+        {
+          "path": "/materials/meadow.webp",
+          "transferBytes": 625784,
+          "encodedBodyBytes": 625484,
+          "decodedBodyBytes": 625484
+        },
+        {
+          "path": "/materials/loam.webp",
+          "transferBytes": 641232,
+          "encodedBodyBytes": 640932,
+          "decodedBodyBytes": 640932
+        },
+        {
+          "path": "/assets/dm-sans-latin-wght-normal-Xz1IZZA0.woff2",
+          "transferBytes": 37232,
+          "encodedBodyBytes": 36932,
+          "decodedBodyBytes": 36932
+        },
+        {
+          "path": "/assets/libre-caslon-display-latin-400-normal-n_DgBRfq.woff2",
+          "transferBytes": 24536,
+          "encodedBodyBytes": 24236,
+          "decodedBodyBytes": 24236
+        }
+      ],
+      "transfer": 5531194,
+      "encodedBody": 5525794,
+      "decodedBody": 6358571
+    },
+    "view": "?date=2026-12-14&v=0&cam=54.84805195008552%2C1.85%2C-25.51758378183049%2C-0.004426193016629734%2C1.401107191069917%2C53&hour=20&mode=walk&compare=0&past=1995-01-01&changes=0&mist=0&festival=0&month=12&rain=0"
+  },
+  "heapAfterLoad": {
+    "usedSize": 49047672,
+    "totalSize": 114270208,
+    "embedderHeapUsedSize": 2797160,
+    "backingStorageSize": 97130459
+  },
+  "warmup": {
+    "time": 6981.799999999814,
+    "buffer": [
+      432,
+      259
+    ],
+    "sampleRange": [
+      0,
+      625
+    ],
+    "hash": 945583461,
+    "ms": 577.1999999997206,
+    "stats": {
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "triangles": 306795,
+      "drawCalls": 42,
+      "geometries": 45,
+      "textures": 18,
+      "garland": false,
+      "active": [
+        "dhyanalinga",
+        "dhyanalinga",
+        "present-planting",
+        "dem-velliangiri",
+        "devi",
+        "adiyogi",
+        "nandi"
+      ]
+    }
+  },
+  "drag": [
+    {
+      "time": 7337.799999999814,
+      "buffer": [
+        432,
+        259
+      ],
+      "sampleRange": [
+        0,
+        627
+      ],
+      "hash": 385355919,
+      "ms": 355.6999999997206,
+      "stats": {
+        "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "triangles": 306795,
+        "drawCalls": 42,
+        "geometries": 45,
+        "textures": 18,
+        "garland": false,
+        "active": [
+          "dhyanalinga",
+          "dhyanalinga",
+          "present-planting",
+          "dem-velliangiri",
+          "devi",
+          "adiyogi",
+          "nandi"
+        ]
+      }
+    },
+    {
+      "time": 7648.299999999814,
+      "buffer": [
+        432,
+        259
+      ],
+      "sampleRange": [
+        0,
+        626
+      ],
+      "hash": 2436267191,
+      "ms": 310,
+      "stats": {
+        "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "triangles": 306797,
+        "drawCalls": 43,
+        "geometries": 46,
+        "textures": 19,
+        "garland": false,
+        "active": [
+          "dhyanalinga",
+          "dhyanalinga",
+          "present-planting",
+          "dem-velliangiri",
+          "devi",
+          "adiyogi",
+          "nandi"
+        ]
+      }
+    },
+    {
+      "time": 7996.299999999814,
+      "buffer": [
+        432,
+        259
+      ],
+      "sampleRange": [
+        0,
+        625
+      ],
+      "hash": 3452880177,
+      "ms": 347.6999999997206,
+      "stats": {
+        "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "triangles": 306797,
+        "drawCalls": 43,
+        "geometries": 46,
+        "textures": 19,
+        "garland": false,
+        "active": [
+          "dhyanalinga",
+          "dhyanalinga",
+          "present-planting",
+          "dem-velliangiri",
+          "devi",
+          "adiyogi",
+          "nandi"
+        ]
+      }
+    },
+    {
+      "time": 8329.5,
+      "buffer": [
+        432,
+        259
+      ],
+      "sampleRange": [
+        0,
+        627
+      ],
+      "hash": 687990338,
+      "ms": 332.89999999990687,
+      "stats": {
+        "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "triangles": 306797,
+        "drawCalls": 43,
+        "geometries": 46,
+        "textures": 19,
+        "garland": false,
+        "active": [
+          "dhyanalinga",
+          "dhyanalinga",
+          "present-planting",
+          "dem-velliangiri",
+          "devi",
+          "adiyogi",
+          "nandi"
+        ]
+      }
+    },
+    {
+      "time": 8627.5,
+      "buffer": [
+        432,
+        259
+      ],
+      "sampleRange": [
+        0,
+        626
+      ],
+      "hash": 3086165222,
+      "ms": 297.70000000018626,
+      "stats": {
+        "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "triangles": 306797,
+        "drawCalls": 43,
+        "geometries": 46,
+        "textures": 19,
+        "garland": false,
+        "active": [
+          "dhyanalinga",
+          "dhyanalinga",
+          "present-planting",
+          "dem-velliangiri",
+          "devi",
+          "adiyogi",
+          "nandi"
+        ]
+      }
+    },
+    {
+      "time": 8944.100000000093,
+      "buffer": [
+        432,
+        259
+      ],
+      "sampleRange": [
+        0,
+        625
+      ],
+      "hash": 3608090007,
+      "ms": 316.3000000002794,
+      "stats": {
+        "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "triangles": 306797,
+        "drawCalls": 43,
+        "geometries": 46,
+        "textures": 19,
+        "garland": false,
+        "active": [
+          "dhyanalinga",
+          "dhyanalinga",
+          "present-planting",
+          "dem-velliangiri",
+          "devi",
+          "adiyogi",
+          "nandi"
+        ]
+      }
+    }
+  ],
+  "heapAfterDrag": {
+    "usedSize": 16577596,
+    "totalSize": 88776704,
+    "embedderHeapUsedSize": 1951872,
+    "backingStorageSize": 94750245
+  }
+}

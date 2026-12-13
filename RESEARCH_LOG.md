@@ -1,0 +1,32 @@
+# Research record
+
+Review date 14 December 2026 IST. All source IDs below resolve through [data/source-index.json](data/source-index.json). The register contains 57 items including the brief, 14 unverified leads and one indirect source. The separate topic registers preserve stable IDs, attributions, locators, claims, date precision, conflicts, permissions and hashes where available. Run `npm run manifest` after editing a register. The app reads the same records at build time.
+
+## What was accessible
+
+The cloud proxy returned HTTP 403 for the [inspiration post](https://x.com/vishalsingh2972/status/2132147702427504948), so its media and any linked demo were unseen. The interaction design follows the written brief. Direct attempts at the official Isha architecture and historical pages, the Auroville Earth Institute, general search, Tamil Wikipedia, Wikimedia, the live OSM API and primary elevation hosts were blocked. A final elevated retry of the dome page, OSM extract and X post still failed at the proxy. The draft research allowlist is separate from current network access.
+
+Permitted public GitHub searches and direct file retrieval yielded the following.
+
+| Evidence | Result and reproducible record |
+| --- | --- |
+| English, Tamil and Hindi | [Historical research](research/history.md) lists search expressions, source paths, archive offsets, indexed channel descriptions, dated speeches and press headlines. Local replay matched the Tamil passages, transcript, four headline rows and YouTube metadata. No video footage or timestamps were verified. |
+| Dhyanalinga photographs | [Night approach and stone threshold](research/dhyanalinga.md) identify distinct images by visual content and context. Both guided tuning. The remaining garden lead has too little detail for a calibrated independent test. No dated early view was found. |
+| Campus geography | [Survey of candidate anchors](research/geo.md) documents an OSM-derived four-point set, a secondary interpreted plan and a low-resolution aerial check. Two sources have shared map ancestry. Relative agreement does not measure absolute error. No georeferenced satellite scene was licensed for use. |
+| Velliangiri | [DEM provenance and angular fit](research/terrain.md) records the pinned district raster, grid, coverage gaps, datum assumption, mesh simplification and a photographic holdout. SRTM and a full unclipped GLO-30 tile remain unverified. |
+| Linga Bhairavi | [Coimbatore attribution review](research/devi.md) distinguishes the 2010 account, ritual records, interior photographs and a low-confidence exterior interpretation. Images from other abodes cannot calibrate the Coimbatore forecourt. |
+| Adiyogi | [Sculpture study](research/adiyogi.md) uses the unveiling speech, frontal and oblique photographic observations and a withheld off-axis check. The public unveiling dates a complete face. It cannot locate individual fabrication stages. |
+| Daily rhythm | [September 2026 schedule](research/daily.md) connects ten observations to source lines and compares a second timetable. The two accounts differ on Kalabhairava's morning time. |
+| Render validation | [Cycles audit](research/cycles.md) documents projection, lighting, material treatment, ray tracing, denoising and remaining differences. All scene pixels are generated. |
+
+## Decisions that affect the timeline
+
+The Tamil biography places land search in 1993 and registration in 1994. Some founding dates conflict. The 1994 thatch account constrains a material, with no defensible position or roof dimensions. The first gathering in 1995 remains provisional. No stage, building or attendees were invented for that year. Stone working uses an approximate position and representative period only.
+
+The dedicated Tamil article gives 24 June 1999 and the biography gives 23 June. The timeline chooses the dedicated account and discloses the other. A separate 23 November opening triggers a later photographed exterior as a visual proxy. The dome, arcade and reliefs have no independently dated completion record here. The 2010 and 2017 changes use consecration and unveiling, with exteriors interpreted from later sources. Two halls enter by the March 2018 archive date. The corpus does not date their construction.
+
+Closure reports, scheduled festivals, the March 2026 Kalabhairava event and a November 2026 upload can be visited as chapters. An announcement cannot fix a structure, attendance or a performance. The only explicit event object is the interpretive 2017 garland. The endpoint adds an undated composite context including the public paths, Nandi, ponds, other halls, gate and two tank studies. Earlier omission conveys uncertainty.
+
+## Evidence policy
+
+Only the derived geographic database, attributed terrain, original models, generated textures and licensed runtime dependencies ship as scene assets. Photographs and the campus overview were used for visual comparison. Copyright and capture date are separate fields. Link out where reuse permission is unclear. No source pixels were used in texture baking. There is no basis for photogrammetry or a splat reconstruction from a few unrelated, unlicensed views. Avoid extracting private layouts or identifiable people. See [next steps](NEXT_STEPS.md) for ranked reference needs.
