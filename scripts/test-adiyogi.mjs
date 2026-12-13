@@ -4,7 +4,8 @@ import { mkdirSync,readFileSync } from 'node:fs'
 import {createServer} from 'vite'
 import {open} from './browser.mjs'
 
-const out=process.argv[2]||'.cache/adiyogi'
+const materialReview=process.argv.includes("--materials")
+const out=process.argv.slice(2).find(arg=>!arg.startsWith("--"))||'.cache/adiyogi'
 mkdirSync(out,{recursive:true})
 const server=await createServer({
   server:{port:5194,host:'127.0.0.1'},
@@ -18,10 +19,10 @@ await server.listen()
 const {instance,page,errors}=await open(870,489)
 try {
   await page.goto(server.resolvedUrls.local[0]+'smoke.html')
-  const checks=await page.evaluate(async()=>{
+  const checks=await page.evaluate(async(materialReview)=>{
     const T=await import('/study-three.js')
     const {adiyogi,adiyogiHeight,adiyogiBlocked}=await import('/src/adiyogi.ts')
-    const object=adiyogi(), scene=new T.Scene()
+    const intensity={value:.16}, object=adiyogi(intensity), scene=new T.Scene()
     const tiers=object.children[0].levels.map(level=>{
       const geo=level.object.getObjectByName('Adiyogi • steel').geometry
       geo.computeBoundingBox()
@@ -66,10 +67,23 @@ try {
     field.receiveShadow=true
     field.position.y=-.03
     renderer.shadowMap.enabled=true
-    scene.add(object,sky,sun,field)
-    window.study=({pos,target,fov,w,h})=>{
+    scene.add(object,field)
+    let light
+    if(materialReview) {
+      const {atmosphere}=await import('/src/sky.ts')
+      light=atmosphere(scene)
+      renderer.toneMapping=T.ACESFilmicToneMapping
+      renderer.toneMappingExposure=1.1
+      renderer.shadowMap.type=T.PCFShadowMap
+    } else scene.add(sky,sun)
+    window.study=({pos,target,fov,w,h,hour})=>{
+      if(light){
+        light(hour,new T.Vector3(0,3,pos[2]))
+        renderer.shadowMap.enabled=hour>6&&hour<18
+        intensity.value=renderer.shadowMap.enabled?.16:1
+      }
       renderer.setSize(w,h)
-      const camera=new T.PerspectiveCamera(fov,w/h,.08,500)
+      const camera=new T.PerspectiveCamera(fov,w/h,.08,materialReview?19000:500)
       camera.position.fromArray(pos)
       camera.lookAt(...target)
       renderer.render(scene,camera)
@@ -85,7 +99,7 @@ try {
         lod:lod.getCurrentLevel(),bounds:[...bounds.min.toArray(),...bounds.max.toArray()].map(Math.round)}
     }
     return {tiers,blocked,maxStep,textures:[...textures].map(t=>new URL(t.image.src).pathname).sort()}
-  })
+  },materialReview)
   assert.ok(checks.maxStep<=.11)
   assert.ok(checks.blocked)
   assert.deepEqual(checks.textures,['/materials/basalt.webp','/materials/granite.webp'])
@@ -93,16 +107,22 @@ try {
   assert.ok(checks.tiers[1].triangles<.25*checks.tiers[0].triangles)
   const front=[[0,1.65,49.1],[.35,13.99,0],44.41]
   const results={}
-  for(const [name,[pos,target,fov,w=870,h=489]] of Object.entries({
+  const materialPoses=materialReview?{
+    'refined-front':[...front,1360,765,10],
+    'refined-quarter':[[33,6,49],[.35,13.99,0],44.41,1360,765,16],
+    'refined-near':[[6,1.65,41],[0,2,33],47,1360,765,10],
+    'refined-dusk':[...front,1360,765,19]
+  }:{}
+  for(const [name,[pos,target,fov,w=870,h=489,hour=10]] of Object.entries({
     front,profile:[[60,7,0],[0,16.6,0],43],
     quarter:[[33,6,49],[0,16.6,0],43],
     pavilion:[[7,1.65,41],[0,2,33],47],
     check:[[-8.15,1.65,58.5],[.9,11.3,0],65,554,554],
     far:[[0,1.65,129],[0,15,0],22],
-    repeat:front
+    ...materialPoses,repeat:front
   })){
     await page.setViewportSize({width:w,height:h})
-    results[name]=await page.evaluate(opts=>window.study(opts),{pos,target,fov,w,h})
+    results[name]=await page.evaluate(opts=>window.study(opts),{pos,target,fov,w,h,hour})
     const buffer=await page.screenshot(name==='repeat'?{}:{path:out+'/'+name+'.png'})
     if(name==='repeat') assert.deepEqual(buffer,readFileSync(out+'/front.png'))
   }
