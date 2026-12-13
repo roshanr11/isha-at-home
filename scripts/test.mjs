@@ -147,7 +147,7 @@ try {
   await waitDate('2017-02-24')
   assert.equal(await page.evaluate(() => window.stats.garland), true)
   await page.click('#back')
-  await waitDate('2010-01-30')
+  await waitDate('2017-02-17')
   assert(await page.locator('#festival').isHidden())
   assert.equal(await page.evaluate(() => window.stats.garland), false)
   await page.keyboard.press('h')
