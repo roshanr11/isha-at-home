@@ -30,13 +30,13 @@ export function atmosphere(scene:T.Scene){
   const night=dir.y<-.09
   if(night)dir.multiplyScalar(-1)
   const high=T.MathUtils.clamp(dir.y*1.6,0,1)
-  uniforms.rim.value.set(night?0x304967:0xffdfbc).lerp(new T.Color(0xdbe8e8),night?0:high*.85)
-  uniforms.zenith.value.set(night?0x0b1830:wet?0x7c8c91:0x4e8dc2)
-  uniforms.warm.value.set(night?0x778abc:0xffcb86)
+  uniforms.rim.value.set(night?0x4e5a6d:0xffdfbc).lerp(new T.Color(0xdbe8e8),night?0:high*.85)
+  uniforms.zenith.value.set(night?0x0b0c14:wet?0x7c8c91:0x4e8dc2)
+  uniforms.warm.value.set(night?0x030201:0xffcb86)
   uniforms.light.value.copy(dir)
   scene.fog!.color.copy(uniforms.rim.value);(scene.fog as T.FogExp2).density=mist?.0018:.00024
-  hemi.intensity=night?.32:1.22+high*.54;hemi.color.set(night?0x759bc2:0xfff8ee)
-  sun.intensity=night?.41:wet?.55:1.37+high*1.7;sun.color.set(night?0xbcd6ff:0xff9d54).lerp(new T.Color(0xfff1dd),night?0:high)
+  hemi.intensity=night?.52:1.22+high*.54;hemi.color.set(night?0x819ec2:0xfff8ee)
+  sun.intensity=night?.34:wet?.55:1.37+high*1.7;sun.color.set(night?0xbcd6ff:0xff9d54).lerp(new T.Color(0xfff1dd),night?0:high)
   sun.position.copy(focus).addScaledVector(dir,105);sun.target.position.copy(focus)
  }
 }

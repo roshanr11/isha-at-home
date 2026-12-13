@@ -1,6 +1,7 @@
+import {terrain} from './terrain'
 import * as T from 'three'
 import {Forms,surface,V,PI} from './forms'
-import {sanctuary,stambha} from './dhyanalinga'
+import {illumination,sanctuary,stambha} from './dhyanalinga'
 import {gardens,woodland} from './grove'
 import {atmosphere} from './sky'
 import landmarks from '../data/landmarks.json'
@@ -22,14 +23,14 @@ export function create(canvas:HTMLCanvasElement){
  const base=new Forms()
  base.box(surface('meadow',0xe2cba9),200,-.13,200,2570,.23,2570,8)
  const temple=place('dhyanalinga',sanctuary(),stambha(),gardens())
- scene.add(temple,base.group,woodland())
+ scene.add(temple,base.group,woodland(),terrain())
  function resize(){
   cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix()
   renderer.setPixelRatio(Math.min(devicePixelRatio,1.55));renderer.setSize(innerWidth,innerHeight)
  }
  resize()
  function draw(date:string,hour:number,compare=0){
-  light(hour,cam.position)
+  illumination.value=hour>=18||hour<6?1.0:0.16;light(hour,cam.position)
   function paint(d:string){
    temple.visible=d>='1999-06-24'
    renderer.render(scene,cam)

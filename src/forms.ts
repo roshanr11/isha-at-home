@@ -64,7 +64,7 @@ export class Forms {
 }
 export function shade(x:number,z:number,w:number,d:number,opacity=.5,height=.026){
  const c=document.createElement('canvas');c.width=c.height=64;const ctx=c.getContext('2d')!
- const grad=ctx.createRadialGradient(32,32,0,32,32,32);grad.addColorStop(0,'#211400');grad.addColorStop(.57,'#21140099');grad.addColorStop(1,'#21140000')
+ const grad=ctx.createRadialGradient(32,32,0,32,32,32);grad.addColorStop(0,'#050301');grad.addColorStop(.57,'#05030199');grad.addColorStop(1,'#05030100')
  ctx.fillStyle=grad;ctx.fillRect(0,0,64,64)
  const mesh=new T.Mesh(new T.PlaneGeometry(w,d),new T.MeshBasicMaterial({map:new T.CanvasTexture(c),transparent:true,opacity,depthWrite:false}))
  mesh.position.set(x,height,z);mesh.rotation.x=-PI/2;return mesh

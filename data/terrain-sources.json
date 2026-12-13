@@ -1,0 +1,71 @@
+[
+  {
+    "id": "dem-velliangiri",
+    "publisher": "Copernicus via mathirvishnu0711, Crop_Suitability_QGIS",
+    "title": "Coimbatore district · 30 m terrain extract",
+    "url": "https://github.com/mathirvishnu0711/Crop_Suitability_QGIS/blob/592f4d7477881d3dbdd5361c5be3decdfde98f73/data/processed/terrain/elevation_30m.tif",
+    "accessed": "2026-12-14",
+    "publicationDate": null,
+    "eventDate": null,
+    "captureDate": null,
+    "location": "Velliangiri foothills, Coimbatore district, Tamil Nadu, India",
+    "locator": "Band 1, EPSG:32643. See dataset_manifest.csv, scripts/phase2_correction/03_terrain.py and data/processed/features/feature_stack_metadata.json at the same revision.",
+    "status": "read",
+    "claims": [
+      "The district clip has 30.653 m cells. Bilinear interpolation at the project origin yields about 477 m above the source datum.",
+      "From near the Dhyanalinga approach, the modeled skyline reaches about 16.7° near azimuth 279°. At the Adiyogi plaza it reaches roughly 6.4° due north.",
+      "An early terrain layer in the project README is superseded by the GLO-30 dataset in its manifest and feature metadata."
+    ],
+    "conflicts": [
+      "Partial coverage at the district boundary. Northern gaps can hide a more distant ridge. A 30 m surface cannot establish entrance levels, canopy history or individual site slopes."
+    ],
+    "sha256": "1b1ccc9d682e7657cfb8e27131ee32e51dc1b3a7eeb4a74e1239f1a4952016e3",
+    "rights": "Copernicus GLO-30 Public. Produced using Copernicus WorldDEM-30 © DLR e.V. 2010–2014 and © Airbus Defence and Space GmbH 2014–2018 provided under COPERNICUS by the European Union and ESA. All rights reserved.",
+    "attribution": "Produced using Copernicus WorldDEM-30 © DLR e.V. 2010–2014 and © Airbus Defence and Space GmbH 2014–2018 provided under COPERNICUS by the European Union and ESA. All rights reserved.",
+    "permittedUse": "Attributed modified terrain under the Copernicus DEM licence. Only elevation samples used. No third-party application code, imagery or boundary file redistributed."
+  },
+  {
+    "id": "cop30-registry",
+    "publisher": "AWS Open Data Registry",
+    "title": "Copernicus Digital Elevation Model",
+    "url": "https://github.com/awslabs/open-data-registry/blob/main/datasets/copernicus-dem.yaml",
+    "accessed": "2026-12-14",
+    "publicationDate": null,
+    "eventDate": null,
+    "captureDate": null,
+    "location": "Global",
+    "locator": "Description and License",
+    "status": "read",
+    "claims": [
+      "GLO-30 Public is a digital surface model including vegetation and built structures. The registry links to the public Copernicus licence."
+    ],
+    "conflicts": [],
+    "rights": "No registry assets used. Data licensing is separate.",
+    "attribution": "AWS Open Data Registry and Copernicus",
+    "permittedUse": "Metadata reference."
+  },
+  {
+    "id": "ridge-holdout",
+    "publisher": "Isha watermarked image via ashoksumaniya, landing-page",
+    "title": "Adiyogi frontal view and horizon · wallpaper 717",
+    "url": "https://github.com/ashoksumaniya/landing-page/blob/6eea0e409d185693fec435967a180362ab21750e/images/wallpaper-717.jpeg",
+    "accessed": "2026-12-14",
+    "publicationDate": null,
+    "eventDate": null,
+    "captureDate": null,
+    "location": "Probable Coimbatore. Identified from the pavilion, plaza posts and ridge consistent with kovai-front. No location metadata confirmed.",
+    "locator": "1920 × 1080, visible ridge on either side of the sculpture",
+    "camera": "Near frontal, toward north. Camera inferred from the sculpture's apparent width and the visible foot of the monument.",
+    "status": "read",
+    "claims": [
+      "The skyline drops from the left to a lower plateau, then rises again at image right. A scarp at far right is higher here than in the held-out prediction."
+    ],
+    "conflicts": [
+      "Provenance and retouching history unknown. The similar frontal viewpoint does not independently validate all bearings."
+    ],
+    "sha256": "c6858b0b02c89a6cf00f72b70b81e9cd4c999e4578b8216d81eb2e1bcc9cd782",
+    "rights": "Isha watermark. Photographer and licence unknown.",
+    "attribution": "Isha, mirrored by ashoksumaniya",
+    "permittedUse": "External reference only. No photo bundled or used as a texture."
+  }
+]

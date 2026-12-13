@@ -77,7 +77,7 @@ export function woodland(){
  const r=random(361),f=new Forms(),leaves=new Cards(),positions:T.Matrix4[]=[],colors:T.Color[]=[]
  for(let i=0;i<4100;i++){
   const x=r()*1810-780,z=r()*1760-840
-  if(x>-72&&x<252&&z>-250&&z<142||x>240&&x<736&&z>130&&z<756) continue
+  if(x>-72&&x<344&&z>-430&&z<191||x>240&&x<736&&z>130&&z<1130) continue
   const h=5+r()*12
   f.post(bark,x,h*.29,z,h*.041,h*.58,h*.018,5)
   const col=new T.Color(0x405022).multiplyScalar(.55+1.4*r())
