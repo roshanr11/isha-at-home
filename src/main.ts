@@ -1,3 +1,4 @@
+import {Ambience} from './sound'
 import '@fontsource/libre-caslon-display/latin-400.css'
 import './style.css'
 import * as T from 'three'
@@ -18,6 +19,7 @@ let mode=views[idx].fly?'fly':'walk',selected=views[idx].id,festival=q.get('fest
 const canvas=$<HTMLCanvasElement>('world')
 const noGL=q.get('map')==='1'||!canvas.getContext('webgl2',{antialias:true,preserveDrawingBuffer:true,alpha:false})
 const w=noGL?null:create(canvas)
+const ambience=new Ambience()
 const cam=w?.cam??new T.PerspectiveCamera()
 cam.rotation.order='YXZ'
 let pivot=views[idx].aim.clone()
@@ -77,6 +79,7 @@ let lastFrame=""
 let pending=false,isMoving=false,settle=0
 function paint(){
  pending=false
+ ambience.update(cam,date,hour)
  const frame=[phase(date).id,hour,wipe,phase(past).id,mist,isMoving,highlight,pose(),innerWidth,innerHeight,festival,date==='2017-02-24',past==='2017-02-24'].join("/")
  if(frame!==lastFrame)w?.draw(date,hour,wipe,past,mist,isMoving,highlight,festival)
  lastFrame=frame
@@ -227,19 +230,11 @@ document.onfullscreenchange=()=>$('full').innerHTML=icon(document.fullscreenElem
 if(!document.fullscreenEnabled)$('full').hidden=true
 function toggleQuiet(){close();quiet=!quiet;document.body.classList.toggle('quiet',quiet)}
 $('restore').onclick=toggleQuiet
-let audio:AudioContext|undefined
 $('sound').onclick=async()=>{
- if(!audio){
-  audio=new AudioContext()
-  const buffer=audio.createBuffer(1,audio.sampleRate*5,audio.sampleRate)
-  const samples=buffer.getChannelData(0)
-  for(let i=0;i<samples.length;i++)samples[i]=(Math.random()-.5)*.2
-  const src=audio.createBufferSource(),filter=audio.createBiquadFilter(),gain=audio.createGain(),wind=audio.createOscillator()
-  src.buffer=buffer;src.loop=true;filter.frequency.value=520;gain.gain.value=170;wind.frequency.value=.14
-  wind.connect(gain).connect(filter.frequency);src.connect(filter).connect(audio.destination);wind.start();src.start()
- }else if(audio.state==='running')await audio.suspend();else await audio.resume()
- $('sound').innerHTML=icon(audio.state==='running'?Volume2:VolumeX)
- $('sound').setAttribute('aria-pressed',String(audio.state==='running'))
+ ambience.update(cam,date,hour)
+ const on=await ambience.toggle()
+ $('sound').innerHTML=icon(on?Volume2:VolumeX)
+ $('sound').setAttribute('aria-pressed',String(on))
 }
 $('drag').onpointerdown=e=>$('drag').setPointerCapture(e.pointerId)
 function split(value:number){wipe=clamp(value,.03,.97);update();draw(true)}

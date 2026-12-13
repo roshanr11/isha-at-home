@@ -17,7 +17,7 @@ function view(id:string,name:string,eye:number[],aim:number[],fov=53,hour=9,fly=
 export const views=[
  view('dhyanalinga','Axial approach',[0,1.85,31.6],[1.37,1.71,0],53,20),
  view('dhyanalinga','Along the colonnade',[1.9,1.85,31.6],[1.37,1.71,0],53,15),
- view('dhyanalinga','Stone threshold',[0,1.61,17.95],[0,1.7,0],49,19),
+ view('dhyanalinga','Stone threshold',[-.09458,1.52,16.10996],[.0573,.61,0],38.1631,19),
  view('dhyanalinga','Above the dome',[20,21,43],[0,3,5],49,9,true),
  view('devi','The forecourt',[3,1.65,30],[0,2.6,14],53,9),
  view('devi','Triangular plan',[5,51,24],[0,0,1],54,15,true),

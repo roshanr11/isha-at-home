@@ -2,9 +2,24 @@ import * as T from 'three'
 import routes from '../data/routes.json'
 import {Forms,surface,random,pavers,PI,texture} from './forms'
 import {grove} from './grove'
+// Decorrelate periodic ground detail while preserving continuous UVs.
+export function groundMaterial(m:T.MeshStandardMaterial) {
+ m.onBeforeCompile=(shader)=>{
+  shader.vertexShader='varying vec2 groundPos;\n'+shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\ngroundPos=(modelMatrix*vec4(position,1.)).xz;')
+  shader.fragmentShader='varying vec2 groundPos;\n'+shader.fragmentShader.replace('#include <map_fragment>', `
+   #include <map_fragment>
+   vec2 q=groundPos;
+   vec3 detail=texture2D(map,q*.078+sin(q.yx*.063)*.22).rgb;
+   vec3 coarse=texture2D(map,q*.013).rgb;
+   float v=.48+.18*sin(q.x*.86+q.y*.14);
+   diffuseColor.rgb=mix(diffuseColor.rgb,detail*diffuse,v)*(.72+coarse.r*.57);
+  `)
+ }
+ return m
+}
 export function paths(){
  const f=new Forms(),rand=random(713),g=new T.Group()
- const path=surface('loam',0xffedd4),gravel=surface('granite',0xffefcb)
+ const path=groundMaterial(surface('loam',0xffedd4)),gravel=surface('granite',0xffefcb)
  for(const {points,width,id} of [...routes,{id:'link',points:[[585.5,700.5],[585.5,658.5]],width:7}]){
   for(let i=1;i<points.length;i++){
    const [x,z]=points[i-1],[X,Z]=points[i],d=Math.hypot(X-x,Z-z)
@@ -14,7 +29,7 @@ export function paths(){
    for(const s of [-1,1])f.box(gravel,(x+X)/2+s*width/2*Math.cos(a),-.04,(z+Z)/2-s*width/2*Math.sin(a),.13,.125,d,2.5).rotation.y=a
    if(!['sarpa-adiyogi','sarpa-nandi','promenade','link','nandi-devi','nandi-spanda'].includes(id)) continue
    const plants:number[][]=[]
-   if(id!=='link'&&z<720)for(let j=8;j<d-5;j+=15){
+   if(id!=='link')for(let j=8;j<d-5;j+=z>720?22:15){
     for(const side of [-1,1]){
      const offset=side*(width/2+2.6+rand()*1.8)
      const px=x+j*Math.sin(a)+offset*Math.cos(a),pz=z+j*Math.cos(a)-offset*Math.sin(a)
@@ -22,9 +37,10 @@ export function paths(){
      plants.push([px,pz,8+rand()*5,rand()<.87?1:0])
     }
    }
-   if(plants.length){
-    const chunk=grove(i+4,plants)
-    chunk.userData.center=[(x+X)/2,(z+Z)/2];g.add(chunk)
+   for(let k=0;k<plants.length;k+=6){
+    const set=plants.slice(k,k+6),center=set[Math.floor(set.length/2)]
+    const chunk=grove(i+4+k,set)
+    chunk.userData.center=[center[0],center[1]];g.add(chunk)
    }
   }
  }

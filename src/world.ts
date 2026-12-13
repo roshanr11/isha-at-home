@@ -5,7 +5,7 @@ import {Forms,surface,V} from './forms'
 import {illumination,sanctuary,stambha,core} from './dhyanalinga'
 import {gardens,woodland} from './grove'
 import {atmosphere} from './sky'
-import {field,paths} from './grounds'
+import {field,paths,groundMaterial} from './grounds'
 import {devi,deviHeight,deviBlocked} from './devi'
 import {unveiling,adiyogi,adiyogiHeight,adiyogiBlocked} from './adiyogi'
 import {campus,hallBlocked,campusBlocked,campusHeight} from './campus'
@@ -48,7 +48,7 @@ export function create(canvas:HTMLCanvasElement){
  const scene=new T.Scene(),cam=new T.PerspectiveCamera(53,innerWidth/innerHeight,.092,19000)
  cam.rotation.order='YXZ'
  const light=atmosphere(scene),base=new Forms()
- base.box(surface('meadow',0xe2cba9),200,-.14,200,2570,.23,2570,8)
+ base.box(groundMaterial(surface('meadow',0xd8c7a7)),200,-.14,200,2570,.23,2570,8)
  const temple=place('dhyanalinga',sanctuary(),stambha()),first=place('dhyanalinga',core())
  const trees=place('dhyanalinga',gardens()),early=field(),remote=woodland(),mountains=terrain()
  const carving=place('dhyanalinga',workshop());carving.name='Carving study'
@@ -56,6 +56,9 @@ export function create(canvas:HTMLCanvasElement){
  const context=campus(),routes=paths(),bull=place('nandi',nandi()),deity=place('devi',devi(illumination)),bust=place('adiyogi',adiyogi(illumination))
  const garland=place('adiyogi',unveiling())
  scene.add(routes,context,deity,bust,bull,garland)
+ // The enclosed arcade occludes the rest of the campus for its westward views.
+ const outer=[remote,context,routes,bull,deity,bust,garland]
+ for(const o of outer)o.traverse(m=>m.layers.set(1))
  const hardware=renderer.getContext(),dbg=hardware.getExtension('WEBGL_debug_renderer_info')
  const gpu=dbg?hardware.getParameter(dbg.UNMASKED_RENDERER_WEBGL):'unknown'
  const low=/swiftshader|llvmpipe/i.test(gpu)
@@ -68,7 +71,7 @@ export function create(canvas:HTMLCanvasElement){
  resize()
  const ray=new T.Raycaster()
  function pick(x:number,y:number){
-  ray.setFromCamera(new T.Vector2(x/innerWidth*2-1,1-y/innerHeight*2),cam)
+  ray.layers.enableAll();ray.setFromCamera(new T.Vector2(x/innerWidth*2-1,1-y/innerHeight*2),cam)
   const targets=[temple,first,bull,deity,bust,...context.children].filter(o=>o.visible)
   const hit=ray.intersectObjects(targets,true)[0]
   if(hit){
@@ -104,7 +107,11 @@ export function create(canvas:HTMLCanvasElement){
     const p=c.userData.center
     c.visible=!p||Math.hypot(x-p[0],z-p[1])<(low?104:166)
    }
-   const key=[phase(d).id,cx,cz,hour,garland.visible].join('/')
+   const [u,v]=local('dhyanalinga',x,z)
+   const facing=cam.getWorldDirection(new V()).dot(new V(0,0,-1).applyQuaternion(temple.quaternion))
+   const enclosed=arcade&&Math.abs(u)<2.72&&v>=14&&v<32.1&&y<2.6&&facing>.982&&cam.fov<85
+   if(enclosed)cam.layers.disable(1);else cam.layers.enable(1)
+   const key=[phase(d).id,cx,cz,hour,garland.visible,enclosed].join('/')
    if(renderer.shadowMap.enabled&&key!==shadow){renderer.shadowMap.needsUpdate=true;shadow=key}
 
    if(highlight&&d===date){
