@@ -193,7 +193,7 @@ function lit(group:T.Group,shell=0){
       bool wallFace=x>8.66 && x<8.71 && y>.25 && y<3.74;
       if(floorFace || wallFace) {
         float u=floorFace?(local.x+9.)/.0375:(local.x>0.?576.:480.)+y*24.;
-        vec3 irradiance=texture2D(irradianceAtlas,vec2(u/672.,1.-(z-10.)/24.)).rgb;
+        vec3 irradiance=textureLod(irradianceAtlas,vec2(u/672.,1.-(z-10.)/24.),0.).rgb;
         float fade=smoothstep(10.,12.,z)*smoothstep(0.,1.2,34.-z);
         float proximity=irradiance.r;
         float direct=irradiance.g;
