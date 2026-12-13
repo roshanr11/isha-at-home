@@ -63,39 +63,57 @@ export function niches(f:Forms) {
   const back=finish('niche',0x453936)
   const stone=finish('sill',0xb0947a)
   const rng=random(11397)
-  const front=10.643, depth=.829
+  const front=10.537, depth=.935
+  let piece=0
   // Twenty-seven rooms between twenty-eight supports. The visitor's count
   // and the spacing in the photographs are independent constraints.
   function course(m:T.Material,a:number,r:number,y:number,w:number,h:number,d:number,off=0) {
     const x=Math.sin(a)*r + Math.cos(a)*off
     const z=Math.cos(a)*r - Math.sin(a)*off
-    f.box(m,x,y,z,w,h,d,.73).rotation.y=a
+    const face=f.box(m,x,y,z,w,h,d,.73)
+    face.rotation.y=a
+    // The integer part selects a cut stone, the fractional part spans
+    // that face only. Do not wrap grout around a wall in polar space.
+    const uv=face.geometry.attributes.uv
+    for(let j=0;j<uv.count;j++) {
+      const k=Math.floor(j/8)
+      const u=uv.getX(j)*.73/(k===0 ? d:w)
+      const v=uv.getY(j)*.73/(k===1 ? d:h)
+      uv.setXY(j,piece%29+.0005+.999*u,Math.floor(piece/29)+.0005+.999*v)
+    }
+    piece++
   }
   for(let i=0;i<bays.length;i++){
     const a=bays[i],wide=2*Math.tan(.5*pitch)*front
-    const fill=1.017
+    const fill=1.126
     // Recessed grouted core, split facing stones and running bond.
-    course(back,a,front+.461,.917,fill,1.188,.803)
+    course(back,a,front+.486,.905,fill,1.155,.865)
     for(let row=0;row<5;row++){
       const low=.336+row*.227
       let x=-fill*.5
       while(x<fill*.5-.008){
-        const next=x+.245+.166*rng()
+        const next=x+.211+.156*rng()
         const end=next>fill*.5-.172?fill*.5:next
-        const d=.18+ .024*rng()
-        course(blocks,a,front+.091,low+.111,end-x-.009,.219,d,(x+end)*.5)
+        const d=.182+.013*rng()
+        course(blocks,a,front+.091,low+.1132,end-x-.0004,.2266,d,(x+end)*.5)
         x=end
       }
     }
-    course(cap,a,front+.332,1.756,wide+.012,.58,.812)
-    course(stone,a,front+.324,1.476,wide+.012,.041,.856)
-    course(stone,a,front+.307,2.053,wide+.012,.046,.86)
+    course(cap,a,front+.401,1.765,wide+.094,.583,.854)
+    course(stone,a,front+.408,1.476,wide+.049,.032,.889)
+    course(stone,a,front+.415,2.053,wide+.074,.027,.914)
     if(i<bays.length-1) {
       const q=a+.5*pitch
       course(back,q,front+depth,.91,1.474,1.181,.189)
-      course(stone,q,front+.412,.325,1.34,.051,.936)
-      for(const s of [-1,1])
-        course(blocks,q,front+depth*.495,.89,.152,1.158,depth+.018,s*.64)
+      course(stone,q,front+.441,.328,1.34,.056,1.016)
+      // Five bed joints continue into the dark return. The narrow
+      // jamb stands inside the recess instead of filling the opening.
+      for(const s of [-1,1])for(let j=0;j<5;j++) {
+        const start=.166, middle=.493+.085*((j+i)%2)
+        for(const [l,r] of [[start,middle],[middle,depth]]){
+          course(blocks,q,front+(l+r)*.5,.4492+j*.227,.132,.2266,r-l-.001,s*.568)
+        }
+      }
     }
     const mid=radius((apex+sill)*.5)
     const span=.016, offset=width*mid

@@ -48,15 +48,21 @@ vec3 atmosphereInHall(vec3 source, vec3 p, vec3 eye) {
     // A cool, broad entrance source behind the central stone. All distances
     // are finite and local. A ray ending on the shaft never reaches the
     // bright air several metres behind it.
-    float bright=columnLight(p,eye,vec3(.0,2.19,3.74),vec3(1.39,1.83,1.77),.24);
-    float fan=columnLight(p,eye,vec3(.0,2.08,5.2),vec3(4.43,2.893,2.72),.21);
-    float air=columnLight(p,eye,vec3(.0,2.46,7.46),vec3(10.1,7.6,4.71),.0);
+    float bright=columnLight(p,eye,vec3(.0,2.19,3.74),vec3(1.192,1.78,1.77),.24);
+    float fan=columnLight(p,eye,vec3(.0,2.08,5.2),vec3(4.17,2.238,2.817),.21);
+    float air=columnLight(p,eye,vec3(.0,2.46,7.46),vec3(11.38,9.47,4.17),.0);
     float hall=1.-smoothstep(12.27,14.26,length(p.xz));
     float nearDust=columnLight(p,eye,vec3(.0,2.79,-1.46),vec3(4.46,3.57,3.4),.0);
-    float medium=max(.0,.109*air+.574*fan+1.829*bright);
-    vec3 direct=vec3(1.142,1.269,1.493)*medium;
-    direct+=vec3(.038,.041,.048)*nearDust;
-    vec3 shade=source*mix(vec3(1.),vec3(.231,.248,.3),hall)*exp(-1.46*medium);
+    float medium=max(.0,.179*air+.198*fan+1.246*bright);
+    vec3 segment=p-eye;
+    float u=clamp((3.78-eye.z)*sign(segment.z)/max(.003,abs(segment.z)),.0,1.);
+    vec3 onRay=eye+u*segment;
+    FaceSample fog=sampleFace(3,onRay.xy*vec2(.132,.171),0.,.009);
+    float density=.759+.249*clamp(fog.reflectance.g,.43,1.79);
+    medium*=density;
+    vec3 direct=mix(vec3(.687,.93,1.269),vec3(1.18,1.06,1.064),smoothstep(1.574,4.196,onRay.y))*medium;
+    direct+=vec3(.047,.045,.044)*nearDust;
+    vec3 shade=source*mix(vec3(1.),vec3(.221,.239,.305),hall)*exp(-2.678*medium);
     return shade+direct;
   }
   if(backLight<.5)return source;

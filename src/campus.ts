@@ -11,6 +11,7 @@ import { pondWater, waterline } from './pond-water'
 import { aquatic, clippedHedge } from './pond-plants'
 import sites from '../data/landmarks.json'
 import { grove } from './grove'
+import { spandaBays, baysBlocked, baysHeight } from './spanda-bays'
 import { toYaw } from './geo'
 import { pondRings, waterDistance } from './shore'
 import {
@@ -70,7 +71,8 @@ export function campusHeight(x: number, z: number) {
   const [t, d] = pond.local(x, z)
   if (abs(t) < 2.1 && abs(d) < 11) return abs(t) > 0.36 ? 0.07 + rise(d) : 0
   if (abs(t) < 2.14 && abs(d) <= 20) return 0.06
-  return 0
+  const [p, q] = spanda.local(x, z)
+  return baysHeight(p, q)
 }
 export function hallBlocked(x: number, z: number) {
   const [p, q] = spanda.local(x, z),
@@ -97,6 +99,8 @@ export function campusBlocked(x: number, z: number) {
   const [a, b] = gate.local(x, z)
   if (sarpaBlocked(a, b)) return true
   if (hallBlocked(x, z) || tanksBlocked(x, z)) return true
+  const [p, q] = spanda.local(x, z)
+  if (baysBlocked(p, q)) return true
   const [h, j] = sadhana.local(x, z)
   if (abs(h) < 32.4 && abs(j) < 8.5) return true
   const [k, l] = bhiksha.local(x, z)
@@ -734,12 +738,13 @@ function spandaGarden() {
       card(x, 1, 59.9 + rand(), w, w, 0.58 + rand() * 0.49)
     }
   }
+  const bays = spandaBays(card)
   feet.count = trees
   canopy.count = index
   canopy.receiveShadow = true
   const group = f.finish()
   const foliage = new T.LOD().addLevel(canopy, 0).addLevel(new T.Group(), 200)
-  group.add(foliage, feet)
+  group.add(foliage, feet, bays)
   spanda.place(group)
   group.name = '' // click-through ground, independent of the dated hall volume
   return group

@@ -6,7 +6,7 @@
 import * as T from 'three'
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js'
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js'
-import { grove } from './grove'
+import { grove, leafLight } from './grove'
 import { Forms, PI, V, gold, random, shade, surface, texture } from './forms'
 
 const { abs, cos, sin, max, min, pow, hypot, exp } = Math
@@ -734,8 +734,8 @@ function palms() {
     ],
     shrubs,
   )
-  const bark = surface('bark')
-  bark.color.setRGB(2.82, 3.68, 5.37)
+  const bark = surface('palm-scar')
+  bark.color.setRGB(1.52, 1.57, 1.75)
   bark.onBeforeCompile = (shader) => {
     shader.fragmentShader = shader.fragmentShader.replace(
       '#include <map_fragment>',
@@ -744,7 +744,7 @@ function palms() {
       float run=vMapUv.y;
       float ridge=abs(fract(run*8.91+.064*cos(vMapUv.x*17.3+run*18.56))-.5);
       vec3 base=mix(vec3(.41,.45,.29),vec3(1.),smoothstep(.03,1.19,run));
-      diffuseColor.rgb*=base*(1.0-.47*(1.0-smoothstep(.0,.105,ridge)));
+      diffuseColor.rgb*=base*(1.0-.15*(1.0-smoothstep(.0,.105,ridge)));
     `,
     )
   }
@@ -761,6 +761,7 @@ function palms() {
   }
   fan.computeVertexNormals()
   const frond = new T.MeshLambertMaterial({ map: texture('coconut'), alphaTest: 0.3, side: T.DoubleSide })
+  frond.onBeforeCompile = leafLight
   const branches = 12
   const leaves = new T.InstancedMesh(fan, frond, plants.length * branches)
   const place = new T.Object3D()

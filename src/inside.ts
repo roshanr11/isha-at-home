@@ -34,8 +34,9 @@ export function interior(m:T.MeshStandardMaterial, light:{value:number}) {
       crystal:{value:texture('gneiss')},
     })
     shader.vertexShader =
-      'varying vec3 station,originalNormal,sourceEye;\n'+shader.vertexShader.replace(
+      'varying vec2 layerUV; varying vec3 station,originalNormal,sourceEye;\n'+shader.vertexShader.replace(
         '#include <begin_vertex>',`#include <begin_vertex>
+        layerUV=uv;
         station=position;
         originalNormal=normal;
         sourceEye=transpose(mat3(modelMatrix))*(cameraPosition-modelMatrix[3].xyz);`,

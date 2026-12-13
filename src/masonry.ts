@@ -112,7 +112,7 @@ export function colonnade(f: Forms, s: number) {
     if (i < 3) relief(f, s, profile.reliefCenters[i], (s > 0 ? 3 : 0) + i)
   }
   for (let k = 0; k < 6; k++) {
-    const a = [9.89, 12.75, 17.1, 21.28, 25.38, 29.46, 32.47]
+    const a = [10.982, 12.75, 17.1, 21.28, 25.38, 29.46, 32.47]
     dress(
       f,
       rock,
@@ -126,20 +126,33 @@ export function colonnade(f: Forms, s: number) {
       2.3,
     )
   }
+  // A straight rear cut at z≈10 would pierce the inner brick surface
+  // beside the portal. Step the last tile row along the outer curvature.
+  // These bearing depths are inferred. Check the full mesh after export.
+  const tail = (x:number)=>Math.max(9.951, 11.094-.233*(x-3.17))
   for (const [a, b] of [[9.95, profile.outerBend], [profile.outerBend, 32.45]]) {
-    f.box(shadow, s * 6.02, centre(6.02) + 0.086, (a+b)/2, 6.07, 0.138, b-a).rotation.z = angle
+    const bed=f.box(shadow, s * 6.02, centre(6.02) + 0.086, (a+b)/2, 6.07, 0.138, b-a)
+    bed.rotation.z = angle
+    if (a<10) {
+      const p=bed.geometry.attributes.position
+      for(let k=0;k<p.count;k++) if(p.getZ(k)<0)
+        p.setZ(k,tail(6.02+s*p.getX(k))-.071-bed.position.z)
+      bed.geometry.computeVertexNormals()
+    }
   }
   for (let j = 0; j < 18; j++) {
     const x = 3.17 + (j + 0.5) * 0.315
     for (let i = 0; i < 12; i++) {
+      const from=i===0 ? tail(x) : 9.9535+i*1.876
+      const to=11.8185+i*1.876
       const p = f.box(
         fired,
         s * x,
         centre(x) - 0.001 + rng() * 0.006,
-        10.886 + i * 1.876,
+        (from+to)/2,
         0.309,
         0.061,
-        1.865,
+        to-from,
         1.22,
       )
       p.rotation.z = angle
@@ -150,7 +163,7 @@ export function colonnade(f: Forms, s: number) {
     }
   }
   for (let i = 0; i < 16; i++) {
-    const z = 10.01 + i * 1.49
+    const z = i===0 ? 11.145 : i===1 ? 12.017 : 10.01 + i * 1.49
     dress(f, oak, s * 5.95, centre(5.95) - 0.108, z, 5.76, 0.163, 0.118, 0.006, 2.3, 0.77).rotation.z =
       angle
   }

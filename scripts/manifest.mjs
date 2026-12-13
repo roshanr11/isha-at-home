@@ -85,12 +85,25 @@ for (const file of fs.readdirSync('public/materials').sort()) {
       'CC0 1.0, Poly Haven. Amal Kumar'+(only?'':', Charlotte Baglioni, Rob Tuytel')+'. Processed material examples from outside the site. See research/scan-survey.md.',only?refs.slice(0,1):refs)
     continue
   }
+  if (['coconut.webp', 'twig.webp', 'palm-scar.webp'].includes(file)) {
+    const trunk = file === 'palm-scar.webp'
+    const frond = file === 'coconut.webp'
+    const artists = (trunk ? 'Dimitrios Savva' : 'Rob Tuytel') + ' and Rico Cilliers'
+    entry(
+      'public/materials/' + file,
+      trunk ? 'Palm bark and occlusion' : frond ? 'Folded coconut leaflets' : 'Branch and broadleaf spray',
+      'npm ci --prefix scripts/scans && node scripts/scans/garden.mjs',
+      frond
+        ? original
+        : 'CC0 1.0, Poly Haven. ' + artists + '. Surface example from outside the site. See research/garden.md.',
+      frond ? ['prem-nandi'] : [trunk ? 'cc0-palm-bark' : 'cc0-island-leaves'],
+    )
+    continue
+  }
   const atlas = file === 'arcade.webp'
   const transport = ['court.webp', 'bounce.webp'].includes(file)
   const authored = file === 'figures.webp'
-  const foliage = ['woodland.webp', 'coconut.webp', 'twig.webp', 'pasture.webp', 'tilth.webp'].includes(
-    file,
-  )
+  const foliage = ['woodland.webp', 'pasture.webp', 'tilth.webp'].includes(file)
   entry(
     'public/materials/' + file,
     authored
@@ -117,6 +130,17 @@ for (const file of fs.readdirSync('public/materials').sort()) {
 entry('data/barrier-fit.json','Post, chain and vessel registration','OPENBLAS_NUM_THREADS=1 .venv/bin/python scripts/fit-barrier.py > data/barrier-fit.json',original,
   ['dh-portal-close','dh-reverse09','dh-inner-wide','dh-seated'])
 entry('data/chamber-light.json','Static transport checks','sh scripts/rebuild-gallery.sh',original,['prem-inner','sojourn-side','dh-reverse09','dh-seated'])
+const photos=json('data/photo-views.json')
+assert.equal(new Set(photos.map(p=>p.view)).size,photos.length,'duplicate photo view')
+for (const p of photos) {
+  const photo=sources.get(p.source)
+  assert(photo?.url.startsWith('https://'),p.source)
+  assert(places.some(l=>l.id===p.place),p.place)
+  if(p.basis==='clock')assert.equal(photo.captureDate,p.date,p.source)
+  else if(p.basis==='archive')assert.equal(sources.get(p.archiveSource??p.source).observedBy,p.date,p.source)
+  else assert.equal(p.basis,'present')
+}
+entry('data/photo-views.json','Registered cameras, source references and time settings','node scripts/test-photo-views.mjs',original,photos.flatMap(p=>p.archiveSource?[p.source,p.archiveSource]:[p.source]))
 entry('data/rear-check.json','Rear silhouette and withheld waterline check','OPENBLAS_NUM_THREADS=1 .venv/bin/python scripts/fit-rear.py > data/rear-check.json',original,['dh-backlit22'])
 entry('data/seated-check.json','Oblique chamber check','OPENBLAS_NUM_THREADS=1 .venv/bin/python scripts/test-seated.py > data/seated-check.json',original,['dh-seated'])
 entry('data/chamber-initial.json','Single-view camera estimates','At d984045 run scripts/fit-basin.py',original,['prem-inner','sojourn-side','dh-reverse09'])
@@ -186,7 +210,8 @@ for (const [file, refs] of Object.entries({
 }
 entry('scripts/studies/devi-relief.ts', 'Isolated object study at arbitrary scale', 'node scripts/devicourt-relief.mjs', original,
   ['prem-devi','devi-sanctum','relief-sangha','relief-red'])
-entry('src/spanda-pillars.ts', 'Isolated source-based architectural detail', 'node scripts/spanda-study.mjs', original, ['spanda-garden-photo'])
+entry('src/spanda-pillars.ts','Spanda garden stone shaft study','node scripts/spanda-study.mjs',original,['spanda-garden-photo','spanda-bays-photo'])
+entry('src/spanda-bays.ts','Three-bay shelter, footprint and location inferred','node scripts/capture-spanda-bays.mjs',original,['spanda-garden-photo','spanda-bays-photo','spanda-lawn-photo'])
 for (const path of ['src/terrain.b64', 'src/terrain-motion.b64', 'data/terrain-horizon.json'])
   entry(
     path,

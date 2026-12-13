@@ -60,6 +60,8 @@ export const views = [
   view('adiyogi','January twilight',[.4127,2.1678,46.0506],[-.6752,19.3822,0],54.2407,18.45,true),
   view('dhyanalinga','From the cells',seated.eye,seated.aim,seated.vfov,20,true),
   view('dhyanalinga','Rear silhouette',rear.pose.eye,rear.pose.aim,rear.pose.vfov,10,true),
+  view('spanda','Garden shelters',[-3.7394,1.4001,40.6717],[-23,2.4519,47.8535],18.8137,10),
+  view('adiyogi','South promenade',[0,1.65,400.56884816547],[2.22169197397,32.31589633199,0],17.93392768305,11),
 ]
 
 // These settings remain independent of the eye point and apply to both dates.

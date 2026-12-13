@@ -1,13 +1,13 @@
 {
-  "geometry": "45f6f7b26d0e56ef6d06ebcc3b00e8a7720ca843e6ef9262570099e668b078df",
+  "geometry": "a2cfca20557984382b01e8657aef561baa2974ba4b7aa779e22e08eba82f241f",
   "chartSize": 640,
   "check": {
     "floor": {
       "samples": 277452,
       "mean": [
-        0.88842,
-        0.91109,
-        0.8282
+        0.86944,
+        0.88152,
+        0.81004
       ]
     },
     "bank": {
@@ -27,11 +27,11 @@
       ]
     },
     "wall": {
-      "samples": 362052,
+      "samples": 360734,
       "mean": [
-        0.85338,
-        0.77802,
-        0.78568
+        0.88303,
+        0.80957,
+        0.79925
       ]
     }
   },
@@ -39,6 +39,7 @@
     "basin",
     "drum",
     "offerings",
-    "festoon"
+    "festoon",
+    "drape"
   ]
 }

@@ -1,3 +1,4 @@
+import { photographs } from './photographs'
 import inventory from '../data/landmarks.json'
 import plan from '../data/plan.json'
 import routes from '../data/routes.json'
@@ -13,6 +14,7 @@ type Source = {
   url: string
   publisher: string
   rights: string
+  attribution?:string
   status?: string
   captureDate?: string
   publicationDate?: string
@@ -63,26 +65,30 @@ const extra: Record<string, string[]> = {
     'ta-dhyanalinga',
     'dh-tour-2026',
   ],
-  adiyogi: ['kovai-front', 'kovai-angle', 'kovai-walk', 'pm-2017', 'guru-2019', 'ridge-holdout'],
+  adiyogi: ['adi-yellow-path', 'kovai-front', 'kovai-angle', 'kovai-walk', 'pm-2017', 'guru-2019', 'ridge-holdout'],
   devi: ['devi-roof', 'dh-campus-aerial', 'devi-ritual', 'devi-sanctum', 'ta-biography'],
+  spanda: ['spanda-garden-photo','spanda-lawn-photo','spanda-bays-photo'],
   nandi: ['osm-nandi', 'pond-court-photo', 'dh-tour-2026', 'prem-nandi', 'retreat-2017'],
 }
 const section = `<figure><svg viewBox="0 0 320 148" fill="none" stroke="currentColor" stroke-width="1"><path d="M14 116H306 M36 116V96 A124 86 0 0 1 284 96 V116 M40 116V96 A120 82 0 0 1 280 96V116 M157 9v-6h6v6"/><path stroke-dasharray="3 4" d="M36 92H284M160 10V120 M22 10H160 M22 10V116"/><path d="M36 122v12m248-12v12M36 127h248M146 116v-9h9V78q5-8 10 0v29h9v9"/><g font-size="10" text-anchor="middle" fill="currentColor" stroke="none"><text x="160" y="142">76 ft · 23.16 m</text><text x="16" y="62" transform="rotate(-90 16 62)">≈ 10 m</text></g></svg><figcaption>Illustrative section · elliptic profile and stone base. Wall thickness is schematic.</figcaption></figure>`
-function photoViews() {
-  const cameras = [
-    ['dh-night-axial', 0, 'Axial approach · 5∶3'],
-    ['dh-portal-close', 2, 'Stone threshold · 16∶9'],
-    ['dh-inner-wide', 19, 'Inside the dome · 5∶3'],
-  ] as const
-  return `<h3>Through the lens</h3><p>These cameras return to the present study. Compare them with the linked photographs. The dates identify archived copies. The exposure dates are unknown.</p>
- ${cameras
-   .map(([id, i, name]) => {
-     const source = sources.find((s) => s.id === id)
-     if (!source || views[i]?.id !== 'dhyanalinga') return ''
-     const archive = source.observedBy ?? source.repositoryDate
-     return `<button class="line" data-match="${i}">${name}${icon(ChevronRight)}</button><a target="_blank" rel="noopener" href="${source.url}">View photograph${archive ? ' · archived by ' + human(archive) : ''} ${icon(ArrowUpRight)}</a>`
-   })
-   .join('')}`
+function photoViews(place:string) {
+  const cameras=photographs.filter(p=>p.place===place)
+  if(!cameras.length)return ''
+  return `<h3>Through the lens</h3><p>Match a photograph in the 3D model. The frame follows the original proportions. Move to leave it. Camera clocks can be wrong. Archive dates tell us when a picture was already in circulation.</p>
+    ${cameras.map(p=>{
+      const source=sources.find(s=>s.id===p.source)!
+      const earlier=sources.find(s=>s.id===p.archiveSource)
+      const observed=source.observedBy ?? source.repositoryDate
+      const when=p.basis==='clock' ? 'Camera clock · '+human(p.date!)+' · '+p.clock :
+        p.basis==='archive' ? 'Archive · '+human(p.date!) :
+        'Present study · exposure date unknown'
+      return `<div class="photo-entry"><button class="line" data-match="${p.view}">${views[p.view].name}${icon(ChevronRight)}</button>
+        <small>${when} · ${p.size.join(' × ')}</small>
+        <p>${p.note}</p>
+        <a target="_blank" rel="noopener" href="${source.url}">View photograph ${icon(ArrowUpRight)}</a>
+        ${earlier?`<a target="_blank" rel="noopener" href="${earlier.url}">Earlier copy ${icon(ArrowUpRight)}</a>`:''}
+        <small>${source.attribution || source.publisher}${p.basis==='present' && observed?' · archived by '+human(observed):''}</small></div>`
+    }).join('')}`
 }
 export function record(id: string, d: string) {
   const l = site(id)
@@ -103,7 +109,8 @@ export function record(id: string, d: string) {
    .map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`)
    .join('')}</dl>
  <p>${titles[id] ? l.description : ''} ${l.dimensions || ''}</p>
- ${id === 'dhyanalinga' ? section + photoViews() : ''}
+ ${id === 'dhyanalinga' ? section : ''}
+ ${photoViews(id)}
  <small>${l.locationBasis} · ${l.lat?.toFixed(5) ?? '—'}° N, ${l.lon?.toFixed(5) ?? '—'}° E</small>
  ${views.map((v, i) => (v.id !== id ? '' : `<button class="line" data-go="${i}">${v.name}${icon(ChevronRight)}</button>`)).join('')}
  ${history.length ? '<h3>Place history</h3>' + history.map((e) => eventButton(e)).join('') : ''}
@@ -129,13 +136,13 @@ export function eventPanel(e: (typeof events)[number], d: string) {
  <button class="line" data-panel="history">All milestones ${icon(ChevronRight)}</button>`
 }
 export function credits() {
-  return `<div class="kicker">Research record</div><h2>Sources & rights</h2><p>Independent reconstruction, Coimbatore. Project endpoint 14 December 2026 IST. Latest dated historical report in this study is 25 November 2026. Present-day context is a composite.</p>
+  return `<div class="kicker">Research record</div><h2>Sources & rights</h2><p>Independent reconstruction, Coimbatore. Project endpoint ${human(end)} IST. Latest dated historical report in this study is 25 November 2026. Present-day context is a composite.</p>
  <p>Coordinates use WGS84 with an origin at 10.9778° N, 76.7351° E, a level campus and a Copernicus surface with SRTM gap filling beyond it. Walks are approximate. This is not an on-site navigation aid.</p>
  <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors · ODbL</a><a href="research/geo.md" target="_blank">Map provenance & licensing</a>
  <p>Produced using Copernicus WorldDEM-30 © DLR e.V. 2010–2014 and © Airbus Defence and Space GmbH 2014–2018 provided under COPERNICUS by the European Union and ESA. All rights reserved. SRTM data courtesy of the U.S. Geological Survey.</p>
  <a target="_blank" href="data/source-index.json">Complete source register</a>
  <a target="_blank" href="data/assets.json">Asset credits and checksums</a>
- <p>Selected rock, paving, split stone and weathering samples are CC0 assets from Poly Haven. They illustrate material response. No surface scans were made at the center.</p>
+ <p>Selected rock, paving, split stone, palm bark, broadleaf and weathering samples are CC0 assets from Poly Haven. They illustrate material response. All are material analogues. Palm Tree Bark by Dimitrios Savva and Rico Cilliers. Island Tree 01 by Rob Tuytel and Rico Cilliers.</p>
  <a target="_blank" href="research/scan-survey.md">Material artists, licences and processing</a>
  <a target="_blank" href="research/terrain.md">Terrain and skyline checks</a>
  <a target="_blank" href="research/history.md">Historical research</a>

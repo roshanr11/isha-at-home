@@ -243,7 +243,7 @@ function floating(f:Forms) {
   }
 }
 
-export function basin(core: Forms, arrangements: Forms, festoon: Forms) {
+export function basin(core: Forms, arrangements: Forms, festoon: Forms, drape: Forms) {
   surround(core)
   coils(core)
   stoneAndDrape(core)
@@ -258,8 +258,9 @@ export function basin(core: Forms, arrangements: Forms, festoon: Forms) {
     ],36)
     bowl.scale.y=1.08
     // The wreath follows the crown and drapes past the two shoulders.
-    garland(festoon,[[0,4.224,.028],[s*.312,4.136,.045],[s*.497,3.921,.075],
-      [s*.549,3.641,.079],[s*.551,2.512,.084],[s*.584,lip+.035,.139]],s+71,.045)
+    garland(drape,[[0,4.217,.024],[s*.242,4.162,.025],[s*.437,4.003,.041],
+      [s*.519,3.834,.042],[s*.546,3.682,.041],[s*.554,3.211,.049],
+      [s*.572,2.497,.056],[s*.602,lip+.115,.074],[s*.66,lip+.043,.125]],s+71,.037)
     // Rest against the top of the projecting head and drop under gravity.
     garland(festoon,[[0,lip+.237,1.988],[s*.226,lip+.19,2.011],[s*.466,lip+.061,1.979],
       [s*.582,lip-.036,1.926],[s*.639,1.198,1.873],[s*.627,.778,1.876],

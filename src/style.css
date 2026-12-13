@@ -875,3 +875,19 @@ header button,
 #bottom input {
   pointer-events: auto;
 }
+
+/* Outside the registered photograph, preserve peripheral context for
+   navigation while making the four calibrated corners legible. */
+#frame {
+  position:fixed;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  pointer-events:none;
+  box-shadow:0 0 0 150vmax #0c0705ab;
+  outline:1px solid #ffe4bf44;
+}
+.photo-entry { padding-bottom:1.1rem }
+.photo-entry p { margin:.5rem 0 }
+.photo-entry a { margin-right:.8rem }
+.photo-entry small { display:block; margin-top:.4rem }

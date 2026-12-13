@@ -1,5 +1,45 @@
 [
   {
+    "id": "adi-yellow-path",
+    "title": "Adiyogi beyond chevron paving and yellow flowering borders",
+    "publisher": "charwin19, compass on GitHub",
+    "url": "https://github.com/charwin19/compass/blob/fbbf380fe94495b47704183fb945b2902733cfb9/frontend/images/destinations/coimbatore.jpg",
+    "accessed": "2026-12-14",
+    "publicationDate": null,
+    "captureDate": null,
+    "eventDate": null,
+    "observedBy": "2026-09-16",
+    "location": "Adiyogi, Coimbatore. Repository destination, sculpture and ridge agree.",
+    "locator": "frontend/images/destinations/coimbatore.jpg. The file in spots/isha_center.jpg is a smaller version of the same photograph. See research/early-audit.md.",
+    "dimensionsPx": [
+      1280,
+      1707
+    ],
+    "camera": "Near the axis of a long paved approach, facing the pavilion. The distant ridge crosses above the crown. No capture EXIF.",
+    "claims": [
+      "Shallow chevrons cross the width of a pale walkway. Low ropes follow yellow-flowering strips on both sides. Signboards punctuate the edges and two blue barriers interrupt the near field.",
+      "A small warm-colored cap overlaps the neck. Beyond the shoulders a line of trees separates the forecourt from the mountains. A pale patch of exposed rock appears above and left of the crown."
+    ],
+    "conflicts": [
+      "The two archive images are related copies. The temporary barriers, signs, planting and ground conditions have unknown dates and duration. The archive does not support moving these details to the 2017 unveiling.",
+      "The camera position, focal length, survey geometry and absolute direction are unverified."
+    ],
+    "attribution": "Public copy from the compass repository by charwin19. Original photographer unidentified.",
+    "rights": "No photograph reuse grant established.",
+    "permittedUse": "Link, metadata and visual comparison only. No image distributed.",
+    "status": "inspected",
+    "sha256": "2c7b5b72efff38e492b2c8eddde526efcf956ab8f88b9b56391af840a3a2bc3c",
+    "context": {
+      "url": "https://github.com/charwin19/compass/blob/fbbf380fe94495b47704183fb945b2902733cfb9/frontend/images/spots/isha_center.jpg",
+      "sha256": "8be09c1b38ae312fae39a44da915725403e5d144d4c120451c1e141730cba7b1"
+    },
+    "relatedSourceIds": [
+      "kovai-walk",
+      "sojourn-adiyogi"
+    ],
+    "register": "data/early-sources.json"
+  },
+  {
     "id": "adiyogi-invite17",
     "title": "Mahashivratri notice ahead of the Adiyogi unveiling",
     "publisher": "Australian Isha Sathsang newsletter template, archived by ram-manthry",
@@ -136,6 +176,74 @@
       }
     ],
     "register": "data/surface-sources.json"
+  },
+  {
+    "id": "cc0-island-leaves",
+    "title": "Island Tree 01 · small broadleaf maps",
+    "publisher": "Poly Haven · Rob Tuytel and Rico Cilliers",
+    "url": "https://polyhaven.com/a/island_tree_01",
+    "accessed": "2026-12-14",
+    "publicationDate": "2022-10-21",
+    "captureDate": null,
+    "eventDate": null,
+    "locator": "Two 1K maps, two archives of publisher records and file digests in scripts/scans/garden.json, group 2. See research/garden.md.",
+    "location": "Poly Haven material library. The photographed surface is outside this study.",
+    "claims": [
+      "Small coastal broadleaves on a separate 1K atlas. The palm_leaves path at this mirror is misleading.",
+      "Extracted and rotated individual leaves into authored sprays. Matte estimated from black background. Relief modulates local shading. Species and distribution remain interpretive."
+    ],
+    "conflicts": [
+      "The original coastal tree is a broadleaf proxy. Its leaves are not identified as a species growing at the center."
+    ],
+    "attribution": "Rob Tuytel and Rico Cilliers via Poly Haven",
+    "rights": "CC0 1.0 Universal for the identified Poly Haven maps.",
+    "permittedUse": "Adaptation and redistribution permitted.",
+    "status": "inspected",
+    "files": [
+      {
+        "url": "https://raw.githubusercontent.com/jggomez/gta-cali-learn-claude/3fda1e38d6fa39d53b21a0ecbc84c074ee3359bc/public/textures/palm_leaves/diff.jpg",
+        "sha256": "f56d762a1507754752abf164cc12acbc1e87ce87fa609ac44b98a1b0037c89d8"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/jggomez/gta-cali-learn-claude/3fda1e38d6fa39d53b21a0ecbc84c074ee3359bc/public/textures/palm_leaves/nor_gl.jpg",
+        "sha256": "07ba461c0c95da4e49a42981766bdb6191d4c3c4d815796c082266dcc3cecdb8"
+      }
+    ],
+    "register": "data/garden-sources.json"
+  },
+  {
+    "id": "cc0-palm-bark",
+    "title": "Palm Tree Bark · palm bark maps",
+    "publisher": "Poly Haven · Dimitrios Savva and Rico Cilliers",
+    "url": "https://polyhaven.com/a/palm_tree_bark",
+    "accessed": "2026-12-14",
+    "publicationDate": "2021-12-09",
+    "captureDate": null,
+    "eventDate": null,
+    "locator": "Two 1K maps, two archives of publisher records and file digests in scripts/scans/garden.json, group 1. See research/garden.md.",
+    "location": "Poly Haven material library. The photographed surface is outside this study.",
+    "claims": [
+      "Weathered tropical palm bark with transverse scarring.",
+      "Resampled albedo, neutralized and multiplied by restrained ambient occlusion. Generic palm material only."
+    ],
+    "conflicts": [
+      "The physical repeat and species are uncertain. The site photographs show ridged grey stems."
+    ],
+    "attribution": "Dimitrios Savva and Rico Cilliers via Poly Haven",
+    "rights": "CC0 1.0 Universal for the identified Poly Haven maps.",
+    "permittedUse": "Adaptation and redistribution permitted.",
+    "status": "inspected",
+    "files": [
+      {
+        "url": "https://raw.githubusercontent.com/tukehub/vortex/68dfefaeae65ab1c371a5787cb91ebd9ba4a5e22/godot/assets/textures/palm_bark_diff.jpg",
+        "sha256": "38da1d987ea88af120cedd66ad7d2f26ea3351d23c061e7d22bebc37ed22d9ef"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/tukehub/vortex/68dfefaeae65ab1c371a5787cb91ebd9ba4a5e22/godot/assets/textures/palm_bark_arm.jpg",
+        "sha256": "382a67953ce3cf3dd1d75de0ff20743b455dce0ffc516a1a1fbdbd74bae6f929"
+      }
+    ],
+    "register": "data/garden-sources.json"
   },
   {
     "id": "cc0-red-plaster-weathered",
@@ -467,6 +575,44 @@
       "sha256": "ee979b12347c2ec29153d7ec697ab0d53894b2e156fb42c202fbec5d0319330f"
     },
     "register": "data/approach-sources.json"
+  },
+  {
+    "id": "dh-brick-frame",
+    "title": "Dhyanalinga dome seen between two brick walls",
+    "publisher": "Cold War Iron Curtain development team, museum picture credits on GitHub",
+    "url": "https://github.com/Cold-War-Iron-Curtain-Dev-Team/ColdWarIronCurtain/blob/20013fbccb6c0c94b41d30f2577e51961600d28a/Cold%20War%20Iron%20Curtain/gfx/event_pictures/cwic_news_m221_dome.png",
+    "accessed": "2026-12-14",
+    "publicationDate": null,
+    "eventDate": null,
+    "captureDate": null,
+    "observedBy": "2026-12-07",
+    "location": "Dhyanalinga exterior, Coimbatore",
+    "locator": "Photograph at top of 185 × 460 PNG. The credit table lists a 500 × 375 image, full field reduced to 185 × 139. Read line 131 of pictures.tsv and the crop and drawing steps in make_photo_cards.ps1. See research/early-audit.md.",
+    "dimensionsPx": [
+      185,
+      460
+    ],
+    "camera": "Unknown. No EXIF in this derivative.",
+    "claims": [
+      "The exposed brick-colored shell rises above a darker, textured base. A short ochre fitting with a rounded top stands above a low dark crown.",
+      "A lawn, a slender tree, shrubs and patches of paving separate the camera from the building. Two converging brick walls frame this sightline.",
+      "Small dark triangular marks are visible on the lower wall below the shell joint."
+    ],
+    "conflicts": [
+      "Tree and wall occlusion hide both springing points. The silhouette outside the frame, camera bearing, scale and depth of the triangular marks remain unresolved.",
+      "The archive date applies only to the derivative. The original Commons file and its history could not be examined. No evidence of a 1990s capture."
+    ],
+    "attribution": "Balajijagadesh, via the Cold War Iron Curtain repository, cwic_news_m221_dome.png.",
+    "rights": "Credit table identifies the source photograph as CC BY-SA 3.0 by Balajijagadesh. Original and additional rights to the derivative unverified.",
+    "permittedUse": "Link, metadata and factual observations. Keep artwork and photographs out of distributed assets.",
+    "status": "inspected",
+    "sha256": "8f4deba9c8a8e478d18970a323502c87685e6e752a346d704be6f14858c1e462",
+    "context": {
+      "url": "https://github.com/Cold-War-Iron-Curtain-Dev-Team/ColdWarIronCurtain/blob/20013fbccb6c0c94b41d30f2577e51961600d28a/_tools/assets/museum_news/pictures.tsv#L131",
+      "sha256": "300d58c0ffa58a3de3df4579033bcd17876ed7efddd481e80e083f4b213d46ed"
+    },
+    "originalLead": "https://commons.wikimedia.org/wiki/File:Dhyanalinga_Ellipsoidal_dome.JPG",
+    "register": "data/early-sources.json"
   },
   {
     "id": "dh-campus-aerial",
@@ -2868,6 +3014,31 @@
     "register": "data/dating-sources.json"
   },
   {
+    "id": "spanda-bays-photo",
+    "title": "Oblique view of three open garden shelters · Spanda association inferred",
+    "publisher": "Wedding Nov Coimbatore archive by prakr on GitHub",
+    "url": "https://github.com/prakr/wedding_nov_coimbatore/blob/3ab1f3b1ca1968281e4d5c34ff870d26a024a2f9/assets/images/isha3.jpg",
+    "sha256": "7aed04898da7b235f0fc4be8d68ca6558b7e8c9aa97ffdbebc397a8ab1c8fa98",
+    "accessed": "2026-12-14",
+    "publicationDate": null,
+    "eventDate": null,
+    "captureDate": null,
+    "archivedBy": "2026-02-11",
+    "location": "Isha Yoga Center, Coimbatore, Tamil Nadu, India · archive attribution",
+    "locator": "1000 × 600, projecting capitals and raised paving. A second copy at f35b6ccdb97a620145c97f262ef4de6e223a2525 matches this file byte for byte. See index.html lines 529–551 at that revision.",
+    "claims": [
+      "Two lower reddish slabs project either side of a raised middle canopy. Panelled stone posts frame an open terrace. A path approaches over grass and an ochre wall steps back behind."
+    ],
+    "conflicts": [
+      "Isha.Sadhguru.org mark. The archive caption identifies only the yoga center and a source comment labels carousel images as placeholders. Spanda attribution rests on comparison with other garden imagery and a secondary description. No survey or date of photography."
+    ],
+    "status": "viewed",
+    "rights": "Photographer and licence unverified. Reference only.",
+    "attribution": "Isha.Sadhguru.org mark, via prakr on GitHub",
+    "permittedUse": "Visual comparison and link only. No source pixels distributed.",
+    "register": "data/geo-sources.json"
+  },
+  {
     "id": "spanda-garden-photo",
     "title": "Garden framed by carved stone pillars · Spanda Hall attribution",
     "publisher": "Isha Sangha frontend by neelmani07 on GitHub",
@@ -2879,16 +3050,41 @@
     "captureDate": null,
     "archivedBy": "2026-10-24",
     "location": "Isha Yoga Center, Coimbatore, Tamil Nadu, India",
-    "locator": "1000 × 567 image labelled spanda-hall.jpg. Copy present by 24 October 2026 in repository commit time.",
+    "locator": "1000 × 567 image. In the same revision, src/content/sitePhotos.ts lines 71–75 explicitly caption the gardens at Spanda Hall viewed between carved pillars.",
     "claims": [
       "Carved square piers frame a lawn with stone paths, planting islands, palms and open-sided structures beyond."
     ],
     "conflicts": [
-      "The archive filename suggests Spanda. The image supplies no mapped camera position or orientation."
+      "The caption names the garden. The photographer’s position, structure and viewing direction are unknown."
     ],
     "status": "viewed",
     "rights": "Photographer and licence unverified. Reference only.",
     "attribution": "Isha Sangha frontend by neelmani07 on GitHub",
+    "permittedUse": "Visual comparison and link only. No source pixels distributed.",
+    "register": "data/geo-sources.json"
+  },
+  {
+    "id": "spanda-lawn-photo",
+    "title": "Garden lawn and low shelter with pale patterned riser · Spanda filename",
+    "publisher": "Vinay Chilukuri design portfolio on GitHub",
+    "url": "https://github.com/vinaychilukuri/vinaychilukuri.github.io/blob/84d67f97a938902623a365f906707fc007445f01/assets/img/cases/isha-app/isha-spanda-hall.jpg",
+    "sha256": "681e35ef964fe4c62456f2ce99d588e6e22dbe0a0c5963b3fdbe5fe302c58152",
+    "accessed": "2026-12-14",
+    "publicationDate": null,
+    "eventDate": null,
+    "captureDate": null,
+    "archivedBy": "2020-03-09",
+    "location": "Isha Yoga Center · design portfolio attribution",
+    "locator": "997 × 411, foreground riser at lower right and rear wall across the lawn. The design case study at 66ce67140d81c430d4fae50439a4125e68e85307, _cases/3 - Isha-app.md lines 135–136, credits Isha Yoga Center as color inspiration.",
+    "claims": [
+      "A low warm-colored slab rests on narrow squared posts. Pale painted triangles line the plinth. A broad lawn meets an ochre boundary with pale uprights."
+    ],
+    "conflicts": [
+      "The file name suggests Spanda Hall. The view shows a different arrangement of posts from the off-axis three-bay photograph. Its orientation, location and date remain unresolved. The archive date alone cannot date the other shelters."
+    ],
+    "status": "viewed",
+    "rights": "Photographer and licence unverified. Reference only.",
+    "attribution": "Isha.Sadhguru.org mark, via vinaychilukuri on GitHub",
     "permittedUse": "Visual comparison and link only. No source pixels distributed.",
     "register": "data/geo-sources.json"
   },
@@ -3328,6 +3524,43 @@
     "register": "data/expansion-sources.json"
   },
   {
+    "id": "ta-approach",
+    "title": "TamilRing58M • Early site scale and northbound dirt track",
+    "publisher": "TamilCorpus, ajithalbus on GitHub",
+    "url": "https://github.com/ajithalbus/TamilCorpus/tree/c92f371464e028cd43ddad87b8de74180bb224a4/files",
+    "accessed": "2026-12-14",
+    "publicationDate": null,
+    "repositoryDate": "2018-03-01",
+    "eventDate": null,
+    "captureDate": null,
+    "location": "Velliangiri foothills, Coimbatore, Tamil Nadu, India",
+    "locator": "TamilRing58M, line 48439. Count lines from one and Unicode code points from zero. Read 322580–323350 for the early extent and wooded approach, then 325200–325581 for Semmedu, Muttathuvayal and the northbound turn before Poondi. Compare 294560–294835, 296840–297300 and 337500–337720 for the site identification. For separate regional context read line 40, offsets 25228–25380 and 524820–525050.",
+    "claims": [
+      "A writer describes a spiritual center near Poondi in the Velliangiri foothills starting on about five acres, with later expansion. The early access is described as a narrow, rough and stony Forest Department road about three kilometres long in woodland.",
+      "The outbound motorcycle narrative names Semmedu and Muttathuvayal, a northbound road before reaching Poondi, earth and stones on that road and tall trees alongside.",
+      "Two other reports associate Muttathuvayal with Semmedu in an account of irrigation around Ukkulam, and describe buses to Poondi passing through Muttathuvayal. They help identify the settlements independently of the interview."
+    ],
+    "rights": "Content attributed to Tamil Wikipedia and The Hindu Tamil. Rights and dates of individual texts are unresolved.",
+    "status": "read",
+    "attribution": "TamilCorpus by ajithalbus. Descriptions translated and summarized for this project.",
+    "permittedUse": "Reference link and factual summaries only",
+    "conflicts": [
+      "The visit and return likely belong together given the matching interview, motorcycle, time and trees. The corpus separates the passages. The center is unnamed in the outbound segment. Treat the pre-consecration link as an inference.",
+      "The passage does not give an initial boundary, a surveyed area, a gate location or a continuous bearing. The distance to the turn is lost. The track describes an approach outside the center.",
+      "Digits and some Tamil characters were lost during corpus preparation. Numeric event dates cannot be recovered from these extracts. Article boundaries and original bylines are missing.",
+      "The Tamil biography gives 13 acres selected for registration in 1994. The writer’s approximate five acres could refer to a smaller occupied area. Neither figure determines a parcel boundary.",
+      "The two regional references concern the surrounding villages. Neither dates the route to the 1990s or places the irrigation tank inside the center."
+    ],
+    "sha256": "6524d8839ecc9195192f37573fc648fdb99061287b94d4e259e1f11dd3f3ac05",
+    "relatedSourceIds": [
+      "ta-corpus",
+      "ta-track",
+      "ta-construction",
+      "ta-biography"
+    ],
+    "register": "data/early-sources.json"
+  },
+  {
     "publisher": "Tamil Wikipedia contributors via velkadamban/Tamil-Corpus",
     "url": "https://github.com/velkadamban/Tamil-Corpus/blob/06b477783a6a99891e205c66a0c01f2a776c6119/Articles/Wikipedia/TamilWiki.7z",
     "accessed": "2026-12-14",
@@ -3487,6 +3720,39 @@
     ],
     "sha256": "6524d8839ecc9195192f37573fc648fdb99061287b94d4e259e1f11dd3f3ac05",
     "register": "data/sources.json"
+  },
+  {
+    "id": "ta-festival-route",
+    "title": "TamilRing58M • Festival approach from Muttathuvayal",
+    "publisher": "TamilCorpus, ajithalbus on GitHub",
+    "url": "https://github.com/ajithalbus/TamilCorpus/tree/c92f371464e028cd43ddad87b8de74180bb224a4/files",
+    "accessed": "2026-12-14",
+    "publicationDate": null,
+    "repositoryDate": "2018-03-01",
+    "eventDate": null,
+    "captureDate": null,
+    "location": "Velliangiri foothills, Coimbatore, Tamil Nadu, India",
+    "locator": "TamilRing58M, line 48439. Count lines from one and Unicode code points from zero. Read 296840–298955 for the carving, festival, traffic from Muttathuvayal at 297671 and subsequent consecration.",
+    "claims": [
+      "A first-person narrative describes festival-night congestion for three kilometres from Muttathuvayal to the center, with buses, cars, two-wheelers and vans parked on open ground along the woods.",
+      "The account discusses ongoing work on Dhyanalinga, then a Mahashivratri at that time, then consecration. This sequence suggests a pre-opening festival."
+    ],
+    "rights": "Content attributed to Tamil Wikipedia and The Hindu Tamil. Rights and dates of individual texts are unresolved.",
+    "status": "read",
+    "attribution": "TamilCorpus by ajithalbus. Descriptions translated and summarized for this project.",
+    "permittedUse": "Reference link and factual summaries only",
+    "conflicts": [
+      "The passage does not establish a calendar year or identify this as the first festival. A retrospective sequence can compress time.",
+      "The three kilometres refer to traffic. The writer gives no vehicle count that survives intact, parking boundaries, named gate or relationship to a modern pedestrian path.",
+      "Digits and some Tamil characters were lost during corpus preparation. Numeric event dates cannot be recovered from these extracts. Article boundaries and original bylines are missing."
+    ],
+    "sha256": "6524d8839ecc9195192f37573fc648fdb99061287b94d4e259e1f11dd3f3ac05",
+    "relatedSourceIds": [
+      "ta-corpus",
+      "ta-track",
+      "ta-construction"
+    ],
+    "register": "data/early-sources.json"
   },
   {
     "publisher": "Tamil Wikipedia contributors via velkadamban/Tamil-Corpus",
@@ -3756,6 +4022,42 @@
       "README.md": "2e09c01393b004ba0cb5076735e6789da1ddaf0ee15474ed821a4b8650d285a4"
     },
     "register": "data/sources.json"
+  },
+  {
+    "id": "velliangiri-upland",
+    "title": "Velliangiri upland across a cloud-filled valley",
+    "publisher": "Cold War Iron Curtain development team, museum picture credits on GitHub",
+    "url": "https://github.com/Cold-War-Iron-Curtain-Dev-Team/ColdWarIronCurtain/blob/20013fbccb6c0c94b41d30f2577e51961600d28a/Cold%20War%20Iron%20Curtain/gfx/event_pictures/cwic_news_m220_crossing.png",
+    "accessed": "2026-12-14",
+    "publicationDate": null,
+    "eventDate": null,
+    "captureDate": null,
+    "observedBy": "2026-12-07",
+    "location": "Velliangiri Mountains, Coimbatore district",
+    "locator": "Photograph at top of 185 × 460 PNG. A 500 × 333 photograph is listed with its full field. The 185 × 132 rendering trims the lateral edges. Read line 130 of pictures.tsv and the crop and drawing steps in make_photo_cards.ps1. See research/early-audit.md.",
+    "dimensionsPx": [
+      185,
+      460
+    ],
+    "camera": "Unknown. No EXIF in this derivative.",
+    "claims": [
+      "An elevated view looks across low cloud toward a broken, blue-green ridge. Rock interrupts grass on a steep near slope."
+    ],
+    "conflicts": [
+      "The camera looks over the valley from high ground. This provides no matching skyline, field cover, path or foothill control at the yoga center.",
+      "The archive date applies only to the derivative. The original Commons file and its history could not be examined. No evidence of a 1990s capture."
+    ],
+    "attribution": "Silvershocky, via the Cold War Iron Curtain repository, cwic_news_m220_crossing.png.",
+    "rights": "Credit table identifies the source photograph as CC BY-SA 4.0 by Silvershocky. Original and additional rights to the derivative unverified.",
+    "permittedUse": "Link, metadata and factual observations. Keep artwork and photographs out of distributed assets.",
+    "status": "inspected",
+    "sha256": "472dff96fc70efd059bc8237b8ac91c03110fd73ff03669be3161acfb418bf1f",
+    "context": {
+      "url": "https://github.com/Cold-War-Iron-Curtain-Dev-Team/ColdWarIronCurtain/blob/20013fbccb6c0c94b41d30f2577e51961600d28a/_tools/assets/museum_news/pictures.tsv#L130",
+      "sha256": "300d58c0ffa58a3de3df4579033bcd17876ed7efddd481e80e083f4b213d46ed"
+    },
+    "originalLead": "https://commons.wikimedia.org/wiki/File:Velliangiri_Mountains.jpg",
+    "register": "data/early-sources.json"
   },
   {
     "id": "yt-1994",

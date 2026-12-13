@@ -1727,7 +1727,7 @@ function lighting(root: T.Group, intensity: { value: number }) {
 // An offering at Yogeshwar Linga is recorded in 2017. An EXIF-dated view
 // resolves the dressed approach and lamps in 2024. These are observation
 // gates. Neither an earlier open site nor later construction is established.
-const detailedName = 'Yogeshwar Linga • approximate pavilion and approach'
+export const detailedName = 'Yogeshwar Linga • approximate pavilion and approach'
 const earlyName = 'Yogeshwar Linga • 2017 accounts, support inferred'
 
 function earlyLinga() {

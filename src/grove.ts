@@ -2,22 +2,56 @@ import { planting } from './planting'
 import * as T from 'three'
 import { random, PI, texture, surface, shade, V } from './forms'
 
-const bark = surface('bark', 0xe8e6e1)
-bark.vertexColors = true
-bark.onBeforeCompile = (shader) => {
+// Thin-leaf response. Split the diffuse budget into reflected and transmitted
+// light on opposed hemispheres. Shadows are already applied to IncidentLight.
+// Glints use a small dielectric GGX lobe. No transmission from the distant atlas.
+export function leafLight(shader: Parameters<T.Material['onBeforeCompile']>[0]) {
   shader.fragmentShader = shader.fragmentShader.replace(
-    '#include <map_fragment>',
-    `#include <map_fragment>
-    // Leaf scars on palm trunks, fading out at sub-pixel scale.
-    if (vMapUv.y > 24.) {
-      float rings = vMapUv.y * 7.12 + .106 * sin(vMapUv.x*23.2 + vMapUv.y*4.);
-      float mask = 1. - smoothstep(.07,.17,abs(fract(rings)-.5));
-      diffuseColor.rgb *= (1.33 - .49*mask) * vec3(1.,1.07,1.19);
+    '#include <lights_lambert_pars_fragment>',
+    `#include <lights_lambert_pars_fragment>
+    #undef RE_Direct
+    #define RE_Direct RE_Direct_Leaf
+    void RE_Direct_Leaf(const in IncidentLight sun, const in vec3 positionVS, const in vec3 n,
+      const in vec3 v, const in vec3 clearNormal, const in LambertMaterial mat,
+      inout ReflectedLight result) {
+      float nl=dot(n,sun.direction);
+      float front=max(nl,0.), back=max(-nl,0.);
+      // Card albedo describes the reflecting side. Estimate the total
+      // unabsorbed fraction before dividing it between both hemispheres.
+      vec3 scatter=min(vec3(.92),mat.diffuseColor*vec3(1.54,1.49,1.62));
+      vec3 diff=scatter*(.65*front+vec3(.345,.32,.23)*back)*RECIPROCAL_PI;
+      // Roughly .44 perceptual roughness. No surveyed leaf optics.
+      vec3 halfDir=normalize(sun.direction+v);
+      float nh=max(0.,dot(n,halfDir)), nv=max(.01,dot(n,v));
+      float vh=clamp(dot(v,halfDir),0.,1.);
+      float d=1.-.963*nh*nh;
+      float g=.037/(d*d) / max(.11,4.*(.11+.89*front)*(.11+.89*nv));
+      float fresnel=.031+.969*pow(1.-vh,5.);
+      float sheen=.76*fresnel*g*front*RECIPROCAL_PI;
+      result.directDiffuse+=sun.color*(diff+vec3(sheen));
     }`,
   )
 }
-// Scattered skylight reaches both sides of a leaf. Keep the rolled frond
-// normals, but soften the contrast on the underside of the crown.
+
+const bark = surface('bark', 0xe8e6e1)
+bark.vertexColors = true
+// The shared mesh stores palm UVs above 30. Switch only those triangles
+// to the separate ridged bark sample, retaining the old broadleaf trunks.
+const scars = texture('palm-scar')
+bark.customProgramCacheKey = () => 'palm-mixed'
+bark.onBeforeCompile = (shader) => {
+  shader.uniforms.palmBark = { value: scars }
+  shader.fragmentShader =
+    'uniform sampler2D palmBark;\n' +
+    shader.fragmentShader.replace(
+      '#include <map_fragment>',
+      `#include <map_fragment>
+    if (vMapUv.y > 24.) {
+      vec3 trunk=texture2D(palmBark,vec2(vMapUv.x,(vMapUv.y-30.)*1.39)).rgb;
+      diffuseColor.rgb=trunk*diffuse*vec3(.92,.97,1.05);
+    }`,
+    )
+}
 function foliage(map: string, cutoff: number, distant = false) {
   const mat = new T.MeshLambertMaterial({
     map: texture(map),
@@ -62,6 +96,8 @@ function foliage(map: string, cutoff: number, distant = false) {
           #include <alphatest_fragment>`,
       )
     }
+    if (!distant) return leafLight(shader)
+    // Preserve the sky-oriented normal of the distant crowns.
     shader.fragmentShader = shader.fragmentShader.replace(
       '#include <normal_fragment_begin>',
       `#include <normal_fragment_begin>
@@ -72,7 +108,8 @@ function foliage(map: string, cutoff: number, distant = false) {
   return mat
 }
 const broad = foliage('twig', 0.21)
-const frond = foliage('coconut', 0.28)
+broad.color.setRGB(1.13, 1.16, 1.25)
+const frond = foliage('coconut', 0.233)
 const leafGeom = new T.PlaneGeometry(1, 1)
 const palmGeom = new T.PlaneGeometry(1, 1, 2, 6)
 const pv = palmGeom.attributes.position
@@ -81,7 +118,7 @@ for (let i = 0; i < pv.count; i++) {
     x = pv.getX(i)
   // Curvature is proportional to the individual frond length. Leaflets
   // roll off the midrib, then the whole rachis droops towards its tip.
-  pv.setZ(i, -0.93 * t * (1 - t) + Math.abs(x) * 0.23 * Math.sin(PI * t) + x * 0.07 * t)
+  pv.setZ(i, -1.03 * t * (1 - t) + (0.169 * Math.abs(x) + 0.28 * x * x) * Math.sin(PI * t) + x * 0.105 * t)
   pv.setX(i, x + t * t * 0.15)
 }
 palmGeom.computeVertexNormals()
@@ -337,15 +374,15 @@ export function gardens() {
       [s * 16, 17, 15, 1],
       [s * 12, 24, 13, 1],
       [s * 13, 29, 10],
-      [s * 11, s<0?32.5:35, 14],
+      [s * 11, s < 0 ? 32.5 : 35, 14],
       [s * 12, 43, 12],
       [s * 9, 49, 15, 1],
       [s * 9, 53, 11],
     )
-    for (let i=0;i<58;i++) {
-      const bed=[s*(8.58+r()*.83), 27+r()*20, .49+r()*1.3]
+    for (let i = 0; i < 58; i++) {
+      const bed = [s * (8.58 + r() * 0.83), 27 + r() * 20, 0.49 + r() * 1.3]
       // Leave the shaded passage beside the outer entrance clear.
-      if(s>0 || bed[1]<36 || bed[1]>42) beds.push(bed)
+      if (s > 0 || bed[1] < 36 || bed[1] > 42) beds.push(bed)
     }
   }
   return grove(82, plants, beds)

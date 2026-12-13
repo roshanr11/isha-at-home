@@ -11,8 +11,8 @@
   {
     "path": "public/materials/arcade.webp",
     "kind": "Area light visibility, occlusion and open-sky atlas",
-    "bytes": 340126,
-    "sha256": "664e46dbf99d37c5341b96f6e4e7e9df88fec972203e1c8d7c00af7c6e637eac",
+    "bytes": 340260,
+    "sha256": "9185e7258f67de2606eadfec3ff2c014f481e8f1a988c7e93da838eca166df02",
     "generate": "node scripts/cycles/export.mjs && .venv/bin/python scripts/bake.py",
     "rights": "Original project work, supplied as editable source and assets. No third-party image pixels or audio recordings included. No separate public licence granted here.",
     "sources": []
@@ -38,8 +38,8 @@
   {
     "path": "public/materials/bounce.webp",
     "kind": "Direct irradiance, diffuse bounce and visibility",
-    "bytes": 965304,
-    "sha256": "d0a9c0ffbce287639bd54c18588d03d3df2250c64514040713a56036d973c5a5",
+    "bytes": 962382,
+    "sha256": "6f3ac2626c363a273cf2a868ee15e100ac8cf101bd40e81bd3ebfe11ba8a5c05",
     "generate": "node scripts/cycles/export.mjs && .venv/bin/python scripts/transport.py",
     "rights": "Original project work, supplied as editable source and assets. No third-party image pixels or audio recordings included. No separate public licence granted here.",
     "sources": []
@@ -64,18 +64,20 @@
   },
   {
     "path": "public/materials/coconut.webp",
-    "kind": "Generated material",
-    "bytes": 118228,
-    "sha256": "12bd2e38995f09e7df1319a4bcd2178d25b5f2b09e5161e0d649043c46c9106b",
-    "generate": ".venv/bin/python scripts/generate-canopy.py",
+    "kind": "Folded coconut leaflets",
+    "bytes": 110368,
+    "sha256": "ab3d589c78663203d1c64c57a8d0aeb598d6726c67d13cae6dd2778f31df169c",
+    "generate": "npm ci --prefix scripts/scans && node scripts/scans/garden.mjs",
     "rights": "Original project work, supplied as editable source and assets. No third-party image pixels or audio recordings included. No separate public licence granted here.",
-    "sources": []
+    "sources": [
+      "prem-nandi"
+    ]
   },
   {
     "path": "public/materials/court.webp",
     "kind": "Direct irradiance, diffuse bounce and visibility",
-    "bytes": 248218,
-    "sha256": "b09eba7aa6610eeb31e09e92c4ec182aaec70a6c43bdb4ec55b86cff0183d888",
+    "bytes": 248774,
+    "sha256": "961b20c460dc3de06c3f1423cb5dcfc8204c9b1c9bea7c5b986cf479bdc9bb6d",
     "generate": "node scripts/cycles/export.mjs && .venv/bin/python scripts/transport.py",
     "rights": "Original project work, supplied as editable source and assets. No third-party image pixels or audio recordings included. No separate public licence granted here.",
     "sources": []
@@ -124,8 +126,8 @@
   {
     "path": "public/materials/hall.webp",
     "kind": "Chamber visibility at four surface charts",
-    "bytes": 461492,
-    "sha256": "e652fbcadf051fb61643bb8bcfbd25f7d55453d65534283b56052713668df724",
+    "bytes": 418416,
+    "sha256": "faaaceaf450698910c368a6bb0a26052d4078d812d4eb03ed0e029e285db70b7",
     "generate": "node scripts/cycles/export.mjs && .venv/bin/python scripts/bake-chamber.py",
     "rights": "Original project work, supplied as editable source and assets. No third-party image pixels or audio recordings included. No separate public licence granted here.",
     "sources": [
@@ -193,8 +195,8 @@
   {
     "path": "public/materials/offerings.webp",
     "kind": "Separate visibility of temporary vessels and flowers",
-    "bytes": 148592,
-    "sha256": "74d6d9caae3c4529128558f12d1b59ba0c2396614368eabe31ccecd65efe2858",
+    "bytes": 148126,
+    "sha256": "a7fe6c780831d7141718d7ff4f2de5b1252d86138332f8a9f4682b665dc75901",
     "generate": "node scripts/cycles/export.mjs && .venv/bin/python scripts/bake-chamber.py",
     "rights": "Original project work, supplied as editable source and assets. No third-party image pixels or audio recordings included. No separate public licence granted here.",
     "sources": [
@@ -202,6 +204,17 @@
       "sojourn-side",
       "dh-reverse09",
       "dh-seated"
+    ]
+  },
+  {
+    "path": "public/materials/palm-scar.webp",
+    "kind": "Palm bark and occlusion",
+    "bytes": 87184,
+    "sha256": "ba28c56e73239660589fd16bdca1bdb2ea2204dc9edc339ffcf8df5430f930fc",
+    "generate": "npm ci --prefix scripts/scans && node scripts/scans/garden.mjs",
+    "rights": "CC0 1.0, Poly Haven. Dimitrios Savva and Rico Cilliers. Surface example from outside the site. See research/garden.md.",
+    "sources": [
+      "cc0-palm-bark"
     ]
   },
   {
@@ -251,12 +264,14 @@
   },
   {
     "path": "public/materials/twig.webp",
-    "kind": "Generated material",
-    "bytes": 84220,
-    "sha256": "0bdb55d439d2259abd5e09a11b02f1fb8da7c201f39af36d810d5c012a51a753",
-    "generate": ".venv/bin/python scripts/generate-canopy.py",
-    "rights": "Original project work, supplied as editable source and assets. No third-party image pixels or audio recordings included. No separate public licence granted here.",
-    "sources": []
+    "kind": "Branch and broadleaf spray",
+    "bytes": 52122,
+    "sha256": "e65471ec7cee4aa1e7dfa31505eb23b631f9c86b89eb652e0f63d9ac22d336a1",
+    "generate": "npm ci --prefix scripts/scans && node scripts/scans/garden.mjs",
+    "rights": "CC0 1.0, Poly Haven. Rob Tuytel and Rico Cilliers. Surface example from outside the site. See research/garden.md.",
+    "sources": [
+      "cc0-island-leaves"
+    ]
   },
   {
     "path": "public/materials/woodland.webp",
@@ -284,8 +299,8 @@
   {
     "path": "data/chamber-light.json",
     "kind": "Static transport checks",
-    "bytes": 677,
-    "sha256": "4ea5fec50a55dfa25a50935dbf9c8e87c94bfd22b29faf9188795f7942466540",
+    "bytes": 691,
+    "sha256": "ae9add318aa3471a17d257eac276984216537693a2c53b54741e77faf22934df",
     "generate": "sh scripts/rebuild-gallery.sh",
     "rights": "Original project work, supplied as editable source and assets. No third-party image pixels or audio recordings included. No separate public licence granted here.",
     "sources": [
@@ -293,6 +308,35 @@
       "sojourn-side",
       "dh-reverse09",
       "dh-seated"
+    ]
+  },
+  {
+    "path": "data/photo-views.json",
+    "kind": "Registered cameras, source references and time settings",
+    "bytes": 4950,
+    "sha256": "080e8d0befc47f4e213e702f47964545171d71a736367b0000f49cf2f95d15b6",
+    "generate": "node scripts/test-photo-views.mjs",
+    "rights": "Original project work, supplied as editable source and assets. No third-party image pixels or audio recordings included. No separate public licence granted here.",
+    "sources": [
+      "dh-night-axial",
+      "dh-portal-close",
+      "dh-inner-wide",
+      "dh-lit14",
+      "prem-inner",
+      "sojourn-side",
+      "dh-reverse09",
+      "prem-pillar",
+      "dh-seated",
+      "dh-backlit22",
+      "prem-nandi",
+      "prem-chandra",
+      "prem-surya",
+      "sojourn-surya",
+      "kovai-front",
+      "sojourn-adiyogi",
+      "sojourn-sarpa",
+      "spanda-bays-photo",
+      "adi-yellow-path"
     ]
   },
   {
@@ -347,8 +391,8 @@
   {
     "path": "src/minerals.glsl",
     "kind": "Material sampling and approximate volumetric integration",
-    "bytes": 3853,
-    "sha256": "99f466b098a4522b0502cec84f1c08b6eb2f63c06781a34dee170792f5ce15be",
+    "bytes": 4201,
+    "sha256": "127cd31a215076b890eeb08d19a36457ede5c1634fda416fc37e81838c302048",
     "generate": "npm run build",
     "rights": "Original project work, supplied as editable source and assets. No third-party image pixels or audio recordings included. No separate public licence granted here.",
     "sources": [
@@ -373,8 +417,8 @@
   {
     "path": "src/sanctum.glsl",
     "kind": "Interior radiance and finish models",
-    "bytes": 18898,
-    "sha256": "7744b03520d4d9b01296efd7e92a5fee93445e2287c5491654a5e7337d1bfe07",
+    "bytes": 20687,
+    "sha256": "3fceb5e9c22e6e5efdb799536adfe20db25a26b24bd9b2e3deded9c3e1fec25f",
     "generate": "npm run build",
     "rights": "Original project work, supplied as editable source and assets. No third-party image pixels or audio recordings included. No separate public licence granted here.",
     "sources": [
@@ -406,8 +450,8 @@
   {
     "path": "src/lighting.json",
     "kind": "Bake mesh digest and batch offsets",
-    "bytes": 730,
-    "sha256": "77e3ec6acf405624709ae9f673f9f3ad73769ee669bb2dcf34f95edefb1fb453",
+    "bytes": 741,
+    "sha256": "f00b65b6e602546742fd45b04d7c1aa7a35f2fb8632dfa5601029ac09442a840",
     "generate": "node scripts/cycles/export.mjs && .venv/bin/python scripts/transport.py",
     "rights": "Original project work, supplied as editable source and assets. No third-party image pixels or audio recordings included. No separate public licence granted here.",
     "sources": []
@@ -415,8 +459,8 @@
   {
     "path": "src/dhyanalinga.ts",
     "kind": "Procedural scene source",
-    "bytes": 18494,
-    "sha256": "22630c113b9d3d5d8e66d06025869626140a7c8c8656f2756713ffc5383d9b21",
+    "bytes": 18537,
+    "sha256": "bfa000ede9001f6c34f2581bb845385a440799927c1c726453d44e7a0e6ed4a6",
     "generate": "npm run build",
     "rights": "Original project work, supplied as editable source and assets. No third-party image pixels or audio recordings included. No separate public licence granted here.",
     "sources": [
@@ -443,8 +487,8 @@
   {
     "path": "src/inside.ts",
     "kind": "Procedural scene source",
-    "bytes": 1965,
-    "sha256": "7804e81379a7df3da05e8777093389792b69469bf814b31aab6bcd033e8a1305",
+    "bytes": 2007,
+    "sha256": "0fcfa4a7d87116ffd1280df72bc6a43f2befc9a4d344ba5886f068b895443240",
     "generate": "npm run build",
     "rights": "Original project work, supplied as editable source and assets. No third-party image pixels or audio recordings included. No separate public licence granted here.",
     "sources": [
@@ -456,8 +500,8 @@
   {
     "path": "src/basin.ts",
     "kind": "Procedural scene source",
-    "bytes": 12075,
-    "sha256": "aefce103a6bbe5577a2be644f52ca88a45fa40645e8177d51a19b5c1a0d1fa3f",
+    "bytes": 12156,
+    "sha256": "09f1ee746690ae47754febc4e8c14ae93bcf3dbe54adfeba3f219c2007174066",
     "generate": "npm run build",
     "rights": "Original project work, supplied as editable source and assets. No third-party image pixels or audio recordings included. No separate public licence granted here.",
     "sources": [
@@ -470,8 +514,8 @@
   {
     "path": "src/alcoves.ts",
     "kind": "Procedural scene source",
-    "bytes": 5891,
-    "sha256": "59a4bd9400d0b40395f4dc7b73311416b370e3c004e64338a007504223f0efdc",
+    "bytes": 6656,
+    "sha256": "1ccdc47c25aa9fd38931b9f7c698e8106b1f0eb28cc3af2323d0cb4a0bf3df7f",
     "generate": "npm run build",
     "rights": "Original project work, supplied as editable source and assets. No third-party image pixels or audio recordings included. No separate public licence granted here.",
     "sources": [
@@ -533,8 +577,8 @@
   {
     "path": "src/masonry.ts",
     "kind": "Procedural scene source",
-    "bytes": 7884,
-    "sha256": "2c190b9e31342ff04fd69b198d43c7af323de46138f5ea2bd9107d47b45de365",
+    "bytes": 8520,
+    "sha256": "85dc11b353e678200a57d5a1ac66a79239d4f99f9391be2f974b8baa6344a2b2",
     "generate": "npm run build",
     "rights": "Original project work, supplied as editable source and assets. No third-party image pixels or audio recordings included. No separate public licence granted here.",
     "sources": [
@@ -612,8 +656,8 @@
   {
     "path": "src/nandi-grove.ts",
     "kind": "Procedural scene source",
-    "bytes": 15118,
-    "sha256": "a642d1566bfd9cc26273b11c3c2325fce09ccd0e2dcb2070b18079148892f5b2",
+    "bytes": 15019,
+    "sha256": "4483b82a8f9d32e237b1464231a0991a9d1d4c568763bc69281192ff964f9b55",
     "generate": "npm run build",
     "rights": "Original project work, supplied as editable source and assets. No third-party image pixels or audio recordings included. No separate public licence granted here.",
     "sources": [
@@ -626,8 +670,8 @@
   {
     "path": "src/sarpa.ts",
     "kind": "Procedural scene source",
-    "bytes": 30246,
-    "sha256": "0477a736cff5a04782c83554b153e2acdc1903a83f5dbb180d58becc0b750792",
+    "bytes": 30298,
+    "sha256": "c7c7d1f6f05667c113374e6e2250c7b434966f74ef21b92aeceb0aab71ea6af1",
     "generate": "npm run build",
     "rights": "Original project work, supplied as editable source and assets. No third-party image pixels or audio recordings included. No separate public licence granted here.",
     "sources": [
@@ -706,8 +750,8 @@
   {
     "path": "src/tank-openings.ts",
     "kind": "Procedural scene source",
-    "bytes": 3009,
-    "sha256": "e566b9a0466469e8f0b966c4ece9e487772fbdeec422c5ff93515341141034ab",
+    "bytes": 3591,
+    "sha256": "cca7ae6dab95a363ccf9c8496d8ac43b886d4e38f070b240c4b346412f45848f",
     "generate": "npm run build",
     "rights": "Original project work, supplied as editable source and assets. No third-party image pixels or audio recordings included. No separate public licence granted here.",
     "sources": [
@@ -743,8 +787,8 @@
   {
     "path": "src/adiyogi.ts",
     "kind": "Procedural scene source",
-    "bytes": 71767,
-    "sha256": "b39ebe04120142a14c98a024d6ebdba92db9734b21514e900d072fe1ab053810",
+    "bytes": 71774,
+    "sha256": "cd8bf2083e116bf88c66ac7226988db0f8666661f57885f758674f568f0b020f",
     "generate": "npm run build",
     "rights": "Original project work, supplied as editable source and assets. No third-party image pixels or audio recordings included. No separate public licence granted here.",
     "sources": [
@@ -758,8 +802,8 @@
   {
     "path": "src/campus.ts",
     "kind": "Procedural scene source",
-    "bytes": 34698,
-    "sha256": "b2e196e236e7fc95831e707b769fd18bedd74b5f17d6e17dd3e1ac82a7f4ab96",
+    "bytes": 34928,
+    "sha256": "3a2078fc879e7fe0970ffa562700539bee9ee4fa2f3a36f7b28bc2dc37117d9b",
     "generate": "npm run build",
     "rights": "Original project work, supplied as editable source and assets. No third-party image pixels or audio recordings included. No separate public licence granted here.",
     "sources": [
@@ -831,8 +875,8 @@
   {
     "path": "src/grove.ts",
     "kind": "Procedural scene source",
-    "bytes": 19688,
-    "sha256": "08993547b53120835c98232096cc01cf7e66171376e5a49532c4ea77c036d695",
+    "bytes": 21539,
+    "sha256": "f0374cc7ec07774c9fdbced7a19bddfaf517bf2c0d8438a3e6f71d2ea77da4f2",
     "generate": "npm run build",
     "rights": "Original project work, supplied as editable source and assets. No third-party image pixels or audio recordings included. No separate public licence granted here.",
     "sources": [
@@ -945,13 +989,27 @@
   },
   {
     "path": "src/spanda-pillars.ts",
-    "kind": "Isolated source-based architectural detail",
-    "bytes": 9772,
-    "sha256": "b21fde8f641c8a94145d0a67a0accb537059221e4d8a6b35667535b3f0627fb3",
+    "kind": "Spanda garden stone shaft study",
+    "bytes": 10548,
+    "sha256": "1611af029dc1c8d8d6fa5f21e15f04f4670bdeffb7f2ab98b379cc4364a40394",
     "generate": "node scripts/spanda-study.mjs",
     "rights": "Original project work, supplied as editable source and assets. No third-party image pixels or audio recordings included. No separate public licence granted here.",
     "sources": [
-      "spanda-garden-photo"
+      "spanda-garden-photo",
+      "spanda-bays-photo"
+    ]
+  },
+  {
+    "path": "src/spanda-bays.ts",
+    "kind": "Three-bay shelter, footprint and location inferred",
+    "bytes": 6791,
+    "sha256": "9f2340b45bd77e885422b87d59ca00e07b2944e8628b0b18ab42e728b13bae5e",
+    "generate": "node scripts/capture-spanda-bays.mjs",
+    "rights": "Original project work, supplied as editable source and assets. No third-party image pixels or audio recordings included. No separate public licence granted here.",
+    "sources": [
+      "spanda-garden-photo",
+      "spanda-bays-photo",
+      "spanda-lawn-photo"
     ]
   },
   {
@@ -1040,8 +1098,8 @@
   {
     "path": "data/landmarks.json",
     "kind": "Derived geographic database",
-    "bytes": 23463,
-    "sha256": "1d68020f95f92dd310f2fefeb0ce4fecbb62fd13bcd24909b77207d605ed66d4",
+    "bytes": 23676,
+    "sha256": "a4a1da082f28703de2c0c5cc20cc1271d68451db09e4ea61b06f4ad8949fdd21",
     "generate": "node scripts/generate-geo.mjs",
     "rights": "© OpenStreetMap contributors, ODbL 1.0. See research/geo.md and research/isha-tour-MIT.txt.",
     "sources": [

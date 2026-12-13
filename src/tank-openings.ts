@@ -3,6 +3,7 @@
  */
 import * as T from 'three'
 import sites from '../data/landmarks.json'
+import { active } from './years'
 import { toYaw } from './geo'
 
 function footprint(id: string, minX: number, maxX: number, minZ: number, maxZ: number) {
@@ -16,6 +17,20 @@ function footprint(id: string, minX: number, maxX: number, minZ: number, maxZ: n
 
 export const chandraOpening = footprint('chandrakund', -8.55, 8.55, -10.55, 2.16)
 export const suryaOpening = footprint('suryakund', -15.8, 15.8, -5.3, 17.24)
+
+// Use exactly the same rectangles as the terrain cut-outs. Water level
+// relative to the shared datum comes from tanks.ts, not from the camera.
+export function localFlightFloor(d:string,x:number,z:number) {
+  for(const [id,{center,edges},water] of [
+    ['chandrakund',chandraOpening,-7.56],
+    ['suryakund',suryaOpening,-6.7],
+  ] as const) {
+    const a=x-center.x,b=z-center.y
+    const u=center.z*a-center.w*b, v=center.w*a+center.z*b
+    if(u>edges.x && u<edges.y && v>edges.z && v<edges.w && active(d,id))return water+.21
+  }
+  return 1
+}
 
 export function tankOpenings(...groups: T.Object3D[]) {
   const active = new T.Vector2()

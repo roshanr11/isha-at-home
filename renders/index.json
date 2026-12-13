@@ -535,6 +535,21 @@
     "type": "WebGL reconstruction"
   },
   {
+    "path": "renders/context/spanda-bays-matched.png",
+    "sha256": "51a53cdc0f0c66da4314c888a4ab43428859433fe9a45562f98177025025e275",
+    "type": "WebGL reconstruction"
+  },
+  {
+    "path": "renders/context/spanda-bays-near.png",
+    "sha256": "11de19ca1a1c3304a751769e75669560e556e84d4e758792884cc3079a217cef",
+    "type": "WebGL reconstruction"
+  },
+  {
+    "path": "renders/context/spanda-bays-prior.png",
+    "sha256": "57388601aa3c8edb2e63e8974ffc25c6360aa4ea0230993aeccfc560d5efdc0c",
+    "type": "WebGL reconstruction"
+  },
+  {
     "path": "renders/context/spanda-study-oblique.png",
     "sha256": "a9ba8a9e92ebf8f80d562afdf8af5af3ed4d2effccde51daeac201db80e62e7d",
     "type": "WebGL reconstruction"
@@ -1150,6 +1165,11 @@
     "type": "WebGL reconstruction"
   },
   {
+    "path": "renders/garden/comparison.jpg",
+    "sha256": "d35850d0f0915b53e2f64fab5f2f460ddd0dc3777fee5aef42cfedc6649c08f3",
+    "type": "WebGL reconstruction"
+  },
+  {
     "path": "renders/interface.png",
     "sha256": "a8566219005380ff073b928cfaf29c7a3fc3d02b6e337efcc855713293ee73d0",
     "type": "WebGL reconstruction"
@@ -1675,6 +1695,36 @@
     "type": "WebGL reconstruction"
   },
   {
+    "path": "renders/registration/ashlar-aisle.png",
+    "sha256": "edc5bd70d9efbb031e6531d346b71c4408186a44dd01b4f9c2c9d1e218f6a078",
+    "type": "WebGL reconstruction"
+  },
+  {
+    "path": "renders/registration/ashlar-high.png",
+    "sha256": "7af3e6f7bdb551cbcce3d9dcb026a710ccf2ae40e72b3ab0a350241660389a16",
+    "type": "WebGL reconstruction"
+  },
+  {
+    "path": "renders/registration/ashlar-low.png",
+    "sha256": "d2e898be42d891fa4abd9d1de1ca6f7246d9dc9e903e5f02df0182aeccdd9009",
+    "type": "WebGL reconstruction"
+  },
+  {
+    "path": "renders/registration/ashlar-rear.png",
+    "sha256": "82b5bb54a42a98234acff0dc36729c496e7dcd202134ad7c120160932e6f54bd",
+    "type": "WebGL reconstruction"
+  },
+  {
+    "path": "renders/registration/ashlar-return.png",
+    "sha256": "190fd5a14247513912f3fa482fb398272ebfbb19cdfdd6bdcd0c3efa610cf262",
+    "type": "WebGL reconstruction"
+  },
+  {
+    "path": "renders/registration/ashlar-through.png",
+    "sha256": "30ebfd7cf7e7e002203c1d3a8714ab460d42764e326161957eb354b3054ac37d",
+    "type": "WebGL reconstruction"
+  },
+  {
     "path": "renders/registration/closure-front.png",
     "sha256": "9cafd930e221a4bce16399de84b3505dbc5fc13b0bf03a7cec0d9d568dd0cc37",
     "type": "WebGL reconstruction"
@@ -1777,6 +1827,11 @@
   {
     "path": "renders/registration/side-before.png",
     "sha256": "ba654f69b371154eadac21b73d1163986c18edbe449ff1cf94cb2aec53f34429",
+    "type": "WebGL reconstruction"
+  },
+  {
+    "path": "renders/registration/south-before.png",
+    "sha256": "db5dedcbdddcb60f9a39927981003769fad3a2c139ed78134de53935ae4df595",
     "type": "WebGL reconstruction"
   },
   {

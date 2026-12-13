@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Deterministic, original foliage textures, independent of third-party imagery.
+Build the near palm and leaf materials separately with scripts/scans/garden.mjs.
 Run from repository root in the materials environment (NumPy, SciPy, Pillow).
 """
 from math import cos, sin, pi, sqrt
@@ -44,64 +45,6 @@ def blade(draw, a, b, c, width, col, vein=False):
                       c, mid], fill=col if s == 1 else color(col, .77))
     if vein:
         draw.line([a, mid, c], fill=color(col, 1.25), width=max(1, int(width / 9)))
-
-
-def frond():
-    r = random.Random(4015).random
-    w, h = 768, 2048
-    im = Image.new('RGBA', (w, h))
-    d = ImageDraw.Draw(im)
-    # Open pinnate crown with uneven leaflet ranks and wind gaps.
-    for s in (1, -1):
-        for i in reversed(range(106)):
-            t = .066 + (i + r() * .7) * .0083
-            if r() < .086:
-                continue
-            x, y = w / 2, h * (1 - t)
-            length = w * (sin(t * pi) ** .78) * (.336 + .15 * r())
-            advance = h * (.022 + .084 * r() + .054 * t) * (1 - t * .62)
-            col = color((98, 118, 51) if i > 10 else (113, 110, 60), .64 + .57 * r() + t * .16)
-            blade(d, (x, y), (x + s * length * .64, y - advance * (.22 + r() * .29)),
-                  (x + s * length, y - advance), 13 + r() * 8, col, True)
-    d.polygon([(w / 2 - 18, h), (w / 2 + 18, h), (w / 2, 12)], fill=(103, 100, 50))
-    d.polygon([(w / 2 - 13, h), (w / 2 - 1, h), (w / 2, 12)], fill=(178, 162, 92))
-    finish(im, 'coconut', (384, 1024))
-
-
-def spray():
-    r = random.Random(1056).random
-    n = 1024
-    im = Image.new('RGBA', (n, n))
-    d = ImageDraw.Draw(im)
-    # Concentric sprays of articulated leaflets. Each plane covers a cluster
-    # of fine twigs instead of a square filled with unconnected leaves.
-    for b in range(19):
-        k = b * 2.4 + .3 * r()
-        u, v = .5, .5
-        stem = .115 + r() * .251
-        x = .5 + stem * sin(k)
-        y = .5 + stem * cos(k)
-        d.line([(u*n, v*n), ((x+u)*n/2+9, (y+v)*n/2+10), (x*n, y*n)], (63, 57, 40), 5)
-        for j in range(8):
-            a = k + (r() - .5) * 4.57
-            l = .049 + r() * .119
-            a0 = .5 + (x - .5) * (.72 + r() * .28)
-            b0 = .5 + (y - .5) * (.72 + r() * .28)
-            p, q = (a0 * n, b0 * n), ((a0 + l*sin(a))*n, (b0 + l*cos(a))*n)
-            d.line([p, q], (78, 77, 42), 3)
-            lum = .57 + .47 * r() + .9 * stem
-            for leaf in range(6):
-                t = leaf * .136 + r() * .12
-                angle = a + (1 if leaf % 2 else -1) * (r() * .9 + .54)
-                u, v = a0 + t * l * sin(a), b0 + t * l * cos(a)
-                size = .021 + r() * .042
-                xx, yy = u + size * sin(angle), v + size * cos(angle)
-                if not (.01 < xx < .99 and .01 < yy < .99):
-                    continue
-                base = (114, 124, 65) if r() < .19 else (77, 102, 55)
-                blade(d, (u*n, v*n), ((u+xx)*n/2+r()*12-6, (v+yy)*n/2+r()*14-7),
-                      (xx*n, yy*n), size*n*(.11+r()*.32), color(base, lum*(.71+.66*r())), True)
-    finish(im, 'twig', (512, 512))
 
 
 def broadleaf(seed, top=False):
@@ -273,6 +216,4 @@ def tilth():
 if __name__ == '__main__':
     grasses()
     tilth()
-    spray()
-    frond()
     atlas()

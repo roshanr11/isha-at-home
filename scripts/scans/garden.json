@@ -1,0 +1,152 @@
+[
+  {
+    "id": "cc0-palm-bark",
+    "title": "Palm Tree Bark",
+    "publisher": "Poly Haven",
+    "authors": {
+      "Dimitrios Savva": "Photography",
+      "Rico Cilliers": "Processing"
+    },
+    "url": "https://polyhaven.com/a/palm_tree_bark",
+    "accessed": "2026-12-14",
+    "claims": "Weathered tropical palm bark with transverse scarring.",
+    "application": "Resampled albedo, neutralized and multiplied by restrained ambient occlusion. Generic palm material only.",
+    "rights": "CC0-1.0",
+    "license": "https://github.com/Poly-Haven/polyhaven.com/blob/f8edb680ff82bade8b80f5da859ddbe397b4e159/public/locales/en/license.json#L8-L14",
+    "inputs": [
+      {
+        "kind": "Diffuse",
+        "publisher": {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/palm_tree_bark/palm_tree_bark_diff_1k.jpg",
+          "size": 1974940,
+          "md5": "d9c9ffbc6c32e51f81696416c0fc661e"
+        },
+        "mirror": {
+          "url": "https://raw.githubusercontent.com/tukehub/vortex/68dfefaeae65ab1c371a5787cb91ebd9ba4a5e22/godot/assets/textures/palm_bark_diff.jpg",
+          "gitBlob": "90b7e71ba7fbf3864c8113801e8bc691a9becd62",
+          "sha256": "38da1d987ea88af120cedd66ad7d2f26ea3351d23c061e7d22bebc37ed22d9ef",
+          "size": 1974940
+        }
+      },
+      {
+        "kind": "arm",
+        "publisher": {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/palm_tree_bark/palm_tree_bark_arm_1k.jpg",
+          "size": 1644244,
+          "md5": "87ddc2127e429d08a2b853e5b34165db"
+        },
+        "mirror": {
+          "url": "https://raw.githubusercontent.com/tukehub/vortex/68dfefaeae65ab1c371a5787cb91ebd9ba4a5e22/godot/assets/textures/palm_bark_arm.jpg",
+          "gitBlob": "c11b9bdfe889396cc3f4613e58eafcbe5fc03680",
+          "sha256": "382a67953ce3cf3dd1d75de0ff20743b455dce0ffc516a1a1fbdbd74bae6f929",
+          "size": 1644244
+        }
+      }
+    ],
+    "metadata": [
+      {
+        "info": {
+          "url": "https://raw.githubusercontent.com/jc-able/Cretacea-Blackout-Godot/4a84a535a116e0d12b4cdd30d6c39b30808797b5/assets_src/polyhaven/_api/info_palm_tree_bark.json",
+          "gitBlob": "a75e4229471d47ad509244838c351ea00dbc379e",
+          "sha256": "96fbb8996e2ae82ce1acf78dbaa77f3b18d72558ce77342ddb9f9c88aa578883",
+          "size": 975
+        },
+        "files": {
+          "url": "https://raw.githubusercontent.com/jc-able/Cretacea-Blackout-Godot/4a84a535a116e0d12b4cdd30d6c39b30808797b5/assets_src/polyhaven/_api/files_palm_tree_bark.json",
+          "gitBlob": "34df5837f289798badd6eacbb7ac7305e8394933",
+          "sha256": "bea7810eb192db7dc2897bf077cddaa41d4cf51dd09ee061b81f0ad021a4dc20",
+          "size": 26587
+        }
+      },
+      {
+        "info": {
+          "url": "https://raw.githubusercontent.com/CreativeDragon1/milanoracing-game/21213487b2192b46ad0b4143ad41d774596fe830/upgrade/research/materials/palm_tree_bark-info.json",
+          "gitBlob": "5209c173201cdae9582eaa2b0addae1b76bd5884",
+          "sha256": "85fe2bbc787964dba0b9a9e478ec92285561d744d781bd41496819d79f6917b3",
+          "size": 975
+        },
+        "files": {
+          "url": "https://raw.githubusercontent.com/CreativeDragon1/milanoracing-game/21213487b2192b46ad0b4143ad41d774596fe830/upgrade/research/materials/palm_tree_bark-files.json",
+          "gitBlob": "34df5837f289798badd6eacbb7ac7305e8394933",
+          "sha256": "bea7810eb192db7dc2897bf077cddaa41d4cf51dd09ee061b81f0ad021a4dc20",
+          "size": 26587
+        }
+      }
+    ]
+  },
+  {
+    "id": "cc0-island-leaves",
+    "title": "Island Tree 01",
+    "publisher": "Poly Haven",
+    "authors": {
+      "Rob Tuytel": "scanning, processing",
+      "Rico Cilliers": "cleanup, processing"
+    },
+    "url": "https://polyhaven.com/a/island_tree_01",
+    "accessed": "2026-12-14",
+    "claims": "Small coastal broadleaves on a separate 1K atlas. The palm_leaves path at this mirror is misleading.",
+    "application": "Extracted and rotated individual leaves into authored sprays. Matte estimated from black background. Relief modulates local shading. Species and distribution remain interpretive.",
+    "rights": "CC0-1.0",
+    "license": "https://github.com/Poly-Haven/polyhaven.com/blob/f8edb680ff82bade8b80f5da859ddbe397b4e159/public/locales/en/license.json#L8-L14",
+    "inputs": [
+      {
+        "kind": "leaves_diff",
+        "publisher": {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/island_tree_01/island_tree_01_leaves_diff_1k.jpg",
+          "md5": "1356cbb5a5dd1318f9f2a01eddbf03e1",
+          "size": 191886
+        },
+        "mirror": {
+          "url": "https://raw.githubusercontent.com/jggomez/gta-cali-learn-claude/3fda1e38d6fa39d53b21a0ecbc84c074ee3359bc/public/textures/palm_leaves/diff.jpg",
+          "gitBlob": "b70b6cbfdd673ad6241df91053607a26afedbe17",
+          "sha256": "f56d762a1507754752abf164cc12acbc1e87ce87fa609ac44b98a1b0037c89d8",
+          "size": 191886
+        }
+      },
+      {
+        "kind": "leaves_nor_gl",
+        "publisher": {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/island_tree_01/island_tree_01_leaves_nor_gl_1k.jpg",
+          "md5": "a08ffb98b5ffb7dfa682e05a1639c642",
+          "size": 379443
+        },
+        "mirror": {
+          "url": "https://raw.githubusercontent.com/jggomez/gta-cali-learn-claude/3fda1e38d6fa39d53b21a0ecbc84c074ee3359bc/public/textures/palm_leaves/nor_gl.jpg",
+          "gitBlob": "9b9c9e214ab68339809639f7211601fce2cdc46d",
+          "sha256": "07ba461c0c95da4e49a42981766bdb6191d4c3c4d815796c082266dcc3cecdb8",
+          "size": 379443
+        }
+      }
+    ],
+    "metadata": [
+      {
+        "info": {
+          "url": "https://raw.githubusercontent.com/jc-able/Cretacea-Blackout-Godot/4a84a535a116e0d12b4cdd30d6c39b30808797b5/assets_src/polyhaven/_api/info_island_tree_01.json",
+          "gitBlob": "ebfeec16263ccd319d24a92efb802d6df4ee9ee5",
+          "sha256": "360311d062a609e9f63227451f3270a5318fd51d489d77ecca156670ce998fcf",
+          "size": 1222
+        },
+        "files": {
+          "url": "https://raw.githubusercontent.com/jc-able/Cretacea-Blackout-Godot/4a84a535a116e0d12b4cdd30d6c39b30808797b5/assets_src/polyhaven/_api/files_island_tree_01.json",
+          "gitBlob": "7b8556ca968bf48036c193352d6566b65eeed772",
+          "sha256": "ec032361417c451490f13462cfb7d09ec641427a61b6689fb232085f626c806e",
+          "size": 83768
+        }
+      },
+      {
+        "info": {
+          "url": "https://raw.githubusercontent.com/CreativeDragon1/milanoracing-game/21213487b2192b46ad0b4143ad41d774596fe830/upgrade/research/materials/island_tree_01-info.json",
+          "gitBlob": "d515e0ff7982d7d5f3da7e6f9e5edbab6bcd6c0c",
+          "sha256": "afae1407ba3fff787b35b3339d65a3031d8e638a8376b3910b6cab4c29565174",
+          "size": 1548
+        },
+        "files": {
+          "url": "https://raw.githubusercontent.com/CreativeDragon1/milanoracing-game/21213487b2192b46ad0b4143ad41d774596fe830/upgrade/research/materials/island_tree_01-files.json",
+          "gitBlob": "f8be4d6dff22dfd2840f2831c1516432954621bf",
+          "sha256": "35a8054f86ad25c2a9252d08a00a1a76268888b212e1d641124393fffe92cd9c",
+          "size": 108399
+        }
+      }
+    ]
+  }
+]

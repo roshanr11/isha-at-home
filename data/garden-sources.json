@@ -1,0 +1,68 @@
+[
+  {
+    "id": "cc0-palm-bark",
+    "title": "Palm Tree Bark · palm bark maps",
+    "publisher": "Poly Haven · Dimitrios Savva and Rico Cilliers",
+    "url": "https://polyhaven.com/a/palm_tree_bark",
+    "accessed": "2026-12-14",
+    "publicationDate": "2021-12-09",
+    "captureDate": null,
+    "eventDate": null,
+    "locator": "Two 1K maps, two archives of publisher records and file digests in scripts/scans/garden.json, group 1. See research/garden.md.",
+    "location": "Poly Haven material library. The photographed surface is outside this study.",
+    "claims": [
+      "Weathered tropical palm bark with transverse scarring.",
+      "Resampled albedo, neutralized and multiplied by restrained ambient occlusion. Generic palm material only."
+    ],
+    "conflicts": [
+      "The physical repeat and species are uncertain. The site photographs show ridged grey stems."
+    ],
+    "attribution": "Dimitrios Savva and Rico Cilliers via Poly Haven",
+    "rights": "CC0 1.0 Universal for the identified Poly Haven maps.",
+    "permittedUse": "Adaptation and redistribution permitted.",
+    "status": "inspected",
+    "files": [
+      {
+        "url": "https://raw.githubusercontent.com/tukehub/vortex/68dfefaeae65ab1c371a5787cb91ebd9ba4a5e22/godot/assets/textures/palm_bark_diff.jpg",
+        "sha256": "38da1d987ea88af120cedd66ad7d2f26ea3351d23c061e7d22bebc37ed22d9ef"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/tukehub/vortex/68dfefaeae65ab1c371a5787cb91ebd9ba4a5e22/godot/assets/textures/palm_bark_arm.jpg",
+        "sha256": "382a67953ce3cf3dd1d75de0ff20743b455dce0ffc516a1a1fbdbd74bae6f929"
+      }
+    ]
+  },
+  {
+    "id": "cc0-island-leaves",
+    "title": "Island Tree 01 · small broadleaf maps",
+    "publisher": "Poly Haven · Rob Tuytel and Rico Cilliers",
+    "url": "https://polyhaven.com/a/island_tree_01",
+    "accessed": "2026-12-14",
+    "publicationDate": "2022-10-21",
+    "captureDate": null,
+    "eventDate": null,
+    "locator": "Two 1K maps, two archives of publisher records and file digests in scripts/scans/garden.json, group 2. See research/garden.md.",
+    "location": "Poly Haven material library. The photographed surface is outside this study.",
+    "claims": [
+      "Small coastal broadleaves on a separate 1K atlas. The palm_leaves path at this mirror is misleading.",
+      "Extracted and rotated individual leaves into authored sprays. Matte estimated from black background. Relief modulates local shading. Species and distribution remain interpretive."
+    ],
+    "conflicts": [
+      "The original coastal tree is a broadleaf proxy. Its leaves are not identified as a species growing at the center."
+    ],
+    "attribution": "Rob Tuytel and Rico Cilliers via Poly Haven",
+    "rights": "CC0 1.0 Universal for the identified Poly Haven maps.",
+    "permittedUse": "Adaptation and redistribution permitted.",
+    "status": "inspected",
+    "files": [
+      {
+        "url": "https://raw.githubusercontent.com/jggomez/gta-cali-learn-claude/3fda1e38d6fa39d53b21a0ecbc84c074ee3359bc/public/textures/palm_leaves/diff.jpg",
+        "sha256": "f56d762a1507754752abf164cc12acbc1e87ce87fa609ac44b98a1b0037c89d8"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/jggomez/gta-cali-learn-claude/3fda1e38d6fa39d53b21a0ecbc84c074ee3359bc/public/textures/palm_leaves/nor_gl.jpg",
+        "sha256": "07ba461c0c95da4e49a42981766bdb6191d4c3c4d815796c082266dcc3cecdb8"
+      }
+    ]
+  }
+]

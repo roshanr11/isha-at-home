@@ -205,16 +205,64 @@
     "captureDate": null,
     "archivedBy": "2026-10-24",
     "location": "Isha Yoga Center, Coimbatore, Tamil Nadu, India",
-    "locator": "1000 × 567 image labelled spanda-hall.jpg. Copy present by 24 October 2026 in repository commit time.",
+    "locator": "1000 × 567 image. In the same revision, src/content/sitePhotos.ts lines 71–75 explicitly caption the gardens at Spanda Hall viewed between carved pillars.",
     "claims": [
       "Carved square piers frame a lawn with stone paths, planting islands, palms and open-sided structures beyond."
     ],
     "conflicts": [
-      "The archive filename suggests Spanda. The image supplies no mapped camera position or orientation."
+      "The caption names the garden. The photographer’s position, structure and viewing direction are unknown."
     ],
     "status": "viewed",
     "rights": "Photographer and licence unverified. Reference only.",
     "attribution": "Isha Sangha frontend by neelmani07 on GitHub",
+    "permittedUse": "Visual comparison and link only. No source pixels distributed."
+  },
+  {
+    "id": "spanda-bays-photo",
+    "title": "Oblique view of three open garden shelters · Spanda association inferred",
+    "publisher": "Wedding Nov Coimbatore archive by prakr on GitHub",
+    "url": "https://github.com/prakr/wedding_nov_coimbatore/blob/3ab1f3b1ca1968281e4d5c34ff870d26a024a2f9/assets/images/isha3.jpg",
+    "sha256": "7aed04898da7b235f0fc4be8d68ca6558b7e8c9aa97ffdbebc397a8ab1c8fa98",
+    "accessed": "2026-12-14",
+    "publicationDate": null,
+    "eventDate": null,
+    "captureDate": null,
+    "archivedBy": "2026-02-11",
+    "location": "Isha Yoga Center, Coimbatore, Tamil Nadu, India · archive attribution",
+    "locator": "1000 × 600, projecting capitals and raised paving. A second copy at f35b6ccdb97a620145c97f262ef4de6e223a2525 matches this file byte for byte. See index.html lines 529–551 at that revision.",
+    "claims": [
+      "Two lower reddish slabs project either side of a raised middle canopy. Panelled stone posts frame an open terrace. A path approaches over grass and an ochre wall steps back behind."
+    ],
+    "conflicts": [
+      "Isha.Sadhguru.org mark. The archive caption identifies only the yoga center and a source comment labels carousel images as placeholders. Spanda attribution rests on comparison with other garden imagery and a secondary description. No survey or date of photography."
+    ],
+    "status": "viewed",
+    "rights": "Photographer and licence unverified. Reference only.",
+    "attribution": "Isha.Sadhguru.org mark, via prakr on GitHub",
+    "permittedUse": "Visual comparison and link only. No source pixels distributed."
+  },
+  {
+    "id": "spanda-lawn-photo",
+    "title": "Garden lawn and low shelter with pale patterned riser · Spanda filename",
+    "publisher": "Vinay Chilukuri design portfolio on GitHub",
+    "url": "https://github.com/vinaychilukuri/vinaychilukuri.github.io/blob/84d67f97a938902623a365f906707fc007445f01/assets/img/cases/isha-app/isha-spanda-hall.jpg",
+    "sha256": "681e35ef964fe4c62456f2ce99d588e6e22dbe0a0c5963b3fdbe5fe302c58152",
+    "accessed": "2026-12-14",
+    "publicationDate": null,
+    "eventDate": null,
+    "captureDate": null,
+    "archivedBy": "2020-03-09",
+    "location": "Isha Yoga Center · design portfolio attribution",
+    "locator": "997 × 411, foreground riser at lower right and rear wall across the lawn. The design case study at 66ce67140d81c430d4fae50439a4125e68e85307, _cases/3 - Isha-app.md lines 135–136, credits Isha Yoga Center as color inspiration.",
+    "claims": [
+      "A low warm-colored slab rests on narrow squared posts. Pale painted triangles line the plinth. A broad lawn meets an ochre boundary with pale uprights."
+    ],
+    "conflicts": [
+      "The file name suggests Spanda Hall. The view shows a different arrangement of posts from the off-axis three-bay photograph. Its orientation, location and date remain unresolved. The archive date alone cannot date the other shelters."
+    ],
+    "status": "viewed",
+    "rights": "Photographer and licence unverified. Reference only.",
+    "attribution": "Isha.Sadhguru.org mark, via vinaychilukuri on GitHub",
     "permittedUse": "Visual comparison and link only. No source pixels distributed."
   }
 ]

@@ -35,6 +35,23 @@ for (const [key,field] of Object.entries(chamber.check)) {
 }
 for (const id of ['slab','shaft','cord','post','vessel','linen','stand','coping','water','copper'])
   assert(exported.meshes.some(m=>m.finish===id && m.stage==='basin'),id)
-for (const id of ['leaves','flowers'])
-  assert(exported.meshes.filter(m=>m.finish===id).every(m=>m.stage===(id==='leaves'?'festoon':'offerings')),id)
+for (const [id,stages] of [['leaves',['drape','festoon']],['flowers',['offerings']]]){
+  const present=new Set(exported.meshes.filter(m=>m.finish===id).map(m=>m.stage))
+  assert.deepEqual(present,new Set(stages),id)
+}
+// Inspect the actual tails of the two inner bearing beams, the timber
+// purlins, and the tiles above them. Keep the projecting portal separate.
+let points=0, minimum=Infinity
+for(const m of exported.meshes.filter(m=>m.stage==='gallery')){
+  const bytes=Buffer.from(m.positions,'base64')
+  for(let i=0;i<bytes.length;i+=12){
+    const x=Math.abs(bytes.readFloatLE(i)), y=bytes.readFloatLE(i+4), z=bytes.readFloatLE(i+8)
+    if (x<1.78 || y<3.57 || z<8 || z>12 || y>5) continue
+    const wall=11.62*.962*Math.sqrt(1-((y-1.84)/7.98)**2)
+    points++
+    minimum=Math.min(minimum,Math.hypot(x,z)-wall)
+  }
+}
+assert(points>1000 && minimum>.015,'Gallery ceiling penetrates the brick vault by '+(-minimum)+' m')
+console.log(points,'ceiling vertices checked, minimum clearance to interior',minimum.toFixed(3),'m')
 console.log('Chamber visibility, separate temporary objects and support dimensions agree')

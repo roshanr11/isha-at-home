@@ -50,7 +50,9 @@ function place(
   if (id === 'ponds') sources.push('osm-ponds', 'pond-bridge-photo', 'pond-court-photo')
   if (id === 'nandi') sources.push('pond-court-photo')
   if (id === 'devi') sources.push('devi-roof')
-  if (id === 'spanda') sources.push('spanda-garden-photo')
+  if (id === 'adiyogi') sources.push('adi-yellow-path')
+  if (id === 'dhyanalinga') sources.push('dh-brick-frame')
+  if (id === 'spanda') sources.push('spanda-garden-photo','spanda-bays-photo','spanda-lawn-photo')
   if (position && id !== 'reception') sources.push('osm-campus')
   if (['adiyogi', 'yogeshwar'].includes(id)) sources.push('pm-2017', 'kovai-front', 'kovai-angle')
   if (id === 'yogeshwar') sources.push('ridge-holdout', 'kovai-walk', 'kovai-square')
@@ -217,7 +219,7 @@ place(
   'Spanda Hall',
   ll(10.979925, 76.736903),
   236,
-  'The hall lies northeast of the dome. The listed area may include the garden.',
+  'The hall lies northeast of the dome. The listed area may include the garden. The three shelters follow photographed forms. Their attribution to this lawn and their position are inferred.',
   'Hall and garden about 64,000 sq ft',
 )
 place(

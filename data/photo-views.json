@@ -1,0 +1,92 @@
+[
+  {
+    "view": 0, "place": "dhyanalinga", "source": "dh-night-axial",
+    "size": [1000,600], "basis": "present",
+    "note": "The posts and framed panels constrain both sides of the passage. Its heading and length remain estimates."
+  },
+  {
+    "view": 2, "place": "dhyanalinga", "source": "dh-portal-close",
+    "size": [1920,1080], "basis": "present",
+    "note": "The arch and barrier set the lens. The recessed stones and hanging cloth test the near and far edges."
+  },
+  {
+    "view": 19, "place": "dhyanalinga", "source": "dh-inner-wide", "archiveSource": "dh-lit14",
+    "size": [1000,600], "basis": "archive", "date": "2014-07-08",
+    "note": "The wide view sets the pose. An earlier publication shows the same arrangement in a slightly different crop. The lamps are an optional study."
+  },
+  {
+    "view": 20, "place": "dhyanalinga", "source": "prem-inner",
+    "size": [1000,600], "basis": "present",
+    "note": "Looking down from inside the dome. The height and edges of the water channel constrain the overhead projection."
+  },
+  {
+    "view": 21, "place": "dhyanalinga", "source": "sojourn-side",
+    "size": [735,488], "basis": "present",
+    "note": "The projecting lip and upper turns show in profile. Amber shafts are one interpretation of the light in the photograph."
+  },
+  {
+    "view": 23, "place": "dhyanalinga", "source": "dh-reverse09",
+    "size": [1920,1080], "basis": "clock", "date": "2009-09-04", "clock": "23:13:39",
+    "note": "A ten-second exposure with a 24 mm lens. The published frame has been cropped. Earlier views leave out later trays and flowers."
+  },
+  {
+    "view": 24, "place": "dhyanalinga", "source": "prem-pillar",
+    "size": [690,524], "basis": "clock", "date": "2011-06-29", "clock": "16:52:46",
+    "note": "The foreground pillar and the gate behind it are visible. The relationship between the gate and the gallery is uncertain."
+  },
+  {
+    "view": 29, "place": "dhyanalinga", "source": "dh-seated",
+    "size": [800,533], "basis": "present",
+    "note": "The enclosure failed this low-angle check. Four posts now replace the two suggested by the frontal silhouette."
+  },
+  {
+    "view": 30, "place": "dhyanalinga", "source": "dh-backlit22",
+    "size": [480,480], "basis": "archive", "date": "2022-05-29",
+    "note": "The rear pose uses the central form alone. The two near waterline corners then project within five pixels. The cause of the backlight is unknown."
+  },
+  {
+    "view": 22, "place": "nandi", "source": "prem-nandi",
+    "size": [1600,1200], "basis": "clock", "date": "2012-08-02", "clock": "11:21:56", "lightHour": 8.6925,
+    "note": "Post shadows suggest a morning sun near 08:42 IST. The camera clock reads 11:21. Both the camera clock and the estimated orientation need checking."
+  },
+  {
+    "view": 25, "place": "chandrakund", "source": "prem-chandra",
+    "size": [1000,600], "basis": "clock", "date": "2009-09-06", "clock": "05:54:28",
+    "note": "A thirteen-second exposure of the submerged form. This matches the camera clock. Artificial light is estimated."
+  },
+  {
+    "view": 26, "place": "suryakund", "source": "prem-surya",
+    "size": [1051,699], "basis": "clock", "date": "2013-04-02", "clock": "12:37:09",
+    "note": "An elevated viewpoint looks past the wrapped column to the falls. The slopes and placement below grade are inferred."
+  },
+  {
+    "view": 27, "place": "suryakund", "source": "sojourn-surya",
+    "size": [735,441], "basis": "present",
+    "note": "An oblique view across the stepped bank provides a second projection. The exact step count is unknown."
+  },
+  {
+    "view": 6, "place": "adiyogi", "source": "kovai-front",
+    "size": [870,489], "basis": "present",
+    "note": "This undated view tests facial proportions and shoulder width. The ceremony in February 2017 is a separate state."
+  },
+  {
+    "view": 28, "place": "adiyogi", "source": "sojourn-adiyogi",
+    "size": [3200,2135], "basis": "clock", "date": "2024-01-05", "clock": "18:27:03",
+    "note": "The source includes a time zone. The photographed plaza, roof and steps establish their presence by this date. The field of view is fitted to the displayed image."
+  },
+  {
+    "view": 11, "place": "sarpa", "source": "sojourn-sarpa",
+    "size": [735,551], "basis": "present",
+    "note": "Only one frontal view is available. The depth of the gateway and connection to the grove are inferred."
+  },
+  {
+    "view": 31, "place": "spanda", "source": "spanda-bays-photo",
+    "size": [1000,600], "basis": "present",
+    "note": "The linked bays fit the visible roof and supports. Their location in this garden is inferred. The camera is 19 mm higher than the fitted pose and omits the small roll."
+  },
+  {
+    "view": 32, "place": "adiyogi", "source": "adi-yellow-path",
+    "size": [1280,1707], "basis": "present",
+    "note": "A long view of the sculpture against the ridge. The 1.65 m eye height is assumed. The barriers and flower strips are undated."
+  }
+]

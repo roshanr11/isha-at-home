@@ -1,3 +1,5 @@
+import { photographicState, photoAt, plate, type Photograph } from './photographs'
+import { localFlightFloor } from './tank-openings'
 import daily from '../data/daily.json'
 import { Ambience } from './sound'
 import '@fontsource/libre-caslon-display/latin-400.css'
@@ -62,6 +64,7 @@ let date = linkDate('date', end),
   past = linkDate('past', '1995-01-01'),
   idx = Math.round(num('v', 0, 0, views.length - 1))
 let lightingStudy=studyFor(idx,q.get('study'))
+let photograph=q.get('frame')==='1' ? photoAt(idx) : undefined
 let solarDate=day(q.get('solarDate'),'')
 let month = solarDate ? Number(solarDate.slice(5,7)) : Math.round(num('month', 12, 1, 12)),
   rain = q.get('rain') === '1'
@@ -75,7 +78,7 @@ let panel = '',
   mist = q.get('mist') === '1',
   highlight = q.get('changes') === '1',
   quiet = false,
-  wide = (idx >= 6 && idx <= 8) || idx===28
+  wide = (idx >= 6 && idx <= 8) || idx===28 || idx===32
 let mode = views[idx].fly ? 'fly' : 'walk',
   selected = views[idx].id,
   festival = q.get('festival') === '1'
@@ -99,7 +102,7 @@ function setPose(i: number) {
   pivot.copy(v.aim)
   cam.fov =
     v.fov +
-    (innerWidth / innerHeight < 0.74 && !v.fly ? Math.min(35, (0.95 - innerWidth / innerHeight) * 58) : 0)
+    (innerWidth / innerHeight < 0.74 && !v.fly && i!==32 ? Math.min(35, (0.95 - innerWidth / innerHeight) * 58) : 0)
   cam.updateProjectionMatrix()
   mode = v.fly ? 'fly' : 'walk'
 }
@@ -108,7 +111,7 @@ const custom = q.get('cam')?.split(',').map(Number)
 if (custom?.length === 6 && custom.every((x) => isFinite(x) && Math.abs(x) < 10000)) {
   cam.position.fromArray(custom)
   cam.rotation.set(clamp(custom[3], -1.55, 1.55), custom[4], 0, 'YXZ')
-  cam.fov = clamp(custom[5], 24, 96)
+  cam.fov = clamp(custom[5], 12, 165)
   cam.updateProjectionMatrix()
 }
 if (['walk', 'orbit', 'fly'].includes(q.get('mode')!)) mode = q.get('mode')!
@@ -122,12 +125,12 @@ const button = (id: string, i: typeof X, title: string, text = '') =>
 const logo = `<svg viewBox="0 0 60 54" width="52" height="46" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M30 43C19 33 19 19 30 5C41 19 41 33 30 43ZM30 43Q11 41 9 15Q29 20 30 43ZM30 43Q49 41 51 15Q31 20 30 43ZM30 43Q13 48 2 28Q22 28 30 43ZM30 43Q47 48 58 28Q38 28 30 43M12 49Q30 46 48 49"/><circle cx="30" cy="25" r="2" fill="currentColor"/></svg>`
 const ticks = ['1993-01-01', '1999-06-24', '2005-01-01', '2010-01-30', '2017-02-24', '2021-01-01', end]
 $('ui').innerHTML = `
-<div id="fallback" hidden></div><div class="vignette"></div>
+<div id="frame" aria-hidden="true" hidden></div><div id="fallback" hidden></div><div class="vignette"></div>
 <header><button id="home" aria-label="Home viewpoint">${logo}<span>Isha Yoga Center<small>THROUGH TIME</small></span></button>
 <nav>${button('map', Compass, 'Explore places', 'Explore')}${button('sound', VolumeX, 'Ambient sound')}${button('sun', Sun, 'Light and atmosphere')}${button('settings', Settings2, 'Viewing controls')}${button('full', Expand, 'Fullscreen')}</nav></header>
 <div id="divider" hidden><button id="drag" role="slider" aria-label="Comparison divider" aria-valuemin="3" aria-valuemax="97">${icon(ChevronsLeftRight)}</button></div>
 <div id="pair" hidden><button id="then"></button><button id="now"></button></div>
-<div id="safe" hidden>New geometry overlaps this position. <button id="move">Move to safety</button></div>
+<div id="safe" hidden><span id="overlap">New geometry overlaps this position.</span> <button id="move">Move to safety</button></div>
 <div id="festival" hidden></div>
 <div id="tools">${button('center', LocateFixed, 'Reset camera')}${button('plus', Plus, 'Zoom in')}${button('minus', Minus, 'Zoom out')}</div>
 <section id="bottom">
@@ -145,6 +148,22 @@ ${ticks.map((d, i) => `<button style="left:${mark(d)}%" class="tick t${i}" data-
 ${button('restore', Focus, 'Show controls')}
 `
 const slider = $<HTMLInputElement>('timeline')
+function framePhoto(){
+  const mask=$('frame')
+  mask.hidden=!photograph || noGL
+  if(!photograph)return
+  const {w,h,fov}=plate(photograph,innerWidth,innerHeight)
+  mask.style.width=w+'px'
+  mask.style.height=h+'px'
+  cam.fov=fov
+  cam.updateProjectionMatrix()
+}
+function freeCamera(){
+  if(!photograph)return
+  photograph=undefined
+  $('frame').hidden=true
+}
+framePhoto()
 let toastTimer = 0
 function notify(s: string) {
   $('toast').textContent = s
@@ -175,6 +194,7 @@ function address() {
     rain: +rain,
   }))
     link.searchParams.set(k, String(v))
+  if(photograph)link.searchParams.set('frame','1')
   if(solarDate)link.searchParams.set('solarDate',solarDate)
   if (noGL) link.searchParams.set('map', '1')
   return link.href
@@ -251,7 +271,7 @@ function caption() {
     const lit=lightingStudy==='lamps' && active(date,'lampRecord') && (hour<6 || hour>=18)
     return [name, (lit ? v.name : 'Inside the dome') + ' · Illustrative']
   }
-  const view = idx===23 && date!=='2009-09-04' ? 'Reverse view' :
+  const view = idx===32 && date!==end ? 'Long view' : idx===31 && date!==end ? 'Garden study · layout unknown' : idx===23 && date!=='2009-09-04' ? 'Reverse view' :
     idx===28 && date!=='2024-01-05' ? 'Plaza facing west' :
     v.name === 'The unveiling' && date !== '2017-02-24' ? 'Front view' : v.name
   if (['suryakund','chandrakund'].includes(selected) && date < '2013-09-04') return [name, 'Camera record · Name uncertain']
@@ -285,7 +305,11 @@ function update() {
   $('now').title = $('now').ariaLabel = 'Scene date, ' + human(date)
   $('divider').style.left = wipe * 100 + '%'
   $('drag').ariaValueNow = String(Math.round(wipe * 100))
-  $('safe').hidden = mode !== 'walk' || !blocked(date, cam.position.x, cam.position.z)
+  const {x,y,z}=cam.position
+  const underground=y<0 && (localFlightFloor(date,x,z)>0 || !!wipe && localFlightFloor(past,x,z)>0)
+  $('safe').hidden = !underground && (mode !== 'walk' || !blocked(date,x,z))
+  $('overlap').textContent=underground ?
+    'This camera is below grade on a date without a recorded tank.' : 'New geometry overlaps this position.'
   $('festival').hidden =
     !festival || !(date.startsWith('1995') || date === '2017-02-24' || date === '2026-02-15')
   $('festival').textContent =
@@ -302,12 +326,21 @@ function close() {
   panel = ''
   $('bottom').inert = $('tools').inert = document.querySelector('header')!.inert = false
 }
-function visit(i: number) {
+function visit(i: number, match?:Photograph) {
   $('toast').hidden = true
   setPose(i)
   hour = views[i].hour
   lightingStudy=studyFor(i)
-  wide = (i >= 6 && i <= 8) || i===28
+  photograph=match
+  if(match){
+    const settings=photographicState(match)
+    date=settings.date
+    hour=settings.hour
+    month=settings.month
+    solarDate=settings.solarDate
+  }
+  framePhoto()
+  wide = (i >= 6 && i <= 8) || i===28 || i===32
   close()
   update()
   draw()
@@ -363,7 +396,7 @@ function settings() {
  <button class="line" id="save">${icon(Bookmark)}Save this view</button>
  ${bookmark() ? '<button id="load" class="line">Restore bookmark</button>' : ''}
  <button class="line" id="hide">${icon(EyeOff)}Quiet mode · H</button>
- <label class="row"><input type="checkbox" id="highlight" ${highlight ? 'checked' : ''}>Outline additions since ${human(past)}</label>
+ <label class="row"><input type="checkbox" id="highlight" ${highlight ? 'checked' : ''}>Tint additions since ${human(past)}</label>
  <label class="row"><input type="checkbox" id="fest" ${festival ? 'checked' : ''}>Festival layer · select a festival date</label>
  <button class="line" data-panel="credits">Evidence & credits ${icon(ChevronRight)}</button>`
 }
@@ -533,12 +566,11 @@ $('content').onclick = (ev) => {
     notify(clock(hour) + ' IST · ' + entry.title + ' · Sep 2026')
   }
   if (a.match) {
-    date = end
-    wipe = 0
-    month = 12
-    mist = false
-    rain = false
-    visit(+a.match)
+    const photo=photoAt(+a.match)
+    if(!photo)return
+    wipe=0
+    mist=rain=highlight=festival=false
+    visit(photo.view,photo)
   }
   if (a.go) visit(+a.go)
   if (a.date) {
@@ -554,6 +586,7 @@ $('content').onclick = (ev) => {
     close()
   }
   if (a.mode) {
+    freeCamera()
     mode = a.mode
     if (mode === 'walk') cam.position.y = 1.69 + height(date, cam.position.x, cam.position.z)
     if (mode === 'orbit') pivot = views[idx].aim.clone()
@@ -570,6 +603,7 @@ $('close').onclick = $('scrim').onclick = close
 $('year').onclick = $('then').onclick = $('now').onclick = () => open('date')
 $('center').onclick = () => {
   setPose(idx)
+  framePhoto()
   update()
   draw()
 }
@@ -643,7 +677,8 @@ $('drag').onkeydown = (e) => {
   }
 }
 function zoom(delta: number) {
-  cam.fov = clamp(cam.fov + delta, 24, 96)
+  freeCamera()
+  cam.fov = clamp(cam.fov + delta, 12, Math.max(cam.fov, 105))
   cam.updateProjectionMatrix()
   draw(true)
 }
@@ -654,9 +689,16 @@ canvas.onwheel = (e) => {
   zoom(e.deltaY * 0.034)
 }
 function travel(delta: T.Vector3) {
+  freeCamera()
   if (mode === 'fly') {
-    cam.position.add(delta)
-    cam.position.y = clamp(cam.position.y, 1, 350)
+    const p=cam.position
+    const before=localFlightFloor(date,p.x,p.z)
+    const next=localFlightFloor(date,p.x+delta.x,p.z+delta.z)
+    if(p.y>=1 || next<1 || before>=1){
+      p.x+=delta.x
+      p.z+=delta.z
+    }
+    p.y=clamp(p.y+delta.y,localFlightFloor(date,p.x,p.z),350)
     cam.position.x = clamp(cam.position.x, -160, 900)
     cam.position.z = clamp(cam.position.z, -510, 1250)
   } else {
@@ -674,7 +716,14 @@ function travel(delta: T.Vector3) {
   draw(true)
 }
 $('move').onclick = () => {
+  freeCamera()
   const p = cam.position
+  if(p.y<0){
+    p.y=1.69+height(date,p.x,p.z)
+    update()
+    draw()
+    return
+  }
   for (let r = 0.5; r < 100; r += 0.5)
     for (let j = 0; j < 36; j++) {
       const x = p.x + r * Math.cos((j * Math.PI) / 18),
@@ -696,6 +745,7 @@ canvas.onpointermove = (e) => {
   if (!drag) return
   const dx = e.clientX - drag[0],
     dy = e.clientY - drag[1]
+  if (dx || dy) freeCamera()
   drag = [e.clientX, e.clientY, drag[2] + Math.abs(dx) + Math.abs(dy)]
   if (mode === 'orbit') {
     const s = new T.Spherical().setFromVector3(cam.position.clone().sub(pivot))
@@ -782,6 +832,7 @@ document.addEventListener('visibilitychange', () => {
 })
 reduce.addEventListener('change', () => draw())
 window.onresize = () => {
+  framePhoto()
   w?.resize()
   draw()
 }

@@ -24,10 +24,12 @@ try {
   // though the last scissored draw was the early landscape.
   await page.mouse.click(707, 226)
   await page.locator('#drawer').waitFor({ state: 'visible' })
-  assert.match(await page.innerText('#content'), /14 Dec 2026/i)
+  const day=JSON.parse(fs.readFileSync('data/versions.json','utf8')).at(-1).from
+  const label=new Date(day).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'})
+  assert((await page.innerText('#content')).includes(label))
   assert.deepEqual(
     await page.locator('[data-match]').evaluateAll((buttons) => buttons.map((b) => b.dataset.match)),
-    ['0', '2', '19'],
+    ['0','2','19','20','21','23','24','29','30'],
   )
   await click('[data-match="2"]')
   await until('v', '2')

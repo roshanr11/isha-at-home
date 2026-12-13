@@ -8,7 +8,7 @@ import * as T from 'three'
 import { workshop, workshopBlocked } from './workshop'
 import { terrain, selectTerrain } from './terrain'
 import { rotationPreview } from './rotation-preview'
-import { Forms, surface, V, random } from './forms'
+import { Forms, surface, texture, V, random } from './forms'
 import { bays, halfSpan, aisleEdge, wallInset, reliefProfile } from './gallery-profile'
 import { stambha, pillarBlocked } from './outer-gate'
 import { illumination, sanctuary, core, dome } from './dhyanalinga'
@@ -16,7 +16,8 @@ import { gardens, woodland } from './grove'
 import { atmosphere } from './sky'
 import { field, paths, groundMaterial } from './grounds'
 import { devi, deviHeight, deviBlocked } from './devi'
-import { unveiling, setAdiyogiCourt, adiyogi, adiyogiHeight, adiyogiBlocked } from './adiyogi'
+import { additions } from './additions'
+import { unveiling, detailedName, setAdiyogiCourt, adiyogi, adiyogiHeight, adiyogiBlocked } from './adiyogi'
 import { campus, hallBlocked, campusBlocked, campusHeight, tankOpenings, suryakundBlocked, chandrakundBlocked } from './campus'
 import { nandi, nandiBlocked } from './nandi'
 import { toYaw } from './geo'
@@ -68,6 +69,9 @@ export function height(d: string, x: number, z: number) {
   )
 }
 export function create(canvas: HTMLCanvasElement) {
+  // Request charts before the first ready signal. A texture first requested
+  // from onBeforeCompile would otherwise silently change on the next frame.
+  for(const name of ['mineral-tint','mineral-data','hall','offerings']) texture(name)
   const renderer = new T.WebGLRenderer({
     canvas,
     antialias: true,
@@ -113,6 +117,7 @@ export function create(canvas: HTMLCanvasElement) {
   // The enclosed arcade occludes the rest of the campus for its westward views.
   const outer = [remote, canopy, context, routes, bull, court, deity, bust, garland]
   for (const o of outer) o.traverse((m) => m.layers.set(1))
+  const highlightLayers=additions()
   const shower = rain()
   scene.add(shower)
   const hardware = renderer.getContext(),
@@ -216,7 +221,8 @@ export function create(canvas: HTMLCanvasElement) {
       const withFestoon=withOfferings && !backLight.value && !lamps.visible
       for (const o of axis.children) {
         const era=o.userData.era
-        o.visible=era==='basin' || (era==='gallery' ? arcade : era==='festoon' ? withFestoon : withOfferings)
+        o.visible=era==='basin' || (era==='gallery' ? arcade :
+          era==='festoon' ? withFestoon : era==='drape' ? withFestoon || !!rearLight.value : withOfferings)
       }
       offeringVisibility.value.set(+withOfferings,+withFestoon)
       first.visible = active(d, 'core') && !chamber
@@ -258,7 +264,8 @@ export function create(canvas: HTMLCanvasElement) {
       shower.visible = wet
       if (wet) {
         shower.material.uniforms.center.value.copy(cam.position)
-        shower.material.uniforms.shelter.value = arcade
+        shower.material.uniforms.shelter.value = active(d,'temple')
+        shower.material.uniforms.coveredAisle.value = arcade
         shower.material.uniforms.tick.value = tick
       }
       const facing = cam.getWorldDirection(new V()).dot(new V(0, 0, -1).applyQuaternion(temple.quaternion))
@@ -272,9 +279,24 @@ export function create(canvas: HTMLCanvasElement) {
         shadow = key
       }
 
+      highlightLayers.reset()
       if (highlight && d === date) {
+        scene.updateMatrixWorld()
+        const {mark,overlay}=highlightLayers
+        if (temple.visible) {
+          for (const child of axis.children){
+            if(!child.visible) continue
+            const era=child.userData.era
+            const id=era==='gallery' ? 'gallery' : era==='basin' ? 'basin'
+              : era==='drape' && rearLight.value ? 'hazeRecord' : 'context'
+            if (!active(past,id)) mark(child,id)
+          }
+          if (lamps.visible && !active(past,'lampRecord')) mark(lamps,'lampRecord')
+        }
+        if (bust.visible && active(d,'shrine') && !active(past,'shrine'))
+          for (const c of bust.getObjectsByProperty('name',detailedName)) if(c.visible)mark(c,'shrine')
+        if (garland.visible && past!==d) mark(garland,'unveiling')
         for (const [o, id] of [
-          [temple, 'basin'],
           [dedication, 'temple'],
           [first, 'core'],
           [carving, 'workshop'],
@@ -286,12 +308,9 @@ export function create(canvas: HTMLCanvasElement) {
           ...context.children.map(c => [c, ['chandrakund','suryakund'].includes(c.name)
             ? c.name : ['spanda','alayam'].includes(c.name) ? 'halls' : 'context'] as const),
         ] as const) {
-          if (o.visible && !active(past, id)) {
-            const outline = new T.BoxHelper(o, 0xffbe4a)
-            outline.name = 'difference'
-            scene.add(outline)
-          }
+          if (o.visible && !active(past, id)) mark(o,id)
         }
+        if (overlay.children.length) scene.add(overlay)
       }
       const extra = reflect(
         arcade && !(low && moving) && Math.abs(u) < 8.71 && v > 15.1 && v < 42 && y < 6 && facing > 0.46,
@@ -306,12 +325,7 @@ export function create(canvas: HTMLCanvasElement) {
       }
       renderer.info.render.calls += extra.calls
       renderer.info.render.triangles += extra.triangles
-      for (const obj of [...scene.children])
-        if (obj instanceof T.BoxHelper) {
-          scene.remove(obj)
-          obj.geometry.dispose()
-          obj.material.dispose()
-        }
+      highlightLayers.overlay.removeFromParent()
     }
     function snapshot(d:string) {
       return {
@@ -321,6 +335,9 @@ export function create(canvas: HTMLCanvasElement) {
         drawCalls: renderer.info.render.calls,
         ...renderer.info.memory,
         garland: garland.visible,
+        highlighted:[...highlightLayers.shown],
+        domeShelter: wet && shower.material.uniforms.shelter.value,
+        galleryShelter: wet && shower.material.uniforms.coveredAisle.value,
         gallery: temple.visible && active(d, 'gallery'),
         basin: temple.visible,
         offerings: temple.visible && axis.children.some(o=>o.userData.era==='offerings' && o.visible),
@@ -382,20 +399,26 @@ function rain() {
       tick: { value: 0 },
       shrine: { value: matrix },
       shelter: { value: false },
+      coveredAisle:{value:false},
     },
     vertexShader: `
     uniform vec3 center;
     uniform float tick;
     uniform mat4 shrine;
-    uniform bool shelter;
+    uniform bool shelter, coveredAisle;
     out float opacity;
     void main(){
       vec3 extent=vec3(24.,13.,24.);
       vec3 fall=vec3(.62,-7.2,.18);
       vec3 drop=mod(position+fall*tick-center,extent)-extent*.5+center;
       vec3 p=(shrine*vec4(drop,1.)).xyz;
-      bool covered=shelter&&((length(p.xz)<11.8 && p.y<9.7)||
-       (p.z>10. && p.z<32.5 && abs(p.x)<9. && (abs(p.x)>2.79 || p.z<14.) && p.y<4.));
+      float radius=length(p.xz);
+      float outerHeight=1.84+7.98*sqrt(max(0.,1.-radius*radius/(11.62*11.62)));
+      float axis=3.183274+.062509*(p.z-26.);
+      float edge=9.-.129*max(.0,23.08-p.z);
+      bool covered=(shelter && radius<11.62 && p.y<outerHeight)||
+        (coveredAisle && p.z>10. && p.z<32.5 && abs(p.x)<edge &&
+        (abs(p.x)>axis-.21 || p.z<13.61) && p.y<4.17-.093*(abs(p.x)-axis));
       float endPoint=mod(float(gl_VertexID),2.);
       opacity=covered?0.:(.04+.14*endPoint)*(1.-smoothstep(5.,12.,length(drop-center)))*smoothstep(.1,.55,drop.y);
       gl_Position=projectionMatrix*viewMatrix*vec4(drop+endPoint*.017*fall,1.);

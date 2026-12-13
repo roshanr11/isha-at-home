@@ -1,6 +1,7 @@
 // Working in scene-linear radiance. There is no illumination survey. The
 // apparent sources are broad discs, lamp rows and warm bounce from below.
 varying vec3 station, originalNormal, sourceEye;
+varying vec2 layerUV;
 uniform float lampRows, lamp;
 uniform int finishId;
 uniform sampler2D crystal, hallLight, offeringLight;
@@ -78,6 +79,7 @@ vec3 interiorRadiance(vec3 sun,vec3 base) {
   float low=sparseLight;
   vec2 st=abs(N.y)>.68 ? p.xz : vec2(p.x-.76*p.z,p.y);
   vec3 steps=fwidth(p);
+  vec2 cellPixel=clamp(fwidth(layerUV),vec2(.0003),vec2(.48));
   float texel=max(1.,length(steps)*760.);
   vec3 fine=textureLod(crystal,st*1.462,log2(texel*1.46)).rgb;
   vec3 broad=textureLod(crystal,st*.33,log2(texel*.33)).rgb;
@@ -171,6 +173,7 @@ vec3 interiorRadiance(vec3 sun,vec3 base) {
       if(lampRows>.5)result*=vec3(.486,.19,.11);
       if(distant>.1)result*=mix(vec3(1.),vec3(2.41,.778,.276),distant);
     }else if(wire) {
+      if(rearLight>.5)return vec3(.081,.034,.015)*(.69+.31*grain);
       result=metal*.83+vec3(.124,.053,.027)*(.55+.55*patina)+emitter*.84;
     }else{
       float horizon=pow(1.-min(1.,abs(ray.y)),4.);
@@ -293,9 +296,9 @@ vec3 interiorRadiance(vec3 sun,vec3 base) {
       result+=vec3(1.54,.636,.126)*grain*(trail+.673*line);
     }
     if(rearLight>.5){
-      float occluder=1.-smoothstep(1.303,1.791,abs(p.x));
-      float glint=pow(1.-nv,2.)*.895*exp(-.92*abs(abs(p.x)-1.593));
-      result=.278*result+vec3(.54,.642,.769)*glint*(1.-occluder)*shadow;
+      float occluder=1.-smoothstep(.433,1.08,abs(p.x)+.039*grain);
+      float glint=pow(1.-nv,1.26)*1.105*exp(-1.649*abs(abs(p.x)-1.184))*(.737+.261*grain);
+      result=.278*result+vec3(.061,.041,.038)*(.773+.236*grain)+vec3(.739,.738,.765)*glint*(1.-occluder)*shadow;
     }
     if (backLight>.5)result*=vec3(.8,.606,.431);
     if(distant>.0)result=mix(result,result*vec3(2.57,1.248,.292)+vec3(.315,.066,.001)*shadow,distant);
@@ -323,6 +326,7 @@ vec3 interiorRadiance(vec3 sun,vec3 base) {
   } else if(finishId==11) {
     return vec3(24.3,9.1,1.17);
   } else if(finishId==12) {
+    if(rearLight>.5)return vec3(.023,.017,.013)*grain;
     float leaves=.71+1.31*fine.r+.364*sin(127.*p.y+.79*sin(p.x*169.));
     return vec3(.354,.274,.027)*(.228+direct*2.38+.32*fine.g)*(.82+.39*scale)*leaves;
   } else {
@@ -330,38 +334,65 @@ vec3 interiorRadiance(vec3 sun,vec3 base) {
     // true distance behind the stone face and the overhead lintel.
     vec2 strips=vec2(atan(p.x,-p.z)*11.04,h);
     float stain=textureLod(crystal,strips*.72,log2(texel*.72)).g;
-    float q=mottling(floor(vec2(strips.x*4.5,h*4.3)));
-    FaceSample face=sampleFace(2,fract(vec2(strips.x*3.17,h*4.38)),q*3.99,texel/198.);
-    float salt=.722+.432*stain+.17*q;
-    float chips=clamp(.77+.518*face.tilt.y+.164*face.reflectance.g,.271,1.59);
-    float line=abs(fract((h-.336)/.227)-.5);
-    float lightJoint=smoothstep(.441,.499,line);
-    float recess=exp(-max(.0,r-10.6)*2.16);
-    float soffit=1.-.46*exp(-max(.0,1.463-h)*9.);
-    float ground=.73+.47*smoothstep(.336,.947,h);
+    vec2 cell=floor(layerUV), uv=fract(layerUV);
+    float q=mottling(cell);
+    float footprint=max(cellPixel.x,cellPixel.y);
+    float salt=.682+.493*stain+.176*q;
+    float recess=exp(-max(.0,r-10.535)*2.69);
+    float soffit=1.-.43*exp(-max(.0,1.46-h)*11.);
+    float ground=.71+.46*smoothstep(.323,1.461,h);
     if(finishId==13) {
-      float block=.37+.816*mottling(floor(vec2(strips.x*2.943,h*4.405)));
-      result=vec3(.178,.072,.019)*salt*grain*block*recess*soffit*ground*chips;
-      result+=vec3(.39,.231,.103)*lightJoint*recess;
+      // The lateral ends have a stronger occlusion term. Recover the
+      // face frame from the local radius, rather than world X or Z.
+      FaceSample face=sampleFace(2,uv,q*3.999,footprint);
+      float lightSide=max(.0,dot(N,normalize(vec3(-p.x,.28,-p.z))));
+      float chip=clamp(.691+1.291*face.tilt.y+.32*face.reflectance.g,.252,1.41);
+      float block=.397+.829*q;
+      float opening=.191+.809*lightSide;
+      // Smooth the *coverage* of each mortar stripe over the receiving
+      // pixel. Hard clamping turns shallow joints into sparkling dots.
+      vec2 normalEdge=min(uv,1.-uv);
+      vec2 border=vec2(.055,.067)*clamp(.949+.35*(grain-1.)+.22*(face.reflectance.g-.93),.66,1.28);
+      vec2 coverage=clamp((border-normalEdge)/cellPixel+.5,0.,1.);
+      coverage=min(coverage,border*2./cellPixel);
+      float join=1.-(1.-coverage.x)*(1.-coverage.y);
+      float line=1.-smoothstep(.004,.12+footprint,min(normalEdge.x,normalEdge.y));
+      vec3 bed=vec3(.147,.067,.024)*(.67+.309*grain)*block*chip;
+      bed*=mix(vec3(1.),face.reflectance,.342)*(1.-.37*line);
+      vec3 grout=vec3(.637,.364,.149)*(.75+.279*grain);
+      result=mix(bed,grout,join)*salt*(.027+.964*recess)*soffit*ground*opening;
     } else if(finishId==14) {
-      result=vec3(.509,.241,.081)*(.63+.419*grain)*(.34+.66*recess);
-      result*=1.-.44*smoothstep(.481,.5,abs(fract(strips.x*.433)-.5));
+      FaceSample slab=sampleFace(1,uv,q*3.999,footprint);
+      float joint=1.-smoothstep(.001,.004+cellPixel.x*.47,min(uv.x,1.-uv.x));
+      float soot=.945-.267*exp(-24.*abs(h-2.04))-.122*exp(-23.*abs(h-1.474));
+      result=vec3(.311,.171,.083)*(.641+.382*grain)*(.43+.57*recess)*soot;
+      result*=mix(vec3(1.),slab.reflectance,.35)*(.847+.19*q)*(1.-.767*joint);
     } else if(finishId==15) {
-      result=vec3(.316,.181,.087)*(.38+.66*max(.0,N.y)+.22*abs(N.x))*salt;
+      float bounce=.208+.569*max(.0,N.y)+.29*abs(N.x);
+      result=vec3(.347,.196,.086)*bounce*salt*grain;
     } else if(finishId==16) {
-      if(h>2.02)return vec3(.003,.002,.002);
-      vec2 id=vec2(strips.x*3.89+mod(floor(h*4.3),2.)*.37,h*4.3);
-      vec2 e=abs(fract(id)-.5);
-      float mortar=smoothstep(.421,.493,max(e.x,e.y));
-      float block=.37+.76*mottling(floor(id))+1.49*mortar;
-      result=vec3(.161,.068,.022)*block*grain*(.52+1.04*recess)*soffit*chips;
-    } else result=vec3(.423,.217,.106)*salt*(.43+top*.67+.28*recess);
+      if(h>2.02)return rearLight>.5 ? vec3(.148,.233,.262):vec3(.003,.002,.002);
+      vec2 id=vec2(strips.x*3.63+mod(floor((h-.336)/.227),2.)*.386,(h-.336)/.227);
+      vec2 edge=abs(fract(id)-.5);
+      float mortar=smoothstep(.418,.491,max(edge.x,edge.y));
+      float mark=mottling(floor(id));
+      FaceSample face=sampleFace(2,fract(id),mark*3.999,texel/227.);
+      float block=.589+.82*mark+1.381*mortar;
+      float opening=.29+.721*(1.-smoothstep(.376,1.486,h));
+      result=vec3(.099,.047,.018)*block*grain*opening*soffit;
+      result*=mix(vec3(1.),face.reflectance,.413);
+    } else {
+      float threshold=1.-smoothstep(.328,.435,h);
+      vec3 ledge=vec3(.277,.139,.06)*(.497+top*.27+.24*recess);
+      vec3 stone=vec3(.175,.093,.033)*(.49+.661*recess)*grain;
+      result=mix(ledge,stone,threshold)*salt;
+    }
     vec2 drum=vec2(.5+strips.x/(6.2831853*11.04),(p.y-.3)/1.79);
     vec3 flux=hallAccess(drum,vec2(1.),texel*.171);
     result*=.91+.23*sin(strips.x*.85)+.151*cos(strips.x*.297);
     result*=.52+.384*flux.r+.563*flux.g+.197*flux.b;
     if(low>.5)result+=.023*warm*grain;
-    result+=day*sun*.136;
+    result+=day*sun*.056;
     result*=mix(vec3(1.),vec3(.459,.447,.333),backLight);
     result*=mix(vec3(1.),vec3(1.6,.936,.341),distant);
     if(lampRows>.5) {

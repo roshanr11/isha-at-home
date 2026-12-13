@@ -1,5 +1,6 @@
 /**
- * Freestanding architectural comparison only. No georeferenced coordinates.
+ * The freestanding comparison has no georeferenced coordinates. Its shaft
+ * profile is reused as a typological study in the inferred garden bays.
  * The lower relief is an abstract study of depth and rhythm. Source and
  * unresolved details are recorded in research/spanda-study.md.
  */
@@ -105,10 +106,10 @@ function shaft() {
 // Relief heights depend on distance to a small family of worn curves.
 // Shallow facets and changing curvature remain readable from the side.
 // Exact iconography is unresolved. Leave rear and outside faces plain.
-function carving(seed: number, short: boolean) {
+function carving(seed: number, short: boolean, compact: boolean) {
   const w = short ? 0.219 : 0.266,
     h = short ? 0.348 : 0.703
-  const g = new T.PlaneGeometry(w, h, 50, short ? 58 : 124)
+  const g = new T.PlaneGeometry(w, h, compact ? 10 : 50, compact ? (short ? 8 : 18) : short ? 58 : 124)
   const { position, uv } = g.attributes
   const rnd = random(seed)
   for (let i = 0; i < position.count; i++) {
@@ -142,7 +143,8 @@ function carving(seed: number, short: boolean) {
   return g
 }
 
-function pillar(s: number) {
+function pillar(s: number, part: 'study' | 'center' | 'wing' = 'study') {
+  const compact = part !== 'study'
   const f = new Forms()
   const granite = surface('granite', 0xffe6ea, 0.92)
   granite.color.multiplyScalar(1.23)
@@ -151,10 +153,6 @@ function pillar(s: number) {
   const edges = surface('granite', 0xeed1d4, 0.94)
   edges.bumpMap = edges.map
   edges.bumpScale = 0.002
-  const dark = surface('granite', 0x847074)
-  const terracotta = surface('clay', 0xe0b0a3)
-  const white = surface('', 0xf3e5d8)
-  const wood = surface('bark', 0xe6a36c)
   function block(
     m: T.Material,
     x: number,
@@ -165,7 +163,7 @@ function pillar(s: number) {
     d: number,
     r = 0.005,
   ) {
-    const g = new RoundedBoxGeometry(w, h, d, 2, r)
+    const g = new RoundedBoxGeometry(w, h, d, compact ? 1 : 2, r)
     const { position: p, normal: n, uv } = g.attributes
     for (let i = 0; i < p.count; i++) {
       const a = p.getX(i),
@@ -179,54 +177,66 @@ function pillar(s: number) {
   const span = 1.725,
     depth = 1.576,
     dx = 0.286 * s
-  block(terracotta, dx, 0.097, 0, span, 0.194, depth, 0.013)
-  block(dark, dx, 0.195, 0, span + 0.009, 0.012, depth + 0.006, 0.003)
-  const rnd = random(42)
-  for (let i = 0; i < 4; i++)
-    for (let j = 0; j < 4; j++) {
-      const w = span / 4,
-        d = depth / 4
-      block(
-        rnd() < 0.33 ? edges : granite,
-        dx + (i - 1.5) * w,
-        0.233,
-        (j - 1.5) * d,
-        w - 0.003,
-        0.069 + rnd() * 0.002,
-        d - 0.003,
-        0.006,
-      )
+  if (!compact) {
+    const dark = surface('granite', 0x847074)
+    const terracotta = surface('clay', 0xe0b0a3)
+    const white = surface('', 0xf3e5d8)
+
+    block(terracotta, dx, 0.097, 0, span, 0.194, depth, 0.013)
+    block(dark, dx, 0.195, 0, span + 0.009, 0.012, depth + 0.006, 0.003)
+    const rnd = random(42)
+    for (let i = 0; i < 4; i++)
+      for (let j = 0; j < 4; j++) {
+        const w = span / 4,
+          d = depth / 4
+        block(
+          rnd() < 0.33 ? edges : granite,
+          dx + (i - 1.5) * w,
+          0.233,
+          (j - 1.5) * d,
+          w - 0.003,
+          0.069 + rnd() * 0.002,
+          d - 0.003,
+          0.006,
+        )
+      }
+    // A small pale repeating line on the inward-facing riser, parallel to Z.
+    const rim = dx - s * (span / 2 + 0.003)
+    for (const y of [0.076, 0.088, 0.167, 0.178]) {
+      f.rod(white, [rim, y, -depth / 2], [rim, y, depth / 2], 0.0028, 0.0028, 6)
     }
-  // A small pale repeating line on the inward-facing riser, parallel to Z.
-  const rim = dx - s * (span / 2 + 0.003)
-  for (const y of [0.076, 0.088, 0.167, 0.178]) {
-    f.rod(white, [rim, y, -depth / 2], [rim, y, depth / 2], 0.0028, 0.0028, 6)
-  }
-  for (let i = 0; i < 16; i++) {
-    const z = ((i - 7.5) * depth) / 16
-    for (const sign of [-1, 1]) {
-      f.rod(white, [rim, 0.092, z + sign * 0.045], [rim, 0.162, z - sign * 0.045], 0.0032, 0.0032, 6)
-      f.ball(white, rim, 0.127, z + sign * 0.035, 0.003, 0.006, 0.006, 6)
+    for (let i = 0; i < 16; i++) {
+      const z = ((i - 7.5) * depth) / 16
+      for (const sign of [-1, 1]) {
+        f.rod(white, [rim, 0.092, z + sign * 0.045], [rim, 0.162, z - sign * 0.045], 0.0032, 0.0032, 6)
+        f.ball(white, rim, 0.127, z + sign * 0.035, 0.003, 0.006, 0.006, 6)
+      }
+      for (const y of [0.104, 0.15]) f.ball(white, rim, y, z, 0.003, 0.006, 0.006, 6)
     }
-    for (const y of [0.104, 0.15]) f.ball(white, rim, y, z, 0.003, 0.006, 0.006, 6)
   }
   f.add(shaft(), granite, 0, rise)
   for (const short of [false, true]) {
     const y = rise + (short ? 1.84 : 0.652)
     const radius = short ? 0.133 : 0.149
-    f.add(carving(4 + s, short), granite, -s * radius, y).rotation.y = (-s * PI) / 2
-    f.add(carving(7 + s, short), granite, 0, y, radius)
+    if (part !== 'wing')
+      f.add(carving(4 + s, short, compact), granite, -s * radius, y).rotation.y = (-s * PI) / 2
+    f.add(carving(7 + s, short, compact), granite, 0, y, radius)
   }
   // A short two-direction corbel with a softened cyma profile and a
   // pendant at the tip. Its reverse is conjectural and undecorated.
   const bracket = new T.Shape()
   bracket.moveTo(-0.287, 3.323)
-  bracket.lineTo(0.446, 3.323)
-  bracket.bezierCurveTo(0.46, 3.276, 0.472, 3.215, 0.46, 3.164)
-  bracket.lineTo(0.453, 3.14)
-  bracket.lineTo(0.339, 3.14)
-  bracket.bezierCurveTo(0.319, 3.216, 0.21, 3.145, 0.206, 3.067)
-  bracket.bezierCurveTo(0.19, 3.006, 0.102, 2.948, 0.034, 2.94)
+  if (part === 'wing') {
+    bracket.lineTo(0.306, 3.323)
+    bracket.bezierCurveTo(0.306, 3.059, 0.177, 2.949, 0.034, 2.94)
+  } else {
+    bracket.lineTo(0.446, 3.323)
+    bracket.bezierCurveTo(0.46, 3.276, 0.472, 3.215, 0.46, 3.164)
+    bracket.lineTo(0.453, 3.14)
+    bracket.lineTo(0.339, 3.14)
+    bracket.bezierCurveTo(0.319, 3.216, 0.21, 3.145, 0.206, 3.067)
+    bracket.bezierCurveTo(0.19, 3.006, 0.102, 2.948, 0.034, 2.94)
+  }
   bracket.lineTo(-0.084, 2.94)
   bracket.bezierCurveTo(-0.205, 2.964, -0.272, 3.058, -0.287, 3.221)
   bracket.closePath()
@@ -235,12 +245,14 @@ function pillar(s: number) {
       depth: 0.195,
       bevelSize: 0.017,
       bevelThickness: 0.017,
-      bevelSegments: 4,
-      curveSegments: 12,
+      bevelSegments: compact ? 1 : 4,
+      curveSegments: compact ? 4 : 12,
     })
     shape.translate(0, 0, -0.0975).rotateY(angle)
     f.add(shape, granite, 0, rise)
   }
+  // Flanking slabs in the oblique have plain inward rolls.
+  if (part === 'wing') return f.finish()
   const x = -s * 0.397
   for (const [y, w, d, h] of [
     [3.145, 0.222, 0.275, 0.033],
@@ -279,6 +291,8 @@ function pillar(s: number) {
       0.012,
     )
   }
+  if (compact) return f.finish()
+  const wood = surface('bark', 0xe6a36c)
   // Short timber sample terminates just past the capital.
   block(wood, s * 0.333, 3.375 + rise, 0, 1.47, 0.102, 0.47, 0.012)
   for (let i = 0; i < 7; i++)
@@ -294,3 +308,5 @@ export function spandaPillars() {
   scene.name = 'Unlocated study · Spanda garden photograph'
   return scene.add(pillar(-1), pillar(1))
 }
+
+export const gardenPost = (side: number, wing: boolean) => pillar(side, wing ? 'wing' : 'center')

@@ -383,10 +383,10 @@ export function sanctuary() {
   passage(f)
   const g = f.finish()
   for(const child of g.children) child.userData.era='gallery'
-  const bronzeWork = new Forms(), offerings = new Forms(), festoon = new Forms()
-  basin(bronzeWork,offerings,festoon)
+  const bronzeWork = new Forms(), offerings = new Forms(), festoon = new Forms(), drape = new Forms()
+  basin(bronzeWork,offerings,festoon,drape)
   barrier(bronzeWork)
-  for(const [forms,era] of [[bronzeWork,'basin'],[offerings,'offerings'],[festoon,'festoon']] as const){
+  for(const [forms,era] of [[bronzeWork,'basin'],[offerings,'offerings'],[festoon,'festoon'],[drape,'drape']] as const){
     for(const m of [...forms.finish().children]){
       m.userData.era=era
       g.add(m)

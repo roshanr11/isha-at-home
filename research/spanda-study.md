@@ -2,7 +2,7 @@
 
 [View the pair](../renders/context/spanda-study-pair.png) · [Inspect the right post from below](../renders/context/spanda-study-oblique.png) · [Open the reference photograph](https://github.com/neelmani07/isha-sangha-frontend/blob/c1b35c52a35b2b0096e0e23ccbe10a88c82bfd3c/public/images/ashram/spanda-hall.jpg)
 
-The photograph shows two decorated posts at the edges of a passage looking across grass. The file name `spanda-hall.jpg` suggests an association with Spanda Hall. The photographer could be standing in a different structure facing it. No bearing or position has been established. This standalone study stops at the paving and ceiling fragments around the two visible posts. The open space between them is deliberately blank. The campus viewer does not load this model.
+The photograph shows two decorated posts at the edges of a passage looking across grass. The [archive caption](https://github.com/neelmani07/isha-sangha-frontend/blob/c1b35c52a35b2b0096e0e23ccbe10a88c82bfd3c/src/content/sitePhotos.ts#L71-L75) explicitly identifies the gardens at Spanda Hall. The photographer could be standing in a different structure facing it. No bearing or position has been established. This standalone study stops at the paving and ceiling fragments around the two visible posts. The open space between them is deliberately blank. This pair stays separate. The present-day [garden shelter study](spanda-bays.md) reuses a lighter version of its shaft profile at an inferred location.
 
 ## Evidence and limits
 

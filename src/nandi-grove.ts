@@ -4,7 +4,7 @@
  * The gap between the rows preserves the two surveyed water outlines.
  */
 import * as T from 'three'
-import { grove } from './grove'
+import { grove, leafLight } from './grove'
 import { Forms, random, texture, surface, shade, V, PI } from './forms'
 
 const foreground = [
@@ -124,7 +124,7 @@ export function nandiGrove() {
   const rnd = random(28844),
     n = stems.length,
     frondCount = 18
-  const bark = new T.MeshLambertMaterial({ map: texture('bark') })
+  const bark = new T.MeshLambertMaterial({ map: texture('palm-scar') })
   bark.customProgramCacheKey = () => 'nandi-slender-palm'
   bark.onBeforeCompile = (shader) => {
     shader.fragmentShader = shader.fragmentShader.replace(
@@ -134,10 +134,10 @@ export function nandiGrove() {
       float v=vMapUv.y;
       float scar=abs(fract(v*6.43+.079*sin(v*4.23+vMapUv.x*7.))-.5);
       float grey=dot(diffuseColor.rgb,vec3(.43,.4,.17));
-      vec3 patina=vec3(.97,1.,.925)*(.094+.89*grey);
+      vec3 patina=vec3(.97,1.,.945)*(.024+.7*grey);
       patina=mix(patina,vec3(.113,.184,.052),smoothstep(14.72,16.2,v));
       float closeUp=1.-smoothstep(.09,.61,fwidth(v));
-      diffuseColor.rgb=patina*(1.-.31*closeUp*(1.-smoothstep(.032,.153,scar)));
+      diffuseColor.rgb=patina*(1.-.09*closeUp*(1.-smoothstep(.032,.153,scar)));
     `,
     )
   }
@@ -156,23 +156,15 @@ export function nandiGrove() {
   }
   leaf.computeVertexNormals()
   const green = new T.MeshLambertMaterial({
-    color: 0xfbfff8,
     map: texture('coconut'),
     alphaTest: 0.257,
     alphaToCoverage: true,
     side: T.DoubleSide,
   })
   green.customProgramCacheKey = () => 'nandi-palm-blades'
-  green.onBeforeCompile = (shader) => {
-    shader.fragmentShader = shader.fragmentShader.replace(
-      '#include <normal_fragment_begin>',
-      `
-      #include <normal_fragment_begin>
-      vec3 skyward=viewMatrix[1].xyz;
-      normal=normalize(normal*sign(dot(normal,skyward))+.46*skyward);
-    `,
-    )
-  }
+  // Narrow palm stand against sky. Visually adjusted to prem-nandi.
+  green.color.setRGB(1.43, 1.32, 1.85)
+  green.onBeforeCompile = leafLight
   const crowns = new T.InstancedMesh(leaf, green, n * frondCount)
   const mat = new T.Matrix4(),
     quat = new T.Quaternion(),
@@ -365,6 +357,8 @@ function youngTrees() {
     alphaToCoverage: true,
     side: T.DoubleSide,
   })
+  leaves.color.setRGB(0.3, 0.42, 0.48)
+  leaves.onBeforeCompile = leafLight
   const head = new T.PlaneGeometry(1, 1)
   const sprays = new T.InstancedMesh(head, leaves, plants.length * 32)
   const quat = new T.Quaternion(),

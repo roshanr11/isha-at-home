@@ -39,7 +39,7 @@ base=build('Core and drum',lambda stage,part:stage in ['basin','drum'] and part!
 metal=build('Coil top',lambda stage,part:part=='copper')
 wall=build('Niches',lambda stage,part:stage=='drum')
 cups=build('Offerings',lambda stage,part:stage=='offerings' and part=='brass')
-leaves=build('Garlands',lambda stage,part:stage=='festoon')
+leaves=build('Garlands',lambda stage,part:stage in ['festoon','drape'])
 ground=build('Plane receivers',lambda stage,part:part in ['slab','stand','coping','water'])
 
 def normalize(a):
@@ -151,4 +151,4 @@ for number,kind in enumerate(['floor','bank','coil','wall']):
 save('hall',atlas)
 save('offerings',special)
 (root/'data/chamber-light.json').write_text(json.dumps(dict(geometry=data['meshDigest'],chartSize=N,
-   check=checks,stages=['basin','drum','offerings','festoon']),indent=2)+'\n')
+   check=checks,stages=['basin','drum','offerings','festoon','drape']),indent=2)+'\n')
