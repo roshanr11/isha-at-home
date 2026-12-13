@@ -65,6 +65,7 @@ try {
     await setDate(d)
     const layers = await page.evaluate(() => window.stats.active)
     assert.equal(layers.includes('nandi'), d === end, d)
+    assert.equal(layers.includes('present-planting'), d === end, d)
     assert.equal(layers.includes('devi'), d >= '2010-01-30', d)
     assert.equal(layers.includes('adiyogi'), d >= '2017-02-24', d)
     assert.equal(layers.includes('dhyanalinga'), d >= '1999-06-24', d)

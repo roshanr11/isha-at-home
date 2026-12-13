@@ -2,8 +2,8 @@
   {
     "path": "public/arrival.jpg",
     "kind": "Loading image from default WebGL camera",
-    "bytes": 83439,
-    "sha256": "375f549907c92ff975115965fe1003217fb787b063d1cbc774669abba52f4f0b",
+    "bytes": 83695,
+    "sha256": "346adba64c13d73e62a4084be4368734e882c5945318b62c76cd4f3f4462828b",
     "generate": "npm run build && node scripts/first-view.mjs",
     "rights": "Original project work, supplied as editable source and assets. No third-party image pixels or audio recordings included. No separate public licence granted here.",
     "sources": []
@@ -180,8 +180,8 @@
   {
     "path": "src/campus.ts",
     "kind": "Procedural scene source",
-    "bytes": 24461,
-    "sha256": "986359be5c167b8a92e255eb39aa0c41451f957b36f34d7984c9ef05444e3805",
+    "bytes": 26575,
+    "sha256": "06500f2d7b24da7a7727a3c964a78662c1d5c79846c80ddb374b0f47251b2b2d",
     "generate": "npm run build",
     "rights": "Original project work, supplied as editable source and assets. No third-party image pixels or audio recordings included. No separate public licence granted here.",
     "sources": [
@@ -191,8 +191,8 @@
   {
     "path": "src/grounds.ts",
     "kind": "Procedural scene source",
-    "bytes": 11018,
-    "sha256": "78ae2d49ffa7c5fd2d92bf9508cf4ada52bd7611987af8325f20bdd0409675c3",
+    "bytes": 11331,
+    "sha256": "f707e77fce9beb437e8e251ce78dbd1bbc6a3cd25bacce9989b612bc7f1e36a8",
     "generate": "npm run build",
     "rights": "Original project work, supplied as editable source and assets. No third-party image pixels or audio recordings included. No separate public licence granted here.",
     "sources": [
@@ -202,11 +202,22 @@
   {
     "path": "src/grove.ts",
     "kind": "Procedural scene source",
-    "bytes": 11436,
-    "sha256": "2d1778e4f43ff802401331634991063454f22c04923b3413f371d4de65f6a07e",
+    "bytes": 11913,
+    "sha256": "89be60e2630f57dfe0c454493fc007588d3b3dc87e21ff92dbd648f35fd88adc",
     "generate": "npm run build",
     "rights": "Original project work, supplied as editable source and assets. No third-party image pixels or audio recordings included. No separate public licence granted here.",
     "sources": []
+  },
+  {
+    "path": "src/planting.ts",
+    "kind": "Procedural scene source",
+    "bytes": 2266,
+    "sha256": "427555cdba3b697c840213ab5d457e79587b3249f06b9d749016b8b85c8970c7",
+    "generate": "npm run build",
+    "rights": "Original project work, supplied as editable source and assets. No third-party image pixels or audio recordings included. No separate public licence granted here.",
+    "sources": [
+      "dh-campus-aerial"
+    ]
   },
   {
     "path": "src/sky.ts",

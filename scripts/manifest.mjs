@@ -84,6 +84,7 @@ for (const [file, refs] of Object.entries({
   campus: ['osm-campus'],
   grounds: ['osm-campus'],
   grove: [],
+  planting: ['dh-campus-aerial'],
   sky: [],
   terrain: ['dem-velliangiri'],
   sound: [],

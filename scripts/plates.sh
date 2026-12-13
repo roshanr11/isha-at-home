@@ -17,3 +17,4 @@ node scripts/capture.mjs "$dir/compare-ui" 'hour=9&compare=.5&showUI=1' 1440 900
 node scripts/capture.mjs "$dir/devi" 'v=4&hour=9' 1100 660
 node scripts/capture.mjs "$dir/adiyogi" 'v=6&hour=10' 1100 660
 node scripts/capture.mjs "$dir/foothills" 'v=18&hour=8' 1100 660
+node scripts/capture.mjs "$dir/ponds" 'v=10&hour=9' 1100 660

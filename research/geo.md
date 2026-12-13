@@ -94,3 +94,7 @@ The parser reports named candidates, offsets of bounding-box centers, edit times
 ## Attribution and reuse
 
 Map information © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), available under the [Open Database License 1.0](https://opendatacommons.org/licenses/odbl/1-0/). The OSM-derived geographic database in `data/landmarks.json` and `data/routes.json`, including its regeneration inputs, is provided under ODbL 1.0. Keep the attribution visible with maps and make the derived database available on redistribution under those terms. Geographic offsets were consulted via sadhgurum's Isha Yoga Center 3D Virtual Tour, © 2026 sadhgurum. The [MIT notice](isha-tour-MIT.txt) is included. No source imagery, tour mesh, application logic or externally rendered tile is packaged here.
+
+## Lotus ponds
+
+The [first bridge view](../renders/2026-12-14/ponds-before.png) had flat green banks of water and bright patches with little connection to overhead geometry. The [second view](../renders/2026-12-14/ponds.png) uses the Three.js planar reflector with a local reflected camera and two procedural normal scales. The nearby colonnade and palms now shift across the water as the viewer moves. A simpler normal-mapped surface takes over at roughly 69 m. This improves the appearance of water without adding any geographic evidence for the modeled pool outline or bridge. The still surface, colour, plants, parapet and paving are illustrative.

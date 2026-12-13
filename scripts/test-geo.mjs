@@ -1,3 +1,4 @@
+import { planting } from '../src/planting.ts'
 import assert from 'node:assert/strict'
 import { origin, toLocal, toGeo, toYaw } from '../src/geo.ts'
 import sites from '../data/landmarks.json' with { type: 'json' }
@@ -82,4 +83,24 @@ console.log(
     ' paths, ' +
     visited.size +
     ' connected nodes checked.',
+)
+
+const stems = planting()
+assert(stems.length > 500)
+let clearance = Infinity
+for (const [x, z] of stems)
+  for (const { points, width } of routes)
+    for (let i = 1; i < points.length; i++) {
+      const [a, b] = points[i - 1],
+        dx = points[i][0] - a,
+        dz = points[i][1] - b
+      const t = Math.min(1, Math.max(0, ((x - a) * dx + (z - b) * dz) / (dx * dx + dz * dz)))
+      clearance = Math.min(clearance, Math.hypot(x - a - t * dx, z - b - t * dz) - width / 2)
+    }
+assert(clearance >= 6)
+console.log(
+  stems.length,
+  'illustrative stems, minimum clearance from route edge',
+  clearance.toFixed(2),
+  'm',
 )

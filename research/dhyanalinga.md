@@ -58,3 +58,17 @@ The right-hand panels look like abstract stone marks. The photograph shows more 
 ## Nandi
 
 The independent mesh in [src/nandi.ts](../src/nandi.ts) uses swept sections for the reclining zebu and separate curved horns, ears, forelegs, tail, chain and turned bells. The 4 × 7 × 0.35 m stone plinth is an approximation. Height above the plinth is about 4.56 m, following the secondary 15 ft lead in **dh-tour-2026**. Four isolated Chromium views exposed a stepped hump and protruding tail. Smoothing the back profile and sinking the tail root improved the silhouette. No independent Nandi close-up or installation date was verified. Bell count, forehead bands, head angle, plinth and surface colors remain illustrative.
+
+## Follow-up on the scale and threshold
+
+The [historical replay](history.md) subsequently located a stronger written basis for a 76 ft chamber diameter, the separate 13 ft 9 in central form and three reliefs on either side. These improve the earlier span lead. The model remains a visual approximation. The 33 ft overall height and detailed profile still lack an engineering section. The approach uses six explicitly modeled scene studies. Their particular poses and repeated vegetation motifs are illustrative.
+
+The early [threshold fit](threshold-fit.json) used hand-read pixel positions at 1920 × 1080. A free pose solution had 25.1 px fit RMS and 134.0 px on three withheld landmarks. The large arch residual reflects a wrong 3D point and a narrow return wall. The application retains its fitted vertical lens of 38.1631° and horizontal position while adjusting eye height to 1.52 m and target height to 0.61 m. This is a manually corrected camera. Do not transfer the solver residual to the delivered version. The later [aperture measurements](cycles.md) test actual triangle intersections with both poses held fixed. Reproduce with the following.
+
+```sh
+.venv/bin/python scripts/fit-camera.py --input research/threshold-fit.json
+node scripts/cycles/export.mjs
+node scripts/cycles/measure.mjs
+```
+
+[Eleventh pass](../renders/11-axial.png) used a new occlusion and light-visibility atlas. The wall lights were too neutral, the sky too bright. [Twelfth pass](../renders/12-axial.png) shifted the colours but left bright bases under the columns. [Thirteenth pass](../renders/13-axial.png) limited floor lighting to upward normals and improved contact shadows. The [final approach](../renders/2026-12-14/axial.png), [same-light lateral view](../renders/2026-12-14/lateral.png) and [inner threshold](../renders/2026-12-14/threshold.png) show the widened aperture and finer joints. The light map traces cosine-weighted occlusion and visibility to estimated sources on the static surfaces. The browser adds procedural bounce and bloom. The offline renders use Cycles instead.

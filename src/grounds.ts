@@ -20,8 +20,13 @@ export function groundMaterial(m: T.MeshStandardMaterial) {
    vec2 q=groundPos;
    vec3 detail=texture2D(map,q*.078+sin(q.yx*.063)*.22).rgb;
    vec3 coarse=texture2D(map,q*.013).rgb;
+   vec2 warp=texture2D(map,q*.0031).rg;
+   vec3 cover=texture2D(map,mat2(.003,.001,-.001,.003)*q+warp*.04).rgb;
    float v=.48+.18*sin(q.x*.86+q.y*.14);
    diffuseColor.rgb=mix(diffuseColor.rgb,detail*diffuse,v)*(.72+coarse.r*.57);
+   float distanceFade=smoothstep(34.,188.,length(cameraPosition.xz-q));
+   vec3 broad=mix(coarse,cover,.66);
+   diffuseColor.rgb=mix(diffuseColor.rgb,broad*diffuse*vec3(.77,.92,.84),distanceFade*.89);
   `,
       )
   }

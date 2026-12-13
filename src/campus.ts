@@ -3,6 +3,7 @@
  * The bridge and pools use the same local frame for walking and rendering.
  */
 import * as T from 'three'
+import { Reflector } from 'three/addons/objects/Reflector.js'
 import sites from '../data/landmarks.json'
 import { grove } from './grove'
 import { toYaw } from './geo'
@@ -129,6 +130,62 @@ function waterSurface() {
 }
 const water = waterSurface()
 
+// A local reflected camera allows the hall, palms and bridge to move in
+// parallax. A second normal scale breaks up the reflection near the shore.
+function reflectedPond(geometry: T.BufferGeometry) {
+  const mirror = new Reflector(geometry, {
+    textureWidth: 512,
+    textureHeight: 288,
+    multisample: 0,
+    clipBias: 0.0006,
+    shader: {
+      name: 'Pond',
+      uniforms: {
+        color: { value: null },
+        tDiffuse: { value: null },
+        textureMatrix: { value: null },
+        waves: { value: water.normalMap },
+      },
+      vertexShader: `
+       uniform mat4 textureMatrix;
+       varying vec4 reflection;
+       varying vec3 point;
+       void main(){
+         reflection=textureMatrix*vec4(position,1.);
+         point=(modelMatrix*vec4(position,1.)).xyz;
+         gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);
+       }`,
+      fragmentShader: `
+       uniform sampler2D tDiffuse;
+       uniform sampler2D waves;
+       varying vec4 reflection;
+       varying vec3 point;
+       void main(){
+         vec3 eye=normalize(cameraPosition-point);
+         vec2 p=point.xz;
+         vec2 wave=texture2D(waves,p*.157).xy-.5;
+         wave+=(texture2D(waves,mat2(.31,-.14,.14,.31)*p).yx-.5)*.67;
+         float grazing=clamp(eye.y+wave.y*.16,.0,1.);
+         float reflectance=.046+.75*pow(1.-grazing,4.);
+         vec2 st=reflection.xy/reflection.w;
+         st+=wave*vec2(.04,.108)*smoothstep(.0,4.,reflection.w);
+         vec3 tint=vec3(.028,.078,.072)*(.83+.5*wave.x);
+         vec3 reflectionColor=texture2D(tDiffuse,clamp(st,.002,.998)).rgb;
+         gl_FragColor=vec4(mix(tint,reflectionColor,reflectance),1.);
+         #include <tonemapping_fragment>
+         #include <colorspace_fragment>
+       }`,
+    },
+  })
+  mirror.getRenderTarget().texture.type = T.UnsignedByteType
+  const waterLevel = new T.LOD()
+  const plain = new T.Mesh(geometry, water)
+  waterLevel.addLevel(mirror, 0).addLevel(plain, 69, 0.075)
+  waterLevel.position.y = 0.09
+  waterLevel.rotation.x = -PI / 2
+  return waterLevel
+}
+
 function buildPond() {
   const f = new Forms(),
     rand = random(821),
@@ -177,7 +234,7 @@ function buildPond() {
     }
   }
   const geometry = new T.ShapeGeometry(outline)
-  f.add(tile(geometry, 0.12, 0.12), water, 0, 0.09, 0).rotation.x = -PI / 2
+  const surfaceLevel = reflectedPond(tile(geometry, 0.12, 0.12))
   for (const s of [-1, 1]) {
     f.box(pavers, 0, 0.01, 15.5 * s, 4, 0.1, 9)
     for (let i = 0; i <= 14; i++) {
@@ -219,7 +276,7 @@ function buildPond() {
     }
   }
   const group = f.finish()
-  group.add(grove(372, plants, bushes))
+  group.add(grove(372, plants, bushes), surfaceLevel)
   return pond.place(group)
 }
 

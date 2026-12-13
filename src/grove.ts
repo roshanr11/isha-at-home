@@ -1,3 +1,4 @@
+import { planting } from './planting'
 import * as T from 'three'
 import { Forms, random, PI, texture, surface, shade, V } from './forms'
 const bark = surface('bark')
@@ -251,8 +252,13 @@ export function woodland() {
     uv: number[] = [],
     colors: number[] = []
   const feet: number[][] = []
+  let contemporary = false
   function plant(x: number, z: number, h: number, palm = false) {
-    if ((x > -72 && x < 355 && z > -466 && z < 222) || (x > 220 && x < 746 && z > 105 && z < 1180)) return
+    if (
+      !contemporary &&
+      ((x > -72 && x < 355 && z > -466 && z < 222) || (x > 220 && x < 746 && z > 105 && z < 1180))
+    )
+      return
     const w = h * (palm ? 0.62 : 0.75 + r() * 0.45),
       rot = r() * PI
     const color = new T.Color(0xe6f1ff).multiplyScalar(0.79 + r() * 0.52)
@@ -308,29 +314,38 @@ export function woodland() {
     const z = r() * 465 - 245
     plant(-75 - r() * 39 - 12 * (1 + Math.sin(z * 0.16)), z, 1.92 + r() * 4.61)
   }
-  const geo = new T.BufferGeometry()
-  geo.setAttribute('position', new T.Float32BufferAttribute(positions, 3))
-  geo.setAttribute('normal', new T.Float32BufferAttribute(normal, 3))
-  geo.setAttribute('uv', new T.Float32BufferAttribute(uv, 2))
-  geo.setAttribute('color', new T.Float32BufferAttribute(colors, 3))
-  material.vertexColors = true
-  const trees = new T.Mesh(geo, material)
-  trees.castShadow = true
-  g.add(trees)
-  // Soft occlusion under each crown, including in the low-cost shadow mode.
-  const smudge = shade(0, 0, 1, 1, 0.57)
-  const shadows = new T.InstancedMesh(smudge.geometry, smudge.material, feet.length)
-  const matrix = new T.Matrix4(),
-    s = new V()
-  feet.forEach(([x, z, w], i) =>
-    shadows.setMatrixAt(
-      i,
-      matrix
-        .makeRotationX(-PI / 2)
-        .scale(s.set(w * 2.32, w * 2.32, 1))
-        .setPosition(x, 0.013, z),
-    ),
-  )
-  g.add(shadows)
-  return g
+  function finish(g: T.Group) {
+    const geo = new T.BufferGeometry()
+    geo.setAttribute('position', new T.Float32BufferAttribute(positions, 3))
+    geo.setAttribute('normal', new T.Float32BufferAttribute(normal, 3))
+    geo.setAttribute('uv', new T.Float32BufferAttribute(uv, 2))
+    geo.setAttribute('color', new T.Float32BufferAttribute(colors, 3))
+    material.vertexColors = true
+    const trees = new T.Mesh(geo, material)
+    trees.castShadow = true
+    g.add(trees)
+    // Soft occlusion under each crown, including in the low-cost shadow mode.
+    const smudge = shade(0, 0, 1, 1, 0.57)
+    const shadows = new T.InstancedMesh(smudge.geometry, smudge.material, feet.length)
+    const matrix = new T.Matrix4(),
+      s = new V()
+    feet.forEach(([x, z, w], i) =>
+      shadows.setMatrixAt(
+        i,
+        matrix
+          .makeRotationX(-PI / 2)
+          .scale(s.set(w * 2.32, w * 2.32, 1))
+          .setPosition(x, 0.013, z),
+      ),
+    )
+    g.add(shadows)
+  }
+  finish(g)
+  positions.length = normal.length = uv.length = colors.length = feet.length = 0
+  contemporary = true
+  const canopy = new T.Group()
+  for (const [x, z, h, palm] of planting()) plant(x, z, h, !!palm)
+  finish(canopy)
+  canopy.name = 'present-planting'
+  return { remote: g, canopy }
 }

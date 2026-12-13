@@ -69,16 +69,16 @@ export function create(canvas: HTMLCanvasElement) {
   cam.rotation.order = 'YXZ'
   const light = atmosphere(scene),
     base = new Forms()
-  base.box(groundMaterial(surface('meadow', 0xd8c7a7)), 200, -0.14, 200, 2570, 0.23, 2570, 8)
+  base.box(groundMaterial(surface('meadow', 0xabc399)), 200, -0.14, 200, 2570, 0.23, 2570, 8)
   const temple = place('dhyanalinga', sanctuary(), stambha()),
     first = place('dhyanalinga', core())
   const trees = place('dhyanalinga', gardens()),
     early = field(),
-    remote = woodland(),
+    { remote, canopy } = woodland(),
     mountains = terrain()
   const carving = place('dhyanalinga', workshop())
   carving.name = 'Carving study'
-  scene.add(carving, temple, first, trees, base.group, remote, mountains, early)
+  scene.add(carving, temple, first, trees, base.group, remote, canopy, mountains, early)
   const context = campus(),
     routes = paths(),
     bull = place('nandi', nandi()),
@@ -87,7 +87,7 @@ export function create(canvas: HTMLCanvasElement) {
   const garland = place('adiyogi', unveiling())
   scene.add(routes, context, deity, bust, bull, garland)
   // The enclosed arcade occludes the rest of the campus for its westward views.
-  const outer = [remote, context, routes, bull, deity, bust, garland]
+  const outer = [remote, canopy, context, routes, bull, deity, bust, garland]
   for (const o of outer) o.traverse((m) => m.layers.set(1))
   const shower = rain()
   scene.add(shower)
@@ -176,6 +176,7 @@ export function create(canvas: HTMLCanvasElement) {
       garland.visible = festival && d === '2017-02-24'
       context.visible = active(d, 'halls')
       routes.visible = modern
+      canopy.visible = modern
       for (const c of context.children)
         c.visible = (modern || (context.visible && ['spanda', 'alayam'].includes(c.name))) && nearby(c, 420)
       for (const c of routes.children) {
