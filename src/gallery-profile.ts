@@ -5,6 +5,9 @@ import fit from '../data/gallery-fit.json'
 // beams and soffits. Only the interior edge moves. The exterior wall is
 // level in plan. See the restricted and free fits in fit-gallery.py.
 export const bays = Array.from({ length: 4 }, (_, i) => fit.nearZ - fit.bayStep * i)
+// The projected fourth station would stand inside the dome wall. Shorten
+// the final span until both pier and capital clear the outer shell.
+bays[3] = 11.74
 export const halfSpan = (z: number) => fit.r26 + fit.splay * (z - 26)
 export const aisleEdge = (z: number) => halfSpan(z) - 0.235
 export const reliefCenters = [20.79, 16.4, 11.94]

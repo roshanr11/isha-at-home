@@ -35,3 +35,9 @@ The original application can be re-run at revision a26948a. For that version, th
 ?v=0&hour=20&mode=fly&cam=56.5566472589,1.7125570000,-25.3855680740,0.0234851359,1.4128906114,44.8762170000
 ?v=0&hour=20&mode=fly&cam=56.7960963354,1.7125570000,-27.2704192988,0.0234891979,1.4699118023,44.8762170000
 ```
+
+### Two openings and a fourth column pair
+
+The analytic holdout in the fit did not detect an occlusion. In the first render the final pair landed inside the shoulder of the dome and the rectangular backing of the portal. For the built model the last station moves out to local z = 11.74 m, shortening that span by 1.12 m. This is an inference from clearance. Equal spacing is a fitting prior. The original 2.83 px score describes the fitted line before the clearance correction. The narrower uninterrupted fan and the splayed, nine-course stone passage are new geometry. Its end sections are circular segments through a crown and two spring points. The 1.763 m interior half-width at z = 10.015 m and 1.45 m outer half-width at z = 13.617 m are provisional.
+
+The archived [front](../renders/registration/arch-front.png), [lateral](../renders/registration/arch-side.png) and [near](../renders/registration/arch-near.png) trials caught new errors. The exposed ends of the dome came through behind the side rows. The broad tiles picked up excessive indirect light. The arch cleared the black triangles seen overhead in the previous threshold render. The cap ribs, gap between the hood and arch, and pier lighting still needed work. In the 1000 × 600 approach the aperture apex moved from y = 299.4 to 290.18 for an approximate target of 290. From the 1344 × 756 threshold it was y = 43.47 against 43. Widths on the fixed scanlines were 105.30 and 632.27 px against about 100 and 635. These are model-space edge projections, independent of whether the viewer can distinguish an edge in shadow.

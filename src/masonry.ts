@@ -89,10 +89,8 @@ function relief(f: Forms, s: number, z: number, n: number) {
 function post(f: Forms, x: number, z: number) {
   dress(f, rock, x, 1.694, z, 0.373, 2.891, 0.411, 0.014, 1.78, 0.135)
   for (const [y, h, w, d] of [
-    [3.123, 0.036, 0.414, 0.452],
-    [3.171, 0.061, 0.459, 0.491],
-    [3.217, 0.042, 0.532, 0.557],
-    [3.426, 0.391, 0.644, 0.674],
+    [3.138, 0.051, 0.433, 0.49],
+    [3.396, 0.465, 0.638, 0.66],
   ])
     dress(f, rock, x, y, z, w, h, d, 0.012, 1.26, 0.15)
   // Single narrow reveal at the foot where the stone meets the slab.
@@ -146,8 +144,8 @@ export function colonnade(f: Forms, s: number) {
       for (let t = 0; t < uv.count; t++) uv.setXY(t, uv.getX(t) + dx, uv.getY(t) + dy)
     }
   }
-  for (let i = 0; i < 25; i++) {
-    const z = 9.96 + i * 0.938
+  for (let i = 0; i < 16; i++) {
+    const z = 10.01 + i * 1.49
     dress(f, oak, s * 5.95, centre(5.95) - 0.108, z, 5.76, 0.163, 0.118, 0.006, 2.3, 0.77).rotation.z =
       angle
   }
@@ -247,29 +245,4 @@ export function edgeDetails(f: Forms) {
     64,
   )
   f.post(bronze, 7.26, 0.398, 23.53, 0.305, 0.01, 0.305, 56)
-}
-
-export function hood(f: Forms) {
-  // Low contiguous fan over the gate. Individual hoods overlap, each with a
-  // modeled cheek, brow and ridge meeting the neck.
-  const stone = surface('gneiss', 0x3a3332, 0.67, 0.13)
-  for (let j = -3; j <= 3; j++) {
-    const x = j * 0.356,
-      y = 4.951 - 0.039 * j * j
-    const a = j * 0.233
-    const pts = []
-    for (let i = 0; i <= 7; i++) {
-      const t = i / 7
-      pts.push([x * Math.pow(t, 1.56), 3.868 + (y - 3.868) * t, 13.821 + 0.372 * t * t])
-    }
-    f.rope(stone, pts, 0.193)
-    const skull = f.ball(stone, x, y, 14.138, 0.479, 0.369, 0.289, 24)
-    skull.rotation.z = -a
-    f.ball(stone, x, y - 0.057, 14.356, 0.231, 0.134, 0.17).rotation.z = -a
-    f.ball(stone, x, y - 0.143, 14.339, 0.186, 0.094, 0.137).rotation.z = -a
-    for (let i = -1; i <= 1; i += 2) {
-      f.ball(dark, x + i * 0.146, y + 0.02, 14.441, 0.041, 0.029, 0.033, 9)
-      f.ball(stone, x + i * 0.133, y + 0.062, 14.419, 0.114, 0.032, 0.044, 10).rotation.z = -i * 0.22
-    }
-  }
 }

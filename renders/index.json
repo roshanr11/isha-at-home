@@ -1175,6 +1175,21 @@
     "type": "WebGL reconstruction"
   },
   {
+    "path": "renders/registration/arch-front.png",
+    "sha256": "55cbb12598d9b927e22a5b30453b63a737b650734af386526ceb53c09420e5e7",
+    "type": "WebGL reconstruction"
+  },
+  {
+    "path": "renders/registration/arch-near.png",
+    "sha256": "2df50bacde5b4e0526666baebb6f74e24298e5e45a012ce81dc2cd270407b412",
+    "type": "WebGL reconstruction"
+  },
+  {
+    "path": "renders/registration/arch-side.png",
+    "sha256": "e4847917c6b7cb83358855a712b785ab5f659898e2a2af87e674fce179681edf",
+    "type": "WebGL reconstruction"
+  },
+  {
     "path": "renders/registration/fitted-before.png",
     "sha256": "02742a79c244a83e17a48acec56063a09867c9e2921dd9e3da66554da621eaf3",
     "type": "WebGL reconstruction"

@@ -1,6 +1,7 @@
 import { fitGallery } from './gallery-profile'
 import { assignLighting, illuminate } from './arcade'
-import { colonnade, edgeDetails, dress, hood } from './masonry'
+import { colonnade, edgeDetails, dress } from './masonry'
+import { portal } from './portal'
 import * as T from 'three'
 import {
   Forms,
@@ -411,123 +412,25 @@ function lit(group: T.Group, shell = 0) {
   })
   return group
 }
-function threshold(f: Forms) {
-  // Voussoirs on the shallow segmental arch
-  const k = 22
-  for (let j = 0; j < k; j++) {
-    const a = (j / k - 0.5) * 1.87,
-      b = ((j + 1) / k - 0.5) * 1.87,
-      t = (a + b) * 0.5
-    for (const [r, h, m] of [
-      [2.76, 0.3, stone],
-      [2.97, 0.11, dark],
-      [3.14, 0.2, stone],
-    ] as const) {
-      const block = dress(
-        f,
-        m,
-        r * Math.sin(t),
-        0.71 + r * Math.cos(t),
-        13.88,
-        (r + 0.06) * (b - a) - 0.009,
-        h,
-        0.93,
-        0.008,
-        0.94,
-        0.34,
-      )
-      block.rotation.z = -t
-    }
-  }
-  for (const s of [-1, 1]) {
-    f.box(ashlar, s * 2.61, 1.46, 13.89, 0.83, 2.4, 0.87)
-    f.box(dark, s * 2.61, 2.51, 13.89, 0.93, 0.17, 1.04)
-    for (let j = 0; j < 7; j++) dress(f, stone, s * 2.64, 0.47 + j * 0.28, 13.93, 0.86, 0.257, 0.91)
-    f.ball(black, s * 1.45, 3.77, 13.81, 0.64, 0.253, 0.43)
-    f.box(ashlar, s * 3.12, 1.748, 12.44, 0.91, 3.216, 2.72, 1.56)
-  }
-  f.lathe(black, 0, 3.91, 13.85, [
-    [0, 0],
-    [0.77, 0],
-    [0.81, 0.16],
-    [0.58, 0.19],
-    [0.55, 0.54],
-    [0.31, 0.97],
-    [0, 0.99],
-  ])
-  hood(f)
-}
 // Reconstruct only the visible axis from the approach and threshold references.
 function glimpse(f: Forms) {
   const copper = surface('', 0xb36c37, 0.49, 0.51)
   const cloth = surface('', 0xebd197),
     link = surface('', 0x704426, 0.54, 0.6)
-  const split = surface('granite', 0xe3dfdc)
+  const rng = random(4862)
   // Avoid polar UV compression on the circular floor and model a shallow threshold.
   const paving = surface('granite')
   paving.color.multiplyScalar(1.85)
   const floor = new T.CircleGeometry(11.12, 112)
   tile(floor, 8, 8)
   f.add(floor, paving, 0, 0.322, 0).rotation.x = -PI / 2
-  f.box(paving, 0, 0.163, 12.52, 3.68, 0.31, 3.65, 2.9)
+  f.box(paving, 0, 0.163, 12.028, 3.67, 0.31, 2.7, 2.9)
   f.box(stone, 0, 0.33, 10.78, 3.55, 0.055, 0.38)
   for (let i = -6; i <= 6; i++) f.post(stone, i * 0.261, 0.356, 10.78, 0.119, 0.012, 0.121, 16)
   f.box(stone, 0, 0.338, 10.46, 0.51, 0.035, 0.34)
   f.post(dark, 0, 0.356, 10.46, 0.109, 0.007, 0.113, 20).scale.x = 1.65
   f.post(stone, 0, 0.36, 10.46, 0.083, 0.005, 0.087, 20).scale.x = 1.73
-  // Estimate the inner return from the fixed threshold view. The initial
-  // rectangular backing had clipped the reveal before its inner edge.
-  const rng = random(4862),
-    half = (z: number) => 1.787 - 0.058 * (z - 10.01)
-  const beds = [0.3, 0.535, 0.814, 1.057, 1.364, 1.638]
-  for (const s of [-1, 1]) {
-    // Recessed mortar behind staggered, individually dressed split faces.
-    f.box(black, s * (half(11.67) + 0.255), 0.975, 11.67, 0.416, 1.33, 3.25).rotation.y = -s * 0.058
-    for (let i = 0; i < beds.length - 1; i++) {
-      let edge = 10.015 + rng() * 0.011
-      while (edge < 13.29) {
-        const next = edge + (edge < 10.09 && i % 2 ? 0.22 : 0.44) + 0.178 * rng()
-        const end = next > 13.15 ? 13.31 : next
-        const d = end - edge - 0.005,
-          h = beds[i + 1] - beds[i] - 0.004,
-          z = (edge + end) / 2
-        // Each block has a continuous, lightly chipped inner surface. Random
-        // phases vary its texture independently of the dimensions of the course.
-        const mesh = new T.BoxGeometry(0.395, h, d, 1, 4, 7)
-        const { position, uv } = mesh.attributes
-        // Distances to this particular stone's edges in metres. Interpolating
-        // paired signed distances preserves the outline through batching.
-        const bed = new T.Float32BufferAttribute(new Float32Array(position.count * 4), 4)
-        mesh.setAttribute('bed', bed)
-        const phase = rng(),
-          u = rng(),
-          v = rng()
-        for (let j = 0; j < position.count; j++) {
-          const x = position.getX(j),
-            y = position.getY(j),
-            q = position.getZ(j)
-          bed.setXYZW(j, q + d / 2, d / 2 - q, h / 2 - y, y + h / 2)
-          if (x * s < 0) {
-            const chip = Math.abs(y) > 0.49 * h || Math.abs(q) > 0.49 * d
-            const slope =
-              0.007 * Math.sin(phase * 51 + y * 45 - q * 61) * Math.sin(phase * 8 + y * 71 + q * 23)
-            position.setX(j, x + s * (slope + (chip ? 0.007 : 0)))
-          }
-          uv.setXY(j, u + (uv.getX(j) * d) / 0.53, v + (uv.getY(j) * h) / 0.53)
-        }
-        mesh.computeVertexNormals()
-        f.add(
-          mesh,
-          split,
-          s * (half(z) + 0.197 + 0.007 * rng()),
-          (beds[i] + beds[i + 1]) / 2,
-          z,
-        ).rotation.y = -s * 0.058
-        edge = end
-      }
-    }
-    f.box(stone, s * (half(11.63) + 0.223), 1.849, 11.63, 0.53, 0.431, 3.23).rotation.y = -s * 0.058
-  }
+  portal(f)
   for (let i = 0; i < 7; i++)
     f.lathe(
       copper,
@@ -560,53 +463,6 @@ function glimpse(f: Forms) {
   for (let j = 0; j < 6; j++) f.post(gold, 0, 1.57 + 0.379 * j, 0, 0.579, 0.022)
   f.post(cloth, 0, 2.16, 0, 0.585, 0.091)
   f.box(cloth, 0, 1.79, 0.6, 0.19, 0.79, 0.061)
-  for (const s of [-1, 1]) {
-    f.box(ashlar, s * 2.624, 1.574, 11.37, 1.36, 2.728, 1.32, 1.57)
-    f.box(ashlar, s * 4.85, 1.99, 10.48, 3.7, 3.53, 0.5)
-    f.box(dark, s * 4.64, 1.89, 11.13, 3.29, 3.25, 0.37)
-    f.box(ebony, s * 4.59, 1.56, 11.34, 2.76, 2.61, 0.085)
-    f.box(ashlar, s * 2.6, 1.684, 12.67, 0.7, 2.832, 0.81, 1.4)
-  }
-  // Segmented masonry intrados, with a shallower opening on the approach side.
-  for (let course = 0; course < 7; course++) {
-    const z = 10.223 + course * 0.418,
-      rise = 1.003 - course * 0.099
-    const arch = (a: number) => [(half(z) + 0.03) * Math.sin(a), 2.024 + rise * Math.cos(a)]
-    for (let i = 0; i < 24; i++) {
-      const a = (i * PI) / 24 - PI / 2,
-        b = a + PI / 24
-      const [ax, ay] = arch(a),
-        [bx, by] = arch(b)
-      const angle = Math.atan2(by - ay, bx - ax)
-      const m = stone
-      f.box(
-        m,
-        (ax + bx) / 2 - 0.106 * Math.sin(angle),
-        (ay + by) / 2 + 0.106 * Math.cos(angle),
-        z,
-        Math.hypot(bx - ax, by - ay) + 0.014,
-        0.221,
-        0.417,
-        0.73,
-      ).rotation.z = angle
-    }
-  }
-  // Follow the low outer arch with a continuous dressed stone spandrel.
-  // The photograph shows masonry below the hood rather than two open gaps.
-  for (let j = -5; j <= 5; j++) {
-    const x = j * 0.395
-    const a = Math.asin(x / (3.23 * 0.762))
-    const base = 0.72 * (0.71 + 3.197 * Math.cos(a))
-    const top = 3.127 - (0.104 * (x * x)) / 4
-    dress(f, stone, x, (base + top) / 2, 12.58, 0.39, top - base, 0.93, 0.01, 1.52, 0.26)
-  }
-  for (let j = 0; j < 22; j++) {
-    const t = ((j + 0.5) / 22 - .5) * 1.79
-    const block = dress(f, stone, 1.939 * Math.sin(t), .341 + 1.932 * Math.cos(t),
-      13.558, .166, .153, .346, .007, .69, .17)
-    block.rotation.z = -t
-  }
-  f.box(ashlar, 0, 3.074, 11.48, 3.7, 0.236, 1.72)
   // Low lamp plinth and descending garland seen in dh-portal-close.
   f.box(stone, 0, 0.387, 0.865, 5.29, 0.133, 4.72)
   f.box(cream, 0, 0.456, 0.865, 5.33, 0.026, 4.76)
@@ -699,12 +555,13 @@ export function sanctuary() {
   slab.color.multiplyScalar(1.36)
   f.box(slab, 0, -0.055, 29.6, 18, 0.15, 36, 3.6)
   f.box(pavers, 0, -0.053, 61.4, 10, 0.13, 28.4, 3.2)
-  // Thin dressed treads, three stone risers between aisle and threshold.
+  // Three packed granite treads. From eye level the dark risers read
+  // almost as one strip between the pale lip and the lower pavement.
   for (let j = 0; j < 3; j++) {
-    const front = 15.42 - j * .406
-    const depth = front - 13.393
-    dress(f, dark, 0, .061 + j * .098, front - depth / 2, 4.087 - .018 * j, .088, depth, .006)
-    dress(f, stone, 0, .101 + j * .098, front + .012 - depth / 2, 4.098 - .018 * j, .028, depth, .004)
+    const front = 14.106 - j * .314
+    const depth = front - 13.304
+    dress(f, dark, 0, .067 + j * .1, front - depth / 2, 3.905, .103, depth, .005)
+    dress(f, j===2 ? stone : dark, 0, .111 + j * .1, front + .008 - depth / 2, 3.919, .02, depth, .003)
   }
   for (const s of [-1, 1]) {
     const aisle = f.group.children.length
@@ -724,19 +581,6 @@ export function sanctuary() {
   }
   edgeDetails(f)
   glimpse(f)
-  const gate = new Forms()
-  threshold(gate)
-  for (const piece of gate.group.children as T.Mesh[]) {
-    const crest =
-      piece.position.y > 3.7 ||
-      piece.geometry instanceof T.TubeGeometry ||
-      piece.geometry instanceof T.LatheGeometry
-    piece.scale.multiply(new T.Vector3(crest ? 0.61 : 0.748, crest ? 1.118 : 0.72, 1))
-    piece.position.x *= crest ? 0.61 : 0.748
-    piece.position.y = crest ? (piece.position.y - 3.91) * 1.118 + 2.87 : piece.position.y * 0.72
-    piece.position.z -= 0.67
-  }
-  f.group.add(...[...gate.group.children])
   const g = lit(f.finish())
   g.add(dome())
   // Luminous finial and restrained halation, projected at their actual depths.
