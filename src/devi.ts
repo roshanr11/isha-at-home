@@ -5,6 +5,7 @@
  */
 import * as T from 'three'
 import { grove } from './grove'
+import { shade, texture, random } from './forms'
 
 type Point = [number, number, number]
 type Colour = T.Color
@@ -82,6 +83,56 @@ const plants = [
   [-13, -1, 11], [12.5, -3, 10, 1], [14, 12, 10], [-11.6, 14.3, 13, 1],
   [11.7, 25.4, 12, 1], [-14, 27.2, 10], [9, -13, 14, 1], [-10, -15, 12],
 ]
+
+// Cluster broad ground cover under the existing trees. Six crossed cutouts
+// per plant replace the many curved fronds formerly used for every shrub.
+// Leave a break on the left for the Nandi path and the full forecourt clear.
+function planting(){
+  const bed=grove(594,plants)
+  const rand=random(414)
+  const clusters:number[][]=[]
+  for (const sign of [-1,1]) {
+    for (let i=0;i<34;i++) {
+      const z=-2+i*.93+rand()*.4
+      if(sign<0 && Math.abs(z-21.3)<3.7)continue
+      const x=sign*((z<.5?12.7:10.7)+rand()*.65)
+      const size=.59+.23*Math.cos(z*.86)+rand()*.29
+      clusters.push([x,z,size])
+    }
+  }
+  // Understory at the foot of the oblique walls, with an irregular margin.
+  for(let i=0;i<49;i++) {
+    const z=-1-rand()*23, sign=i%2?1:-1
+    const x=sign*(13+z*.46+rand()*2.8)
+    clusters.push([x,z,.84+rand()*1.09])
+  }
+  const leaves = new T.InstancedMesh(new T.PlaneGeometry(1,1),
+    new T.MeshLambertMaterial({map:texture('leaves'),alphaTest:.39,side:T.DoubleSide}),
+    clusters.length*6)
+  const base=shade(0,0,1,1,.67)
+  const shadow = new T.InstancedMesh(base.geometry,base.material,clusters.length)
+  const transform=new T.Object3D()
+  for(const [i,[x,z,h]] of clusters.entries()){
+    transform.rotation.set(-PI/2,0,rand()*PI)
+    transform.position.set(x,.021,z)
+    transform.scale.set(4.2*h,3.4*h,1)
+    transform.updateMatrix()
+    shadow.setMatrixAt(i,transform.matrix)
+    for(let j=0;j<6;j++){
+      const t=j*2.4, r=rand()*.43*h
+      transform.rotation.set(-rand()*.6,t,(rand()-.5)*1.05,'YXZ')
+      transform.position.set(x+r*Math.cos(t),(.22+rand()*.21)*h,z+r*Math.sin(t))
+      transform.scale.set((1.1+rand()*.61)*h,(.82+rand()*.51)*h,1)
+      transform.updateMatrix()
+      leaves.setMatrixAt(i*6+j,transform.matrix)
+      leaves.setColorAt(i*6+j,new T.Color(0x92a570).multiplyScalar(.56+rand()*.74))
+    }
+  }
+  leaves.receiveShadow=true
+  // Contact shading is sufficient for these low plants on mobile.
+  bed.add(leaves,shadow)
+  return bed
+}
 
 /** Feet-relative heights and body clearance in the model's LOCAL frame.
  * Use only while the corresponding version is visible. */
@@ -280,7 +331,10 @@ export function devi(intensity={value:.16}): T.Group {
   block(0,.13,8,17.14,.06,16.12,dark)
   block(0,.49,8,17.15,.107,16.13,joint)
   for(let x=-8; x<=8; x++)for(let z=0; z<16; z++) {
-    const k = Math.min(1,.54+Math.max(z-11, Math.abs(x)-6)*.16)
+    // Keep diffuse light positive even at the deepest part of the portico.
+    // Negative values here previously entered the lamp shader's square root.
+    const distanceToEdge=Math.min(8.5-Math.abs(x),15.5-z)
+    const k=.56+.44*Math.exp(-distanceToEdge*.47)
     stone.face(point(x-.496,.6,z+.996),point(x+.496,.6,z+.996),point(x+.496,.6,z),point(x-.496,.6,z),tint(0x807569,(.79+.35*rand())*k))
   }
   for(let i=0;i<3;i++){
@@ -425,14 +479,8 @@ export function devi(intensity={value:.16}): T.Group {
     metal.face(e,f,g,g,brass)
     metal.face(g,f,e,e,brass)
   }
-  const shrubs:number[][]=[]
-  for(const sign of [-1,1]) for(let i=0;i<9;i++) {
-    const z=1+i*3.2
-    if(sign<0 && Math.abs(21-z)<3.2)continue
-    shrubs.push([sign*(10.2+rand()*.9),z,.6+rand()*.6])
-  }
   // Keep nearby branches and masonry detailed, cull them beyond the courtyard.
-  const foliage = new T.LOD().addLevel(grove(594,plants,shrubs),0)
+  const foliage = new T.LOD().addLevel(planting(),0)
   foliage.addLevel(new T.Group(),104)
   const detail = new T.Group()
   group.add(foliage)

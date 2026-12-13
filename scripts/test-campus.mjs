@@ -12,6 +12,28 @@ const server=await createServer({cacheDir:'.cache/vite-campus',server:{port:5188
 await server.listen()
 const {instance,page,errors}=await open(800,500)
 try{
+  // Optional integrated review. Run node scripts/test-campus.mjs --views=12,13,14,16
+  // to render the actual application at the saved cameras with only the UI hidden.
+  const views=process.argv.find(arg=>arg.startsWith('--views='))
+  if(views){
+    const selected=views.slice('--views='.length).split(',').map(Number)
+    fs.mkdirSync('.cache',{recursive:true})
+    await page.goto(server.resolvedUrls.local[0]+'?v='+selected[0])
+    await page.waitForSelector('body[data-ready=true]',{state:'attached',timeout:90000})
+    await page.addStyleTag({content:'main{display:none!important}'})
+    for(const v of selected){
+      await page.evaluate(v=>{
+        document.getElementById('settings').click()
+        const select=document.getElementById('view')
+        select.value=String(v)
+        select.dispatchEvent(new Event('change'))
+      },v)
+      await page.waitForFunction(v=>new URLSearchParams(location.search).get('v')===String(v) && window.stats?.triangles>0,v)
+      await page.screenshot({path:'.cache/campus-camera-'+v+'.png',timeout:60000})
+      console.log('Camera '+v,await page.evaluate(()=>[window.stats.triangles,window.stats.drawCalls]))
+    }
+    assert.deepEqual(errors,[])
+  }else{
   await page.goto(server.resolvedUrls.local[0]+'smoke.html')
   const result=await page.evaluate(async()=>{
     const T=await import('/review-three.js')
@@ -88,4 +110,5 @@ try{
   assert.equal(result.waterBlocked,true)
   assert.ok(result.middle>1.3 && result.middle<1.5)
   assert.deepEqual(errors,[])
+  }
 } finally {await instance.close();await server.close()}

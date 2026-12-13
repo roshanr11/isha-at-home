@@ -43,7 +43,7 @@ These are lengths of polylines rounded to the nearest metre. They do not include
 
 ## Exterior studies
 
-The eight components in [campus.ts](../src/campus.ts) are for the present snapshot. Public opening dates are unresolved. All building heights, internal clearances, setbacks, decorative motifs and vegetation placements below are interpretive. Some roof and wall descriptions come from `osm-campus` and `tour-locales`, two parts of the same secondary publication.
+Spanda Hall and Adiyogi Alayam appear by the March 2018 archive, as discussed in [the historical record](history.md). Their opening dates are unresolved. The other six structures in [campus.ts](../src/campus.ts) and the Spanda garden study appear only in the present snapshot. All building heights, internal clearances, setbacks, decorative motifs and vegetation placements below are interpretive. Some roof and wall descriptions come from `osm-campus` and `tour-locales`, two parts of the same secondary publication.
 
 | Component | Evidence used | Important limits |
 | --- | --- | --- |
@@ -58,7 +58,13 @@ The eight components in [campus.ts](../src/campus.ts) are for the present snapsh
 
 ### Render review
 
-[Before and after captures](../renders/context/) use isolated context geometry, identical cameras and a neutral test floor. The first render produced orange bridge rails from a clay-coloured plaster texture. The secondary description calls the bridge white. The corrected material uses a pale granite texture. Lower normal strength and higher water roughness reduced repetitive glints, and planting breaks up the banks. The gate pass restored contrast to the serpent hood and added vegetation around the wings. These changes were inspected in Chromium at 800 × 500 using software WebGL. No independent ground-level photograph was available for either camera. The captures test legibility and free space, not photographic agreement.
+The [bridge and gate captures](../renders/context/) use isolated context geometry, identical cameras and a neutral test floor. The first render produced orange bridge rails from a clay-coloured plaster texture. The secondary description calls the bridge white. The corrected material uses a pale granite texture. Lower normal strength and higher water roughness reduced repetitive glints, and planting breaks up the banks. The gate pass restored contrast to the serpent hood and added vegetation around the wings. These changes were inspected in Chromium at 800 × 500 using software WebGL. No independent ground-level photograph was available for either camera. The captures test legibility and free space, not photographic agreement.
+
+### Spanda Hall review, 14 December 2026 in India
+
+In the full application, [the first view](../renders/context/2026-12-14-spanda-before.png) showed a plain dark wall behind the colonnade, a smooth roof and dry ground between the steps and the route. The route endpoint falls at local X 0.39 m, Z 61.30 m. The lower step lies near Z 30.4 m. [The revised view](../renders/context/2026-12-14-spanda-after.png) uses an illustrative straight apron to bridge this gap, with lawn, side planting and stone edging. Roof seams and timber framing around the shaded glazing help separate the surfaces from a distance. A second pass softened the lawn colour and added edge shade. Descriptions of the timber-framed doors, metal hip roof, stone path and lawn come from the `osm-campus` Spanda notes. The number of bays, finish, planting and exact path alignment are inferred. The secondary source also mentions pavilions and a pond. Their locations need better evidence.
+
+Both images use application viewpoint 13 at 10 am, a 54° vertical field of view, 800 × 500 pixels and software WebGL. Run `node scripts/test-campus.mjs --views=13` for the same application camera with the controls hidden. It writes `.cache/campus-camera-13.png`. The geometry and shading changes leave walking boundaries intact. The garden is a visual surface overlay and is excluded from the measured route lengths.
 
 ## Reproduce and verify
 
@@ -71,7 +77,7 @@ node scripts/test-campus.mjs
 node scripts/test-navigation.mjs
 ```
 
-The first command regenerates the inventory and route data from the listed control points, offsets, selected shape notes and current event metadata. The second checks 625 projection round trips, source identifiers, axis relationships, rounded offsets and graph connectivity. The third starts a temporary Vite server, renders seven views to `.cache/review-*.png`, tests the bridge height and checks route clearance. It also samples a water location and a gate pier to verify that the collision tests can reject a position. The fourth command checked 19 cameras across 11 dates, 64 before/after collision probes and four raised surfaces. Fly views are checked for altitude and valid framing only. Walk views must have a clear position and eye level between 1.4 and 2 m above the rendered surface height.
+The first command regenerates the inventory and route data from the listed control points, offsets, selected shape notes and current event metadata. The second checks 625 projection round trips, source identifiers, axis relationships, rounded offsets and graph connectivity. The third starts a temporary Vite server, renders seven views to `.cache/review-*.png`, tests the bridge height and checks route clearance. It also samples a water location and a gate pier to verify that the collision tests can reject a position. The fourth command checked 19 cameras across 15 dates, 68 before/after collision probes and four raised surfaces. Fly views are checked for altitude and valid framing only. Walk views must have a clear position and eye level between 1.4 and 2 m above the rendered surface height.
 
 To verify against current OSM data when the platform allows the required destination, request a small extract once. The optional parser was tested on synthetic XML only.
 

@@ -6,7 +6,7 @@ import * as T from 'three'
 import sites from '../data/landmarks.json'
 import { grove } from './grove'
 import { toYaw } from './geo'
-import { Forms, PI, stone, dark, black, bronze, gold, brick, surface, pavers, random, tile } from './forms'
+import { Forms, PI, stone, dark, black, bronze, gold, brick, surface, pavers, random, tile, texture, shade } from './forms'
 
 const { sin, cos, abs, sqrt, max } = Math
 const axis = 97.24
@@ -65,7 +65,7 @@ const white=surface('granite',0xf2ffff), rust=surface('brick',0xb78b70)
 white.color.multiplyScalar(3.82)
 const tileRed=surface('clay',0xd79c7b), deep=surface('basalt',0x7e7773)
 const pad=surface('',0x546d30), padLight=surface('',0x7c8b42), lotus=surface('',0xe8a09b)
-const stonePool=surface('basalt'), metal=surface('',0x405784,.78,.16)
+const stonePool=surface('basalt'), metal=surface('',0x546787,.67,.19)
 const sienna=surface('plaster',0xd88e4a), pale=surface('granite',0xffb697)
 pale.color.multiplyScalar(3.5)
 function waterSurface() {
@@ -274,11 +274,36 @@ function buildBath() {
 
 function buildSpanda() {
   const f=new Forms()
-  f.box(sienna,0,.58,0,66,1.16,56,6)
+  const plaster=surface('granite',0xe5a55e)
+  plaster.color.multiplyScalar(2.15)
+  const frames=surface('bark',0x8e5f43), panes=surface('',0x526464,.27,.22)
+  f.box(plaster,0,.58,0,66,1.16,56,6)
+  f.box(dark,0,.12,0,66.2,.24,56.2,5)
   f.box(white,0,1.25,0,66.2,.18,56.2,6)
   f.box(deep,0,4.65,0,58,6.7,47,6)
+  // The entrance faces the lawn. Keep glazing opaque in this exterior study.
+  f.box(panes,0,3.61,23.57,57.8,4.41,.12)
+  for (let j=-16;j<=16;j++){
+    const x=j*1.76
+    f.box(frames,x,3.6,23.71,j%3?.094:.18,4.65,.16)
+    if(j%3===0)f.box(frames,x,6.72,23.64,.18,1.88,.2)
+  }
+  for (const y of [1.57,2.54,4.99,5.81])f.box(frames,0,y,23.72,58,.158,.21,3)
+  f.box(white,0,6.45,23.55,58,.98,.08)
   for(const s of [-1,1]){
     f.box(dark,0,7.92,s*27,66,.42,1.64,4)
+    f.box(dark,0,8.04,s*29.23,69,.19,.18)
+    f.box(dark,34.38*s,8.04,0,.18,.19,58.46)
+    // Rib lines follow the fall of the four shallow roof planes.
+    for(let i=-24;i<=24;i++){
+      const x=i*1.35,k=Math.min(1,(34.5-abs(x))/23.5)
+      f.rod(metal,[x,8.055,s*29.3],[x,8.055+3.65*k,s*(29.3-24.9*k)],.069,.069,4)
+      if(abs(x)<28){
+        const t=Math.min(1,(29.3-abs(x))/24.9)
+        f.rod(metal,[s*34.5,8.055,x],[s*(34.5-23.5*t),8.055+3.65*t,x],.069,.069,4)
+      }
+    }
+    for(const q of [-1,1])f.rod(metal,[34.5*s,8.10,29.3*q],[11*s,11.74,4.4*q],.17,.17,6)
     f.box(dark,s*32,7.92,0,1.64,.42,54,4)
     for(let i=-6;i<=6;i++){
       squarePillar(f,i*5.32,s*27,7.78,.91)
@@ -292,12 +317,86 @@ function buildSpanda() {
     attr.setX(i,attr.getX(i)*Math.SQRT2*(base?34.5:11))
     attr.setZ(i,attr.getZ(i)*Math.SQRT2*(base?29.3:4.4))
   }
-  hip.computeVertexNormals()
-  f.add(hip,metal,0,9.86,0)
+  const planes=hip.toNonIndexed()
+  planes.computeVertexNormals()
+  f.add(planes,metal,0,9.86,0)
   f.box(deep,0,12.04,0,22,.84,8.4,4)
   f.box(metal,0,12.54,0,24,.29,9.3,4)
+  for(let i=-8;i<=8;i++)for(const sign of [-1,1])f.box(stone,i*1.32,12.05,4.22*sign,.10,.8,.18)
   for(let i=0;i<6;i++)f.box(stone,0,.1*(i+1),30.4-.42*i,16,.2*(i+1),.44,3)
   return spanda.place(f.finish())
+}
+
+// Undated planting and paving form a separate present-day layer. The apron
+// joins the interpreted end of the public path to the modeled steps.
+function spandaGarden(){
+  const f=new Forms(), rand=random(3415)
+  const lawn=surface('meadow',0x96a789)
+  const grass=tile(new T.PlaneGeometry(67,33.6,32,18),6.3,3.5).rotateX(-PI/2)
+  const coords=grass.getAttribute('position')
+  const tint=new Float32Array(coords.count*3)
+  lawn.vertexColors=true
+  for(let i=0;i<coords.count;i++){
+    const x=coords.getX(i),z=coords.getZ(i)
+    const edgeShade=.42*Math.exp(-(((33.5-abs(x))/5)**2))
+    const borderShade=.65*Math.exp(-(((z+16)/2.7)**2))
+    const v=(.79+.053*sin(x*.54+z*.41)+.065*cos(x*.29-z*.44))*(1-edgeShade)*(1-borderShade)
+    tint.set([v*1.14,v,v*.97],3*i)
+  }
+  grass.setAttribute('color',new T.BufferAttribute(tint,3))
+  f.add(grass,lawn,0,.007,44.8)
+  f.box(pavers,.18,-.01,46.05,4.24,.066,31.4,3.8)
+  f.box(pavers,0,-.012,31.5,18,.058,2.4,3.8)
+  for(const s of [-1,1]){
+    f.box(stone,s*2.17+.18,.007,46.72,.13,.056,30.03,2.6)
+    f.box(stone,s*33.53,.038,44.6,.23,.152,33.3)
+    f.box(stone,17.9*s,.036,61.25,30.91,.15,.24)
+  }
+  // Soft garden edges and canopy context. Shared crossed cards limit the cost
+  // of vegetation beyond the hall. No placement is a mapped tree position.
+  const leaves=new T.MeshLambertMaterial({map:texture('leaves'),alphaTest:.39,side:T.DoubleSide})
+  const canopy=new T.InstancedMesh(new T.PlaneGeometry(1,1),leaves,2000)
+  const contact=shade(0,0,1,1,.6)
+  const feet=new T.InstancedMesh(contact.geometry.rotateX(-PI/2),contact.material,36)
+  let trees=0
+  const matrix=new T.Matrix4(),rot=new T.Quaternion(),sc=new T.Vector3(),pos=new T.Vector3()
+  const green=new T.Color(),angle=new T.Euler()
+  let index=0
+  function card(x:number,y:number,z:number,w:number,h:number,shade:number) {
+    rot.setFromEuler(angle.set(rand()*.64-.32,rand()*PI,rand()*.59-.29,'YXZ'))
+    matrix.compose(pos.set(x,y,z),rot,sc.set(w,h,1))
+    canopy.setMatrixAt(index,matrix)
+    canopy.setColorAt(index++,green.setHex(0x9aac78).multiplyScalar(shade))
+  }
+  for (const s of [-1,1]){
+    for(let i=0;i<18;i++){
+      const z=-34+5.3*i+(rand()-.5)*5, x=s*(37+rand()*7.2)
+      if(s<0 && z>45)continue // leave the Bhiksha path clear
+      const h=7+rand()*10, y=h*.59
+      f.post(deep,x,y*.5,z,.32,y,.18,5)
+      feet.setMatrixAt(trees++,matrix.makeScale(h*.94,1,h*.91).setPosition(x,.018,z))
+      for(let j=0;j<15;j++){
+        const a=j*2.4, t=j/14, r=(1-t)*.3*h
+        card(x+sin(a)*r,y+h*t*.28,z+cos(a)*r,h*(.34+.31*rand()),h*.56,.52+t*.58)
+      }
+    }
+    for(let i=0;i<95;i++) {
+      const x=s*(8.78+rand()*24),z=28.76+rand()*1.92
+      const w=1.15+rand()*1.3
+      card(x,w*.32,z,w,w*.8,.54+rand()*.61)
+      card(x,w*.28,z,w,w*.7,.4+rand()*.77)
+      card(x,1,59.9+rand(),w,w,.58+rand()*.49)
+    }
+  }
+  feet.count=trees
+  canopy.count=index
+  canopy.receiveShadow=true
+  const group=f.finish()
+  const foliage=new T.LOD().addLevel(canopy,0).addLevel(new T.Group(),200)
+  group.add(foliage,feet)
+  spanda.place(group)
+  group.name='' // click-through ground, independent of the dated hall volume
+  return group
 }
 
 function buildAlayam(){
@@ -409,6 +508,6 @@ function buildBhiksha(){
 
 export function campus():T.Group {
   const context=new T.Group()
-  context.add(buildPond(),buildGate(),buildBath(),buildSpanda(),buildAlayam(),buildChandra(),buildSadhana(),buildBhiksha())
+  context.add(buildPond(),buildGate(),buildBath(),buildSpanda(),spandaGarden(),buildAlayam(),buildChandra(),buildSadhana(),buildBhiksha())
   return context
 }

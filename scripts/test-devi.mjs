@@ -4,7 +4,7 @@ import fs from 'node:fs'
 import {createServer} from 'vite'
 import {open} from './browser.mjs'
 
-const server = await createServer({server:{port:5187},plugins:[{
+const server = await createServer({server:{port:5187,hmr:false},plugins:[{
   name:'devi-review',
   resolveId(id){if(id==='/devi-three.js')return id},
   load(id){if(id==='/devi-three.js')return 'export * from "three"'},
@@ -44,10 +44,12 @@ try {
     const model=devi(intensity)
     scene.add(model)
     const materials = new Set()
-    let finite = true
+    let finite = true, nonnegativeAlbedo=true
     model.traverse(obj=>{
       if(!obj.isMesh) return
       if (!obj.geometry.attributes.position.array.every(Number.isFinite)) finite=false
+      const color=obj.geometry.attributes.color
+      if (color && !color.array.every(x=>Number.isFinite(x)&&x>=0)) nonnegativeAlbedo=false
       if(obj.material.map?.isTexture) materials.add(obj.material.map)
     })
     await Promise.all([...materials].map(tex=>{
@@ -87,11 +89,12 @@ try {
         count++
       }
     }
-    return {finite,collisions,count,step,
+    return {finite,nonnegativeAlbedo,collisions,count,step,
       blocked:[[0,0],[0,-21],[0,20.5],[7,13.4],[-3.6,19.6],[-7.4,4],[2.4,7.5]].every(([x,z])=>deviBlocked(x,z)),
       height:deviHeight(0,15)}
   })
   assert.equal(check.finite,true)
+  assert.equal(check.nonnegativeAlbedo,true)
   assert.equal(check.blocked,true)
   assert.equal(check.height,.60)
   assert.deepEqual(check.collisions,[])
@@ -101,7 +104,7 @@ try {
   const counts={}
   for(const [name,pose] of Object.entries({
     front:[3,1.65,30,0,2.6,14],side:[-13,1.65,18,0,2.5,12],
-    plan:[5,51,24,0,0,1],far:[-45,70,160,0,0,0],
+    portico:[0,2.29,13,0,1.48,1],plan:[5,51,24,0,0,1],far:[-45,70,160,0,0,0],
     dusk:[3,1.65,30,0,2.6,14,1],repeat:[3,1.65,30,0,2.6,14]
   })) {
     counts[name]=await page.evaluate(p=>window.paint(p),pose)
