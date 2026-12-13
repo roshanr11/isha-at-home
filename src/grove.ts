@@ -351,20 +351,26 @@ export function woodland() {
     detail = random(309),
     g = new T.Group()
   const material = foliage('woodland', 0.36, true)
-  const positions: number[] = [],
-    normal: number[] = [],
-    uv: number[] = [],
-    colors: number[] = [],
-    axis: number[] = [],
-    indices: number[] = []
-  const feet: number[][] = []
-  let contemporary = false
-  function plant(x: number, z: number, h: number, palm = false) {
-    if (
-      !contemporary &&
-      ((x > -72 && x < 355 && z > -466 && z < 222) || (x > 220 && x < 746 && z > 105 && z < 1180))
-    )
-      return
+  // Assign trees to an era when they are generated. A single seeded stream
+  // keeps positions fixed as dates change. Foliage and both shadow passes are
+  // built from the same batch, so a hidden grove cannot leave a shadow behind.
+  const batch = () => ({
+    positions: [] as number[],
+    normal: [] as number[],
+    uv: [] as number[],
+    colors: [] as number[],
+    axis: [] as number[],
+    indices: [] as number[],
+    feet: [] as number[][],
+  })
+  const margin = batch(),
+    current = batch()
+  function wild(x: number, z: number, h: number) {
+    if ((x > -72 && x < 355 && z > -466 && z < 222) || (x > 220 && x < 746 && z > 105 && z < 1180)) return
+    plant(margin, x, z, h, false)
+  }
+  function plant(target: ReturnType<typeof batch>, x: number, z: number, h: number, palm: boolean) {
+    const { positions, normal, uv, colors, axis, indices, feet } = target
     const w = h * (palm ? 0.69 : 0.88 + r() * 0.47),
       rot = r() * PI,
       color = new T.Color(detail() < 0.18 ? 0xf4f2e6 : 0xd1e2f5).multiplyScalar(0.64 + r() * 0.47)
@@ -403,12 +409,12 @@ export function woodland() {
     if ((x > 350 && x < 770 && z < 100) || (x > 45 && x < 216 && z > 230 && z < 608)) continue
     const wet = 0.55 + 0.22 * Math.sin(x * 0.04 + 0.52 * Math.cos(z * 0.07)) + 0.18 * Math.sin(z * 0.083)
     if (r() > 0.43 + wet * 0.72) continue
-    plant(x, z, (4 + r() * 12) * (0.6 + 0.55 * wet))
+    wild(x, z, (4 + r() * 12) * (0.6 + 0.55 * wet))
   }
   for (let i = 0; i < 880; i++) {
     const z = r() * 660 - 330,
       x = -76 - r() * 145 - (12 + 9 * Math.sin(z * 0.087) + 16 * Math.sin(z * 0.03))
-    plant(
+    wild(
       x,
       z,
       0.93 +
@@ -417,7 +423,9 @@ export function woodland() {
           (0.79 + 0.28 * Math.sin(z * 0.034) + 0.19 * Math.sin(z * 0.165)),
     )
   }
-  // Interpretive block planting outside public paths and their safety margins.
+  // The undated aerial overview suggests cultivated rows. Nothing dates
+  // these three illustrative blocks to the 1990s. Keep them in the same
+  // present-only group as the plantings around the later campus.
   for (const [x, z, cols, rows] of [
     [363, -307, 26, 20],
     [54, 245, 12, 28],
@@ -425,12 +433,12 @@ export function woodland() {
   ])
     for (let i = 0; i < cols; i++)
       for (let j = 0; j < rows; j++) {
-        if (r() > 0.1) plant(x + i * 10 + r(), z + j * 11 + r(), 8 + 5 * r(), true)
+        if (r() > 0.1) plant(current, x + i * 10 + r(), z + j * 11 + r(), 8 + 5 * r(), true)
       }
   // Transitional scrub below the main canopy breaks up the hard line of trunks.
   for (let i = 0; i < 320; i++) {
     const z = r() * 465 - 245
-    plant(-75 - r() * 39 - 12 * (1 + Math.sin(z * 0.16)), z, 1.92 + r() * 4.61)
+    wild(-75 - r() * 39 - 12 * (1 + Math.sin(z * 0.16)), z, 1.92 + r() * 4.61)
   }
   // A more continuous woodland margin at the foot of the western spur,
   // well outside the walkable campus. Keep every stem in the level patch.
@@ -438,9 +446,10 @@ export function woodland() {
     const z = r() * 1300 - 630,
       x = -341 + r() * 142 + 12 * Math.sin(z * 0.032),
       cover = 0.54 + 0.24 * Math.sin(z * 0.064) + 0.17 * Math.cos(x * 0.058 + z * 0.039)
-    plant(x, z, (9.2 + r() * 10.1) * (0.68 + cover * 0.56))
+    wild(x, z, (9.2 + r() * 10.1) * (0.68 + cover * 0.56))
   }
-  function finish(g: T.Group) {
+  function finish(g: T.Group, source: ReturnType<typeof batch>) {
+    const { positions, normal, uv, colors, axis, indices, feet } = source
     const geo = new T.BufferGeometry()
     geo.setAttribute('position', new T.Float32BufferAttribute(positions, 3))
     geo.setAttribute('normal', new T.Float32BufferAttribute(normal, 3))
@@ -507,19 +516,11 @@ export function woodland() {
     }
     g.add(projected)
   }
-  finish(g)
-  positions.length =
-    axis.length =
-    normal.length =
-    uv.length =
-    colors.length =
-    feet.length =
-    indices.length =
-      0
-  contemporary = true
+  g.name = 'woodland-margin'
+  finish(g, margin)
   const canopy = new T.Group()
-  for (const [x, z, h, palm] of planting()) plant(x, z, h, !!palm)
-  finish(canopy)
+  for (const [x, z, h, palm] of planting()) plant(current, x, z, h, !!palm)
+  finish(canopy, current)
   canopy.name = 'present-planting'
   return { remote: g, canopy }
 }

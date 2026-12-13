@@ -1,4 +1,5 @@
 import { planting } from '../src/planting.ts'
+import osm from '../data/osm-sample.json' with { type: 'json' }
 import assert from 'node:assert/strict'
 import { origin, toLocal, toGeo, toYaw } from '../src/geo.ts'
 import sites from '../data/landmarks.json' with { type: 'json' }
@@ -43,7 +44,7 @@ function lateral(site) {
 }
 assert.ok(Math.abs(lateral(nandi)) < 1 && Math.abs(lateral(suryakund)) < 2)
 assert.equal(yogeshwar.x, adiyogi.x)
-assert.equal(yogeshwar.z - adiyogi.z, 33)
+assert.equal(yogeshwar.z - adiyogi.z, 25)
 
 // Independent check of arithmetic only. Both sources rely on OSM.
 for (const [id, e, n] of [
@@ -53,6 +54,27 @@ for (const [id, e, n] of [
   const delta = Math.hypot(dome.x + e - byId[id].x, dome.z - n - byId[id].z)
   assert.ok(delta < 2, id + ' mismatch')
   console.log(id + ' relative offset discrepancy ' + delta.toFixed(2) + ' m')
+}
+// Cross-check fixed polygon areas and source identities separately from the
+// browser's triangulation. A coordinate match does not establish an entrance.
+assert(sourceIds.has(osm.pondSource))
+assert.equal(Object.keys(osm.ponds).length, 2)
+for (const [ref, points] of Object.entries(osm.ponds)) {
+  const ring = points.map(([lon, lat]) => toLocal(lat, lon))
+  assert.deepEqual(ring[0], ring.at(-1))
+  const area = ring.slice(1).reduce((sum, p, i) => sum + (p.x * ring[i].z - p.z * ring[i].x) * 0.5, 0)
+  const expected = { 'way/640475162': 1124.524, 'way/640475164': 1103.687 }[ref]
+  assert(Math.abs(area - expected) < 0.001, ref + ' ring area, winding or source changed')
+  console.log(ref, ring.length - 1, 'segments', area.toFixed(3), 'square metres')
+}
+for (const [id, p] of Object.entries(osm.points)) {
+  assert(sourceIds.has(p.source))
+  if (!byId[id]) continue
+  const { x, z } = toLocal(p.lat, p.lon)
+  const distance = Math.hypot(x - byId[id].x, z - byId[id].z)
+  if (id === 'nandi' || id === 'dhyanalinga') assert(distance < 0.08)
+  assert(byId[id].sources.includes(p.source))
+  console.log(id, 'map point to model reference point', distance.toFixed(2), 'm')
 }
 const graph = new Map()
 for (const route of routes) {

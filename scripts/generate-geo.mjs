@@ -1,18 +1,19 @@
 /**
  * Build the public inventory and current-day walk study. Run with Node 24.
- * Coordinates © OpenStreetMap contributors (ODbL), via the two sources in
+ * Coordinates © OpenStreetMap contributors (ODbL), via the source records in
  * data/geo-sources.json. See research/geo.md and research/isha-tour-MIT.txt.
  * No aerial imagery or building tracings are included.
  */
 import { writeFileSync } from 'node:fs'
+import sample from '../data/osm-sample.json' with { type: 'json' }
 import timeline from '../data/timeline.json' with { type: 'json' }
 import { toLocal, toGeo } from '../src/geo.ts'
 
 const oneDecimal = (n) => Number(n.toFixed(1))
 const rounded = ({ x, z }) => ({ x: oneDecimal(x), z: oneDecimal(z) })
 const ll = (lat, lon) => ({ lat, lon, ...rounded(toLocal(lat, lon)) })
-// Building centroid reportedly extracted from OSM. Preserve the original lat/lon.
-const dome = ll(10.978067, 76.735315)
+const markers = sample.points
+const dome = ll(markers.dhyanalinga.lat, markers.dhyanalinga.lon)
 function offset(east, north) {
   const x = oneDecimal(dome.x + east),
     z = oneDecimal(dome.z - north)
@@ -22,7 +23,15 @@ function offset(east, north) {
 
 // Position here indicates a landmark reference point only. A reference point is
 // not always a centroid, e.g. the two sections of Devi meet there.
-const anchors = ['dhyanalinga', 'spanda', 'bhiksha', 'reception']
+const anchors = ['dhyanalinga', 'spanda', 'bhiksha', 'reception', 'nandi']
+const bases = {
+  dhyanalinga: 'OSM way 155640705 bounding-box centre. Same point as the secondary plan.',
+  nandi: 'OSM node 6027054256. The position is mapped but unsurveyed in this study.',
+  ponds: 'Centre of the interpreted crossing between OSM ponds 640475162 and 640475164.',
+  suryakund: 'Plan centre. OSM node 6027054255 lies near the west side of the hall.',
+  devi: 'Secondary architectural pivot, about 3 m from OSM node 6027054271.',
+  chandrakund: 'Secondary architectural pivot, about 2 m from OSM node 6027054273.',
+}
 const inventory = []
 function place(
   id,
@@ -37,8 +46,14 @@ function place(
   const primary = anchors.includes(id)
   const sources = ['brief']
   if (position) sources.push('osm-anchor', 'osm')
+  if (markers[id]) sources.push(markers[id].source)
+  if (id === 'ponds') sources.push('osm-ponds', 'pond-bridge-photo', 'pond-court-photo')
+  if (id === 'nandi') sources.push('pond-court-photo')
+  if (id === 'devi') sources.push('devi-roof')
+  if (id === 'spanda') sources.push('spanda-garden-photo')
   if (position && id !== 'reception') sources.push('osm-campus')
   if (['adiyogi', 'yogeshwar'].includes(id)) sources.push('pm-2017', 'kovai-front', 'kovai-angle')
+  if (id === 'yogeshwar') sources.push('ridge-holdout', 'kovai-walk', 'kovai-square')
   if (id === 'adiyogi') sources.push('news-adiyogi', 'guru-2019', 'kovai-square')
   if (id === 'devi') sources.push('devi-puzzle', 'devi-ritual', 'devi-sanctum')
   if (id === 'dhyanalinga')
@@ -69,21 +84,32 @@ function place(
     dimensions,
     materials,
     locationConfidence: !position ? 'unknown' : primary ? 'documented' : 'inferred from geometry',
-    geometryConfidence: !position || id === 'reception' ? 'unknown' : 'illustrative',
+    geometryConfidence:
+      !position || id === 'reception'
+        ? 'unknown'
+        : id === 'ponds'
+          ? 'inferred from geometry'
+          : 'illustrative',
     dateConfidence:
       id === 'yogeshwar' ? 'documented' : (linked.find((t) => t.id === event)?.confidence ?? 'unknown'),
-    locationBasis: !position
-      ? 'Unlocated'
-      : primary
-        ? 'Reported OSM building centroid'
-        : 'Secondary plan offset from Dhyanalinga',
+    locationBasis:
+      bases[id] ??
+      (!position
+        ? 'Unlocated'
+        : primary
+          ? 'Reported OSM building centroid'
+          : id === 'yogeshwar'
+            ? 'Relative offset from Adiyogi inferred from roof widths in three frontal views'
+            : 'Secondary plan offset from Dhyanalinga'),
     bearingConfidence: bearing == null ? 'unknown' : 'illustrative',
     dimensionBasis:
-      id === 'adiyogi'
-        ? '112 ft height documented, width and depth approximate'
-        : dimensions
-          ? 'Approximate secondary model scale, no survey'
-          : null,
+      id === 'ponds'
+        ? 'OpenStreetMap polygon areas in local metres. The bridge profile and widths are illustrative.'
+        : id === 'adiyogi'
+          ? '112 ft height documented, width and depth approximate'
+          : dimensions
+            ? 'Approximate secondary model scale, no survey'
+            : null,
     events: linked.map((e) => e.id),
     sources,
   })
@@ -121,7 +147,7 @@ place(
 place(
   'nandi',
   'Nandi',
-  offset(76, -10),
+  ll(markers.nandi.lat, markers.nandi.lon),
   277.24,
   'The reclining bull faces back along the approach toward the dome, west of the ponds.',
   'About 4.6 m high',
@@ -129,9 +155,9 @@ place(
 place(
   'yogeshwar',
   'Yogeshwar Linga',
-  offset(562, -662),
+  offset(562, -654),
   null,
-  'The 2017 speech places the linga here by the unveiling. Its position about 33 m south of Adiyogi is inferred. The date of the surrounding pavilion remains unresolved.',
+  'The 2017 speech places the linga here by the unveiling. Three frontal photographs suggest a position roughly 25 m south of the sculpture. The date of the surrounding pavilion remains unresolved.',
   null,
   null,
   'adiyogi',
@@ -166,9 +192,11 @@ place(
 place(
   'ponds',
   'Lotus ponds',
-  offset(112, -14),
+  offset(111.7, -16.5),
   null,
-  'The bridge axis crosses the ponds between Nandi and Suryakund. Water edges require independent mapping.',
+  'Two OpenStreetMap outlines fix the banks between Nandi and Suryakund. The crossing follows the space between them. The photographs suggest two pale decks and a thin rail. The central gap and pedestrian access remain uncertain.',
+  'South pond about 1,125 m² and north pond about 1,104 m² on the map. Bridge about 22 m long.',
+  'Light stone or concrete decking, thin metal rail and planted banks',
 )
 place(
   'spanda',
@@ -293,7 +321,14 @@ function route(id, width, coordinates, description, ways = []) {
     description,
     lengthMetres: oneDecimal(length),
     source: 'osm-campus',
-    sources: ['osm-campus', 'osm-anchor', 'osm'],
+    sources: [
+      'osm-campus',
+      'osm-anchor',
+      'osm',
+      ...(['sarpa-nandi', 'nandi-suryakund'].includes(id)
+        ? ['osm-ponds', 'osm-nandi', 'pond-court-photo']
+        : []),
+    ],
     osmWays: ways,
     confidence: ways.length ? 'inferred from geometry' : 'illustrative',
     widthConfidence: 'illustrative',
@@ -342,10 +377,10 @@ route(
     [190, -175],
     [187, -171.7],
     [168, -128],
-    [142, -63],
-    [131, -49],
-    [112, -46],
-    [94, -43],
+    [144, -65],
+    [131, -59],
+    [112, -59],
+    [91, -50],
     [78, -38],
     [68, -36],
     [64, -19],
@@ -372,12 +407,16 @@ route(
     [65, -8],
     [70, -3],
     [81, -4],
-    [88, -11],
-    [112, -14],
+    [88, -13.5],
+    [92, -12.8],
+    [100.9, -13.9],
+    [111.9, -15.3],
+    [122.8, -16.7],
+    [131.7, -17.9],
     [141, -20],
     [147, -20.5],
   ],
-  'Approximate bridge alignment from the north side of Nandi to the bathing complex.',
+  'Walk north of Nandi onto the northern bridge deck. The mapped ponds constrain the crossing. The approach width narrows to about 1.7 m on each deck.',
 )
 route(
   'nandi-spanda',

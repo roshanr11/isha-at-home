@@ -77,7 +77,7 @@ SITE=http://localhost:5173/ node scripts/capture.mjs terrain/2026-12-14-margin '
 
 ## Current vegetation review
 
-The first [elevated campus view](../renders/2026-12-14/foothills-before.png) exposed a repeated ground pattern and a nearly empty yellow rectangle. The broad reserve around the walking network had excluded every foreground tree outside individually modeled gardens. This contradicts the general impression of canopy in the undated aerial overview. The [revision](../renders/2026-12-14/foothills.png) blends two differently scaled meadow textures at distance and adds an illustrative planting layer with 2,419 stems. Its irregular western planting and planted rows convey density. It does not trace trees from imagery. Tree species, dates, exact locations, gaps between fields and row orientation are unknown. The layer exists only in the present composite. The test in scripts/test-geo.mjs computes minimum distance to every route segment for the added stems. The nearest stem is 6.02 m outside a modeled path edge. Crowns can overhang paths. Ground-level crossed cutouts and low-density private areas remain visible compromises.
+The first [elevated campus view](../renders/2026-12-14/foothills-before.png) exposed a repeated ground pattern and a nearly empty yellow rectangle. The broad reserve around the walking network had excluded every foreground tree outside individually modeled gardens. This contradicts the general impression of canopy in the undated aerial overview. The [revision](../renders/2026-12-14/foothills.png) blends two differently scaled meadow textures at distance and adds an illustrative planting layer with 2,419 stems. Its irregular western planting and planted rows convey density. It does not trace trees from imagery. Tree species, dates, exact locations, gaps between fields and row orientation are unknown. The layer exists only in the present composite. The test in scripts/test-geo.mjs computes minimum distance to every route segment for the added stems. For that earlier layout the nearest stem was 6.02 m outside a modeled path edge. Crowns can overhang paths. Ground-level crossed cutouts and low-density private areas remain visible compromises.
 
 ## Canopy and surface revision
 
@@ -108,4 +108,32 @@ node scripts/capture.mjs canopy/early-after 'date=1995-01-01&hour=9'
 node scripts/capture.mjs canopy/day-after 'v=3&hour=9'
 node scripts/capture.mjs canopy/nandi-after 'v=9&hour=10'
 node scripts/capture.mjs canopy/foothills-after 'v=18&hour=8'
+```
+
+## Vegetation and path chronology review
+
+The aerial review found three blocks of palms in the 1995 render. Their silhouettes and shadows had been merged into the woodland retained across every date. The undated [campus overview](https://github.com/srikanth-karamala/isha-sahayata/blob/ad0f0c4f98068b5f01fe4752cc68ed7bbe107bce/public/maps/campus.jpg) suggests present-day rows. It cannot establish their age, exact placement or crop. The [Tamil recollection](history.md) indexed as `ta-track` describes a wooded approach and open ground along the forest. The year and tree species remain uncertain.
+
+| Inspection at 09:00 IST | Before correction | After correction |
+| --- | --- | --- |
+| 1995 field from above | [Rows and striped ground](../renders/vegetation-history/1995-before.png) | [Open ground and irregular woodland](../renders/vegetation-history/1995-after.png) |
+| 1995 approach at eye level | [Isolated palms](../renders/vegetation-history/approach-before.png) | [Broadleaf cover](../renders/vegetation-history/approach-after.png) |
+| Present study from above | [Earlier capture](../renders/vegetation-history/present-before.png) | [Rows and visitor paths retained](../renders/vegetation-history/present-after.png) |
+
+The three blocks, totalling 1,449 modeled palms, now belong to `present-planting` along with their contact and directional shadows. After updating the pond clearance the other present-day planting study has 2,404 stems with a minimum 6.05 m path-edge clearance, for 3,853 trees in the combined present-day batch. The persistent woodland contains 4,030 illustrative broadleaf trees and shrubs. The early field keeps eleven irregularly spaced woody plants. Three short broadleaf forms replaced isolated palms, and five decorative frond clumps were removed. Species and numbers are modeling choices. Omitting the rows in historical scenes makes no claim about whether agriculture existed at the time.
+
+The 350 m flight also exposed false straight lines. The regular lawn showed through the thin early soil at some camera distances. The viewer now disables that lawn while the early field is active and uses a 1 m near plane above 65 m altitude. Stripes that remained came from interpolating colour over long, narrow triangles. A continuous noise field now supplies the outlying colour in ground coordinates. The older canopy captures above predate this correction.
+
+The overhead pairs use the same position, 95° vertical lens, hour and 1060 × 660 viewport. The eye-level pair uses the original approach at 1000 × 600. These are Chromium browser captures with software WebGL. The [vegetation test](../scripts/test-vegetation.mjs) inspects the actual atlas coordinates in both canopy batches, verifies their shadows, checks the early field for fronds and tests map route visibility across the milestones and the day preceding the present snapshot. All eight public walk polylines are confined to that snapshot. The earlier woodland remains illustrative throughout.
+
+A separate live timeline replay used the same overhead pose at 350 × 216. It visited 1995, the June and November 1999 boundaries, the 2010, 2017 and 2018 boundaries, 13 and 14 December 2026, then 13 December and 1995 again. Only the 14 December snapshot showed the planting and visitor path groups. All ten stops retained the camera URL values. The two 1995 canvas readbacks had identical SHA-256 digests.
+
+```sh
+node scripts/test-vegetation.mjs
+# With the development server running
+export SITE=http://localhost:5173/
+view='cam=430,350,201,-1.55,0,95&mode=fly&hour=9'
+node scripts/capture.mjs vegetation-history/1995-after "date=1995-01-01&$view" 1060 660
+node scripts/capture.mjs vegetation-history/present-after "date=2026-12-14&$view" 1060 660
+node scripts/capture.mjs vegetation-history/approach-after 'date=1995-01-01&hour=9' 1000 600
 ```

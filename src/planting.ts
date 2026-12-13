@@ -54,5 +54,6 @@ export function planting() {
       if (rnd() > density || !clear(x, z)) continue
       sites.push([x, z, orchard ? 9 + rnd() * 5 : 6 + rnd() * 10, +(rnd() < (orchard ? 0.53 : 0.15))])
     }
-  return sites
+  // Reserve the mapped ponds and the light forecourt for local planting.
+  return sites.filter(([x, z]) => !(x > 69 && x < 168 && z > -56 && z < 25))
 }

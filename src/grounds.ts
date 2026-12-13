@@ -70,6 +70,9 @@ export function paths() {
       const [x, z] = points[i - 1],
         [X, Z] = points[i],
         d = Math.hypot(X - x, Z - z)
+      // The crossing and its approaches have their own split deck and
+      // curved geometry. Do not lay a flat path through the central opening.
+      if (id === 'nandi-suryakund' && x >= 115 && X <= 156) continue
       const a = Math.atan2(X - x, Z - z)
       const m = id === 'sarpa-adiyogi' || id === 'promenade' || id === 'link' ? path : pavers
       f.box(m, (x + X) / 2, -0.028 + i * 0.00012, (z + Z) / 2, width, 0.073, d + 0.42, 3.6).rotation.y = a
@@ -95,6 +98,7 @@ export function paths() {
               pz = z + j * Math.cos(a) - offset * Math.sin(a)
             if (
               px < 20 ||
+              (px > 69 && px < 168 && pz > -56 && pz < 25) ||
               (pz > 460 && pz < 690 && px > 538) ||
               (pz > 122 && pz < 166) ||
               (pz < 6 && px < 94 && px > 70)
@@ -113,6 +117,7 @@ export function paths() {
     }
   }
   g.add(f.finish())
+  g.name = 'present-paths'
   return g
 }
 export function field() {
@@ -120,6 +125,10 @@ export function field() {
   // nor the positions of these individual grasses and trees are survey data.
   const field = new T.Group(),
     rand = random(42)
+  field.name = 'early-field'
+  // The wooded approach in the Tamil recollection has no dated planting
+  // inventory. Use irregular broadleaf cover and scrub without implying a
+  // coconut crop or an ornamental planting scheme.
   const trees = [
     [17, -44, 10.5],
     [30, -59, 9],
@@ -127,11 +136,11 @@ export function field() {
     [-4, -12, 16],
     [80, -53, 9],
     [78, 4, 13],
-    [33, -12, 8, 1],
-    [7, -60, 14, 1],
+    [33, -12, 3.2],
+    [7, -60, 5.3],
     [-17, -48, 6.6],
     [-31, -7, 10.4],
-    [-14, -28, 5.6, 1],
+    [-14, -28, 3.5],
   ]
   const clamp = (a: number) => Math.min(1, Math.max(0, a))
   const seeds = Float32Array.from({ length: 128 * 128 }, rand)
@@ -174,14 +183,15 @@ export function field() {
   for (let i = 0; i < p.count; i++) {
     const x = xs[i % 109],
       z = zs[Math.floor(i / 109)],
-      cover = growth(x, z)
-    const relief = noise(x * 0.8, z * 0.8)
+      weight = 1 - T.MathUtils.smoothstep(Math.hypot(x - 46, z + 25), 30, 67),
+      cover = 0.53 + weight * (growth(x, z) - 0.53)
+    const relief = 0.5 + weight * (noise(x * 0.8, z * 0.8) - 0.5)
     const height = 0.008 + 0.004 * relief
     p.setXYZ(i, x, -z, height)
     uv.setXY(i, x / 3.8 + relief * 0.09, z / 3.8 + noise(z, x) * 0.09)
     let light = 0.84 + relief * 0.27
-    for (const [tx, tz, h, palm] of trees) {
-      const radius = h * (palm ? 0.31 : 0.77),
+    for (const [tx, tz, h] of trees) {
+      const radius = h * 0.77,
         dx = (tx - x) / radius,
         dz = (tz - z) / radius
       light *= 1 - 0.66 * Math.exp(-(dx * dx + dz * dz))
@@ -193,15 +203,37 @@ export function field() {
   }
   mesh.setAttribute('color', new T.BufferAttribute(tint, 3))
   const soil = new T.MeshLambertMaterial({ map: texture('tilth'), vertexColors: true })
+  // Large triangles at the edge of the field stretch vertex colours into
+  // straight lines from above. Sample the same noise in world coordinates
+  // beyond the clearing to avoid marks that could be mistaken for crop rows.
+  const patches = new T.DataTexture(
+    Uint8Array.from(seeds, (v) => 255 * v),
+    128,
+    128,
+    T.RedFormat,
+  )
+  patches.magFilter = patches.minFilter = T.LinearFilter
+  patches.wrapS = patches.wrapT = T.RepeatWrapping
+  patches.needsUpdate = true
   soil.onBeforeCompile = (shader) => {
-    shader.fragmentShader = shader.fragmentShader.replace(
-      '#include <map_fragment>',
-      `#include <map_fragment>
+    shader.uniforms.patches = { value: patches }
+    shader.fragmentShader =
+      'uniform sampler2D patches;\n' +
+      shader.fragmentShader.replace(
+        '#include <map_fragment>',
+        `#include <map_fragment>
         vec2 p = vMapUv;
         vec3 drift = texture2D(map,mat2(.125,-.13,.13,.125)*p).rgb;
         vec3 bed = texture2D(map,p * .019 + drift.xy*.039).rgb;
-        diffuseColor.rgb *= (.62 + drift*1.32 + bed*1.56);`,
-    )
+        diffuseColor.rgb *= (.62 + drift*1.32 + bed*1.56);
+        vec2 q = p * 3.8;
+        float macro = texture2D(patches,mat2(.00008,.00004,-.00004,.00008)*q).r;
+        float stand = texture2D(patches,mat2(.00021,-.00014,.00014,.00021)*q + macro*.042).r;
+        float scatter = texture2D(patches,q*.00081 + stand*.016).r;
+        float dry = smoothstep(.23,.72,.50*macro+.32*stand+.18*scatter);
+        vec3 landscape = mix(vec3(.6,.91,.72),vec3(1.13,.90,.80),dry) * (.78+.37*stand);
+        diffuseColor.rgb *= mix(vec3(1.),landscape,smoothstep(30.,67.,distance(q,vec2(46.,-25.))));`,
+      )
   }
   const earth = new T.Mesh(mesh, soil)
   earth.rotation.x = -PI / 2
@@ -309,16 +341,6 @@ export function field() {
   }
   tuft.count = shade.count = written
   tuft.castShadow = tuft.receiveShadow = true
-  field.add(
-    shade,
-    tuft,
-    grove(21, trees, [
-      [17, -43, 0.64],
-      [16, -45, 0.58],
-      [26, 1, 0.7],
-      [-2, -13, 0.8],
-      [33, -12, 0.63],
-    ]),
-  )
+  field.add(shade, tuft, grove(21, trees))
   return field
 }

@@ -130,20 +130,20 @@
         98.5
       ],
       [
-        165.5,
-        33.5
+        167.5,
+        35.5
       ],
       [
         154.5,
-        19.5
+        29.5
       ],
       [
         135.5,
-        16.5
+        29.5
       ],
       [
-        117.5,
-        13.5
+        114.5,
+        20.5
       ],
       [
         101.5,
@@ -163,12 +163,15 @@
       ]
     ],
     "description": "From Sarpa Vasal around the south edge of the ponds to the west side of Nandi.",
-    "lengthMetres": 232.9,
+    "lengthMetres": 232.1,
     "source": "osm-campus",
     "sources": [
       "osm-campus",
       "osm-anchor",
-      "osm"
+      "osm",
+      "osm-ponds",
+      "osm-nandi",
+      "pond-court-photo"
     ],
     "osmWays": [],
     "confidence": "illustrative",
@@ -233,11 +236,27 @@
       ],
       [
         111.5,
-        -18.5
+        -16
       ],
       [
-        135.5,
-        -15.5
+        115.5,
+        -16.7
+      ],
+      [
+        124.4,
+        -15.6
+      ],
+      [
+        135.4,
+        -14.2
+      ],
+      [
+        146.3,
+        -12.8
+      ],
+      [
+        155.2,
+        -11.6
       ],
       [
         164.5,
@@ -248,13 +267,16 @@
         -9
       ]
     ],
-    "description": "Approximate bridge alignment from the north side of Nandi to the bathing complex.",
-    "lengthMetres": 87.8,
+    "description": "Walk north of Nandi onto the northern bridge deck. The mapped ponds constrain the crossing. The approach width narrows to about 1.7 m on each deck.",
+    "lengthMetres": 89.6,
     "source": "osm-campus",
     "sources": [
       "osm-campus",
       "osm-anchor",
-      "osm"
+      "osm",
+      "osm-ponds",
+      "osm-nandi",
+      "pond-court-photo"
     ],
     "osmWays": [],
     "confidence": "illustrative",
