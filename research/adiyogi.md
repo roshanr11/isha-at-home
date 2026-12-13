@@ -1,6 +1,6 @@
 # Adiyogi and Yogeshwar Linga
 
-Review date 14 December 2026 IST. This is a study of the outdoor bust near Coimbatore. Adiyogi Alayam is a separate hall.
+Review date 14 December 2026 IST. This is a study of the outdoor bust near Coimbatore. Adiyogi Alayam is a separate hall. The [fourth review](#fourth-review--pavilion-placement) supersedes the earlier 33 m offset and 35 px discrepancy with a new photographic estimate and fixed-camera checks.
 
 ## Sources and reconstruction decisions
 
@@ -31,7 +31,7 @@ Approximate image readings follow. Coordinates in pixels are measured from top l
 | Shoulder base | y ≈ 410 | lowest projection y = 423, visible edge ≈ 418 |
 | Roof corners | (294, 367), (575, 367) | (295, 355), (566, 355) |
 
-The [off-axis study](../renders/adiyogi/2026-12-14/check.png) uses 554 × 554 pixels, camera (−8.15, 1.65, 58.5), target (0.9, 11.3, 0), vertical field of view 65°. The crown falls near y 115 instead of about 125. The cap is near x 347 instead of 312. The shrine shifts in the expected direction, but this residual of about 35 px is material. Camera offset, crop and the assumed 33 m setback are confounded. The model should be checked against georeferenced site measurements before changing that setback. The [three-quarter](../renders/adiyogi/2026-12-14/quarter.png) and [profile](../renders/adiyogi/2026-12-14/profile.png) renders reveal round, regular locks and a generalized rear surface. These angles lack corresponding calibrated photographs.
+The [off-axis study](../renders/adiyogi/2026-12-14/check.png) uses 554 × 554 pixels, camera (−8.15, 1.65, 58.5), target (0.9, 11.3, 0), vertical field of view 65°. The crown falls near y 115 instead of about 125. The cap is near x 347 instead of 312. The shrine shifts in the expected direction, but this residual of about 35 px is material. Camera offset, crop and the assumed 33 m setback are confounded. At this stage the single photograph could not separate the unknowns. A survey would still be preferable to the multi-view estimate below. The [three-quarter](../renders/adiyogi/2026-12-14/quarter.png) and [profile](../renders/adiyogi/2026-12-14/profile.png) renders reveal round, regular locks and a generalized rear surface. These angles lack corresponding calibrated photographs.
 
 ## Reproduce the checks
 
@@ -70,3 +70,51 @@ These captures use the full application at 1170 × 658, the present-day state an
 | Promenade | `?v=6&cam=582.5,1.69,860.5,.04,0,53` | [Earlier approach](../renders/adiyogi/2026-12-14/live/before-distant.png) | [Revised approach](../renders/adiyogi/2026-12-14/live/after-distant.png) |
 
 The close changes are clearest at the underside of the cornice and in the reflection on the shoulders. The distant changes are smaller. See the [isolated telephoto check](../renders/adiyogi/2026-12-14/live/far.png) for the reduced tier and the [isolated evening check](../renders/adiyogi/2026-12-14/live/refined-dusk.png) for the warm light distribution. Run `node scripts/test-adiyogi.mjs .cache/adiyogi-final --materials` to regenerate those isolated studies. Both steel tiers retain 34.1376 m height. The near mesh has 142,228 steel triangles. The far mesh increased to 24,264 for denser facial sampling and smoother hair paths. The 870 × 489 regression reported 388,750 and 34,118 submitted triangles, respectively, including the rest of the isolated composition and its shadow passes. The repeat capture matched the first frame byte for byte.
+
+## Fourth review · pavilion placement
+
+The current model places Yogeshwar Linga **about 25 m south of the bust** and uses a front eave about 9.6 m wide. These are image-based estimates. The earlier 33 m offset from **osm-campus** and the 6.3 m roof fitted a single image deceptively well. The [measurements](adiyogi-registration.json) use the same two comparison cameras as the previous review.
+
+I reopened the production viewer and ranked the visible differences before changing the model.
+
+1. The oblique photo placed the finial at x ≈ 310–312 of 554. The model placed it at x 346 and made the whole shrine too narrow. The frontal eave was also about 13 px high in the 489 px view.
+2. The square photograph showed diagonal bands across the plaza. The model had dark strips extending straight toward the steps. A [new frontal photograph](https://github.com/prakr/wedding_nov_coimbatore/blob/f35b6ccdb97a620145c97f262ef4de6e223a2525/assets/images/isha1.jpg) shows these are two halves of repeated chevrons. This undated, watermarked copy is **kovai-walk** in the [source register](../data/adiyogi-sources.json). It also supplies a third apparent roof width at a different distance.
+3. The railing in front of the steps in both frontal photographs sat on the upper landing in the reconstruction. The first revision made the posts and column shafts look too wide. I moved the railing to the foot of the steps, kept a central opening for navigation, then reduced the shaft and bollard widths. The opening and decorative details remain illustrative.
+
+### Registration method
+
+The [fitting script](../scripts/measure-adiyogi.py) uses hand readings, never photographic textures. **kovai-front** retains its original lens and position. I fitted two additional frontal cameras, **ridge-holdout** and **kovai-walk**, using only the bust. I fixed the eye height at 1.65 m, held the cameras on the central axis and solved for distance, aim point and vertical field of view. The controls use the crown's projected upper edge, forehead mark, earrings, moon tips, nose, snake hood and width and level of the base. Crowd occlusion makes the base particularly uncertain.
+
+I fitted the width and forward position of the metal eave by minimizing the difference in projected spans divided by each frame width. No oblique observations enter that fit. The eave height remained 2.432 m. I retained the assumed half-depth to width ratio of about 0.31 to estimate the center from the forward edge. The solution gives 9.65 m for the span and 25.06 m for the center. Replacing the visible crown edge with the highest 3D vertex changes those values to 10.23 m and 23.62 m. This sensitivity demonstrates why centimetre precision would be misleading. The earlier and fitted sites are both on the same southward axis. No independent footprint, global orientation or construction date follows from this fit.
+
+| Pixel coordinate | Hand reading | Earlier | Revised |
+| --- | ---: | ---: | ---: |
+| Frontal eave y at 870 × 489 | 373 | 360.2 | 371.6 |
+| Frontal finial y | 345 | 334.5 | 345.9 |
+| Roof width at 1920 × 1080 | 441 | 364.7 | 442.3 |
+| Roof width at 1000 × 600 | 162 | 125.2 | 157.5 |
+| Walk view eave y | 391 | 373.9 | 376.6 |
+| Oblique finial x at 554 × 554 | 310–312 | 345.6 | 314.3 |
+| Oblique finial y | 316 | 321.7 | 323.4 |
+| Oblique front lip width | 146 | 108.4 | 130.3 |
+
+The withheld oblique now agrees much better horizontally, although the projected finial is still about 7 px low, an increase of 1.7 px. From this angle it is hard to distinguish the rear corner from the edge of the front lip. In **kovai-walk**, the lip remains about 14 px high. Differences in grades, posture, camera pitch, lens distortion or the unknown roof depth could explain some of this. The date and identity of the secondary copies are not independently certified.
+
+### Matched evidence
+
+| Frame | Earlier | Revised |
+| --- | --- | --- |
+| Application, 10:00 IST | [Production](../renders/adiyogi/2026-12-14/registration/live-before.png) | [Development](../renders/adiyogi/2026-12-14/registration/live-after.png) |
+| Isolated front | [Original](../renders/adiyogi/2026-12-14/registration/front-before.png) | [Refitted](../renders/adiyogi/2026-12-14/registration/front-after.png) |
+| Isolated oblique | [Original](../renders/adiyogi/2026-12-14/registration/check-before.png) | [Refitted](../renders/adiyogi/2026-12-14/registration/check-after.png) |
+| Walk view | [First paving pass](../renders/adiyogi/2026-12-14/registration/walk-intermediate.png) | [Extended paving](../renders/adiyogi/2026-12-14/registration/walk-after.png) |
+
+The [longer frontal study](../renders/adiyogi/2026-12-14/registration/ridge-after.png) checks the 1920 × 1080 composition. Both extra studies omit scenery so the sightlines are easier to inspect. The walk view revealed a strip of bare ground at the bottom. I extended the paved surface and its standing-height domain 4 m over the final approach. Chevron spacing, depth and pavement extent are visual estimates. The plaza dating is still unresolved. The earlier application frame uses production at revision 8aa6e37. Concurrent vegetation and route changes can affect the development background, so use the isolated pairs for geometric comparison.
+
+Reproduce the near and far checks, extract survey points and regenerate the measurements with the following commands. The Python step uses NumPy and SciPy. The script stores no reference photographs. Source permissions remain unchanged.
+
+```sh
+node scripts/test-adiyogi.mjs .cache/adiyogi-registered --registration
+.venv/bin/python scripts/measure-adiyogi.py > research/adiyogi-registration.json
+node scripts/capture.mjs adiyogi/2026-12-14/registration/live-after 'v=6&hour=10' 870 489
+```

@@ -1,0 +1,170 @@
+{
+  "units": "Metres in the Adiyogi frame, image pixels from upper left, vertical angle in degrees",
+  "fittedSources": [
+    "kovai-front",
+    "ridge-holdout",
+    "kovai-walk"
+  ],
+  "fixedComparison": "kovai-square",
+  "fitUsingVisibleCrest": {
+    "width": 9.653,
+    "lipZ": 28.055,
+    "centerZ": 25.062
+  },
+  "variantUsingHighestVertex": {
+    "width": 10.229,
+    "lipZ": 26.789,
+    "centerZ": 23.618
+  },
+  "modelLipWidth": 9.585,
+  "modelCenterZ": 25,
+  "order": [
+    "left x",
+    "right x",
+    "mean lip y",
+    "finial x",
+    "finial y"
+  ],
+  "views": {
+    "kovai-front": {
+      "size": [
+        870,
+        489
+      ],
+      "eyeX_Z_aimX_Y_vFov": [
+        0.0,
+        49.1,
+        0.35,
+        13.99,
+        44.41
+      ],
+      "bustComponentRms": 2.7,
+      "manual": [
+        294,
+        575,
+        373,
+        434,
+        345
+      ],
+      "earlier": [
+        294.4,
+        566.5,
+        360.2,
+        430.7,
+        334.5
+      ],
+      "current": [
+        291.4,
+        569.5,
+        371.6,
+        430.7,
+        345.9
+      ]
+    },
+    "ridge-holdout": {
+      "size": [
+        1920,
+        1080
+      ],
+      "eyeX_Z_aimX_Y_vFov": [
+        0.0,
+        62.297,
+        -0.55,
+        18.351,
+        38.7011
+      ],
+      "bustComponentRms": 9.52,
+      "manual": [
+        750,
+        1191,
+        917,
+        971,
+        870
+      ],
+      "earlier": [
+        791.8,
+        1156.5,
+        905.4,
+        973.9,
+        865.2
+      ],
+      "current": [
+        753.1,
+        1195.4,
+        914.8,
+        973.9,
+        869.5
+      ]
+    },
+    "kovai-walk": {
+      "size": [
+        1000,
+        600
+      ],
+      "eyeX_Z_aimX_Y_vFov": [
+        0.0,
+        68.2731,
+        -1.1666,
+        10.9542,
+        49.0632
+      ],
+      "bustComponentRms": 3.36,
+      "manual": [
+        432,
+        594,
+        391,
+        511,
+        373
+      ],
+      "earlier": [
+        448.8,
+        574.0,
+        373.9,
+        511.3,
+        360.0
+      ],
+      "current": [
+        432.7,
+        590.2,
+        376.6,
+        511.3,
+        360.4
+      ]
+    },
+    "kovai-square": {
+      "size": [
+        554,
+        554
+      ],
+      "eyeX_Z_aimX_Y_vFov": [
+        -8.15,
+        58.5,
+        0.9,
+        11.3,
+        65.0
+      ],
+      "bustComponentRms": 7.69,
+      "manual": [
+        247,
+        393,
+        328.5,
+        310,
+        316
+      ],
+      "earlier": [
+        301.5,
+        409.9,
+        333.7,
+        345.6,
+        321.7
+      ],
+      "current": [
+        257.8,
+        388.1,
+        336.8,
+        314.3,
+        323.4
+      ]
+    }
+  }
+}

@@ -41,5 +41,30 @@
     "rights": "Unknown. No imagery included.",
     "permittedUse": "Visual reference and link only.",
     "sha256": "8974e737016c85e2fbc0f6ebad07c4c360d930430d88b02d7225e0ed32952abe"
+  },
+  {
+    "id": "kovai-walk",
+    "title": "Adiyogi in daylight from the paved pedestrian approach",
+    "publisher": "prakr / wedding_nov_coimbatore on GitHub",
+    "url": "https://github.com/prakr/wedding_nov_coimbatore/blob/f35b6ccdb97a620145c97f262ef4de6e223a2525/assets/images/isha1.jpg",
+    "accessed": "2026-12-14",
+    "publicationDate": null,
+    "captureDate": null,
+    "eventDate": null,
+    "location": "Coimbatore suggested by the listing and corresponding sculpture, plaza, pavilion and mountain profile.",
+    "camera": "Near the central axis, looking toward the front of the bust.",
+    "locator": "assets/images/isha1.jpg",
+    "status": "viewed",
+    "claims": [
+      "At this distance the roof occupies about 162 of 1000 horizontal pixels and the sculpture about 451.",
+      "The paved approach has dark bands which meet along the axis in shallow chevrons."
+    ],
+    "conflicts": [
+      "The center and width inferred from this view and two other front views differ from the illustrative plan offset. The camera position, focal length and date are unknown."
+    ],
+    "attribution": "Watermark Isha.Sadhguru.org. Photographer unknown. Hosted by prakr.",
+    "rights": "Unknown. No imagery included.",
+    "permittedUse": "Visual reference and link only.",
+    "sha256": "a7a60584151d9344b5eea6462f7f01c4a114f2474a97368f10a7a5ef5aac6be4"
   }
 ]

@@ -593,14 +593,22 @@ function cobra(s: Batch) {
   for (let i = first; i < s.pos.length; i += 3) s.pos[i + 2] += 1.33 * sat((12 - s.pos[i + 1]) / 3)
 }
 
-const pavilionZ = 33,
+// Three frontal camera studies give a front lip about 9.5 m across.
+// Keep the original drafting grid for the carved elements, terrace and rails.
+// Transform its plan only. The steel body, fence and apron stay at full scale.
+const pavilionZ = 25,
+  planScale = 1.52,
+  apronEnd = 64,
   rise = 0.103,
   treads = 6
 /** Collision and standing height share the same local axes and stair dimensions. */
 export function adiyogiHeight(x: number, z: number) {
-  if (abs(x) > 40 || z < -16 || z > 60) return 0
+  if (abs(x) > 40 || z < -16 || z > apronEnd) return 0
   for (let i = treads - 1; i >= 0; i--) {
-    if (abs(x) <= (43 - 0.74 * i) / 2 && abs(z - pavilionZ) <= (12.35 - 0.83 * i) / 2)
+    if (
+      abs(x) / planScale <= (43 - 0.74 * i) / 2 &&
+      abs(z - pavilionZ) / planScale <= (12.35 - 0.83 * i) / 2
+    )
       return 0.045 + rise * (i + 1)
   }
   return 0.046
@@ -608,9 +616,10 @@ export function adiyogiHeight(x: number, z: number) {
 
 export function adiyogiBlocked(x: number, z: number) {
   if ((x / 23.2) ** 2 + (z / 13.2) ** 2 <= 1) return true
-  const dx = abs(x),
-    dz = z - pavilionZ
+  const dx = abs(x) / planScale,
+    dz = (z - pavilionZ) / planScale
   if (dx < 5.41 && abs(dz) < 3.78) return true
+  if (abs(dz - 6.46) < 0.22 && dx > 0.325 && dx < 3.33) return true
   if (dz < 2.7 || dz > 6.38 || dx > 19.18) return false
   for (let i = 0; i < 6; i++)
     for (let j = 0; j < 3; j++) {
@@ -619,12 +628,25 @@ export function adiyogiBlocked(x: number, z: number) {
   return false
 }
 
-/** The pavilion is a silhouette-level interpretation of the undated frontal view.
- * Setback is from the secondary plan. Do not treat its depth as measured. */
+/** The pavilion is a silhouette-level interpretation. Its depth and offset
+ * come from a frontal multi-view fit and a plan aspect assumption, not a survey. */
 function forecourt(fine: boolean) {
   const f = new Forms()
   const z = pavilionZ,
     top = rise * treads + 0.044
+  function fitFrom(first: number, matrix: T.Matrix4) {
+    for (let i = first; i < f.group.children.length; i++) {
+      const part = f.group.children[i] as T.Mesh
+      part.updateMatrix()
+      part.geometry.applyMatrix4(part.matrix.premultiply(matrix))
+      part.position.set(0, 0, 0)
+      part.quaternion.identity()
+      part.scale.setScalar(1)
+    }
+  }
+  function slim(first: number, x: number, z: number, s: number) {
+    fitFrom(first, new T.Matrix4().makeScale(s, 1, s).setPosition(x * (1 - s), 0, z * (1 - s)))
+  }
   const paving = surface('granite', 0xe5ecf6, 0.7)
   const bronze = surface('', 0x80694c, 0.37, 0.7)
   // Retain broad flat masonry faces but catch skylight on the dressed arrises.
@@ -650,10 +672,6 @@ function forecourt(fine: boolean) {
   const stairs = surface('granite', 0xd7dbe2, 0.77)
   const roof = surface('granite', 0x686064, 0.69)
   const podium = surface('basalt', 0x938d90, 0.51)
-  f.box(paving, 0, -0.024, 22, 80, 0.14, 76, 3.1)
-  for (const d of [-1, 1]) {
-    for (let i = 0; i < 5; i++) f.box(roof, d * (3.37 + i * 7.3), 0.046, 49.5, 0.29, 0.014, 21, 2)
-  }
   // Wide landing flanked by steps and regularly spaced low posts.
   for (let i = 0; i < treads; i++) {
     const h = (i + 1) * rise
@@ -666,7 +684,8 @@ function forecourt(fine: boolean) {
       for (let j = 0; j < 3; j++) {
         const x = d * (4.82 + i * 2.76),
           zz = z + 3.23 + j * 1.29,
-          h = top - min(2 * j, 5) * rise
+          h = top - min(2 * j, 5) * rise,
+          first = f.group.children.length
         dressed(paving, x, h + 0.221, zz, 0.39, 0.7, 0.4, 0.019)
         dressed(stairs, x, h + 0.576, zz, 0.428, 0.058, 0.438)
         if (fine) {
@@ -680,6 +699,7 @@ function forecourt(fine: boolean) {
           f.box(paving, x, h + 0.264, zz + 0.235, 0.148, 0.148, 0.018).rotation.z = PI / 4
           f.ball(stairs, x, h + 0.264, zz + 0.249, 0.066, 0.069, 0.034, 7)
         }
+        slim(first, x, zz, 0.67)
       }
     for (const x of [3.18, 5.05]) {
       const a = x * d
@@ -695,38 +715,42 @@ function forecourt(fine: boolean) {
       for (let i = 0; i < 3; i++)
         f.rod(bronze, [a, top + 0.12 + 0.212 * i, z - 2.72], [a, top + 0.12 + 0.212 * i, z + 3.28], 0.013)
     }
-    // Low metal railing across the top landing, broken for the central approach.
+    // The triangular railing sits in front of the steps in both front
+    // photographs. Its center is open to keep the existing approach clear.
+    const railZ = z + 6.46
     for (let i = 0; i < 3; i++) {
-      const xx = d * (0.84 + i * 1.13)
+      const xx = d * (0.55 + i * 1.29)
       f.lathe(
         bronze,
         xx,
-        top + 0.038,
-        z + 3.45,
+        0.046,
+        railZ,
         [
-          [0.079, 0],
-          [0.079, 0.03],
-          [0.043, 0.062],
-          [0.022, 0.149],
-          [0.022, 0.46],
-          [0.042, 0.5],
-          [0.023, 0.535],
-          [0.012, 0.574],
+          [0.062, 0],
+          [0.062, 0.03],
+          [0.031, 0.062],
+          [0.018, 0.149],
+          [0.018, 0.46],
+          [0.029, 0.5],
+          [0.017, 0.535],
+          [0.009, 0.574],
         ],
         10,
       )
       if (i < 2) {
-        for (const h of [0.14, 0.4])
-          f.rod(bronze, [xx, top + h, z + 3.45], [xx + 1.13 * d, top + h, z + 3.45], 0.012, 0.012, 6)
-        if (fine) {
-          const cx = xx + 0.565 * d
-          f.rod(bronze, [cx - 0.158, top + 0.134, z + 3.45], [cx, top + 0.404, z + 3.45], 0.012)
-          f.rod(bronze, [cx + 0.158, top + 0.134, z + 3.45], [cx, top + 0.404, z + 3.45], 0.012)
-        }
+        for (const h of [0.168, 0.435])
+          f.rod(bronze, [xx, h, railZ], [xx + 1.29 * d, h, railZ], 0.012, 0.012, 6)
+        if (fine)
+          for (const k of [0.25, 0.75]) {
+            const cx = xx + 1.29 * k * d
+            for (const side of [-1, 1])
+              f.rod(bronze, [cx + side * 0.097, 0.168, railZ], [cx, 0.435, railZ], 0.009, 0.009, 6)
+          }
       }
     }
     for (const zz of [z + 1.19, z - 1.19]) {
-      const x = d * 2.16
+      const x = d * 2.16,
+        first = f.group.children.length
       dressed(stairs, x, top + 0.164, zz, 0.55, 0.32, 0.53, 0.031)
       dressed(paving, x, top + 0.89, zz, 0.306, 1.26, 0.297, 0.044)
       f.box(bronze, x, top + 0.34, zz, 0.42, 0.085, 0.41)
@@ -749,6 +773,7 @@ function forecourt(fine: boolean) {
         }
         for (const offset of [0.423, 1.363]) dressed(stairs, x, top + offset, zz, 0.353, 0.052, 0.345)
       }
+      slim(first, x, zz, 0.75)
     }
     f.lathe(
       bronze,
@@ -818,11 +843,11 @@ function forecourt(fine: boolean) {
       [0, 0.55],
     ],
     28,
-  )
+  ).scale.y = 1.475
   f.lathe(
     gold,
     0,
-    top + 2.33,
+    top + 2.583,
     z,
     [
       [0.128, 0],
@@ -832,7 +857,7 @@ function forecourt(fine: boolean) {
       [0, 0.226],
     ],
     15,
-  )
+  ).scale.y = 1.34
   // The low screen has a curved crest in the twilight photograph. Only
   // its silhouette and an understated central relief are modeled here.
   const contour = new T.Shape()
@@ -885,6 +910,7 @@ function forecourt(fine: boolean) {
     ],
     18,
   )
+  const lingaStart = f.group.children.length
   f.post(bronze, 0, top + 0.215, z, 0.611, 0.12, 0.51)
   f.lathe(
     surface('granite', 0x51525a, 0.25, 0.046),
@@ -908,6 +934,7 @@ function forecourt(fine: boolean) {
     32,
   )
   f.post(bronze, 0, top + 0.481, z, 0.319, 0.028, 0.319, 32)
+  slim(lingaStart, 0, z, 0.77)
   if (fine)
     for (let i = -2; i <= 2; i++) {
       const x = i * 0.702
@@ -917,6 +944,14 @@ function forecourt(fine: boolean) {
       f.ball(dark, x, top + 0.633, z - 1.003, 0.127, 0.156, 0.04, 14)
       f.ball(roof, x, top + 0.633, z - 0.981, 0.064, 0.082, 0.027, 10)
     }
+  // Apply the fit before merging so the painted foot shadows and the
+  // traversable steps use identical world coordinates. Keep stone risers
+  // and the column clearances independent of the horizontal estimate.
+  const plan = new T.Matrix4().makeScale(planScale, 1, planScale).setPosition(0, 0, z * (1 - planScale))
+  fitFrom(0, plan)
+  // In the registered walk view paving fills the low edge of the frame.
+  // Use a short overlap with the promenade so the surface has no gap.
+  f.box(paving, 0, -0.024, (apronEnd - 16) / 2, 80, 0.14, apronEnd + 16, 3.1)
   // Low fence, dark against the sculpture. Spacing is approximate.
   if (fine)
     for (let i = -85; i <= 85; i++) {
@@ -931,7 +966,10 @@ function forecourt(fine: boolean) {
       }
     }
   const result = f.finish()
-  result.add(shade(0, 0, 64, 35, 0.62, 0.053), shade(0, z, 10, 6, 0.59, top + 0.062))
+  result.add(
+    shade(0, 0, 64, 35, 0.62, 0.053),
+    shade(0, z, planScale * 10, planScale * 6, 0.59, top + 0.062),
+  )
   result.name = 'Yogeshwar Linga • approximate pavilion and approach'
   return result
 }
@@ -1048,7 +1086,8 @@ function lighting(root: T.Group, intensity: { value: number }) {
         outgoingLight*=mix(1.,.26,pow(clamp(bustShade,0.,1.),.74));
       `
         : `
-        float dz=q.z-33.;
+        float dz=(q.z-${pavilionZ.toFixed(1)})/${planScale};
+        q.x/=${planScale};
         vec2 p=vec2(q.x,dz);
         float falloff=exp(-.193*dot(p,p));
         float lamp=exp(-2.9*length(p-vec2(1.34,1.42)));
@@ -1061,10 +1100,10 @@ function lighting(root: T.Group, intensity: { value: number }) {
         // Diffuse sky and indirect earth bounce soften the canopy shadow.
         float inside=exp(-.157*dot(p,p));
         float occlusion=1.-.54*inside*(1.-smoothstep(.69,.86,q.y));
-        float postContact=exp(-12.*length(max(abs(vec2(p.x,abs(p.y))-vec2(2.16,1.19))-vec2(.285,.274),vec2(0.))));
+        float postContact=exp(-12.*length(max(abs(vec2(p.x,abs(p.y))-vec2(2.16,1.19))-vec2(.214,.206),vec2(0.))));
         float closeLamp=exp(-17.*max(0.,length(p-vec2(1.34,1.42))-.131));
         float bowl=exp(-8.2*max(0.,length(p-vec2(0.,2.64))-.156));
-        vec2 rail=vec2(.84+1.13*clamp(floor((q.x-.275)/1.13),0.,2.),3.45);
+        vec2 rail=vec2(.55+1.29*clamp(floor((q.x+.095)/1.29),0.,2.),6.46);
         float railAO=exp(-17.*max(0.,length(p-rail)-.069));
         float plinthContact=exp(-9.*length(max(abs(p)-vec2(1.65,.75),vec2(0.))));
         float floorAO=1.-min(.84,.76*postContact+.78*plinthContact+.81*closeLamp+.7*bowl+.8*railAO)*(1.-smoothstep(.7,.87,q.y));
@@ -1081,14 +1120,14 @@ function lighting(root: T.Group, intensity: { value: number }) {
         float jointDistance=min(joint.x,joint.y);
         float width=max(.001,fwidth(jointDistance));
         float seam=1.-smoothstep(.001,.003+width,jointDistance);
-        float variation=.9+.2*fract(sin(dot(floor(flag+.5),vec2(23.4,54.7)))*458.769);
+        float variation=.904+.192*fract(sin(dot(floor(flag+.5),vec2(23.4,54.7)))*458.769);
         float joints=mix(1.,variation*(1.-.24*seam/(1.+41.*width)),(1.-smoothstep(.66,.72,q.y))*max(0.,plazaN.y));
         float shadow=exp(-.76*max(0.,q.y-.04)*10.)*exp(-.036*pow(max(0.,q.x-21.),2.));
         float foot=exp(-3.71*max(0.,abs(dz)-6.04));
         float inset=min(1.,abs(q.x-4.82-2.76*clamp(floor((q.x-3.44)/2.76),0.,5.)));
         float row=clamp(floor((dz-2.585)/1.29),0.,2.);
         vec2 toBollard=abs(vec2(inset,dz-3.23-1.29*row));
-        float stepContact=exp(-9.7*length(max(vec2(0.),toBollard-vec2(.19,.21))));
+        float stepContact=exp(-9.7*length(max(vec2(0.),toBollard-vec2(.127,.14))));
         float stair=1.-.67*stepContact*(1.-smoothstep(.651,.823,q.y+row*.206));
         outgoingLight*=occlusion*(1.-.48*foot*shadow)*stair*floorAO*ledgeAO*stepAO*joints*canopyContact;
         // Sky strip reflected in the dark bronze railings. The broad, cooler
@@ -1108,8 +1147,16 @@ function lighting(root: T.Group, intensity: { value: number }) {
           outgoingLight+=surrounding*((.17+.48*edge)*opening+.023+.136*sheen);
         }
         outgoingLight*=mix(vec3(.79,.88,.99),vec3(1.),night);
+        // Successive shallow chevrons seen in kovai-walk. Inlay and the
+        // field of flagstones meet in one plane, filtered at pixel scale.
+        float line=plazaP.z-.34*abs(plazaP.x);
+        float band=abs(mod(line-35.45+1.125,2.25)-1.125);
+        float footprint=min(.17,.52*fwidth(line));
+        float inlay=1.-smoothstep(max(0.,.085-footprint),.097+footprint,band);
+        float apron=(1.-smoothstep(.05,.08,q.y))*smoothstep(34.39,34.44,plazaP.z)*max(0.,plazaN.y);
+        outgoingLight*=mix(vec3(1.),vec3(1.42,1.46,1.51)*(1.-.48*inlay),apron);
         outgoingLight+=(1.-night)*(.059+.14*inside)*pow(diffuseColor.rgb,vec3(.72))*vec3(.91,.77,.62)*
-          (1.-smoothstep(2.29,2.42,q.y))*smoothstep(.64,.86,q.y)*smoothstep(26.,29.,q.z);
+          (1.-smoothstep(2.29,2.42,q.y))*smoothstep(.64,.86,q.y)*smoothstep(-7.,-4.,dz);
         outgoingLight+=night*(blue*diffuseColor.rgb+amber*pow(diffuseColor.rgb,vec3(.71))*(.64+.48*abs(plazaN.y)));
       `
       shader.fragmentShader =

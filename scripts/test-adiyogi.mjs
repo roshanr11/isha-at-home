@@ -1,9 +1,10 @@
 /** Reproduce the isolated sculpture review. No remote requests or photographs. */
 import assert from 'node:assert/strict'
-import { mkdirSync, readFileSync } from 'node:fs'
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { createServer } from 'vite'
 import { open } from './browser.mjs'
 
+const registration = process.argv.includes('--registration')
 const materialReview = process.argv.includes('--materials')
 const out = process.argv.slice(2).find((arg) => !arg.startsWith('--')) || '.cache/adiyogi'
 mkdirSync(out, { recursive: true })
@@ -32,6 +33,7 @@ try {
     const intensity = { value: 0.16 },
       object = adiyogi(intensity),
       scene = new T.Scene()
+    window.adiyogiAssembly = object.children[0].levels[0].object
     const tiers = object.children[0].levels.map((level) => {
       const geo = level.object.getObjectByName('Adiyogi • steel').geometry
       geo.computeBoundingBox()
@@ -62,17 +64,19 @@ try {
           }),
       ),
     )
+    if (adiyogiHeight(0, 62.9) !== 0.046) throw Error('Walk view lost its foreground paving')
     let maxStep = 0
-    for (let i = 0; i < 640; i++) {
+    for (let i = 0; i < 701; i++) {
       const z = 101 - i * 0.1
       if (adiyogiBlocked(0, z)) throw Error('Promenade blocked at ' + z)
       maxStep = Math.max(maxStep, Math.abs(adiyogiHeight(0, z) - adiyogiHeight(0, z - 0.1)))
     }
     const blocked = [
-      [0, 33],
+      [0, 25],
+      [3, 25 + 6.46 * 1.52],
       [0, 0],
       [-18, 3],
-      [7.58, 38.81],
+      [7.58 * 1.52, 25 + 5.81 * 1.52],
     ].every((p) => adiyogiBlocked(...p))
     scene.background = new T.Color(0xadcde5)
     const renderer = new T.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true })
@@ -139,6 +143,12 @@ try {
   assert.deepEqual(checks.textures, ['/materials/basalt.webp', '/materials/granite.webp'])
   assert.ok(checks.tiers.every((t) => Math.abs(t.height - 112 * 0.3048) < 0.0001))
   assert.ok(checks.tiers[1].triangles < 0.25 * checks.tiers[0].triangles)
+  if (registration) {
+    const controls = await page.evaluate(controlPoints)
+    assert.equal(controls.finial[2], 25)
+    assert.ok(controls.rightLip[0] - controls.leftLip[0] > 9.5)
+    writeFileSync(out + '/control-points.json', JSON.stringify(controls))
+  }
   const front = [[0, 1.65, 49.1], [0.35, 13.99, 0], 44.41]
   const results = {}
   const materialPoses = materialReview
@@ -156,6 +166,12 @@ try {
     pavilion: [[7, 1.65, 41], [0, 2, 33], 47],
     check: [[-8.15, 1.65, 58.5], [0.9, 11.3, 0], 65, 554, 554],
     far: [[0, 1.65, 129], [0, 15, 0], 22],
+    ...(registration
+      ? {
+          walk: [[0, 1.65, 68.27], [-1.17, 10.95, 0], 49.06, 1000, 600],
+          ridge: [[0, 1.65, 62.3], [-0.55, 18.35, 0], 38.7, 1920, 1080],
+        }
+      : {}),
     ...materialPoses,
     repeat: front,
   })) {
@@ -177,4 +193,48 @@ try {
 } finally {
   await instance.close()
   await server.close()
+}
+
+// Extract model vertices rather than measuring screen pixels by appearance.
+// Runs inside the same browser after the near tier has been assembled.
+function controlPoints() {
+  const group = window.adiyogiAssembly
+  const steel = group.getObjectByName('Adiyogi • steel').geometry.attributes
+  const ornaments = group.getObjectByName('Adiyogi • ornaments').geometry.attributes
+  const pavilion = group.getObjectByName('Yogeshwar Linga • approximate pavilion and approach')
+  function points(attributes, include) {
+    const out = []
+    const p = attributes.position.array
+    for (let i = 0; i < p.length; i += 3)
+      if (include(p[i], p[i + 1], p[i + 2], i)) out.push([p[i], p[i + 1], p[i + 2]])
+    return out
+  }
+  const extreme = (rows, d, sign = 1) => rows.reduce((a, b) => (a[d] * sign > b[d] * sign ? a : b))
+  const center = (rows) => rows[0].map((_, d) => (extreme(rows, d)[d] + extreme(rows, d, -1)[d]) * 0.5)
+  const crescent = points(ornaments, (_, y) => y > 24)
+  const roof = pavilion.children
+    .filter((o) => o.isMesh)
+    .flatMap((o) => points(o.geometry.attributes, (_, y, z) => y > 2 && z > 16))
+  const lip = (sign) =>
+    roof.reduce((a, b) => (sign * a[0] + a[2] + a[1] * 0.01 > sign * b[0] + b[2] + b[1] * 0.01 ? a : b))
+  return {
+    crown: points(steel, (_, y, z) => y > 32.2 && z > 0),
+    forehead: center(points(steel, (_, y, z, i) => steel.color.array[i + 1] > 0.2 && y > 23)),
+    leftRing: center(points(ornaments, (x, y) => x < 0 && y < 21)),
+    rightRing: center(points(ornaments, (x, y) => x > 0 && y < 21)),
+    upperMoon: extreme(crescent, 1),
+    rightMoon: extreme(crescent, 0),
+    nose: extreme(
+      points(steel, (x, y) => Math.abs(x) < 1.5 && y > 20 && y < 23),
+      2,
+    ),
+    hood: extreme(
+      points(steel, (x, y, z) => x < -6 && x > -9.8 && z > 6.8 && y < 16),
+      1,
+    ),
+    base: points(steel, (_, y, z) => y < 0.12 && z > 0),
+    finial: extreme(roof, 1),
+    leftLip: lip(-1),
+    rightLip: lip(1),
+  }
 }
