@@ -6,7 +6,7 @@ import * as T from 'three'
 import { workshop, workshopBlocked } from './workshop'
 import { terrain } from './terrain'
 import { Forms, surface, V, random } from './forms'
-import { bays } from './masonry'
+import { bays, halfSpan, aisleEdge } from './gallery-profile'
 import { illumination, sanctuary, stambha, core, dome } from './dhyanalinga'
 import { gardens, woodland } from './grove'
 import { atmosphere } from './sky'
@@ -38,7 +38,7 @@ export function blocked(d: string, x: number, z: number) {
     if (u < 8.89 && b >= 9.6 && b <= 14.1) return true
     if (u > 8.06 && u < 9.38 && b > 10 && b < 32.5) return true
     if (u > 9.22 && u < 10.53 && b > 27.8 && b < 48.2) return true
-    if (Math.abs(u - 3.04) < 0.45 && bays.some((p) => Math.abs(b - p) < 0.48)) return true
+    if (bays.some((p) => Math.abs(u - halfSpan(p)) < .45 && Math.abs(b - p) < .48)) return true
     if (Math.hypot(a + 4.79, b - 25.06) < 0.67 || Math.hypot(a - 7.26, b - 23.53) < 0.842) return true
     if ((u < 2.1 && Math.abs(b - 36.6) < 2.1) || (Math.abs(u - 7.4) < 0.61 && Math.abs(b - 39.15) < 0.66))
       return true
@@ -53,7 +53,7 @@ export function blocked(d: string, x: number, z: number) {
 }
 export function height(d: string, x: number, z: number) {
   const [a, b] = local('dhyanalinga', x, z)
-  if (active(d, 'gallery') && Math.abs(a) > 2.79 && Math.abs(a) < 8.95 && b > 10 && b < 33) return 0.26
+  if (active(d, 'gallery') && Math.abs(a) > aisleEdge(b) && Math.abs(a) < 8.95 && b > 10.3 && b < 33) return 0.26
   return Math.max(
     active(d, 'devi') ? deviHeight(...local('devi', x, z)) : 0,
     active(d, 'adiyogi') ? adiyogiHeight(...local('adiyogi', x, z)) : 0,
@@ -217,7 +217,7 @@ export function create(canvas: HTMLCanvasElement) {
       }
       const facing = cam.getWorldDirection(new V()).dot(new V(0, 0, -1).applyQuaternion(temple.quaternion))
       const enclosed =
-        arcade && Math.abs(u) < 2.72 && v >= 14 && v < 32.1 && y < 2.6 && facing > 0.982 && cam.fov < 85
+        arcade && Math.abs(u) < 2.72 && v >= 14 && v < 34.1 && y < 2.6 && facing > 0.982 && cam.fov < 85
       if (enclosed) cam.layers.disable(1)
       else cam.layers.enable(1)
       const key = [phase(d).id, cx, cz, hour, month, wet, garland.visible, enclosed].join('/')

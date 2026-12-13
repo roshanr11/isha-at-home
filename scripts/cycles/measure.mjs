@@ -8,6 +8,8 @@ const source=JSON.parse(readFileSync(process.argv[2]??'.cache/cycles/sanctuary.j
 const digest=createHash('sha256').update(JSON.stringify(source.meshes)).digest('hex')
 if(source.meshDigest && digest!==source.meshDigest)throw Error('Mismatched export digest')
 const portal={eye:[-.09458,1.52,16.10996],aim:[.0573,.61,0],h:756,w:1344,fov:38.1631,x:672,y:378}
+const fit=JSON.parse(readFileSync('data/gallery-fit.json','utf8'))
+const aligned={eye:fit.eye,aim:fit.aim,h:600,w:1000,fov:fit.vfov,x:475,y:323}
 const axial={eye:[0,1.85,31.6],aim:[1.37,1.71,0],h:600,w:1000,fov:53,x:474,y:313}
 function aperture({eye,aim,h,w,fov,x,y}){
  const camera=new PerspectiveCamera(fov,w/h,.01,1000)
@@ -48,4 +50,4 @@ function aperture({eye,aim,h,w,fov,x,y}){
  if(![top,left,right].every(Number.isFinite))throw Error('No measurable aperture at this view')
  return {w,h,left,right,width:right-left,row:y,top,column:x}
 }
-console.log(JSON.stringify({digest,portal:aperture(portal),axial:aperture(axial)},null,2))
+console.log(JSON.stringify({digest,portal:aperture(portal),axial:aperture(axial),aligned:aperture(aligned)},null,2))

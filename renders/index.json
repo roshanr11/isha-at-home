@@ -1080,6 +1080,26 @@
     "type": "WebGL reconstruction"
   },
   {
+    "path": "renders/registration/fitted-before.png",
+    "sha256": "02742a79c244a83e17a48acec56063a09867c9e2921dd9e3da66554da621eaf3",
+    "type": "WebGL reconstruction"
+  },
+  {
+    "path": "renders/registration/lateral-before.png",
+    "sha256": "01f6c20a832a07bb30381a2969dd54f96b483e925e943c6c416ce1fd6a9cf631",
+    "type": "WebGL reconstruction"
+  },
+  {
+    "path": "renders/registration/taper-lateral.png",
+    "sha256": "1dfae197a503a09473cbb94713fc3cc836196f3a114e10ec83b1b8bcb093af49",
+    "type": "WebGL reconstruction"
+  },
+  {
+    "path": "renders/registration/taper-pass.png",
+    "sha256": "583b1127b08521c249f4bb636bfe2af7fc42311ed9d90a091e5e404760137254",
+    "type": "WebGL reconstruction"
+  },
+  {
     "path": "renders/terrain/2026-12-14-margin.png",
     "sha256": "7363738b086b2f8f9c1f6cf369a24f68609314cca359cc5efe1be0779ea3283f",
     "type": "WebGL reconstruction"

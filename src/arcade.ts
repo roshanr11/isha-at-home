@@ -3,6 +3,7 @@ import { specular, strength, viewSize } from './floor'
 import * as T from 'three'
 import { texture } from './forms'
 import baked from './lighting.json'
+import fit from '../data/gallery-fit.json'
 
 // Lossless data textures. "bounce" stores one texel per non-indexed vertex
 // in export order. The larger planar surfaces use metric UVs per fragment.
@@ -277,13 +278,17 @@ const gallery = `
    outgoingLight*=vec3(.57,.43,.31)*(.47+.24*stone);
    outgoingLight+=vec3(.248,.088,.039)*lamp*rise*(.55+.8*stone);
  }
- if(z>10. && z<33.98 && x<8.86 && (x>2.8 || z>14.93) && y<4.13){
+ float axisSpan = ${fit.r26} + ${fit.splay}*(z-26.);
+ float aisleX = x-axisSpan+3.04;
+ if(z>10. && z<33.98 && x<8.86 && ((aisleX>2.8 && x>1.97) || z>15.49) && y<4.38){
+   float innerRoof=clamp((8.56-x)/(8.56-axisSpan-.25),0.,1.);
+   float localY=y-(.17883+.12*clamp(y-3.30483,0.,1.))*innerRoof*smoothstep(.26,3.305,y);
    bool galleryWall=abs(x-8.68)<.006 && abs(axisNormal.x)>.94 && y>.24;
    bool path=y<.266 && y>.01 && x<8.71 && axisNormal.y>.88;
    bool walkway=path && y<.09;
    bool carving=x>8.32 && x<8.427 && y>.86 && y<2.69;
-   bool pillar=x>2.619 && x<3.399 && y>.25 && y<3.57;
-   bool ceiling=y>3.12 && x>3.28;
+   bool pillar=aisleX>2.619 && aisleX<3.399 && y>.25 && localY<3.57;
+   bool ceiling=localY>3.12 && aisleX>3.28;
    vec3 light=bakedLight;
    if(path||galleryWall){
      float u=path?local.x+9.:(local.x>0.?22.:18.)+y;
@@ -317,7 +322,7 @@ const gallery = `
        direct*=.974+.664*smoothstep(25.7,28.2,z);
        direct+=.68*exp(-2.*abs(z-15.35));
        fill=.035+.124*smoothstep(26.72,28.99,z);
-       float edgeAO=.6+.4*smoothstep(0.,.23,2.81-x);
+       float edgeAO=.6+.4*smoothstep(0.,.23,2.81-aisleX);
        returned*=edgeAO;
      }
      vec3 R=reflect(-viewRay,vec3(.028*(quartz-.28),1.,.024*(original.r-.4)));
@@ -329,8 +334,8 @@ const gallery = `
        float center=min(abs(z-23.36),min(abs(z-17.78),abs(z-12.54)));
        direct*=.71+.39*exp(-.34*center*center);
        returned+=.17*exp(-.68*center*center);
-       float foot=length(max(vec2(abs(x-3.04)-.19,
-        min(abs(z-25.84),min(abs(z-20.86),abs(z-15.13)))-.207),0.));
+       float foot=length(max(vec2(abs(aisleX-3.04)-.19,
+        abs(mod(z-26.031459+2.5683875,5.136775)-2.5683875)-.207),0.));
        surfaceColor*=.54+.46*smoothstep(0.,.208,foot);
        surfaceColor*=.55+.45*smoothstep(0.,.74,8.56-x);
        fill=.178;
@@ -339,7 +344,7 @@ const gallery = `
    }else if(galleryWall){
      surfaceColor=mix(vec3(.37,.142,.071),original,.56);
      incidence=vec3(.81,.514,.227);
-     float nearest=min(abs(z-20.42),min(abs(z-16.83),abs(z-11.99)));
+     float nearest=min(abs(z-20.79),min(abs(z-16.4),abs(z-11.94)));
      float wash=exp(-1.32*nearest*nearest*pow(.52+.52*y,2.)-2.48*(y-2.64)*(y-2.64));
      direct*=.53+1.36*wash;
      fill=.43+1.22*wash;
@@ -348,7 +353,7 @@ const gallery = `
      surfaceColor=mix(original,original*vec3(1.25,1.35,1.61),.91);
      returned+=.32;
      direct*=.55;
-   }else if(pillar || (x<3.29 && y>3.5)){
+   }else if(pillar || (aisleX<3.29 && localY>3.5)){
      vec2 slab=abs(axisNormal.y)>.5 ? local.xz : vec2((local.x+.98*local.z)*.814,local.y);
      vec3 vein=stoneSample(slab*.54,footprint*0.54).rgb;
      vec3 mica=stoneSample(slab*1.191+vein.rg*.057,footprint*1.191).rgb;
@@ -362,21 +367,21 @@ const gallery = `
      surfaceColor*=1.-.27*pores-.31*rust-.22*deposits;
      surfaceColor+=.011*vec3(.79,.821,1.);
      surfaceColor+=vec3(.092,.092,.096)*smoothstep(.52,.71,mica.r);
-     if(y<3.12){
+     if(localY<3.12){
        float streak=stoneSample(slab*vec2(1.3,.14)+.2*vein.r,footprint*0.707).g;
        surfaceColor*=.77+.79*streak;
        float wash=stoneSample(slab*.21+mica.rg*.03,footprint*0.21).r;
        surfaceColor*=.66+.82*wash;
      }
      bounceHue=vec3(1.,.487,.341);
-     if(y>3.085 && y<3.6){
+     if(localY>3.085 && localY<3.6){
         returned+=.157;
         fill+=.22;
      }
-     if(z>24.1 && y<3.63) {
+     if(z>24.1 && localY<3.63) {
         direct*=local.x<0.?.55:1.24;
         returned*=local.x<0.?.48:1.23;
-     }else if(y>3.53){
+     }else if(localY>3.53){
         direct*=.24; returned*=.52;
      }else{
         direct*=.84; returned*=1.11;
@@ -390,19 +395,20 @@ const gallery = `
      returned*=2.64;
      direct=min(direct*.6,1.14);
      fill=.77;
-     float tiles=3.94-.093*(x-3.24)-y;
-     if(tiles<.058 && x>3.237){
-       float gap=abs(fract((x-3.17)/.315)-.5);
+     float roofX=x+(3.04-axisSpan)*innerRoof;
+     float tiles=3.94-.093*(roofX-3.24)-localY;
+     if(tiles<.058 && aisleX>3.237){
+       float gap=abs(fract((roofX-3.17)/.315)-.5);
        float darkBed=smoothstep(.457,.505,gap);
        float mottled=stoneSample(local.xz*.51,footprint*0.51).g;
-       mottled*=.63+.61*variation(vec2(floor((x-3.17)/.315),floor((z-9.96)/1.876)));
+       mottled*=.63+.61*variation(vec2(floor((roofX-3.17)/.315),floor((z-9.96)/1.876)));
        surfaceColor=mix(original,vec3(.477,.241,.165),.69)*(.84+.51*mottled);
        surfaceColor*=1.-.65*darkBed;
        returned+=.13;
        fill=2.87;
        bounceHue=vec3(1.,.619,.468);
      }
-   }else if(y<.28 && x>2.775 && x<2.93){
+   }else if(y<.28 && aisleX>2.775 && aisleX<2.93){
      float face=stoneSample(vec2(z*.69,y*.96),footprint*0.8).r;
      surfaceColor=vec3(.32,.252,.194)*(.7+face);
      returned+=.14;
@@ -414,7 +420,7 @@ const gallery = `
      fill=.58;
    }
    if(x>3.2 && z<11.54 && y>.26)fill=.19;
-   if(x>2.79 && x<2.924 && abs(axisNormal.x)>.98 && y<.263){
+   if(aisleX>2.79 && aisleX<2.924 && abs(axisNormal.x)>.98 && y<.263){
      float u=fract(z*.762);
      float wear=stoneSample(vec2(.77*z,.88*y),footprint*0.81).r;
      surfaceColor*=.62+wear;
@@ -450,7 +456,7 @@ const gallery = `
         total+=energy*(bounced*vec3(1.05,.889,.752)-total*.33);
      }
    }
-   if(pillar || (x>2.85 && x<3.27 && y>3.6)){
+   if(pillar || (aisleX>2.85 && aisleX<3.27 && localY>3.6)){
      float edge=pow(1.-clamp(abs(dot(axisNormal,viewRay)),0.,1.),4.);
      total+=lamp*vec3(.082,.049,.037)*(.28+.82*edge)*(.44+surfaceColor.r);
    }

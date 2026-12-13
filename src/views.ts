@@ -1,6 +1,7 @@
 import { Vector3 } from 'three'
 import landmarks from '../data/landmarks.json'
 import { toYaw } from './geo'
+import fit from '../data/gallery-fit.json'
 export const site = (id: string) => landmarks.find((p) => p.id === id)!
 export function at(id: string, x: number, y: number, z: number) {
   const l = site(id)
@@ -20,8 +21,8 @@ function view(id: string, name: string, eye: number[], aim: number[], fov = 53, 
   return { id, name, eye: point(eye), aim: point(aim), fov, hour, fly }
 }
 export const views = [
-  view('dhyanalinga', 'Axial approach', [0, 1.85, 31.6], [1.37, 1.71, 0], 53, 20),
-  view('dhyanalinga', 'Along the colonnade', [1.9, 1.85, 31.6], [1.37, 1.71, 0], 53, 15),
+  view('dhyanalinga', 'Axial approach', fit.eye, fit.aim, fit.vfov, 20),
+  view('dhyanalinga', 'Along the colonnade', [fit.eye[0]+1.9, fit.eye[1], fit.eye[2]], fit.aim, fit.vfov, 15),
   view('dhyanalinga', 'Stone threshold', [-0.09458, 1.52, 16.10996], [0.0573, 0.61, 0], 38.1631, 19),
   view('dhyanalinga', 'Above the dome', [20, 21, 43], [0, 3, 5], 49, 9, true),
   view('devi', 'The forecourt', [3, 1.65, 30], [0, 2.6, 14], 53, 9),

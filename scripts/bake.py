@@ -18,6 +18,7 @@ tri=np.concatenate([np.frombuffer(base64.b64decode(o['positions']),dtype='<f4').
 mesh=TriangleMesh(scene,tri)
 rng=np.random.default_rng(62112)
 W,H=672,768
+profile=json.loads((root/'data/gallery-fit.json').read_text())
 out=np.zeros((H,W,3),'f')
 for start in range(0,H,48):
     # Columns 0:480 floor (-9 .. 9). The last two 96 px strips cover 4 m high walls.
@@ -25,7 +26,7 @@ for start in range(0,H,48):
     floor=u<480
     right=u>=576
     x=np.where(floor,(u-240)*.0375,np.where(right,8.668,-8.668))
-    y=np.where(floor,np.where(abs(x)<2.81,.026,.267),(u-480)%96/24.)
+    y=np.where(floor,np.where(abs(x)<profile['r26']+profile['splay']*(10.+24.*v/H-26)-.235,.026,.267),(u-480)%96/24.)
     z=10.+24.*v/H
     origin=np.column_stack([x,y,z]).astype('f')
     normal=np.zeros_like(origin)

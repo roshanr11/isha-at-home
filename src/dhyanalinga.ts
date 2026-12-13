@@ -1,3 +1,4 @@
+import { fitGallery } from './gallery-profile'
 import { assignLighting, illuminate } from './arcade'
 import { colonnade, edgeDetails, dress, hood } from './masonry'
 import * as T from 'three'
@@ -706,12 +707,14 @@ export function sanctuary() {
     dress(f, stone, 0, .101 + j * .098, front + .012 - depth / 2, 4.098 - .018 * j, .028, depth, .004)
   }
   for (const s of [-1, 1]) {
+    const aisle = f.group.children.length
     f.box(slab, s * 5.83, 0.142, 21.31, 6, 0.235, 22.02, 3.6)
     f.box(stone, s * 2.86, 0.14, 21.31, 0.11, 0.235, 22.02)
     f.box(wall, s * 8.91, 1.703, 21.32, 0.46, 3.4, 22)
     f.box(ashlar, s * 8.68, 0.52, 21.32, 0.21, 0.54, 22, 2.71)
     f.box(wall, s * 7.38, 1.692, 10.41, 3.14, 3.38, 0.33)
     colonnade(f, s)
+    fitGallery(f.group.children.slice(aisle))
     for (let i = 0; i < 3; i++)
       f.box(stone, s * 6.06, 0.047 + i * 0.043, 32.91 - i * 0.27, 6.26, 0.086 * (i + 1), 0.3)
     f.box(ashlar, s * 9.88, 1.06, 38, 0.65, 2.12, 19.8, 2.75)

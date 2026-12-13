@@ -11,8 +11,8 @@
   {
     "path": "public/materials/arcade.webp",
     "kind": "Area light visibility, occlusion and open-sky atlas",
-    "bytes": 346202,
-    "sha256": "48fc3a800bcdb89f86c3441599678194a47757d1654219de0e77d072d69b2233",
+    "bytes": 338532,
+    "sha256": "74bfeab390f78aec86be68f16750c43e47061dc1d440e2cdf7456b99eb51fd21",
     "generate": "node scripts/cycles/export.mjs && .venv/bin/python scripts/bake.py",
     "rights": "Original project work, supplied as editable source and assets. No third-party image pixels or audio recordings included. No separate public licence granted here.",
     "sources": []
@@ -38,8 +38,8 @@
   {
     "path": "public/materials/bounce.webp",
     "kind": "Direct irradiance, diffuse bounce and visibility",
-    "bytes": 1029544,
-    "sha256": "092f8c9293bcf88236a6cba87279fbb711c66096a46828392b0ea2bbdf087458",
+    "bytes": 1036394,
+    "sha256": "ba07e78169b45d5faaca44e8feb56e9c669b72b16551d3425ee27c0a2e15de99",
     "generate": "node scripts/cycles/export.mjs && .venv/bin/python scripts/transport.py",
     "rights": "Original project work, supplied as editable source and assets. No third-party image pixels or audio recordings included. No separate public licence granted here.",
     "sources": []
@@ -74,8 +74,8 @@
   {
     "path": "public/materials/court.webp",
     "kind": "Direct irradiance, diffuse bounce and visibility",
-    "bytes": 239744,
-    "sha256": "f2ef4ad3c6f26eb011b5c32cfc6036158ca459d3bed139e1da5ff584e45d08c1",
+    "bytes": 245278,
+    "sha256": "e42996b2876301ac62eec5b319a3949e0effa4b25f6ea531a5d073e63bdb8015",
     "generate": "node scripts/cycles/export.mjs && .venv/bin/python scripts/transport.py",
     "rights": "Original project work, supplied as editable source and assets. No third-party image pixels or audio recordings included. No separate public licence granted here.",
     "sources": []
@@ -198,6 +198,17 @@
     "sources": []
   },
   {
+    "path": "data/gallery-fit.json",
+    "kind": "Fitted approach and gallery dimensions",
+    "bytes": 254,
+    "sha256": "518a88b7210e47fdaadd87b66968b92b6737acf38ac71ab1917a64c428e64a8c",
+    "generate": ".venv/bin/python scripts/fit-gallery.py and see research/registration.md",
+    "rights": "Original project work, supplied as editable source and assets. No third-party image pixels or audio recordings included. No separate public licence granted here.",
+    "sources": [
+      "dh-night-axial"
+    ]
+  },
+  {
     "path": "src/relief.b64",
     "kind": "Shallow displacement samples",
     "bytes": 38401,
@@ -210,7 +221,7 @@
     "path": "src/lighting.json",
     "kind": "Bake mesh digest and batch offsets",
     "bytes": 463,
-    "sha256": "8edb86d85334668d424a709bb8fb7b0ac26f4ab9e6306632e6b60f72a51f2634",
+    "sha256": "4b58629c5962ea67213f9b5927e2868bfe3ed4f76123f119c8eeaa24f79e0a5c",
     "generate": "node scripts/cycles/export.mjs && .venv/bin/python scripts/transport.py",
     "rights": "Original project work, supplied as editable source and assets. No third-party image pixels or audio recordings included. No separate public licence granted here.",
     "sources": []
@@ -218,8 +229,8 @@
   {
     "path": "src/dhyanalinga.ts",
     "kind": "Procedural scene source",
-    "bytes": 29755,
-    "sha256": "b299cbceda81f8b97430c49aff9295116223b837bb670b5793d0320ee1d900bf",
+    "bytes": 29890,
+    "sha256": "bd99eaa3a3916dedd0a043b0c6735040fa1cececb901be09c7528da52e81357a",
     "generate": "npm run build",
     "rights": "Original project work, supplied as editable source and assets. No third-party image pixels or audio recordings included. No separate public licence granted here.",
     "sources": [
@@ -232,8 +243,8 @@
   {
     "path": "src/masonry.ts",
     "kind": "Procedural scene source",
-    "bytes": 8498,
-    "sha256": "8852ef161794ac9251811280e21ab3dcea91c45b51c1852df572f8b71e95648c",
+    "bytes": 8497,
+    "sha256": "9fc211c33882a05749c15dad028c5e04568508cb8f9c769220407148eebd5325",
     "generate": "npm run build",
     "rights": "Original project work, supplied as editable source and assets. No third-party image pixels or audio recordings included. No separate public licence granted here.",
     "sources": [
@@ -242,10 +253,21 @@
     ]
   },
   {
+    "path": "src/gallery-profile.ts",
+    "kind": "Procedural scene source",
+    "bytes": 2188,
+    "sha256": "3b21a3ae5bd3404dd4a6ee6d841249156a75097b7ed85ac5490ed6c455fe1a73",
+    "generate": "npm run build",
+    "rights": "Original project work, supplied as editable source and assets. No third-party image pixels or audio recordings included. No separate public licence granted here.",
+    "sources": [
+      "dh-night-axial"
+    ]
+  },
+  {
     "path": "src/arcade.ts",
     "kind": "Procedural scene source",
-    "bytes": 26589,
-    "sha256": "0227d08a359cdd5722d34537305ea8df58ae98bbcf950b3ea89d8fdc88c77cb8",
+    "bytes": 27060,
+    "sha256": "47d8c00213625bc19dc62abae7445a08fe4b106d7c79569924cd42c29bab4931",
     "generate": "npm run build",
     "rights": "Original project work, supplied as editable source and assets. No third-party image pixels or audio recordings included. No separate public licence granted here.",
     "sources": [

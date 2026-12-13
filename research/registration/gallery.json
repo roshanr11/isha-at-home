@@ -1,0 +1,820 @@
+{
+  "reference": "dh-night-axial",
+  "baseline": "a26948a",
+  "original": {
+    "parameters": {
+      "eyeX": 0.0,
+      "eyeY": 1.85,
+      "eyeZ": 31.6,
+      "aimX": 1.37,
+      "aimY": 1.71,
+      "vfov": 53.0,
+      "nearZ": 25.84,
+      "bayStep": 5.0,
+      "r26": 3.04,
+      "neck": 3.126,
+      "lintel": 4.047,
+      "splay": 0.0
+    },
+    "firstThreePairsRmsPx": 10.706,
+    "lastPairRmsPx": 19.686,
+    "chamberControlsRmsPx": 23.573,
+    "domeTangentErrorY": -0.194,
+    "beamErrorsY": [
+      1.02,
+      13.16,
+      20.49,
+      17.83,
+      15.32,
+      18.79
+    ],
+    "points": [
+      {
+        "name": "1 L foot",
+        "target": [
+          146,
+          464
+        ],
+        "calculated": [
+          148.73,
+          467.27
+        ]
+      },
+      {
+        "name": "1 L neck",
+        "target": [
+          146,
+          159
+        ],
+        "calculated": [
+          147.94,
+          160.65
+        ]
+      },
+      {
+        "name": "1 R foot",
+        "target": [
+          783,
+          464
+        ],
+        "calculated": [
+          784.62,
+          459.68
+        ]
+      },
+      {
+        "name": "1 R neck",
+        "target": [
+          783,
+          159
+        ],
+        "calculated": [
+          785.24,
+          166.77
+        ]
+      },
+      {
+        "name": "2 L foot",
+        "target": [
+          305,
+          401
+        ],
+        "calculated": [
+          301.29,
+          387.55
+        ]
+      },
+      {
+        "name": "2 L neck",
+        "target": [
+          305,
+          224
+        ],
+        "calculated": [
+          301.05,
+          224.85
+        ]
+      },
+      {
+        "name": "2 R foot",
+        "target": [
+          640,
+          401
+        ],
+        "calculated": [
+          642.39,
+          385.36
+        ]
+      },
+      {
+        "name": "2 R neck",
+        "target": [
+          640,
+          224
+        ],
+        "calculated": [
+          642.56,
+          226.61
+        ]
+      },
+      {
+        "name": "3 L foot",
+        "target": [
+          365,
+          374
+        ],
+        "calculated": [
+          361.8,
+          355.92
+        ]
+      },
+      {
+        "name": "3 L neck",
+        "target": [
+          365,
+          250
+        ],
+        "calculated": [
+          361.7,
+          250.28
+        ]
+      },
+      {
+        "name": "3 R foot",
+        "target": [
+          578,
+          374
+        ],
+        "calculated": [
+          584.27,
+          354.99
+        ]
+      },
+      {
+        "name": "3 R neck",
+        "target": [
+          578,
+          250
+        ],
+        "calculated": [
+          584.33,
+          251.03
+        ]
+      },
+      {
+        "name": "4 L foot",
+        "target": [
+          400,
+          362
+        ],
+        "calculated": [
+          387.09,
+          342.71
+        ]
+      },
+      {
+        "name": "4 L neck",
+        "target": [
+          400,
+          264
+        ],
+        "calculated": [
+          387.02,
+          260.9
+        ]
+      },
+      {
+        "name": "4 R foot",
+        "target": [
+          545,
+          362
+        ],
+        "calculated": [
+          559.68,
+          342.15
+        ]
+      },
+      {
+        "name": "4 R neck",
+        "target": [
+          545,
+          264
+        ],
+        "calculated": [
+          559.72,
+          261.35
+        ]
+      },
+      {
+        "name": "finial",
+        "target": [
+          475,
+          109
+        ],
+        "calculated": [
+          473.88,
+          118.9
+        ]
+      },
+      {
+        "name": "left cup",
+        "target": [
+          442,
+          330
+        ],
+        "calculated": [
+          446.39,
+          303.73
+        ]
+      },
+      {
+        "name": "right cup",
+        "target": [
+          509,
+          330
+        ],
+        "calculated": [
+          501.33,
+          303.71
+        ]
+      },
+      {
+        "name": "basin lip",
+        "target": [
+          475,
+          354
+        ],
+        "calculated": [
+          473.92,
+          327.84
+        ]
+      },
+      {
+        "name": "left barrier",
+        "target": [
+          458,
+          358
+        ],
+        "calculated": [
+          458.18,
+          334.72
+        ]
+      },
+      {
+        "name": "right barrier",
+        "target": [
+          491,
+          358
+        ],
+        "calculated": [
+          489.63,
+          334.63
+        ]
+      }
+    ]
+  },
+  "parallel": {
+    "parameters": {
+      "eyeX": 0.077356,
+      "eyeY": 1.790319,
+      "eyeZ": 32.380391,
+      "aimX": 1.146385,
+      "aimY": 2.378745,
+      "vfov": 46.857986,
+      "nearZ": 25.690067,
+      "bayStep": 5.940123,
+      "r26": 3.05198,
+      "neck": 3.319951,
+      "lintel": 4.234171,
+      "splay": 0.0
+    },
+    "firstThreePairsRmsPx": 7.26,
+    "lastPairRmsPx": 15.127,
+    "chamberControlsRmsPx": 8.48,
+    "domeTangentErrorY": -4.726,
+    "beamErrorsY": [
+      -10.05,
+      17.32,
+      30.01,
+      -2.79,
+      19.13,
+      31.4
+    ],
+    "points": [
+      {
+        "name": "1 L foot",
+        "target": [
+          146,
+          464
+        ],
+        "calculated": [
+          146.34,
+          474.23
+        ]
+      },
+      {
+        "name": "1 L neck",
+        "target": [
+          146,
+          159
+        ],
+        "calculated": [
+          149.31,
+          152.34
+        ]
+      },
+      {
+        "name": "1 R foot",
+        "target": [
+          783,
+          464
+        ],
+        "calculated": [
+          782.03,
+          469.42
+        ]
+      },
+      {
+        "name": "1 R neck",
+        "target": [
+          783,
+          159
+        ],
+        "calculated": [
+          779.73,
+          157.08
+        ]
+      },
+      {
+        "name": "2 L foot",
+        "target": [
+          305,
+          401
+        ],
+        "calculated": [
+          303.55,
+          397.41
+        ]
+      },
+      {
+        "name": "2 L neck",
+        "target": [
+          305,
+          224
+        ],
+        "calculated": [
+          304.42,
+          228.15
+        ]
+      },
+      {
+        "name": "2 R foot",
+        "target": [
+          640,
+          401
+        ],
+        "calculated": [
+          639.43,
+          396.06
+        ]
+      },
+      {
+        "name": "2 R neck",
+        "target": [
+          640,
+          224
+        ],
+        "calculated": [
+          638.83,
+          229.49
+        ]
+      },
+      {
+        "name": "3 L foot",
+        "target": [
+          365,
+          374
+        ],
+        "calculated": [
+          359.47,
+          370.08
+        ]
+      },
+      {
+        "name": "3 L neck",
+        "target": [
+          365,
+          250
+        ],
+        "calculated": [
+          359.89,
+          255.27
+        ]
+      },
+      {
+        "name": "3 R foot",
+        "target": [
+          578,
+          374
+        ],
+        "calculated": [
+          587.72,
+          369.46
+        ]
+      },
+      {
+        "name": "3 R neck",
+        "target": [
+          578,
+          250
+        ],
+        "calculated": [
+          587.46,
+          255.88
+        ]
+      },
+      {
+        "name": "4 L foot",
+        "target": [
+          400,
+          362
+        ],
+        "calculated": [
+          388.14,
+          356.07
+        ]
+      },
+      {
+        "name": "4 L neck",
+        "target": [
+          400,
+          264
+        ],
+        "calculated": [
+          388.39,
+          269.2
+        ]
+      },
+      {
+        "name": "4 R foot",
+        "target": [
+          545,
+          362
+        ],
+        "calculated": [
+          561.0,
+          355.71
+        ]
+      },
+      {
+        "name": "4 R neck",
+        "target": [
+          545,
+          264
+        ],
+        "calculated": [
+          560.86,
+          269.55
+        ]
+      },
+      {
+        "name": "finial",
+        "target": [
+          475,
+          109
+        ],
+        "calculated": [
+          475.61,
+          112.27
+        ]
+      },
+      {
+        "name": "left cup",
+        "target": [
+          442,
+          330
+        ],
+        "calculated": [
+          444.6,
+          318.48
+        ]
+      },
+      {
+        "name": "right cup",
+        "target": [
+          509,
+          330
+        ],
+        "calculated": [
+          506.27,
+          318.46
+        ]
+      },
+      {
+        "name": "basin lip",
+        "target": [
+          475,
+          354
+        ],
+        "calculated": [
+          475.05,
+          345.05
+        ]
+      },
+      {
+        "name": "left barrier",
+        "target": [
+          458,
+          358
+        ],
+        "calculated": [
+          457.43,
+          352.68
+        ]
+      },
+      {
+        "name": "right barrier",
+        "target": [
+          491,
+          358
+        ],
+        "calculated": [
+          492.55,
+          352.61
+        ]
+      }
+    ]
+  },
+  "taper": {
+    "parameters": {
+      "eyeX": 0.084364,
+      "eyeY": 1.712557,
+      "eyeZ": 33.31161,
+      "aimX": 1.13549,
+      "aimY": 2.495418,
+      "vfov": 44.876217,
+      "nearZ": 26.031459,
+      "bayStep": 5.136775,
+      "r26": 3.183274,
+      "neck": 3.30483,
+      "lintel": 4.337495,
+      "splay": 0.062509
+    },
+    "firstThreePairsRmsPx": 2.719,
+    "lastPairRmsPx": 2.827,
+    "chamberControlsRmsPx": 6.003,
+    "domeTangentErrorY": -4.866,
+    "beamErrorsY": [
+      -5.0,
+      0.38,
+      5.32,
+      2.33,
+      1.18,
+      5.14
+    ],
+    "points": [
+      {
+        "name": "1 L foot",
+        "target": [
+          146,
+          464
+        ],
+        "calculated": [
+          143.99,
+          464.96
+        ]
+      },
+      {
+        "name": "1 L neck",
+        "target": [
+          146,
+          159
+        ],
+        "calculated": [
+          147.52,
+          156.56
+        ]
+      },
+      {
+        "name": "1 R foot",
+        "target": [
+          783,
+          464
+        ],
+        "calculated": [
+          784.1,
+          460.91
+        ]
+      },
+      {
+        "name": "1 R neck",
+        "target": [
+          783,
+          159
+        ],
+        "calculated": [
+          781.36,
+          160.91
+        ]
+      },
+      {
+        "name": "2 L foot",
+        "target": [
+          305,
+          401
+        ],
+        "calculated": [
+          302.49,
+          403.02
+        ]
+      },
+      {
+        "name": "2 L neck",
+        "target": [
+          305,
+          224
+        ],
+        "calculated": [
+          303.63,
+          223.39
+        ]
+      },
+      {
+        "name": "2 R foot",
+        "target": [
+          640,
+          401
+        ],
+        "calculated": [
+          639.15,
+          401.77
+        ]
+      },
+      {
+        "name": "2 R neck",
+        "target": [
+          640,
+          224
+        ],
+        "calculated": [
+          638.36,
+          224.74
+        ]
+      },
+      {
+        "name": "3 L foot",
+        "target": [
+          365,
+          374
+        ],
+        "calculated": [
+          367.42,
+          377.65
+        ]
+      },
+      {
+        "name": "3 L neck",
+        "target": [
+          365,
+          250
+        ],
+        "calculated": [
+          367.96,
+          250.93
+        ]
+      },
+      {
+        "name": "3 R foot",
+        "target": [
+          578,
+          374
+        ],
+        "calculated": [
+          578.66,
+          377.1
+        ]
+      },
+      {
+        "name": "3 R neck",
+        "target": [
+          578,
+          250
+        ],
+        "calculated": [
+          578.34,
+          251.53
+        ]
+      },
+      {
+        "name": "4 L foot",
+        "target": [
+          400,
+          362
+        ],
+        "calculated": [
+          402.75,
+          363.84
+        ]
+      },
+      {
+        "name": "4 L neck",
+        "target": [
+          400,
+          264
+        ],
+        "calculated": [
+          403.06,
+          265.95
+        ]
+      },
+      {
+        "name": "4 R foot",
+        "target": [
+          545,
+          362
+        ],
+        "calculated": [
+          545.46,
+          363.55
+        ]
+      },
+      {
+        "name": "4 R neck",
+        "target": [
+          545,
+          264
+        ],
+        "calculated": [
+          545.32,
+          266.27
+        ]
+      },
+      {
+        "name": "finial",
+        "target": [
+          475,
+          109
+        ],
+        "calculated": [
+          475.39,
+          111.31
+        ]
+      },
+      {
+        "name": "left cup",
+        "target": [
+          442,
+          330
+        ],
+        "calculated": [
+          443.73,
+          321.38
+        ]
+      },
+      {
+        "name": "right cup",
+        "target": [
+          509,
+          330
+        ],
+        "calculated": [
+          506.64,
+          321.37
+        ]
+      },
+      {
+        "name": "basin lip",
+        "target": [
+          475,
+          354
+        ],
+        "calculated": [
+          474.76,
+          347.87
+        ]
+      },
+      {
+        "name": "left barrier",
+        "target": [
+          458,
+          358
+        ],
+        "calculated": [
+          456.92,
+          355.52
+        ]
+      },
+      {
+        "name": "right barrier",
+        "target": [
+          491,
+          358
+        ],
+        "calculated": [
+          492.47,
+          355.46
+        ]
+      }
+    ]
+  }
+}

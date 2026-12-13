@@ -9,7 +9,7 @@ const bistre = surface('gneiss', 0x50423a, 0.78)
 const oak = surface('bark', 0x633c24)
 const fired = surface('clay', 0xfbd3b4)
 const shadow = surface('clay', 0x3f271b)
-export const bays = [25.84, 20.86, 15.13, 10.37]
+import { bays, reliefCenters } from './gallery-profile'
 
 // A filleted, subtly battered granite solid. Dimensions include the corner
 // radii. Move the existing outer edges in by the dressing allowance. Keep
@@ -108,7 +108,7 @@ export function colonnade(f: Forms, s: number) {
   const centre = (x: number) => 3.94 - slope * (x - 3.24)
   for (let i = 0; i < bays.length; i++) {
     post(f, s * 3.04, bays[i])
-    if (i < 3) relief(f, s, [20.42, 16.83, 11.99][i], (s > 0 ? 3 : 0) + i)
+    if (i < 3) relief(f, s, reliefCenters[i], (s > 0 ? 3 : 0) + i)
   }
   for (let k = 0; k < 6; k++) {
     const a = [9.89, 12.75, 17.1, 21.28, 25.38, 29.46, 32.47]

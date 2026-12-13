@@ -94,6 +94,7 @@ for (const file of fs.readdirSync('public/materials').sort()) {
       : original,
   )
 }
+entry('data/gallery-fit.json', 'Fitted approach and gallery dimensions', '.venv/bin/python scripts/fit-gallery.py and see research/registration.md', original, ['dh-night-axial'])
 entry('src/relief.b64', 'Shallow displacement samples', 'node scripts/relief.mjs', original)
 entry(
   'src/lighting.json',
@@ -104,6 +105,7 @@ entry(
 for (const [file, refs] of Object.entries({
   dhyanalinga: ['dh-inner-wide', 'dh-night-axial', 'dh-portal-close', 'ta-dhyanalinga'],
   masonry: ['dh-night-axial', 'ta-dhyanalinga'],
+  'gallery-profile': ['dh-night-axial'],
   arcade: ['dh-night-axial','dh-portal-close','dh-inner-wide'],
   lens: [],
   floor: [],
