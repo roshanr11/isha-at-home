@@ -1,0 +1,72 @@
+[
+  {
+    "id": "osm-anchor",
+    "title": "Isha Sahayata · Building centroid notes",
+    "publisher": "srikanth-karamala on GitHub",
+    "url": "https://github.com/srikanth-karamala/isha-sahayata/blob/ad0f0c4f98068b5f01fe4752cc68ed7bbe107bce/prisma/seed.ts#L5-L14",
+    "accessed": "2026-12-14",
+    "publicationDate": null,
+    "eventDate": null,
+    "captureDate": null,
+    "extractionDate": "2026-08",
+    "location": "Isha Yoga Center, Coimbatore, Tamil Nadu, India",
+    "locator": "prisma/seed.ts lines 5–14, heading Hub pins from OpenStreetMap building centroids",
+    "claims": [
+      "The mapping notes give coordinates for Dhyanalinga, Spanda Hall, Bhiksha Hall and the information center, attributed to an August 2026 Overpass query.",
+      "These are secondary reports of mapped centroids. The mapping date and accuracy of each feature need direct confirmation."
+    ],
+    "rights": "© OpenStreetMap contributors, Open Database License 1.0. Source code rights not assumed.",
+    "status": "read",
+    "sha256": "910513e07f76a1827107775e334a89fdf605893f0f3cee253c1999f324ba8893",
+    "attribution": "© OpenStreetMap contributors via srikanth-karamala",
+    "permittedUse": "Only four reported public location facts under ODbL. No application code, tiles or graphics reused.",
+    "conflicts": [
+      "The dock named Main Gate is only a near match for the Isha Info Center position. The inventory uses the building coordinate in the note."
+    ]
+  },
+  {
+    "id": "osm-campus",
+    "title": "Isha Yoga Center · Relative placements and pedestrian ways",
+    "publisher": "sadhgurum on GitHub",
+    "url": "https://github.com/sadhgurum/isha-tour/blob/8bebdcdd4e1d4c55d083ce67f398fefa4ab0f937/src/tour.js",
+    "accessed": "2026-12-14",
+    "publicationDate": null,
+    "eventDate": null,
+    "captureDate": null,
+    "location": "Isha Yoga Center, Coimbatore, Tamil Nadu, India",
+    "locator": "src/tour.js lines 146–207 and 237–461 for relative axes and routes, 4843–9898 for dimension notes, 10432–10980 for relative placement metadata. See README credits.",
+    "claims": [
+      "The tour describes east and north offsets from Dhyanalinga. The modeled axis through Nandi and the ponds is approximately 7 degrees south of east.",
+      "Secondary reference for orientation, exterior massing estimates and materials. Individual landmark offsets are interpretive and may include hand positioning.",
+      "Identifies pedestrian promenade OSM way 553623269 and western path OSM way 1532382010. The remaining campus walk follows approximate relative placements."
+    ],
+    "rights": "MIT © 2026 sadhgurum. Map data © OpenStreetMap contributors, Open Database License 1.0.",
+    "status": "read",
+    "sha256": "ea3c8ce9d4e960e284231bab0a52ef999922d0593c47b929e1347ba28b3a4863",
+    "attribution": "sadhgurum, Isha Yoga Center 3D Virtual Tour. © OpenStreetMap contributors.",
+    "permittedUse": "Selected map and approximate scale data with attribution. Excludes imagery, traced roofs, game assets, meshes, textures and program logic.",
+    "conflicts": [
+      "The origin is described as the dome, but the model placement shifts the dome by one metre south. This reconstruction anchors it at the reported OSM centroid.",
+      "The source combines OSM and artistic interpretation. Do not count overlap with osm-anchor as independent confirmation."
+    ]
+  },
+  {
+    "id": "osm",
+    "title": "OpenStreetMap · Coimbatore campus and contributors",
+    "publisher": "OpenStreetMap contributors",
+    "url": "https://www.openstreetmap.org/#map=17/10.975/76.738",
+    "accessed": null,
+    "publicationDate": null,
+    "eventDate": null,
+    "captureDate": null,
+    "location": "Isha Yoga Center, Coimbatore, Tamil Nadu, India",
+    "locator": "Center 10.975 N, 76.738 E. Review ways 553623269 and 1532382010 and the campus buildings.",
+    "claims": [],
+    "rights": "© OpenStreetMap contributors, Open Database License 1.0, https://www.openstreetmap.org/copyright",
+    "status": "indirect",
+    "attribution": "© OpenStreetMap contributors",
+    "permittedUse": "Data under ODbL, see research/geo.md for attribution and links. No raster tile reuse.",
+    "conflicts": [],
+    "question": "The cloud proxy denied the direct API request. Verify latest geometry and access conditions against the underlying ways."
+  }
+]
