@@ -62,7 +62,7 @@ function contacts(rings: number[][][], pads: number[][]) {
 // and independent phases so the tile joins continuously without a grid seam.
 let cachedWaves: T.DataTexture | undefined
 export function ripples() {
-  if(cachedWaves)return cachedWaves
+  if (cachedWaves) return cachedWaves
   const side = 192,
     buffer = new Uint8Array(side * side * 4),
     rng = random(4917)
@@ -98,7 +98,7 @@ export function ripples() {
   tex.wrapS = tex.wrapT = T.RepeatWrapping
   tex.generateMipmaps = true
   tex.needsUpdate = true
-  cachedWaves=tex
+  cachedWaves = tex
   return tex
 }
 

@@ -4,17 +4,21 @@ import * as T from 'three'
 import { texture, PI } from './forms'
 import { ripples } from './pond-water'
 
-const slopes=ripples()
-export function tankWater(solar:boolean,half:number,wall:number,lip:number) {
-  const material=new T.ShaderMaterial({
-    name:'Tank water',transparent:true,depthWrite:false,lights:true,
-    defines: solar ? {SOLAR_TANK:1} : {},
-    uniforms:{
+const slopes = ripples()
+export function tankWater(solar: boolean, half: number, wall: number, lip: number) {
+  const material = new T.ShaderMaterial({
+    name: 'Tank water',
+    transparent: true,
+    depthWrite: false,
+    lights: true,
+    defines: solar ? { SOLAR_TANK: 1 } : {},
+    uniforms: {
       ...T.UniformsUtils.clone(T.UniformsLib.lights),
-      waves:{value:slopes}, stone:{value:texture('granite')},
-      plan:{value:new T.Vector3(half,wall,lip)}
+      waves: { value: slopes },
+      stone: { value: texture('granite') },
+      plan: { value: new T.Vector3(half, wall, lip) },
     },
-    vertexShader:`
+    vertexShader: `
     uniform vec3 plan;
     varying vec2 at;
     varying vec3 gaze;
@@ -25,7 +29,7 @@ export function tankWater(solar:boolean,half:number,wall:number,lip:number) {
       gl_Position=projectionMatrix*viewMatrix*world;
     }
     `,
-    fragmentShader:`
+    fragmentShader: `
     #include <common>
     #include <lights_pars_begin>
     uniform sampler2D waves,stone;
@@ -78,7 +82,8 @@ export function tankWater(solar:boolean,half:number,wall:number,lip:number) {
       #ifdef SOLAR_TANK
         float sunHigh=0.;
         #if NUM_DIR_LIGHTS>0
-          sunHigh=smoothstep(.89,.987,(vec4(directionalLights[0].direction,0.)*viewMatrix).y);
+          sunHigh=smoothstep(.89,.987,(vec4(directionalLights[0].direction,0.)*viewMatrix).y)
+           *smoothstep(.48,1.43,directionalLights[0].color.r);
         #endif
         vec2 p=at+.52*slope;
         float beam=smoothstep(-5.44,-3.84,p.x-.08*p.y)*(1.-smoothstep(5.65,8.13,p.x));
@@ -100,10 +105,16 @@ export function tankWater(solar:boolean,half:number,wall:number,lip:number) {
         float damp=1.-smoothstep(.13,1.16,min(plan.x-abs(p.x),p.y-plan.y));
         float scatter=mix(.81,.41,shallows)-.17*body;
         vec3 cool=mix(vec3(.006,.039,.044),vec3(.045,.25,.28),.41*a.b+.47*shallows);
-        vec3 warm=mix(vec3(.035,.019,.006),vec3(.73,.366,.074),sunlit);
-        warm*=max(.4,1.-lattice*.21)*(.66+.69*a.b);
+        vec3 warm=mix(vec3(.035,.019,.006),vec3(.73,.392,.081),sunlit);
+        warm*=max(.42,1.-lattice*.17)*(.62+.53*a.b+.29*b.r);
         vec3 tint=mix(cool,warm,sunHigh*(1.-shallows))*(1.-.64*damp)*(1.-.71*around);
-        sparkle+=vec3(.29,.41,.36)*sunDisk*sparkleMask;
+        sparkle+=vec3(.25,.34,.29)*sunDisk*sparkleMask;
+        tint+=sunlit*shallows*vec3(.38,.54,.362)*max(.18,1.-lattice*.46);
+        float endShade=smoothstep(-6.1,7.1,p.x)*(1.-sunHigh);
+        tint*=1.-.44*endShade;
+        tint+=vec3(.012,.031,.044)*(1.-sunHigh)*(1.-endShade);
+        sparkle*=.55+.45*sunHigh;
+        sparkle+=vec3(.068,.051,.038)*beam*sunHigh*smoothstep(.765,.84,.53*a.b+.47*b.g);
       #else
         float shelf=smoothstep(-5.87,-5.53,at.y);
         float scatter=.78-.44*shelf;
@@ -111,9 +122,9 @@ export function tankWater(solar:boolean,half:number,wall:number,lip:number) {
         vec3 sparkle=vec3(.0);
         reflection*=vec3(.49,.34,.148)*(.31+.82*smoothstep(-8.,-4.,hit.x));
         float close=1.-smoothstep(.37,1.25,distance(at,vec2(-3.62,-8.27)));
-        vec3 tint=mix(vec3(.022,.015,.002),vec3(.095,.086,.024),shelf);
+        vec3 tint=mix(vec3(.022,.016,.001),vec3(.12,.104,.034),shelf);
         tint*=1.-.69*close;
-        sparkle=vec3(.41,.315,.194)*(1.-smoothstep(.05,.16,distance(at,vec2(-3.62,-8.27))));
+        sparkle=vec3(.42,.329,.203)*(1.-smoothstep(.022,.134,distance(at,vec2(-3.63,-7.79))));
       #endif
       float alpha=clamp(scatter+(1.-scatter)*F+foam*.55,.12,.98);
       vec3 bounced=mix(tint*scatter,reflection,F)+sparkle*.39;
@@ -123,34 +134,38 @@ export function tankWater(solar:boolean,half:number,wall:number,lip:number) {
     }
     `,
   })
-  const face = new T.Mesh(new T.PlaneGeometry(2*half,lip-wall).rotateX(-PI/2), material)
-  face.position.z=.5*(wall+lip)
-  face.renderOrder=1
+  const face = new T.Mesh(new T.PlaneGeometry(2 * half, lip - wall).rotateX(-PI / 2), material)
+  face.position.z = 0.5 * (wall + lip)
+  face.renderOrder = 1
   return face
 }
 
 // The top is recessed against dark wet masonry. The falling curtain fans
 // forward, thinning as velocity increases. Vertical streaks are deterministic.
-export function cascade(){
-  const g=new T.PlaneGeometry(4.28,8.15,48,36)
-  const {position,uv}=g.attributes
-  for(let j=0;j<position.count;j++){
-    const t=Math.sqrt(Math.max(0,1-uv.getY(j)))
-    const x=position.getX(j)
-    position.setZ(j,.42*t+.042*Math.sin(x*13)*t+.064*t**5*Math.sin(33*x))
-    position.setX(j,x*(.978+.052*t**3))
+export function cascade() {
+  const g = new T.PlaneGeometry(4.28, 8.15, 48, 36)
+  const { position, uv } = g.attributes
+  for (let j = 0; j < position.count; j++) {
+    const t = Math.sqrt(Math.max(0, 1 - uv.getY(j)))
+    const x = position.getX(j)
+    position.setZ(j, 0.42 * t + 0.042 * Math.sin(x * 13) * t + 0.064 * t ** 5 * Math.sin(33 * x))
+    position.setX(j, x * (0.978 + 0.052 * t ** 3))
   }
   g.computeVertexNormals()
-  const mat=new T.ShaderMaterial({
-    name:'Falling sheet',lights:true,transparent:true,depthWrite:false,side:T.DoubleSide,
-    uniforms:{...T.UniformsUtils.clone(T.UniformsLib.lights),waves:{value:slopes}},
-    vertexShader:`
+  const mat = new T.ShaderMaterial({
+    name: 'Falling sheet',
+    lights: true,
+    transparent: true,
+    depthWrite: false,
+    side: T.DoubleSide,
+    uniforms: { ...T.UniformsUtils.clone(T.UniformsLib.lights), waves: { value: slopes } },
+    vertexShader: `
       varying vec2 tc;
       void main(){
         tc=uv;
         gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);
       }`,
-    fragmentShader:`
+    fragmentShader: `
       #include <common>
       #include <lights_pars_begin>
       varying vec2 tc;
@@ -163,18 +178,22 @@ export function cascade(){
         float edge=smoothstep(.0,.052,min(tc.x,1.-tc.x));
         float plume=smoothstep(.76,1.,t)*texture2D(waves,tc*2.37).r;
         float v=smoothstep(.24,.82,.41*thin.r+.49*streak.g+.19*streak.b);
-        float stream=.087+.68*v*v+.46*plume;
+        float flare=0.;
+        #if NUM_DIR_LIGHTS>0
+          flare=smoothstep(.89,.987,(vec4(directionalLights[0].direction,0.)*viewMatrix).y);
+        #endif
+        float stream=.042+(.47+.24*flare)*v*v+.32*plume;
         vec3 light=vec3(.5);
         #if NUM_HEMI_LIGHTS>0
           light=hemisphereLights[0].skyColor;
         #endif
-        gl_FragColor=vec4(light*mix(vec3(.086,.162,.15),vec3(.63,.76,.83),clamp(stream,0.,1.)),clamp(stream*edge,0.,.89));
+        gl_FragColor=vec4(light*mix(vec3(.063,.097,.1),vec3(.59,.71,.78),clamp(stream,0.,1.)),clamp(stream*edge,0.,.89));
         #include <tonemapping_fragment>
         #include <colorspace_fragment>
       }`,
   })
-  const m = new T.Mesh(g,mat)
-  m.position.set(-.39,4.055,-5.14)
-  m.renderOrder=2
+  const m = new T.Mesh(g, mat)
+  m.position.set(-0.39, 4.055, -5.14)
+  m.renderOrder = 2
   return m
 }

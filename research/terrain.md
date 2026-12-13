@@ -19,10 +19,11 @@ From the project root with Python 3.12 and the project virtual environment, run
 .venv/bin/python scripts/generate-terrain.py
 .venv/bin/python scripts/fit-skyline.py
 .venv/bin/python scripts/fit-pond-ridge.py
+.venv/bin/python scripts/check-motion-terrain.py
 node scripts/test-terrain.mjs
 ```
 
-The generator verifies SHA-256 before reading the source GeoTIFFs in `.cache/terrain/`. Keep the rasters outside the source archive. Add `--verify-geoid` to the generation command to download both worldwide geoid grids and verify the small public-domain windows stored in the script. The browser needs only the bundled mesh. See the [coverage and visual review](landscape-depth.md) for the datum checks and camera measurements.
+The generator verifies SHA-256 before reading the source GeoTIFFs in `.cache/terrain/`. Keep the rasters outside the source archive. Add `--verify-geoid` to the generation command to download both worldwide geoid grids and verify the small public-domain windows stored in the script. The browser needs only the bundled mesh and its movement index. See the [coverage and visual review](landscape-depth.md) for the datum checks and camera measurements.
 
 | File | SHA-256 |
 | --- | --- |
@@ -30,6 +31,7 @@ The generator verifies SHA-256 before reading the source GeoTIFFs in `.cache/ter
 | N10E076 SRTM | `3a67f7d47f491c3a98fa6fcd8b492be8d01ef66cb402d84b3a8bc02fb77dadaa` |
 | N11E076 SRTM | `9b5b860519d337f1b694c6acf534c34bd9f9cd6ff69b90bcb07531b993fedb11` |
 | src/terrain.b64 | `7fb74f208597a1528b13f5f9f6443be3555fa0946e0641c8369e40b79431aaa2` |
+| src/terrain-motion.b64 | `a493954cf72826978cf1ec3f5baf13610dab362c9b08c12d724084b4b42b2185` |
 | data/terrain-horizon.json | `92247c34679d4e0fc82d38da86c93544e8b12f669f72d02db33ca3eb32fc7479` |
 
 ### Coordinates and concessions

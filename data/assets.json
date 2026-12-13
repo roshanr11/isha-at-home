@@ -400,8 +400,8 @@
   {
     "path": "src/pond-water.ts",
     "kind": "Procedural scene source",
-    "bytes": 9116,
-    "sha256": "906b5d744f2008de8f9c1aeebd40361480eabedb327739395b1fc21ea25b7c47",
+    "bytes": 9120,
+    "sha256": "79bbe91b2487602fffd64d9bd7bfbc911b2da0a53a46c3cb90a2bde2eeef40c5",
     "generate": "npm run build",
     "rights": "Original project work, supplied as editable source and assets. No third-party image pixels or audio recordings included. No separate public licence granted here.",
     "sources": [
@@ -413,8 +413,8 @@
   {
     "path": "src/tanks.ts",
     "kind": "Procedural scene source",
-    "bytes": 13693,
-    "sha256": "1c134eb2cd1296b354ccc51d5ca332ad7e7e8967991dce00b55f95035bff6100",
+    "bytes": 18903,
+    "sha256": "a362fa8567f96e0afee3df159b9a62fa5a0358eb855966c796480572b76a1fd1",
     "generate": "npm run build",
     "rights": "Original project work, supplied as editable source and assets. No third-party image pixels or audio recordings included. No separate public licence granted here.",
     "sources": [
@@ -427,8 +427,8 @@
   {
     "path": "src/tank-water.ts",
     "kind": "Procedural scene source",
-    "bytes": 7448,
-    "sha256": "e77b4305542f8a68c413e51e0431c77a13f7a5ab2f952eab1ee68f5e508ca803",
+    "bytes": 8222,
+    "sha256": "c290a3e44c259f9f6e9b012ef3b89edfce8903fed26b8b8124377b951337069d",
     "generate": "npm run build",
     "rights": "Original project work, supplied as editable source and assets. No third-party image pixels or audio recordings included. No separate public licence granted here.",
     "sources": [
@@ -492,8 +492,8 @@
   {
     "path": "src/campus.ts",
     "kind": "Procedural scene source",
-    "bytes": 34068,
-    "sha256": "e83fd57641847c824d9d5c041a0912742aa402982f7323fc6c631116cd4abc78",
+    "bytes": 34698,
+    "sha256": "b2e196e236e7fc95831e707b769fd18bedd74b5f17d6e17dd3e1ac82a7f4ab96",
     "generate": "npm run build",
     "rights": "Original project work, supplied as editable source and assets. No third-party image pixels or audio recordings included. No separate public licence granted here.",
     "sources": [

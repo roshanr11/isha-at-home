@@ -82,3 +82,56 @@ The southwest view shows the extra ridge in the formerly empty notch. The initia
 The first child of the terrain group is the triangulated surface with 56,494 vertices and 112,428 triangles. A second 22,570-triangle mesh represents crown outlines. The [browser test](../scripts/test-terrain.mjs) found no reversed surface triangles or internal boundary edges. At 360 sampled bearings across two eye points the surface alone differs from the height grid by 0.01064° mean and 0.06153° maximum. Additional crown height changes the silhouette by 0.00597° mean and 0.13058° maximum. The combined silhouette differs from the grid by 0.01508° mean and 0.16108° maximum. These are sampling and illustration errors relative to the input grid. They do not measure survey accuracy.
 
 The [image check](../scripts/measure-landscape.py) reads unmodified local reference files and rendered frames. It reports median display RGB and the standard deviation of horizontal differences in display luma, weighted 0.213 R + 0.715 G + 0.072 B. Larger differences suggest stronger small-scale detail, but noise and sharpening also raise this number. The west photograph and render use identical rectangles. The northern references use separately chosen patches on the visible ridge because the crop and resolution differ. The two views have different lighting. The values guide the appearance of the two distance bands, without implying a surface reflectance measurement.
+
+| Region | Photo median RGB | Before | Revised | Horizontal differences, photo / before / revised |
+| --- | --- | --- | --- | --- |
+| Near west spur | 51, 97, 67 | 122, 143, 143 | 53, 104, 74 | 14.73 / 3.99 / 15.01 |
+| Shaded west valley | 33, 93, 86 | 132, 155, 164 | 32, 87, 83 | 11.92 / 2.40 / 10.09 |
+| Upper left sky over the pond | 191, 202, 214 | 162, 185, 203 | 140, 177, 209 | 1.28 / 1.97 / 3.10 |
+| North ridge, left of Adiyogi | 33, 104, 149 | 173, 191, 202 | 51, 100, 134 | 0.81 / 3.28 / 4.74 |
+| North ridge, right of Adiyogi | 38, 119, 168 | 176, 194, 205 | 47, 95, 145 | 0.46 / 1.92 / 2.81 |
+
+The near hill now has a comparable range of colours and local contrast. The shadowed valley still looks slightly too dark. The sky patch has more blue and less cloud cover than the photograph, and the north ridge retains more two-pixel variation than the second frontal view. The canopy can stretch across steep grazing slopes. From high above, the transition to individually placed trees and the limit of the level campus are still apparent. The weather is one illustrative choice.
+
+The gallery at 20:00 uses the original lighting, exposure, lens and night sky code. Its before and after images differ by a mean 0.024 per channel on an 8-bit scale, median zero, 99th percentile one and maximum eight. The landscape above the gallery can still change a few pixels. Both the baseline and revised batches returned to a byte-identical 1995 view after intervening scenes and weather settings.
+
+## Low-resolution movement
+
+Profiled motion in a separate local checkout. At a 1000 × 600 viewport the software path drew 450,624 triangles per gallery frame, 288,296 for the early approach, 767,352 in the elevated study and 488,092 at the plaza. A pass that hid only the sky still issued almost the same amount of work. The main opportunity during pointer drags was to reuse a fixed optical centre and reduce the cost of drawing each newly exposed direction.
+
+The [generator](../scripts/generate-terrain.py) writes a second triangle index into the same packed elevations. It protects high points in half-degree sectors from ten eye positions, their adjacent faces, the early Delatin refinements and the near-campus region. Delaunay triangulation reconnects the remaining vertices. The result uses 19,482 surface triangles. The same 22,570 crown triangles stay in place. No second height field, shifted landmark or flattened proxy enters the scene.
+
+The [screen-space check](../scripts/check-motion-terrain.py) projects all surface edges and takes their highest intercept at each column. The figures describe these sampled cameras only. The canopy outline is common to both versions. At runtime the selector defaults to the full index. It enables the lighter index only on a low-resolution single moving view, with at least a 42° vertical lens, no more than 150 m camera elevation and less than one pixel of estimated error from the focal length and edge angle. Full detail returns at rest and across historical wipes.
+
+| View | Maximum vertical difference at 1000 px width | At 48% moving resolution |
+| --- | ---: | ---: |
+| Foothills | 0.427 px | 0.173 px |
+| Early field | 1.243 px | 0.567 px |
+| Pond | 1.263 px | 0.624 px |
+| North plaza | 0.550 px | 0.257 px |
+| Southwest plaza | 0.569 px | 0.265 px |
+
+[Rotation preview](../src/rotation-preview.ts) draws one wider perspective during software-rendered movement. As long as all four new corners fit and the camera stays at the same position, each displayed ray maps through the inverse current projection and camera rotations into that wider view. The result takes one draw and two triangles. Zoom and angular movement can reuse it. A translation uses a new direct scene render. A new date, different lighting or visibility, a changed target size or uncovered corner invalidates the source. Still images, historical wipes, rain and change overlays follow the ordinary renderer. An early offscreen trial turned transparent parts of tree crowns white. The final target requires multisampling for alpha-to-coverage and floating-point colour support. The ordinary moving renderer remains available when either is absent.
+
+The working image is softer than a settled still. Small foliage near the horizon can shimmer, and generating another view when turning beyond its edge still incurs a full draw. The software renderer in the shared cloud workspace is sensitive to simultaneous browser jobs. Synchronized readbacks document individual frames and are excluded from the application itself.
+
+An [integrated 720 × 432 SwiftShader replay](../renders/landscape-depth/rotation.json) issued five successive yaw changes of 0.018 rad at each of four positions. Eighteen of the twenty small turns reused a valid projection. Their median synchronized frame time was 10 ms, with a range of 4–52 ms. The remaining two followed a translation to a different location and captured a new source view. Drawing or refreshing the moving scene took 1.05–6.68 seconds in this shared run, including shader compilation in some cases. These costs still interrupt long pans and walks. The results do not establish a sustained frame rate. The replay then drew a historical wipe with the full 112,428-triangle surface. Returning to the settled early view reproduced the initial canvas hash. The simpler [browser test](../scripts/test-terrain.mjs) also changes a coloured marker between eras and checks cache invalidation after crossing a view boundary, translating or clearing the preview.
+
+## Reproduce
+
+Run from the repository root after installing the project's Python and Node dependencies. The terrain generator uses the pinned packages in `scripts/terrain-requirements.txt`. The image measurements also require Pillow from `scripts/requirements.txt`. A separate rebuild from the verified terrain cache reproduced the full surface, movement index and JSON horizon byte for byte.
+
+```sh
+.venv/bin/python -m pip install -r scripts/terrain-requirements.txt
+.venv/bin/python scripts/generate-terrain.py --verify-geoid
+.venv/bin/python scripts/fit-skyline.py
+.venv/bin/python scripts/fit-pond-ridge.py
+.venv/bin/python scripts/check-motion-terrain.py
+.venv/bin/python scripts/measure-landscape.py
+node scripts/test-terrain.mjs
+node scripts/measure-rotation.mjs 720
+# With a Vite authoring server running
+SITE=http://127.0.0.1:5173/ node scripts/landscape-depth.mjs
+```
+
+Supply optional `--pond` and `--north` paths to the image check for lawful local copies of the 1000 × 570 and 1920 × 1080 reference photographs. The [batch capture](../scripts/landscape-depth.mjs) writes its own output to `.cache/landscape-depth/`. It takes an optional comma-separated list of names, such as `pond,fit,hill,early`. To isolate the original comparison, use the script with the original `a26948a` scene, then repeat with only the revised landscape modules and terrain files. Running against the integrated scene will also show subsequent work on the foreground. In the viewer, the additional fitted pond view uses `?date=2026-12-14&v=10&mode=fly&hour=10&cam=158,10,-12,0.06462,1.47150,40.56508` at 1000 × 570.

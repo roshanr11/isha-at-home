@@ -95,7 +95,7 @@ export function campusBlocked(x: number, z: number) {
   if (abs(t) < 2.42 && abs(d) < 11.22 && (abs(t) < 0.55 || abs(t) > 1.84)) return true
   if (abs(t) < 42 && abs(d) < 32 && waterDistance(x, z) < 0.61) return true
   const [a, b] = gate.local(x, z)
-  if (sarpaBlocked(a,b)) return true
+  if (sarpaBlocked(a, b)) return true
   if (hallBlocked(x, z) || tanksBlocked(x, z)) return true
   const [h, j] = sadhana.local(x, z)
   if (abs(h) < 32.4 && abs(j) < 8.5) return true
@@ -463,7 +463,16 @@ function squarePillar(f: Forms, x: number, z: number, h: number, w: number) {
 function bathRoof(f: Forms) {
   const tileMat = surface('clay', 0xd9d2f6, 0.88)
   tileMat.color.multiplyScalar(0.93)
-  const roof = new T.CylinderGeometry(1, 1, 2.25, 4, 1, false, PI / 4)
+  // The outer hip and top ridge are opaque. Leave the underside open
+  // above the revised barrel soffit. A closed bottom would hide the vault.
+  const roof = new T.CylinderGeometry(1, 1, 2.25, 4, 1, true, PI / 4)
+  f.box(tileMat, 0, 7.764, 0, 44, 0.032, 3.2, 4.4)
+  // Retain the underside over the portico surrounding the chamber.
+  for (const sign of [-1, 1]) {
+    f.box(tileMat, sign * 29.525, 5.55, 0, 16.05, 0.04, 75.1, 4.4)
+    const inner = 5 + sign * 22.94
+    f.box(tileMat, 0, 5.55, 0.5 * (inner + sign * 37.55), 43, 0.04, 37.55 - abs(inner), 4.4)
+  }
   const { position, uv } = roof.attributes
   for (let i = 0; i < position.count; i++) {
     const low = position.getY(i) < 0
@@ -535,10 +544,10 @@ function bathVault(f: Forms) {
 function buildBath() {
   // Four apron slabs leave the photographed sunken room open below grade.
   const f = new Forms()
-  const {y:half,z:wall,w:lip}=suryaOpening.edges
-  for(const s of [-1,1])f.box(stonePool,s*(36.5+half)*.5,.18,0,36.5-half,.36,73,4)
-  f.box(stonePool,0,.18,(wall-36.5)*.5,half*2,.36,36.5+wall,4)
-  f.box(stonePool,0,.18,(lip+36.5)*.5,half*2,.36,36.5-lip,4)
+  const { y: half, z: wall, w: lip } = suryaOpening.edges
+  for (const s of [-1, 1]) f.box(stonePool, s * (36.5 + half) * 0.5, 0.18, 0, 36.5 - half, 0.36, 73, 4)
+  f.box(stonePool, 0, 0.18, (wall - 36.5) * 0.5, half * 2, 0.36, 36.5 + wall, 4)
+  f.box(stonePool, 0, 0.18, (lip + 36.5) * 0.5, half * 2, 0.36, 36.5 - lip, 4)
   // The closest northern shoreline is at local Z 44.98 m. Stop the
   // inferred paving short so it clears the bank and bordering shrubs.
   f.box(pavers, 0, 0.003, 39.5, 70, 0.048, 7, 4)
@@ -766,7 +775,8 @@ function buildAlayam() {
 }
 
 function buildChandra() {
-  // Above-grade entrance only. The stair opening is a deep recess in the facade.
+  // The exterior stair opening remains a recess. The separate study below
+  // the apron stops at the landing, without an inferred connecting route.
   const f = new Forms()
   f.box(pavers, 0, 0.005, 3, 23, 0.095, 29, 3)
   f.box(stonePool, 0, 0.36, -4, 20, 0.72, 16)

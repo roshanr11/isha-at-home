@@ -1200,6 +1200,11 @@
     "type": "WebGL reconstruction"
   },
   {
+    "path": "renders/pond/bank-live.jpg",
+    "sha256": "9fd6338bacb36438d6ce660edea26756077c09386d4f29dedbb1103fe7aa003a",
+    "type": "WebGL reconstruction"
+  },
+  {
     "path": "renders/pond/court-after.jpg",
     "sha256": "3a63041d50e77bba1f28418d54f3798206dd56104497ef56b51c5bd3d375f2e6",
     "type": "WebGL reconstruction"
@@ -1232,6 +1237,11 @@
   {
     "path": "renders/pond/earlier-before.jpg",
     "sha256": "b7a7c236b61d639e23ee93ee1c9fc4b1be343d9dd00587fd8cb284c6c69a928e",
+    "type": "WebGL reconstruction"
+  },
+  {
+    "path": "renders/pond/earlier-live.jpg",
+    "sha256": "18bd8b59aae2a8fc9280af66f593a64ff9f3c93ed904204ec5e2824fa3180145",
     "type": "WebGL reconstruction"
   },
   {
@@ -1287,6 +1297,11 @@
   {
     "path": "renders/pond/split-before.jpg",
     "sha256": "0532ab7fa2dbd71382eedc8b00a256edc42a7c1f0688f5450aa9d1876148f516",
+    "type": "WebGL reconstruction"
+  },
+  {
+    "path": "renders/pond/split-live.jpg",
+    "sha256": "de28c06be08b338adf871a199a049d98d9ae32e3ac5151f7d28a736c5c889b95",
     "type": "WebGL reconstruction"
   },
   {
@@ -1692,6 +1707,71 @@
   {
     "path": "renders/steel/before-west.png",
     "sha256": "88a8a05fdf1e99e96054fec87dd8476a31b1449a0e584870b02b0a3b4b9a13d2",
+    "type": "WebGL reconstruction"
+  },
+  {
+    "path": "renders/tanks/chandra-after.jpg",
+    "sha256": "51f36931e94d1c380142985014516004acfad7748b00a787b20eb63a544ca90b",
+    "type": "WebGL reconstruction"
+  },
+  {
+    "path": "renders/tanks/chandra-cut.jpg",
+    "sha256": "8644f14316cf5a3356ad033963e56a98192dcb0f3f6e0df84432e5a5227a2202",
+    "type": "WebGL reconstruction"
+  },
+  {
+    "path": "renders/tanks/chandra-initial.jpg",
+    "sha256": "5e2f3b5fae366d0ec3fc66b0820b0160910d04c463df5fb7e3bc2b0f83a251b8",
+    "type": "WebGL reconstruction"
+  },
+  {
+    "path": "renders/tanks/chandra-light.jpg",
+    "sha256": "90280d48399b4e84635d61974af2ee1ef7d9bc5418873fe56dc52a92b554b1ca",
+    "type": "WebGL reconstruction"
+  },
+  {
+    "path": "renders/tanks/surya-after.jpg",
+    "sha256": "c636856d2a36775cbed3617e98b2815eb6fb7e4ec1bae2d6e4004e2f421ac746",
+    "type": "WebGL reconstruction"
+  },
+  {
+    "path": "renders/tanks/surya-cut.jpg",
+    "sha256": "a08e04d5feb9be6f63b47df66cb08a2c86f003ef6e864ec8c1356d99f05cc9ee",
+    "type": "WebGL reconstruction"
+  },
+  {
+    "path": "renders/tanks/surya-glare.jpg",
+    "sha256": "7699fe2d88d954b9bbb5c430afa6d0366facd42790b60f6eeb8baaac2d565cb5",
+    "type": "WebGL reconstruction"
+  },
+  {
+    "path": "renders/tanks/surya-initial.jpg",
+    "sha256": "3c832d4fa2c3d387605b0290630450aee84832a488887cb4e118be62ca5049d6",
+    "type": "WebGL reconstruction"
+  },
+  {
+    "path": "renders/tanks/surya-light.jpg",
+    "sha256": "e6abd002f5dcfa1906aa7e2e175cb7bb55ccf37f8d85f6b468654b623a3477eb",
+    "type": "WebGL reconstruction"
+  },
+  {
+    "path": "renders/tanks/wide-after.jpg",
+    "sha256": "6c3ddda0b2add6606511967ccc4ea35c7abfd9283ca3e64e0667c9a05e077057",
+    "type": "WebGL reconstruction"
+  },
+  {
+    "path": "renders/tanks/wide-cut.jpg",
+    "sha256": "66c5562e319b0d87762857746666050d875eeba443b4322ef44693165f16af0b",
+    "type": "WebGL reconstruction"
+  },
+  {
+    "path": "renders/tanks/wide-initial.jpg",
+    "sha256": "ed12a6bac829b684f665d47c6fafbd1c6a2859515f94ce372fb5df21b7773c25",
+    "type": "WebGL reconstruction"
+  },
+  {
+    "path": "renders/tanks/wide-light.jpg",
+    "sha256": "edbb551794de34a11d3b899c577ca6ce70e0996d9a463deaec06e469b5a8bc48",
     "type": "WebGL reconstruction"
   },
   {
