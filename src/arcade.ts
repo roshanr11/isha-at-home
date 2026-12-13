@@ -81,7 +81,9 @@ const gallery = `
    float rough=clamp(.19+vein*.98+salt*.51+ridges*.51,.46,1.62);
    float graze=clamp(dot(normalize(vec3(.14,.81,-.48)),axisNormal),-.5,.54);
    if(x<1.92 && x>1.48 && y<1.652 && z<13.311){
-     float fracture=max(.15,1.+(vein-.33)*2.82+(ridges-.37)*1.48);
+     vec2 q=vec2(z*2.52,y*3.1);
+     float split=texture2D(mineral,q*.313+vec2(.007,ridges*.097)).r;
+     float fracture=max(.084,.87+(vein-.33)*2.73+(ridges-.37)*1.54+(split-.38)*2.94);
      float distant=smoothstep(.13,2.7,z-10.);
      outgoingLight*=rough*fracture*(1.18-.59*distant);
      outgoingLight+=lamp*vec3(.062,.022,.009)*rough*max(0.,graze+.08);
@@ -92,15 +94,15 @@ const gallery = `
  }
  // Burnished copper bands, split stone and the metallic glint from individual
  // lamp cups are shaded in object coordinates. No image of the interior.
- if(z> -2.35 && z<6.4 && x<2.85 && y>.363 && y<4.5){
+ if(z> -2.35 && z<7.38 && x<2.85 && y>.363 && y<4.5){
    vec3 e=normalize(eyeLocal-local);
    vec3 ray=reflect(-e,normalize(axisNormal));
    if(y>1.36 && x<.59 && abs(z)<.63 && diffuseColor.r<.065){
      float spot=pow(max(0.,dot(ray,normalize(vec3(.14,.95,.28)))),13.);
      float rim=pow(1.-min(1.,abs(dot(e,axisNormal))),3.);
-     float crown=smoothstep(4.02,4.43,y);
+     float crown=smoothstep(3.767,4.18,y);
      outgoingLight=outgoingLight*.19+lamp*vec3(.78,.331,.118)*
-       (.023+2.42*spot+.246*rim+1.58*crown*crown);
+       (.014+4.13*spot+.239*rim+2.26*crown*crown);
    }
    if(y>.462 && y<1.493 && abs(z)<1.446 && x<1.46){
      float line=pow(.5+.5*cos(41.612*(y-.509)),4.);
@@ -109,10 +111,14 @@ const gallery = `
      outgoingLight*=.31+.57*line;
      outgoingLight+=lamp*vec3(.73,.248,.067)*(.22*glow+.35*line*(.4+.66*pool));
    }
-   if(z>4.22 && z<5.42 && y<.604 && x<.674){
+   if(z>5.82 && z<7.02 && y<.604 && x<.674){
      outgoingLight*=.5;
      outgoingLight+=lamp*vec3(.65,.245,.064)*(.023+.56*pow(max(0.,ray.y),12.)+.22*pow(abs(ray.x),6.));
    }
+ }
+ if(y>.7 && y<3.13 && x>1.99 && x<3.05 && z<13.75 && z>10.75){
+    float wash=pow(max(0.,axisNormal.z),2.)*exp(-2.2*(x-2.28)*(x-2.28));
+    outgoingLight+=lamp*vec3(.098,.031,.007)*wash;
  }
  if(y>.3 && y<.35 && z<14.47 && z>5. && x<2.1){
    float falloff=1.-.48*smoothstep(11.3,14.46,z);
@@ -157,7 +163,7 @@ const gallery = `
        incidence=vec3(.449,.165,.071);
        direct*=.94-.12*smoothstep(24.,27.7,z);
        direct*=mix(1.,smoothstep(.24,.945,direct),smoothstep(24.2,26.8,z));
-       direct*=1.16+.46*smoothstep(25.7,28.2,z);
+       direct*=.974+.664*smoothstep(25.7,28.2,z);
        direct+=.68*exp(-2.*abs(z-15.35));
        fill=.035;
        float edgeAO=.6+.4*smoothstep(0.,.23,2.81-x);
@@ -169,7 +175,13 @@ const gallery = `
      gloss+=.029*pow(max(0.,R.y*.35-R.z*.934),17.)*smoothstep(0.,.4,direct);
      if(!walkway){
        incidence=vec3(.66,.298,.089);
-       direct*=.98;
+       float center=min(abs(z-23.36),min(abs(z-17.78),abs(z-12.54)));
+       direct*=.71+.39*exp(-.34*center*center);
+       returned+=.17*exp(-.68*center*center);
+       float foot=length(max(vec2(abs(x-3.04)-.19,
+        min(abs(z-25.84),min(abs(z-20.86),abs(z-15.13)))-.207),0.));
+       surfaceColor*=.54+.46*smoothstep(0.,.208,foot);
+       surfaceColor*=.55+.45*smoothstep(0.,.74,8.56-x);
        fill=.178;
      }
      solar*=.79+.28*quartz;
@@ -186,7 +198,7 @@ const gallery = `
      returned+=.32;
      direct*=.55;
    }else if(pillar || (x<3.29 && y>3.5)){
-     vec2 slab=vec2((local.x+.98*local.z)*.814,local.y);
+     vec2 slab=abs(axisNormal.y)>.5 ? local.xz : vec2((local.x+.98*local.z)*.814,local.y);
      vec3 vein=texture2D(mineral,slab*.54).rgb;
      vec3 mica=texture2D(mineral,slab*1.191+vein.rg*.057).rgb;
      float stain=vein.r;
@@ -201,9 +213,11 @@ const gallery = `
      surfaceColor+=vec3(.092,.092,.096)*smoothstep(.52,.71,mica.r);
      if(y<3.12){
        float streak=texture2D(mineral,slab*vec2(1.3,.14)+.2*vein.r).g;
-       surfaceColor*=.82+.6*streak;
+       surfaceColor*=.77+.79*streak;
+       float wash=texture2D(mineral,slab*.21+mica.rg*.03).r;
+       surfaceColor*=.66+.82*wash;
      }
-     bounceHue=vec3(1.,.503,.421);
+     bounceHue=vec3(1.,.487,.341);
      if(y>3.085 && y<3.6){
         returned+=.157;
         fill+=.22;
@@ -230,10 +244,11 @@ const gallery = `
        float gap=abs(fract((x-3.17)/.315)-.5);
        float darkBed=smoothstep(.457,.505,gap);
        float mottled=texture2D(mineral,local.xz*.51).g;
-       surfaceColor=mix(original,vec3(.417,.226,.159),.69)*(.84+.51*mottled);
+       mottled*=.63+.61*variation(vec2(floor((x-3.17)/.315),floor((z-9.96)/1.876)));
+       surfaceColor=mix(original,vec3(.477,.241,.165),.69)*(.84+.51*mottled);
        surfaceColor*=1.-.65*darkBed;
        returned+=.13;
-       fill=1.91;
+       fill=2.23;
        bounceHue=vec3(1.,.619,.468);
      }
    }else if(y<.28 && x>2.775 && x<2.93){
@@ -271,16 +286,16 @@ const gallery = `
           vec2((patina-.32)*.042,(wear-.31)*.177);
         tilt.y+=.022*(variation(floor(grid+.5))-.5);
         vec2 probe=vec2(t.x,1.-t.y)+tilt;
-        float blur=mix(3.5,1.91,clamp(polish*.61,0.,1.));
+        float blur=mix(2.72,1.44,clamp(polish*.61,0.,1.));
         vec3 bounced=textureLod(mirrorRadiance,probe,blur).rgb;
-        float fresnel=.11+.89*pow(1.-min(1.,abs(viewRay.y)),3.);
+        float fresnel=.15+.85*pow(1.-min(1.,abs(viewRay.y)),3.);
         float energy=mirrorStrength*polish*fresnel*(1.-.72*joint);
         total+=energy*(bounced*vec3(1.05,.889,.752)-total*.33);
      }
    }
    if(pillar || (x>2.85 && x<3.27 && y>3.6)){
      float edge=pow(1.-clamp(abs(dot(axisNormal,viewRay)),0.,1.),4.);
-     total+=lamp*vec3(.089,.061,.046)*(.28+.82*edge)*(.44+surfaceColor.r);
+     total+=lamp*vec3(.082,.049,.037)*(.28+.82*edge)*(.44+surfaceColor.r);
    }
    float confidence=smoothstep(9.99,10.39,z)*(1.-smoothstep(31.95,33.11,z));
    outgoingLight=mix(outgoingLight,total,confidence);
@@ -299,7 +314,7 @@ const crown = `
    float joint=smoothstep(.42,.5,abs(fract(p.x/.277+.5*mod(floor(h),2.))-.5));
    float burn=variation(vec2(floor(h),floor(p.x/.277)));
    float textureValue=.76+.38*noise+.28*burn-.17*mortar-.06*joint;
-   vec3 terracotta=mix(vec3(1.33,.189,.034),vec3(2.61,.61,.087),smoothstep(2.38,6.26,y));
+   vec3 terracotta=mix(vec3(1.301,.179,.028),vec3(2.47,.633,.098),smoothstep(2.49,6.58,y));
    outgoingLight=(solar*.37+lamp*terracotta*textureValue)*(.91+.06*sin(3.1*y));
  }else if(y<1.84 && y>.05 && z<1.){
     vec2 q=vec2(atan(local.x,-local.z)*24.,y*4.1);
@@ -327,7 +342,10 @@ const crown = `
    outgoingLight*=1.+.23*(age-.31)+.18*(fleck-.31);
  }
 
- if(diffuseColor.r<.018 && z<0.)outgoingLight*=.06;
+ if(diffuseColor.r<.018 && z<0.){
+    outgoingLight*=.06;
+    if(y<1.78)outgoingLight+=lamp*vec3(.23,.089,.027)*exp(-1.86*(y-.29));
+ }
  if(y>=9.87 && x<.69){
    float rib=pow(abs(cos(atan(local.x,local.z)*5.)),8.);
    float polish=pow(max(0.,dot(axisNormal,normalize(vec3(-.41,.24,1.)))),7.);

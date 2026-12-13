@@ -136,6 +136,8 @@ export function terrain(): THREE.Group {
         `
       #if defined(USE_FOG) && defined(FOG_EXP2)
         float optical = fogDensity * vFogDepth;
+        float nocturnal = 1. - smoothstep(.031,.296,fogColor.r);
+        gl_FragColor.rgb *= 1. - .82 * nocturnal;
         float strength = 1. - exp(-0.92 * optical - 0.14 * optical * optical);
         vec3 tint = mix(vec3(0.57,0.77,1.03),vec3(1.0),smoothstep(0.0003,0.0015,fogDensity));
         gl_FragColor.rgb = mix(gl_FragColor.rgb, fogColor * tint, strength);

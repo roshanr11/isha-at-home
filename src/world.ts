@@ -224,9 +224,15 @@ export function create(canvas: HTMLCanvasElement) {
           }
         }
       }
-      reflect(arcade && !moving && Math.abs(u) < 8.71 && v > 15.1 && v < 42 && y < 6 && facing > 0.46, wet)
-      if (film && !day && !moving && Math.abs(u) < 56 && Math.abs(v) < 75 && y < 24) film(scene, cam)
+      const extra = reflect(
+        arcade && !(low && moving) && Math.abs(u) < 8.71 && v > 15.1 && v < 42 && y < 6 && facing > 0.46,
+        wet,
+      )
+      if (film && !day && !(low && moving) && Math.abs(u) < 56 && Math.abs(v) < 75 && y < 24)
+        film(scene, cam)
       else renderer.render(scene, cam)
+      renderer.info.render.calls += extra.calls
+      renderer.info.render.triangles += extra.triangles
       for (const obj of [...scene.children])
         if (obj instanceof T.BoxHelper) {
           scene.remove(obj)

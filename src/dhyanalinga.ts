@@ -116,9 +116,9 @@ function dome() {
     const a = ((i + 0.5) * PI) / 14
     for (const radius of [11.62, 11.02]) {
       const tri = new T.BufferGeometry().setFromPoints([
-        new T.Vector3(-0.38, 2.065, 0),
-        new T.Vector3(0.38, 2.065, 0),
-        new T.Vector3(0, 2.94, -0.049),
+        new T.Vector3(-0.282, 2.065, 0),
+        new T.Vector3(0.282, 2.065, 0),
+        new T.Vector3(0, 2.738, -0.049),
       ])
       tri.setAttribute('uv', new T.Float32BufferAttribute([0, 0, 1, 0, 0.5, 1], 2))
       tri.computeVertexNormals()
@@ -365,20 +365,20 @@ function lit(group: T.Group, shell = 0) {
      }
      if(z>13. && y>3.43 && x>2.79 && x<8.72)glow=vec3(1.,.465,.26);
      if(z<2. && z>-2. && x<1.48 && y>.47)pool*=1.32;
-     if(z>2.75 && z<6.8 && y<.335 && x<3.15 && axisNormal.y>.8){
-       float posts=length(max(abs(vec2(x-.775,z-5.36))-vec2(.092,.1),0.));
-       float bowl=max(0.,length(vec2(x,z-4.83))-.254);
+     if(z>2.75 && z<8.4 && y<.335 && x<3.15 && axisNormal.y>.8){
+       float posts=length(max(abs(vec2(x-.775,z-6.96))-vec2(.092,.1),0.));
+       float bowl=max(0.,length(vec2(x,z-6.43))-.254);
        float stepEdge=length(max(vec2(x-2.645,z-3.225),0.));
        ao*=1.-.85*exp(-posts*8.)-.62*exp(-bowl*5.)-.74*exp(-stepEdge*9.);
      }
-     if(x<1.36 && z>4.2 && z<5.64 && y>=.321 && y<1.28){
+     if(x<1.36 && z>5.8 && z<7.24 && y>=.321 && y<1.28){
        if(y>.34 || axisNormal.y<.85)pool*=.34+.28*max(0.,axisNormal.y);
      }
      if(y<.36 && axisNormal.y<.5){
        if(z>10. && z<14.3 && x<1.94)pool=.16;
        if(x>2.83 && x<8.77 && z>10.)pool=.29;
      }
-     if(x<.62 && z<.8 && z>-.8 && y>3.91)
+     if(x<.62 && z<.8 && z>-.8 && y>3.744)
        outgoingLight+=lamp*vec3(2.6,1.26,.53)*pow(max(0.,dot(axisNormal,normalize(vec3(-.46,1.,.47)))),8.);
      if(z>10. && z<13.3 && x<2.7 && y>1.68 && y<3.18)pool+=.09;
      if(z>10. && z<13.3 && x<2.7 && y<1.68 && x>1.56 && axisNormal.y<.8)pool*=.57;
@@ -532,13 +532,16 @@ function glimpse(f: Forms) {
   f.lathe(black, 0, 1.32, 0, [
     [0, 0],
     [0.57, 0],
-    [0.57, 2.57],
-    [0.54, 2.75],
-    [0.45, 2.92],
-    [0.27, 3.06],
-    [0, 3.12],
+    [0.57, 2.321],
+    [0.559, 2.434],
+    [0.525, 2.549],
+    [0.465, 2.653],
+    [0.387, 2.737],
+    [0.276, 2.809],
+    [0.158, 2.855],
+    [0, 2.871],
   ])
-  for (let j = 0; j < 6; j++) f.post(gold, 0, 1.57 + 0.408 * j, 0, 0.579, 0.022)
+  for (let j = 0; j < 6; j++) f.post(gold, 0, 1.57 + 0.379 * j, 0, 0.579, 0.022)
   f.post(cloth, 0, 2.16, 0, 0.585, 0.091)
   f.box(cloth, 0, 1.79, 0.6, 0.19, 0.79, 0.061)
   for (const s of [-1, 1]) {
@@ -546,7 +549,7 @@ function glimpse(f: Forms) {
     f.box(ashlar, s * 4.85, 1.99, 10.48, 3.7, 3.53, 0.5)
     f.box(dark, s * 4.64, 1.89, 11.13, 3.29, 3.25, 0.37)
     f.box(ebony, s * 4.59, 1.56, 11.34, 2.76, 2.61, 0.085)
-    f.box(ashlar, s * 2.6, 1.83, 12.67, 0.7, 3.12, 0.81, 1.4)
+    f.box(ashlar, s * 2.6, 1.684, 12.67, 0.7, 2.832, 0.81, 1.4)
   }
   // Segmented masonry intrados, with a shallower opening on the approach side.
   for (let course = 0; course < 7; course++) {
@@ -571,6 +574,15 @@ function glimpse(f: Forms) {
         0.73,
       ).rotation.z = angle
     }
+  }
+  // Follow the low outer arch with a continuous dressed stone spandrel.
+  // The photograph shows masonry below the hood rather than two open gaps.
+  for (let j = -5; j <= 5; j++) {
+    const x = j * 0.395
+    const a = Math.asin(x / (3.23 * 0.762))
+    const base = 0.744 * (0.71 + 3.197 * Math.cos(a))
+    const top = 3.127 - (0.104 * (x * x)) / 4
+    dress(f, stone, x, (base + top) / 2, 12.46, 0.39, top - base, 0.685, 0.01, 1.52, 0.26)
   }
   f.box(ashlar, 0, 3.074, 11.48, 3.7, 0.236, 1.72)
   // Low lamp plinth and descending garland seen in dh-portal-close.
@@ -611,7 +623,7 @@ function glimpse(f: Forms) {
     link,
     0,
     0.322,
-    4.83,
+    6.43,
     [
       [0, 0],
       [0.21, 0],
@@ -627,8 +639,8 @@ function glimpse(f: Forms) {
     36,
   )
   for (const s of [-1, 1]) {
-    f.box(stone, s * 0.775, 0.79, 5.36, 0.184, 0.943, 0.2)
-    for (const h of [0.52, 0.804, 0.963, 1.147]) f.ball(bronze, s * 0.775, h, 5.462, 0.026, 0.026, 0.018, 8)
+    dress(f, stone, s * 0.775, 0.79, 6.96, 0.184, 0.943, 0.2, 0.008)
+    for (const h of [0.52, 0.804, 0.963, 1.147]) f.ball(bronze, s * 0.775, h, 7.062, 0.026, 0.026, 0.018, 8)
   }
   for (const sag of [0.223, 0.439, 0.602]) {
     // Solve a*(cosh(halfSpan/a)-1) = sag for each hanging chain.
@@ -643,10 +655,19 @@ function glimpse(f: Forms) {
       link,
       Array.from({ length: 15 }, (_, j) => {
         const x = (0.775 * (j - 7)) / 7
-        return [x, 0.963 - sag + hi * (Math.cosh(x / hi) - 1), 5.476]
+        return [x, 0.963 - sag + hi * (Math.cosh(x / hi) - 1), 7.076]
       }),
-      0.012,
+      0.006,
     )
+    const span = 2 * hi * Math.sinh(0.775 / hi)
+    const count = Math.round(span / 0.056)
+    for (let k = 0; k < count; k++) {
+      const x = hi * Math.asinh((((k + 0.5) / count - 0.5) * span) / hi)
+      const y = 0.963 - sag + hi * (Math.cosh(x / hi) - 1)
+      const mesh = f.add(new T.TorusGeometry(0.015, 0.004, 4, 10), link, x, y, 7.076)
+      mesh.scale.x = 2.06
+      mesh.rotation.set(k % 2 ? 1.117 : -0.371, 0, Math.atan(Math.sinh(x / hi)), 'ZXY')
+    }
   }
 }
 export function sanctuary() {
@@ -656,8 +677,8 @@ export function sanctuary() {
   slab.color.multiplyScalar(1.36)
   f.box(slab, 0, -0.055, 29.6, 18, 0.15, 36, 3.6)
   f.box(pavers, 0, -0.053, 61.4, 10, 0.13, 28.4, 3.2)
-  f.box(dark, 0, 0.14, 14.34, 5.8, 0.24, 1.52)
-  f.box(stone, 0, 0.27, 14.34, 5.8, 0.073, 1.56)
+  f.box(dark, 0, 0.14, 14.34, 4.16, 0.24, 1.52)
+  f.box(stone, 0, 0.27, 14.34, 4.176, 0.073, 1.56)
   for (const s of [-1, 1]) {
     f.box(slab, s * 5.83, 0.142, 21.31, 6, 0.235, 22.02, 3.6)
     f.box(stone, s * 2.86, 0.14, 21.31, 0.11, 0.235, 22.02)

@@ -32,7 +32,7 @@ export function reflection(
   return function update(visible: boolean, wet: boolean) {
     specular.value = null
     strength.value = 0
-    if (!visible || cam.position.y <= 0.04) return
+    if (!visible || cam.position.y <= 0.04) return { calls: 0, triangles: 0 }
     eye.position.copy(cam.position)
     eye.position.y = 0.04 - cam.position.y
     eye.rotation.set(-cam.rotation.x, cam.rotation.y, 0, 'YXZ')
@@ -46,9 +46,11 @@ export function reflection(
     renderer.shadowMap.enabled = false
     renderer.setRenderTarget(image)
     renderer.render(scene, eye)
+    const count = { calls: renderer.info.render.calls, triangles: renderer.info.render.triangles }
     renderer.setRenderTarget(target)
     renderer.shadowMap.enabled = shadows
     specular.value = image.texture
-    strength.value = wet ? 0.39 : 0.142
+    strength.value = wet ? 0.49 : 0.232
+    return count
   }
 }
