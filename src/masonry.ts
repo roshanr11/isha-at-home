@@ -254,16 +254,16 @@ export function hood(f: Forms) {
   // modeled cheek, brow and ridge meeting the neck.
   const stone = surface('gneiss', 0x3a3332, 0.67, 0.13)
   for (let j = -3; j <= 3; j++) {
-    const x = j * 0.374,
-      y = 4.98 - 0.025 * j * j
-    const a = j * 0.214
+    const x = j * 0.356,
+      y = 4.951 - 0.039 * j * j
+    const a = j * 0.233
     const pts = []
     for (let i = 0; i <= 7; i++) {
       const t = i / 7
-      pts.push([x * Math.sin(t * 1.55), 3.868 + (y - 3.868) * t, 13.821 + 0.372 * t * t])
+      pts.push([x * Math.pow(t, 1.56), 3.868 + (y - 3.868) * t, 13.821 + 0.372 * t * t])
     }
-    f.rope(stone, pts, 0.224)
-    const skull = f.ball(stone, x, y, 14.138, 0.497, 0.385, 0.292, 24)
+    f.rope(stone, pts, 0.193)
+    const skull = f.ball(stone, x, y, 14.138, 0.479, 0.369, 0.289, 24)
     skull.rotation.z = -a
     f.ball(stone, x, y - 0.057, 14.356, 0.231, 0.134, 0.17).rotation.z = -a
     f.ball(stone, x, y - 0.143, 14.339, 0.186, 0.094, 0.137).rotation.z = -a

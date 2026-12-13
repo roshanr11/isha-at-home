@@ -163,7 +163,7 @@
       "projected": [
         [
           500.0,
-          106.41
+          93.04
         ],
         [
           500.0,
@@ -189,7 +189,7 @@
       "errors": [
         [
           -1.0,
-          8.41
+          -4.96
         ],
         [
           0.0,
@@ -212,7 +212,7 @@
           3.45
         ]
       ],
-      "rmsePerCoordinate": 4.724
+      "rmsePerCoordinate": 4.298
     }
   },
   "clear": {
@@ -372,7 +372,7 @@
       "projected": [
         [
           500.0,
-          134.29
+          122.69
         ],
         [
           500.0,
@@ -398,7 +398,7 @@
       "errors": [
         [
           -1.0,
-          36.29
+          24.69
         ],
         [
           0.0,
@@ -421,7 +421,7 @@
           0.92
         ]
       ],
-      "rmsePerCoordinate": 13.047
+      "rmsePerCoordinate": 10.549
     }
   },
   "ventChecksByFullCirclePitch": {

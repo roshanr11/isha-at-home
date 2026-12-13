@@ -102,16 +102,19 @@ entry(
   original,
 )
 for (const [file, refs] of Object.entries({
-  dhyanalinga: ['dh-night-axial', 'dh-portal-close', 'ta-dhyanalinga'],
+  dhyanalinga: ['dh-inner-wide', 'dh-night-axial', 'dh-portal-close', 'ta-dhyanalinga'],
   masonry: ['dh-night-axial', 'ta-dhyanalinga'],
-  arcade: ['dh-night-axial'],
+  arcade: ['dh-night-axial','dh-portal-close','dh-inner-wide'],
   lens: [],
   floor: [],
-  nandi: ['dh-tour-2026'],
+  nandi: ['dh-tour-2026','osm-nandi','pond-court-photo'],
   workshop: ['ta-construction'],
-  devi: ['devi-ritual', 'osm-campus'],
-  adiyogi: ['pm-2017', 'kovai-front', 'guru-2019', 'kovai-angle'],
-  campus: ['osm-campus'],
+  devi: ['devi-roof','devi-ritual', 'osm-campus'],
+  adiyogi: ['kovai-walk','pm-2017', 'kovai-front', 'guru-2019', 'kovai-angle'],
+  campus: ['osm-campus','osm-ponds','pond-bridge-photo','pond-court-photo'],
+  shore: ['osm-ponds'],
+  forecourt: ['pond-court-photo','osm-nandi'],
+  chamber: ['dh-inner-wide'],
   grounds: ['osm-campus'],
   grove: [],
   planting: ['dh-campus-aerial'],
@@ -136,6 +139,9 @@ for (const path of ['src/terrain.b64', 'data/terrain-horizon.json'])
     sources.get('dem-velliangiri').rights,
     ['dem-velliangiri'],
   )
+entry('data/osm-sample.json','Derived geographic database','python3 scripts/extract-osm.py',
+  '© OpenStreetMap contributors, ODbL 1.0. See research/geo.md.',
+  ['osm-ponds','osm-nandi','osm-shrines'])
 for (const path of ['data/landmarks.json', 'data/routes.json'])
   entry(
     path,

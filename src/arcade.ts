@@ -1,3 +1,4 @@
+import { chamberLight } from './chamber'
 import { specular, strength, viewSize } from './floor'
 import * as T from 'three'
 import { texture } from './forms'
@@ -21,6 +22,7 @@ uniform sampler2D patchLighting;
 uniform sampler2D mineral;
 uniform sampler2D mirrorRadiance;
 uniform float mirrorStrength;
+uniform float lampRows;
 uniform vec2 viewSize;
 // Derivatives inside divergent branches are undefined. The caller computes
 // the sample footprint unconditionally, before choosing a surface finish.
@@ -56,6 +58,7 @@ export function illuminate(shader: T.WebGLProgramParametersWithUniforms, o: T.Me
     shader.fragmentShader = '#define SPLIT_STONE\n varying vec4 margins;\n' + shader.fragmentShader
   }
   if (!shell && !layer.aligned) return
+  shader.uniforms.lampRows = chamberLight
   shader.uniforms.mirrorRadiance = specular
   shader.uniforms.mirrorStrength = strength
   shader.uniforms.viewSize = viewSize
@@ -73,7 +76,7 @@ export function illuminate(shader: T.WebGLProgramParametersWithUniforms, o: T.Me
     'varying vec3 bakedLight; varying vec3 eyeLocal; uniform highp sampler2D vertexLighting; uniform highp int batchOffset;\n' +
     shader.vertexShader.replace(
       '#include <begin_vertex>',
-      '#include <begin_vertex>\n' + (shell ? 'bakedLight=vec3(0.); eyeLocal=vec3(0.);' : vertex),
+      '#include <begin_vertex>\n' + (shell ? 'bakedLight=vec3(0.); eyeLocal=transpose(mat3(modelMatrix))*(cameraPosition-modelMatrix[3].xyz);' : vertex),
     )
   shader.fragmentShader =
     uniforms +
@@ -112,7 +115,7 @@ const gallery = `
        outgoingLight*=.06;
      #endif
      outgoingLight+=lamp*vec3(.062,.022,.009)*rough*max(0.,graze+.08);
-     outgoingLight*=vec3(.62,.29,.154);
+     outgoingLight*=vec3(.69,.364,.128);
    }else if(y>1.658 && y<3.17){
      float distanceIn=max(0.,z-10.36);
      outgoingLight*=rough*(1.+.26*graze)*vec3(.91,.46,.26)*exp(-distanceIn*.86);
@@ -123,9 +126,40 @@ const gallery = `
      float archStone=(.71+.56*variation(floor(bed)))*(1.-.49*smoothstep(.441,.499,seam));
      float high=exp(-.94*distanceIn)*(.36+.64*overhead);
      outgoingLight+=lamp*vec3(.685,.177,.009)*rough*high*archStone;
+     outgoingLight+=lamp*vec3(.324,.093,.004)*rough*archStone*overhead*exp(-1.44*x*x);
      outgoingLight*=vec3(1.,.88,.35);
      outgoingLight+=lamp*vec3(.092,.029,.011)*exp(-.61*(z-10.))*rough;
    }
+ }
+ // The front rim and pier courses catch aisle light on the outward face.
+ // Keep this independent of the dark inner surface of the same arch.
+ if(z>12.26 && z<13.97 && x<2.795 && y>.316 && y<3.141) {
+    float face=smoothstep(.21,.88,axisNormal.z);
+    float inset=exp(-2.9*max(0.,13.46-z));
+    float high=smoothstep(1.49,2.28,y);
+    float cut=stoneSample(local.xy*.93,footprint*.92).r;
+    float seam=stoneSample(local.xy*2.4,footprint*2.46).g;
+    float contrast=.49+.69*cut+.81*seam;
+    float hood=1.-.62*smoothstep(2.62,3.16,y)*exp(-2.02*x*x);
+    float shade=exp(-2.8*max(0.,x-2.249));
+    float block=clamp(.29+diffuseColor.r*2.85,.42,1.16);
+    vec3 arch=vec3(.376,.131,.044)*contrast*hood*shade*(.61+.39*high);
+    vec3 pier=mix(arch*.57,arch*1.23,inset)*block;
+    float burn=smoothstep(12.65,13.19,z);
+    vec3 base=outgoingLight*mix(1.,.12,burn);
+    if(x<1.81 && y<2.34 && axisNormal.z<.31)base*=1.-.84*smoothstep(12.19,13.31,z);
+    // Carved bands around the throat have a much lower albedo than
+    // freshly split stone. Light from the inner floor reaches the soffit.
+    float radial=length(vec2(x,y-.381));
+    float rim=(1.-smoothstep(2.37,2.426,radial))*smoothstep(1.56,1.89,y);
+    float line=exp(-96.*abs(radial-2.124))+exp(-88.*abs(radial-2.251));
+    float bed=1.-.25*smoothstep(.432,.493,abs(fract(atan(x,y-.381)*11.8)-.5));
+    float under=smoothstep(.21,.77,-axisNormal.y)*smoothstep(1.98,2.26,y);
+    vec3 lip=vec3(.124,.034,.006)*under*contrast;
+    pier*=mix(vec3(.942,.677,.509),vec3(.071,.041,.022),rim);
+    pier*=1.-.51*line;
+    vec3 returned=lip+face*pier*mix(1.,bed,smoothstep(1.86,2.33,y));
+    outgoingLight=mix(outgoingLight,base+returned,lamp);
  }
  // Burnished copper bands, split stone and the metallic glint from individual
  // lamp cups are shaded in object coordinates. No image of the interior.
@@ -210,6 +244,39 @@ const gallery = `
    }
  }
 
+ // Reflect the small border lights on the dark paving. Directions and
+ // offsets are locked to the actual lamp runs, including the lower edge.
+ if(lampRows>.5 && z<10.12 && y<4.32) {
+    if(y<.34 && axisNormal.y>.87){
+       float range=max(0.,z-7.16);
+       float shimmer=stoneSample(local.xz*vec2(3.,.76),footprint*1.58).r;
+       float strip=exp(-abs(fract((x+.021)/.064)-.5)*8.);
+       float lit=exp(-range*3.01)*smoothstep(7.01,7.16,z)*(1.-smoothstep(.86,.93,x));
+       float side=exp(-abs(x-.93)*12.)*smoothstep(3.8,4.6,z)*(1.-smoothstep(7.,7.26,z));
+       float sideLamp=exp(-abs(x-2.48)*1.94)*exp(-abs(z-3.21)*.96);
+       outgoingLight*=vec3(.083,.084,.036);
+       float ripple=stoneSample(local.xz*vec2(1.35,.148),footprint*.74).g;
+       float streak=exp(-3.82*abs(x-.82))*exp(-1.22*abs(z-3.72));
+       float stripes=streak+.31*exp(-.77*abs(x-2.43+ripple*.33));
+       float shine=exp(-abs(z-3.2)*.54)*stripes*(.39+ripple);
+       outgoingLight+=vec3(.462,.167,.025)*shine*shimmer;
+       outgoingLight+=vec3(.116,.047,.005)*max(.0,axisNormal.y)*shimmer;
+       outgoingLight+=vec3(1.52,.55,.103)*(.43+shimmer)*
+          (lit*(.05+.77*strip)+side*.15+sideLamp*.36);
+    }else if(y>.32 && z>5.8 && z<7.3){
+       outgoingLight*=vec3(.62,.69,.36);
+       float torch=exp(-abs(z-7.12)*4.1)*exp(-abs(y-.36)*3.28);
+       outgoingLight+=torch*vec3(.67,.281,.034);
+    }else if(y>1.49 && abs(z)<.73){
+       outgoingLight*=vec3(.61,.293,.242);
+    }
+ }
+ if(z>13.39 && z<15.48 && y<.324 && x<2.104 && y>.012) {
+   float stone=stoneSample(local.xz*.753,footprint).r;
+   float rise=.036+.964*max(0.,axisNormal.y);
+   outgoingLight*=vec3(.57,.43,.31)*(.47+.24*stone);
+   outgoingLight+=vec3(.248,.088,.039)*lamp*rise*(.55+.8*stone);
+ }
  if(z>10. && z<33.98 && x<8.86 && (x>2.8 || z>14.93) && y<4.13){
    bool galleryWall=abs(x-8.68)<.006 && abs(axisNormal.x)>.94 && y>.24;
    bool path=y<.266 && y>.01 && x<8.71 && axisNormal.y>.88;
@@ -249,7 +316,7 @@ const gallery = `
        direct*=mix(1.,smoothstep(.24,.945,direct),smoothstep(24.2,26.8,z));
        direct*=.974+.664*smoothstep(25.7,28.2,z);
        direct+=.68*exp(-2.*abs(z-15.35));
-       fill=.035;
+       fill=.035+.124*smoothstep(26.72,28.99,z);
        float edgeAO=.6+.4*smoothstep(0.,.23,2.81-x);
        returned*=edgeAO;
      }
@@ -320,7 +387,7 @@ const gallery = `
    }else if(ceiling){
      surfaceColor=mix(original,vec3(.41,.199,.128),smoothstep(.06,.245,original.r)*.41);
      incidence=vec3(1.,.52,.285);
-     returned*=2.17;
+     returned*=2.64;
      direct=min(direct*.6,1.14);
      fill=.77;
      float tiles=3.94-.093*(x-3.24)-y;
@@ -332,7 +399,7 @@ const gallery = `
        surfaceColor=mix(original,vec3(.477,.241,.165),.69)*(.84+.51*mottled);
        surfaceColor*=1.-.65*darkBed;
        returned+=.13;
-       fill=2.33;
+       fill=2.87;
        bounceHue=vec3(1.,.619,.468);
      }
    }else if(y<.28 && x>2.775 && x<2.93){
@@ -409,6 +476,25 @@ const crown = `
    float scar=fract((y+.028*noise)*1.38);
    outgoingLight*=.99-.22*exp(-scar*27.);
    outgoingLight*=.92+.19*stoneSample(p*vec2(.3,.92),footprint*.64).g;
+   if(lampRows>.5) {
+      // Angles measured around the central axis. Grazing light broadens
+      // across successive horizontal brick courses above each second bay.
+      float sector=atan(local.x,-local.z)*4.933803;
+      float offset=abs(mod(abs(sector)-1.,3.)-1.5);
+      if(abs(sector)>9.93)offset=2.;
+      if(abs(sector)<1.)offset=2.;
+      float reach=smoothstep(2.14,6.75,y);
+      float taper=1.-smoothstep(5.51,9.16,y);
+      float spread=.083+.461*reach;
+      float fall=exp(-1.54*offset*offset/(spread*spread));
+      float key=(.123+fall*4.27*taper+.059*reach)*(.67+.91*noise);
+      float scratch=stoneSample(p*vec2(.42,2.01),footprint*.76).g;
+      float radiance=(.43+.79*scratch+.45*noise)*mix(textureValue,1.,.39)*(1.-.084*mortar);
+      float rib=exp(-64.*abs(fract((y-.31)*1.54+noise*.062)-.51));
+      radiance*=1.-.37*rib;
+      outgoingLight=key*vec3(1.,.378,.062)*radiance;
+      outgoingLight+=vec3(.53,.166,.017)*exp(-6.1*abs(y-2.066));
+   }
  }else if(y<1.84 && y>.05 && z<1.){
     vec2 q=vec2(atan(local.x,-local.z)*24.,y*4.1);
     q.x+=mod(floor(q.y),2.)*.48;
@@ -420,6 +506,7 @@ const crown = `
  if(z<0. && y>1.467 && y<2.073){
    outgoingLight+=lamp*vec3(.917,.236,.041);
  }
+ if(lampRows>.5 && y<2.07)outgoingLight*=vec3(.24,.194,.093);
  #else
  if(z<0. && y>.28 && y<1.934){
    // Irregular dressed courses under the ring. The bays are recessed
@@ -454,6 +541,25 @@ const crown = `
  if(diffuseColor.r<.018 && z<0.){
     outgoingLight*=.06;
     if(y<1.78)outgoingLight+=lamp*vec3(.23,.089,.027)*exp(-1.86*(y-.29));
+ }
+ if(y>8.19 && y<9.82 && length(local.xz)<.861){
+    vec3 V=normalize(eyeLocal-local);
+    vec3 R=reflect(-V,normalize(axisNormal));
+    float azimuth=atan(R.x,R.z);
+    float rays=pow(.5+.5*cos(6.5*azimuth+.85+1.98*R.z),17.);
+    float horizon=exp(-abs(R.y+.661)*7.24);
+    float dish=smoothstep(9.32,9.49,y);
+    float gleam=pow(max(0.,dot(R,normalize(vec3(.24,.62,.84)))),32.);
+    float band=.046+(.18+2.64*rays)*horizon+2.04*gleam+.25*max(0.,axisNormal.z);
+    band*=.63+1.19*stoneSample(local.xy*.53,footprint*.63).g;
+    outgoingLight=vec3(.94,.382,.048)*band*mix(1.,.049,dish);
+ }
+ if(lampRows>.5 && y<2.86) {
+   float a=atan(local.x,-local.z)*4.933803;
+   float halo=exp(-16.*abs(fract(a)-.5));
+   outgoingLight*=vec3(.214,.198,.167);
+   outgoingLight+=vec3(.777,.254,.055)*exp(-7.21*abs(y-2.09))*(.35+halo);
+   outgoingLight+=vec3(1.09,.424,.057)*halo*exp(-6.48*abs(y-2.55));
  }
  if(y>=9.87 && x<.69){
    float rib=pow(abs(cos(atan(local.x,local.z)*5.)),8.);

@@ -118,6 +118,36 @@
     "register": "data/devi-sources.json"
   },
   {
+    "id": "devi-roof",
+    "title": "Linga Bhairavi Temple, Isha Yoga Center · annotated overhead view",
+    "publisher": "ehky2882, TRAVEL-GUIDED-TOUR on GitHub, crediting @blessedarch",
+    "url": "https://github.com/ehky2882/TRAVEL-GUIDED-TOUR/blob/e221e4480bb8f5cc3a2b362ff5bb89096da561e0/images/linga-bhairavi-temple-isha-yoga-center-blessedarch_hero.webp",
+    "accessed": "2026-12-14",
+    "publicationDate": null,
+    "eventDate": null,
+    "captureDate": null,
+    "observedBy": "2026-09-13",
+    "location": "Isha Yoga Center, Coimbatore per the accompanying Tours.json record",
+    "locator": "1200 × 900 WebP. Central roof and adjacent cover. Tours.json stop 58123474-016F-566D-BECF-C134F42472FE links the still to Coimbatore and credits the reel.",
+    "camera": "Near-overhead view rotated in presentation, triangular tip towards top. Platform, scale and original orientation unknown.",
+    "claims": [
+      "A pale roof around a smaller dark triangular feature adjoins a darker grey rectangular surface. Repeated curved roofs are visible to the right.",
+      "The accompanying travel listing names Coimbatore. The adjacent roof group is consistent with the separate campus overview."
+    ],
+    "conflicts": [
+      "Large red graphic triangles, blur and vegetation obscure portions of the roofs. The annotation is not a measured plan. Neither the material of the dark opening nor the public entrance is resolved.",
+      "The 13 September 2026 repository date records the archived copy. Neither the reel nor the underlying image has a verified capture date or established original provider."
+    ],
+    "rights": "Third-party image and graphic. Original imagery provider, attribution terms and redistribution rights unresolved.",
+    "status": "inspected",
+    "sha256": "d462992cbbddd85ca69f0d4246ecca64f016f70d35a7ceb1f9dee223d7c68b91",
+    "attribution": "@blessedarch per the public travel listing. Underlying image uncredited in the available copy.",
+    "permittedUse": "External link and qualitative visual comparison only. No tracing, extracted geometry, map redistribution or source pixels in the build.",
+    "contextURL": "https://github.com/ehky2882/TRAVEL-GUIDED-TOUR/commit/4217465b97bcfab91baa3bab905ce056cf3385b4",
+    "originalLead": "https://www.instagram.com/reel/DUnwcFEj22H/",
+    "register": "data/devi-sources.json"
+  },
+  {
     "id": "devi-sanctum",
     "title": "Linga Bhairavi, frontal shrine photograph and wallpaper source credits",
     "publisher": "KrishJ4856 on GitHub, image attributed to Travel + Leisure Asia",
@@ -194,6 +224,33 @@
     "permittedUse": "External link only. No portrait, image or derivative included.",
     "status": "inspected",
     "sha256": "e766a7b501e7910833294259c66cedbaa80ae8365162b33dde3fdcf4a0511e0b",
+    "register": "data/dhyanalinga-sources.json"
+  },
+  {
+    "id": "dh-inner-wide",
+    "title": "Dhyanalinga chamber with radiating lamp light",
+    "publisher": "Isha.Sadhguru.org watermark, mirrored by prakr on GitHub",
+    "url": "https://github.com/prakr/wedding_nov_coimbatore/blob/f35b6ccdb97a620145c97f262ef4de6e223a2525/assets/images/isha2.jpg",
+    "accessed": "2026-12-14",
+    "publicationDate": null,
+    "eventDate": null,
+    "captureDate": null,
+    "observedBy": "2026-02-11",
+    "location": "Dhyanalinga chamber, Coimbatore",
+    "locator": "1000 × 600, consecutive recesses, central stone, basin, upper fitting, border lights. Identical file in commit 3ab1f3b1ca1968281e4d5c34ff870d26a024a2f9 on 11 February 2026 IST.",
+    "camera": "Wide view looking inward on the entrance axis, camera angle and focal length inferred. No original lens metadata.",
+    "claims": [
+      "Light fans spread from alternate openings over the brick rings. Rows of small lamps circle the wall and border the platform and basin.",
+      "The dark opening above the center contains a rounded gold-colored object. The shadowed cells beneath the openings have dressed masonry around the sides."
+    ],
+    "conflicts": [
+      "The threshold view shows a different light arrangement. This photograph cannot date the installation or demonstrate that it belongs to a specific festival."
+    ],
+    "attribution": "Isha.Sadhguru.org mark, original photographer unknown",
+    "rights": "No redistribution grant established.",
+    "permittedUse": "Visual comparison and external link. The photograph is not packaged.",
+    "status": "inspected",
+    "sha256": "fb0d4884caeb19e963e8e9c650fc3756d48bf03d790e146a0df58291c5d0a114",
     "register": "data/dhyanalinga-sources.json"
   },
   {
@@ -732,6 +789,32 @@
     "register": "data/sources.json"
   },
   {
+    "id": "kovai-walk",
+    "title": "Adiyogi in daylight from the paved pedestrian approach",
+    "publisher": "prakr / wedding_nov_coimbatore on GitHub",
+    "url": "https://github.com/prakr/wedding_nov_coimbatore/blob/f35b6ccdb97a620145c97f262ef4de6e223a2525/assets/images/isha1.jpg",
+    "accessed": "2026-12-14",
+    "publicationDate": null,
+    "captureDate": null,
+    "eventDate": null,
+    "location": "Coimbatore suggested by the listing and corresponding sculpture, plaza, pavilion and mountain profile.",
+    "camera": "Near the central axis, looking toward the front of the bust.",
+    "locator": "assets/images/isha1.jpg",
+    "status": "viewed",
+    "claims": [
+      "At this distance the roof occupies about 162 of 1000 horizontal pixels and the sculpture about 451.",
+      "The paved approach has dark bands which meet along the axis in shallow chevrons."
+    ],
+    "conflicts": [
+      "The center and width inferred from this view and two other front views differ from the illustrative plan offset. The camera position, focal length and date are unknown."
+    ],
+    "attribution": "Watermark Isha.Sadhguru.org. Photographer unknown. Hosted by prakr.",
+    "rights": "Unknown. No imagery included.",
+    "permittedUse": "Visual reference and link only.",
+    "sha256": "a7a60584151d9344b5eea6462f7f01c4a114f2474a97368f10a7a5ef5aac6be4",
+    "register": "data/adiyogi-sources.json"
+  },
+  {
     "id": "news-2017",
     "title": "Music and dancing at Isha",
     "publisher": "India News Headlines, therohk dataset via NAV-ON-WINDOWS",
@@ -901,6 +984,83 @@
     "register": "data/geo-sources.json"
   },
   {
+    "id": "osm-nandi",
+    "title": "Nandi · OpenStreetMap monument record",
+    "publisher": "HeritageTrail India by dineshrajdhanapathyDD on GitHub",
+    "url": "https://github.com/dineshrajdhanapathyDD/HeritageTrail-India/blob/88a09d9c346fdb5d2e654c6d7a1e7a0a3b7cd187/data/raw/tamil-nadu/osm-overpass/sites.json#L849-L858",
+    "sha256": "63027af5f84a4e21df3296d91bf2e97aee864734fe0f10b32487d2d128e5d345",
+    "accessed": "2026-12-14",
+    "publicationDate": null,
+    "eventDate": null,
+    "captureDate": null,
+    "extractionDate": "2026-10-30",
+    "location": "Isha Yoga Center, Coimbatore, Tamil Nadu, India",
+    "locator": "Raw Overpass node 6027054256. OSM base time 30 October 2026 at 08:13 UTC.",
+    "claims": [
+      "The node explicitly names the monument Nandi and places it west of the two ponds. The record does not date the sculpture or describe its dimensions."
+    ],
+    "conflicts": [
+      "The compiled heritage catalogue labels this single-source point unverified."
+    ],
+    "status": "read",
+    "rights": "© OpenStreetMap contributors, Open Database License 1.0. https://www.openstreetmap.org/copyright",
+    "attribution": "© OpenStreetMap contributors via HeritageTrail India by dineshrajdhanapathyDD on GitHub",
+    "permittedUse": "Selected OSM geographic records under ODbL 1.0. No application code, imagery or unrelated records.",
+    "register": "data/geo-sources.json"
+  },
+  {
+    "id": "osm-ponds",
+    "title": "Coimbatore water bodies · Two ponds east of Nandi",
+    "publisher": "Waterbody Atlas by bytamilan on GitHub",
+    "url": "https://github.com/bytamilan/waterbody-atlas/blob/301b5bb0a42ab7002296835dfaa05c33e38ac54f/viewer/data/districts/coimbatore.geojson",
+    "sha256": "ed35cd4f8e5aed6e2c2b2264ec6689e4f9360752ea6cb699ded2b28f9461153d",
+    "accessed": "2026-12-14",
+    "publicationDate": null,
+    "eventDate": null,
+    "captureDate": null,
+    "extractionDate": "2026-08-30",
+    "location": "Isha Yoga Center, Coimbatore, Tamil Nadu, India",
+    "locator": "Features w640475162 and w640475164. viewer/data/index.json dates the Overpass atlas generation to 30 August 2026.",
+    "claims": [
+      "Two unnamed OSM pond outlines lie between Nandi and Suryakund. Their positions and pairing support the identification as the lotus ponds.",
+      "The model uses the gap between outlines to infer a crossing. These features leave bridge geometry and access permissions unresolved."
+    ],
+    "conflicts": [
+      "Shorelines differ materially from the earlier secondary plan. Survey and construction dates are unknown."
+    ],
+    "status": "read",
+    "rights": "© OpenStreetMap contributors, Open Database License 1.0. https://www.openstreetmap.org/copyright",
+    "attribution": "© OpenStreetMap contributors via Waterbody Atlas by bytamilan on GitHub",
+    "permittedUse": "Selected OSM geographic records under ODbL 1.0. No application code, imagery or unrelated records.",
+    "register": "data/geo-sources.json"
+  },
+  {
+    "id": "osm-shrines",
+    "title": "Coimbatore district · Public shrine locations",
+    "publisher": "South India Temples by Udhayan26 on GitHub",
+    "url": "https://github.com/Udhayan26/south-india-temples/blob/7896d750ab51a84db7416824853252d063e6a651/data/raw/osm/IN-TN/1819317.csv",
+    "sha256": "716c7b0d0c7ad6e42aba9c5a695dd2a93b5c8dde043d07b51209a76fb8d4ae20",
+    "accessed": "2026-12-14",
+    "publicationDate": null,
+    "eventDate": null,
+    "captureDate": null,
+    "extractionDate": "2026-11-21",
+    "location": "Isha Yoga Center, Coimbatore, Tamil Nadu, India",
+    "locator": "Rows 128–130, 132 and 200. The district collector requests Overpass center tags for ways. Rows give 21 November 2026 as last update.",
+    "claims": [
+      "Dhyanalinga way 155640705 has the same reported centre as the earlier map notes. Nearby pins identify Linga Bhairavi, Chandrakund, Suryakund and the Naga Shrine.",
+      "This study uses only the single-source OSM positions in the raw district table. Assemblies from other providers, inferred religious categories and external navigation links are excluded."
+    ],
+    "conflicts": [
+      "A way centre denotes the centre of its bounding box. The Suryakund point is near the west side of the model, not at the hall centre."
+    ],
+    "status": "read",
+    "rights": "© OpenStreetMap contributors, Open Database License 1.0. https://www.openstreetmap.org/copyright",
+    "attribution": "© OpenStreetMap contributors via South India Temples by Udhayan26 on GitHub",
+    "permittedUse": "Selected OSM geographic records under ODbL 1.0. No application code, imagery or unrelated records.",
+    "register": "data/geo-sources.json"
+  },
+  {
     "id": "pm-2017",
     "title": "PM’s speech at the unveiling of the 112-foot Adiyogi",
     "publisher": "Office of the Prime Minister of India, transcript archived by Harsha Devulapalli",
@@ -926,6 +1086,57 @@
     "register": "data/sources.json"
   },
   {
+    "id": "pond-bridge-photo",
+    "title": "Low view across the lotus pond toward the bridge",
+    "publisher": "Wedding Nov Coimbatore archive by prakr on GitHub",
+    "url": "https://github.com/prakr/wedding_nov_coimbatore/blob/3ab1f3b1ca1968281e4d5c34ff870d26a024a2f9/assets/images/isha4.jpg",
+    "sha256": "05f9e55c1594295e6cffdec3b750b58cd0b9038fec62d56ae54413d3ac2167bc",
+    "accessed": "2026-12-14",
+    "publicationDate": null,
+    "eventDate": null,
+    "captureDate": null,
+    "archivedBy": "2026-02-11",
+    "location": "Isha Yoga Center, Coimbatore, Tamil Nadu, India",
+    "locator": "1600 × 500 banner, centre-right. Copy present by 11 February 2026 IST in repository commit time.",
+    "claims": [
+      "A curved bridge with a thin dark rail passes above aquatic planting. Low hedges, palms and a pale pillared wall sit beyond the water. The camera appears to face generally west."
+    ],
+    "conflicts": [
+      "The crop obscures the foot of the bridge. The foreground sculpture lacks a mapped position."
+    ],
+    "status": "viewed",
+    "rights": "Photographer and licence unverified. Reference only.",
+    "attribution": "Wedding Nov Coimbatore archive by prakr on GitHub",
+    "permittedUse": "Visual comparison and link only. No source pixels distributed.",
+    "register": "data/geo-sources.json"
+  },
+  {
+    "id": "pond-court-photo",
+    "title": "Elevated view over the crossing and Nandi court",
+    "publisher": "Isha Sangha frontend by neelmani07 on GitHub",
+    "url": "https://github.com/neelmani07/isha-sangha-frontend/blob/c1b35c52a35b2b0096e0e23ccbe10a88c82bfd3c/public/images/ashram/ashram-velliangiri.jpg",
+    "sha256": "19bc540c7b87acd12c92c62aec6b320814001bed0a54dbed4791bcea5fdb3c0b",
+    "accessed": "2026-12-14",
+    "publicationDate": null,
+    "eventDate": null,
+    "captureDate": null,
+    "archivedBy": "2026-10-24",
+    "location": "Isha Yoga Center, Coimbatore, Tamil Nadu, India",
+    "locator": "1000 × 570 image. Copy present by 24 October 2026 in repository commit time. Camera faces approximately west from the Suryakund side.",
+    "claims": [
+      "Two pale strips with a central gap align with Nandi. The partly curved court has light paving, differently coloured central ground and a colonnade beyond.",
+      "Palms, a low waterside hedge, aquatic leaves and the steep wooded ridge are visible."
+    ],
+    "conflicts": [
+      "The thin rail and central gap are difficult to interpret. The two archive copies may show different configurations. Current public access is unresolved."
+    ],
+    "status": "viewed",
+    "rights": "Photographer and licence unverified. Reference only.",
+    "attribution": "Isha Sangha frontend by neelmani07 on GitHub",
+    "permittedUse": "Visual comparison and link only. No source pixels distributed.",
+    "register": "data/geo-sources.json"
+  },
+  {
     "id": "ridge-holdout",
     "publisher": "Isha watermarked image via ashoksumaniya, landing-page",
     "title": "Adiyogi frontal view and horizon · wallpaper 717",
@@ -949,6 +1160,31 @@
     "attribution": "Isha, mirrored by ashoksumaniya",
     "permittedUse": "External reference only. No photo bundled or used as a texture.",
     "register": "data/terrain-sources.json"
+  },
+  {
+    "id": "spanda-garden-photo",
+    "title": "Garden framed by carved stone pillars · Spanda Hall attribution",
+    "publisher": "Isha Sangha frontend by neelmani07 on GitHub",
+    "url": "https://github.com/neelmani07/isha-sangha-frontend/blob/c1b35c52a35b2b0096e0e23ccbe10a88c82bfd3c/public/images/ashram/spanda-hall.jpg",
+    "sha256": "9f95a0ae9bc75c577de2ee9c9749bd5bb81e50fa980c71a2a709c035859f5a2d",
+    "accessed": "2026-12-14",
+    "publicationDate": null,
+    "eventDate": null,
+    "captureDate": null,
+    "archivedBy": "2026-10-24",
+    "location": "Isha Yoga Center, Coimbatore, Tamil Nadu, India",
+    "locator": "1000 × 567 image labelled spanda-hall.jpg. Copy present by 24 October 2026 in repository commit time.",
+    "claims": [
+      "Carved square piers frame a lawn with stone paths, planting islands, palms and open-sided structures beyond."
+    ],
+    "conflicts": [
+      "The archive filename suggests Spanda. The image supplies no mapped camera position or orientation."
+    ],
+    "status": "viewed",
+    "rights": "Photographer and licence unverified. Reference only.",
+    "attribution": "Isha Sangha frontend by neelmani07 on GitHub",
+    "permittedUse": "Visual comparison and link only. No source pixels distributed.",
+    "register": "data/geo-sources.json"
   },
   {
     "publisher": "Tamil Wikipedia contributors via velkadamban/Tamil-Corpus",

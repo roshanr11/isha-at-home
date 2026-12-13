@@ -112,8 +112,11 @@ export function dome() {
     ring(r, h, d, h < 1.9 ? dark : clay)
   const recess = ebony.clone()
   recess.side = T.DoubleSide
-  for (let i = 1; i < 27; i++) {
-    const a = ((i + 0.5) * PI) / 14
+  // Fit to the independent opening centers in two cameras. The entrance
+  // interrupts the pattern. The number of cells here remains an inference.
+  const pitch = (2 * PI) / 31
+  for (let i = -14; i < 14; i++) {
+    const a = PI + (i + 0.5) * pitch
     for (const radius of [11.62, 11.02]) {
       const tri = new T.BufferGeometry().setFromPoints([
         new T.Vector3(-0.282, 2.065, 0),
@@ -127,15 +130,22 @@ export function dome() {
     // Shallow dark bays behind the piers, as seen through the opening.
     f.box(
       recess,
-      Math.sin(a + PI / 28) * 10.98,
+      Math.sin(a + pitch / 2) * 10.98,
       0.91,
-      Math.cos(a + PI / 28) * 10.98,
+      Math.cos(a + pitch / 2) * 10.98,
       1.25,
       1.13,
       0.1,
-    ).rotation.y = a + PI / 28
+    ).rotation.y = a + pitch / 2
     f.box(ashlar, Math.sin(a) * 10.94, 0.84, Math.cos(a) * 10.94, 0.51, 1.68, 0.48).rotation.y = a
   }
+  // Underside of the central fitting in the wide view. The rounded surface
+  // is visible in projection, but its attachment and depth are uncertain.
+  const mounting = surface('', 0x321b16, .83)
+  const pendant = surface('', 0xc87b29, .31, .73)
+  f.post(mounting, 0, 9.57, 0, .837, .465, .799, 56)
+  f.ball(pendant, 0, 9.047, 0, .83, .698, .83, 56)
+  f.post(pendant, 0, 8.367, 0, .166, .097, .202, 32)
   const cap = gold.clone()
   cap.emissive.set(0xddac35)
   f.post(cap, 0, 9.91, 0, 0.56, 0.21)
@@ -585,9 +595,15 @@ function glimpse(f: Forms) {
   for (let j = -5; j <= 5; j++) {
     const x = j * 0.395
     const a = Math.asin(x / (3.23 * 0.762))
-    const base = 0.744 * (0.71 + 3.197 * Math.cos(a))
+    const base = 0.72 * (0.71 + 3.197 * Math.cos(a))
     const top = 3.127 - (0.104 * (x * x)) / 4
-    dress(f, stone, x, (base + top) / 2, 12.46, 0.39, top - base, 0.685, 0.01, 1.52, 0.26)
+    dress(f, stone, x, (base + top) / 2, 12.58, 0.39, top - base, 0.93, 0.01, 1.52, 0.26)
+  }
+  for (let j = 0; j < 22; j++) {
+    const t = ((j + 0.5) / 22 - .5) * 1.79
+    const block = dress(f, stone, 1.939 * Math.sin(t), .341 + 1.932 * Math.cos(t),
+      13.558, .166, .153, .346, .007, .69, .17)
+    block.rotation.z = -t
   }
   f.box(ashlar, 0, 3.074, 11.48, 3.7, 0.236, 1.72)
   // Low lamp plinth and descending garland seen in dh-portal-close.
@@ -682,8 +698,13 @@ export function sanctuary() {
   slab.color.multiplyScalar(1.36)
   f.box(slab, 0, -0.055, 29.6, 18, 0.15, 36, 3.6)
   f.box(pavers, 0, -0.053, 61.4, 10, 0.13, 28.4, 3.2)
-  f.box(dark, 0, 0.14, 14.34, 4.16, 0.24, 1.52)
-  f.box(stone, 0, 0.27, 14.34, 4.176, 0.073, 1.56)
+  // Thin dressed treads, three stone risers between aisle and threshold.
+  for (let j = 0; j < 3; j++) {
+    const front = 15.42 - j * .406
+    const depth = front - 13.393
+    dress(f, dark, 0, .061 + j * .098, front - depth / 2, 4.087 - .018 * j, .088, depth, .006)
+    dress(f, stone, 0, .101 + j * .098, front + .012 - depth / 2, 4.098 - .018 * j, .028, depth, .004)
+  }
   for (const s of [-1, 1]) {
     f.box(slab, s * 5.83, 0.142, 21.31, 6, 0.235, 22.02, 3.6)
     f.box(stone, s * 2.86, 0.14, 21.31, 0.11, 0.235, 22.02)
@@ -707,10 +728,10 @@ export function sanctuary() {
       piece.position.y > 3.7 ||
       piece.geometry instanceof T.TubeGeometry ||
       piece.geometry instanceof T.LatheGeometry
-    piece.scale.multiply(new T.Vector3(crest ? 0.64 : 0.762, crest ? 1.02 : 0.744, 1))
-    piece.position.x *= crest ? 0.64 : 0.762
-    piece.position.y = crest ? (piece.position.y - 3.91) * 1.02 + 2.85 : piece.position.y * 0.744
-    piece.position.z -= 1.01
+    piece.scale.multiply(new T.Vector3(crest ? 0.61 : 0.748, crest ? 1.118 : 0.72, 1))
+    piece.position.x *= crest ? 0.61 : 0.748
+    piece.position.y = crest ? (piece.position.y - 3.91) * 1.118 + 2.87 : piece.position.y * 0.72
+    piece.position.z -= 0.67
   }
   f.group.add(...[...gate.group.children])
   const g = lit(f.finish())
