@@ -98,3 +98,17 @@ Map information © [OpenStreetMap contributors](https://www.openstreetmap.org/co
 ## Lotus ponds
 
 The [first bridge view](../renders/2026-12-14/ponds-before.png) had flat green banks of water and bright patches with little connection to overhead geometry. The [second view](../renders/2026-12-14/ponds.png) uses the Three.js planar reflector with a local reflected camera and two procedural normal scales. The nearby colonnade and palms now shift across the water as the viewer moves. A simpler normal-mapped surface takes over at roughly 69 m. This improves the appearance of water without adding any geographic evidence for the modeled pool outline or bridge. The still surface, colour, plants, parapet and paving are illustrative.
+
+### Bridge, roof and gate review, 14 December 2026 in India
+
+These comparisons use the application cameras at 800 × 500 pixels in Chromium with software WebGL. Run `node scripts/test-campus.mjs --views=10,12,11` to regenerate the current views in `.cache/campus-camera-*.png`. The shared vegetation changed during this review, so the pairs also show a new canopy and ground cover.
+
+| Camera and simulated local time | Initial frame | Revised frame | Visible correction |
+| --- | --- | --- | --- |
+| 10 · Lotus ponds, 8 am | [Before](../renders/context/2026-12-14-bridge-before.png) | [After](../renders/context/2026-12-14-bridge-after.png) | A continuous arched deck and bevelled pale rails replace the stepped joints. Paving now runs continuously over the arch. The foot of the parapet darkens where it meets the raised curb. |
+| 12 · Suryakund, 10 am | [Before](../renders/context/2026-12-14-vault-before.png) | [After](../renders/context/2026-12-14-vault-after.png) | Roof planes meet at the hips. A visible gap at the rear and a beam protruding through the tiles have been closed. The faceted barrel now has a continuous curve with narrow ribs and variation in the finish. |
+| 11 · Sarpa Vasal, 9 am | [Before](../renders/context/2026-12-14-gateway-before.png) | [After](../renders/context/2026-12-14-gateway-after.png) | Shallow recesses in the stepped wings and a shaded threshold separate masonry from piers. The black hood remains visible against the opening. |
+
+The bridge follows the existing 1.36 m rise above a 7 cm deck. No walking boundary changed. The first planting pass read as a dark solid line along both sides of the approach. The final grass is shorter, sparser and more widely scattered. Each patch uses a seeded texture and receives light from above, with a distance cutoff for the small blades.
+
+The aerial overview (`dh-campus-aerial`) and secondary descriptions (`osm-campus`, `tour-locales`) support the broad forms described above. The photographs needed to check these ground-level perspectives are still missing. Individual paving joints, roof seams, weathering, wing recesses and planting are illustrative. These tests leave the underlying location, geometry and date confidence unchanged.

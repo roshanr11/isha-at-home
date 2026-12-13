@@ -91,8 +91,7 @@ export function campusBlocked(x: number, z: number) {
 const white = surface('granite', 0xf2ffff),
   rust = surface('brick', 0xb78b70)
 white.color.multiplyScalar(3.82)
-const tileRed = surface('clay', 0xd79c7b),
-  deep = surface('basalt', 0x7e7773)
+const deep = surface('basalt', 0x7e7773)
 const pad = surface('', 0x546d30),
   padLight = surface('', 0x7c8b42),
   lotus = surface('', 0xe8a09b)
@@ -186,6 +185,156 @@ function reflectedPond(geometry: T.BufferGeometry) {
   return waterLevel
 }
 
+// Sweep the deck and rails along the very same profile used by walking.
+// Sharing vertices in the longitudinal direction smooths the arch while
+// retaining sharp breaks at the bevels. Texture coordinates are in metres.
+function bridgeSection(x: number, level: number, w: number, h: number, bevel: number, scale: number) {
+  const a = w / 2,
+    b = h / 2,
+    c = bevel
+  const contour = [
+    [-a + c, -b],
+    [a - c, -b],
+    [a, -b + c],
+    [a, b - c],
+    [a - c, b],
+    [-a + c, b],
+    [-a, b - c],
+    [-a, -b + c],
+  ]
+  const pos: number[] = [],
+    tex: number[] = [],
+    faces: number[] = []
+  const steps = 44
+  let u = 0
+  for (let edge = 0; edge < 8; edge++) {
+    const p = contour[edge],
+      q = contour[(edge + 1) % 8]
+    const span = Math.hypot(p[0] - q[0], p[1] - q[1])
+    for (let j = 0; j <= steps; j++) {
+      const z = (22 * j) / steps - 11,
+        y = level + rise(z)
+      const k = pos.length / 3
+      pos.push(x + p[0], y + p[1], z, x + q[0], y + q[1], z)
+      tex.push(u / scale, z / scale, (u + span) / scale, z / scale)
+      if (j < steps) faces.push(k, k + 1, k + 2, k + 2, k + 1, k + 3)
+    }
+    u += span
+  }
+  for (const end of [-1, 1]) {
+    const k = pos.length / 3
+    for (const [u, v] of contour) {
+      pos.push(x + u, level + v, 11 * end)
+      tex.push(u / scale, v / scale)
+    }
+    for (let j = 1; j < 7; j++) {
+      if (end > 0) faces.push(k, k + j, k + j + 1)
+      else faces.push(k, k + j + 1, k + j)
+    }
+  }
+  const section = new T.BufferGeometry()
+  section.setAttribute('position', new T.Float32BufferAttribute(pos, 3))
+  section.setAttribute('uv', new T.Float32BufferAttribute(tex, 2))
+  section.setIndex(faces)
+  section.computeVertexNormals()
+  return section
+}
+
+// The bridge material receives less skylight near the decks and joints.
+// Soft wear near the bases is illustrative and follows the curved deck.
+function bridgeStone() {
+  const mat = surface('granite', 0xededda)
+  mat.color.multiplyScalar(3.52)
+  mat.onBeforeCompile = (shader) => {
+    shader.vertexShader =
+      'varying vec3 bridgePoint;\n' +
+      shader.vertexShader.replace(
+        '#include <begin_vertex>',
+        '#include <begin_vertex>\nbridgePoint=position;',
+      )
+    shader.fragmentShader =
+      'varying vec3 bridgePoint;\n' +
+      shader.fragmentShader.replace(
+        '#include <map_fragment>',
+        `
+      #include <map_fragment>
+      float t=bridgePoint.z/11.;
+      float y=bridgePoint.y-1.36*max(0.,1.-t*t);
+      float light=smoothstep(-.21,.55,y);
+      float wear=texture2D(map,bridgePoint.zy*.32).r;
+      diffuseColor.rgb *= mix(vec3(.40,.39,.29),vec3(1.12),light)*(.88+wear*.54);
+    `,
+      )
+  }
+  return mat
+}
+
+// Batches of low, open grasses soften planting edges. The silhouettes and
+// contact shadows are illustrative, generated once from a fixed seed.
+function plantingMargin(centres: number[][]) {
+  const rng = random(16743)
+  const atlas = document.createElement('canvas')
+  atlas.width = 512
+  atlas.height = 256
+  const ctx = atlas.getContext('2d')!
+  for (let i = 0; i < 142; i++) {
+    const ox = 256 + (rng() - 0.5) * 330,
+      tip = ox + (ox - 256) * 0.37 + (rng() - 0.5) * 124
+    const h = 24 + 228 * rng() ** 1.33
+    const mid = ox + (tip - ox) * 0.15,
+      w = 0.72 + rng() * 2.6
+    const v = 83 + Math.floor(rng() * 87)
+    ctx.fillStyle = 'rgb(' + Math.floor(0.79 * v) + ',' + v + ',' + Math.floor(0.42 * v) + ')'
+    ctx.beginPath()
+    ctx.moveTo(ox - w, 256)
+    ctx.quadraticCurveTo(mid - w, 256 - h * 0.86, tip, 256 - h)
+    ctx.quadraticCurveTo(mid + w, 256 - h * 0.93, ox + w, 256)
+    ctx.fill()
+  }
+  ctx.globalCompositeOperation = 'source-atop'
+  const fade = ctx.createLinearGradient(0, 140, 0, 256)
+  fade.addColorStop(0, '#180b0200')
+  fade.addColorStop(1, '#160c01aa')
+  ctx.fillStyle = fade
+  ctx.fillRect(0, 0, 512, 256)
+  const map = new T.CanvasTexture(atlas)
+  map.colorSpace = T.SRGBColorSpace
+  const material = new T.MeshLambertMaterial({
+    map,
+    side: T.DoubleSide,
+    alphaTest: 0.22,
+    alphaToCoverage: true,
+  })
+  // Every tuft receives overhead light independently of card orientation.
+  const foliage = new T.PlaneGeometry(1, 1)
+  for (let i = 0; i < 4; i++) foliage.attributes.normal.setXYZ(i, 0, 1, 0)
+  material.onBeforeCompile = (shader) => {
+    shader.fragmentShader = shader.fragmentShader.replace(
+      '#include <normal_fragment_begin>',
+      '#include <normal_fragment_begin>\nnormal *= faceDirection;',
+    )
+  }
+  const blades = new T.InstancedMesh(foliage, material, centres.length * 3)
+  const smudge = shade(0, 0, 1, 1, 0.32)
+  const foot = new T.InstancedMesh(smudge.geometry.rotateX(-PI / 2), smudge.material, centres.length)
+  const m = new T.Matrix4(),
+    size = new T.Vector3(),
+    tint = new T.Color()
+  centres.forEach(([x, z, h], i) => {
+    foot.setMatrixAt(i, m.makeScale(h * 3.5, 1, h * 2.8).setPosition(x, 0.017, z))
+    for (let j = 0; j < 3; j++) {
+      m.makeRotationY(rng() * 0.56 + (j * PI) / 3).scale(size.set(h * (1.7 + rng()), h, 1))
+      blades.setMatrixAt(i * 3 + j, m.setPosition(x, h * 0.484, z))
+      blades.setColorAt(
+        i * 3 + j,
+        tint.setHex(j === 2 ? 0xffd49b : 0xe5e9a0).multiplyScalar(0.82 + rng() * 0.51),
+      )
+    }
+  })
+  blades.receiveShadow = true
+  return new T.LOD().addLevel(new T.Group().add(blades, foot), 0).addLevel(new T.Group(), 115)
+}
+
 function buildPond() {
   const f = new Forms(),
     rand = random(821),
@@ -235,33 +384,29 @@ function buildPond() {
   }
   const geometry = new T.ShapeGeometry(outline)
   const surfaceLevel = reflectedPond(tile(geometry, 0.12, 0.12))
+  const lime = bridgeStone()
+  const tread = surface('pavers', 0xb3bcc5, 0.75)
+  f.add(bridgeSection(0, -0.082, 3.9, 0.29, 0.032, 3.6), tread)
   for (const s of [-1, 1]) {
-    f.box(pavers, 0, 0.01, 15.5 * s, 4, 0.1, 9)
+    f.box(pavers, 0, 0.01, 15.5 * s, 4, 0.1, 9, 3.6)
+    for (const side of [-1, 1]) {
+      f.box(stone, side * 1.971, 0.024, 15.5 * s, 0.145, 0.092, 9.02, 2.8)
+      for (let k = 0; k < 6; k++) {
+        f.box(dark, side * 1.971, 0.065, s * (11.6 + 1.48 * k), 0.147, 0.016, 0.013)
+      }
+    }
+    f.add(bridgeSection(1.92 * s, -0.087, 0.32, 0.365, 0.045, 2.6), lime)
+    f.add(bridgeSection(1.92 * s, 0.143, 0.274, 0.158, 0.019, 2.6), lime)
+    f.add(bridgeSection(1.92 * s, 0.56, 0.134, 0.114, 0.028, 2.6), lime)
+    f.add(bridgeSection(1.92 * s, 0.965, 0.207, 0.134, 0.043, 2.6), lime)
+    f.add(bridgeSection(1.735 * s, 0.068, 0.113, 0.02, 0.005, 2.8), dark)
     for (let i = 0; i <= 14; i++) {
       const z = (i / 7 - 1) * 11,
         y = rise(z)
-      f.box(white, 1.92 * s, y + 0.51, z, 0.265, 1.08, 0.265)
-      f.box(white, 1.92 * s, y + 1.08, z, 0.37, 0.09, 0.37)
-      f.box(white, 1.92 * s, y + 0.209, z, 0.39, 0.29, 0.39)
-    }
-  }
-  for (let i = 0; i < 42; i++) {
-    const a = (i / 21 - 1) * 11,
-      b = ((i + 1) / 21 - 1) * 11,
-      z = (a + b) / 2
-    const tilt = -Math.atan2(rise(b) - rise(a), b - a),
-      length = Math.hypot(b - a, rise(b) - rise(a)) + 0.014
-    const h = (rise(a) + rise(b)) / 2
-    f.box(stone, 0, h - 0.082, z, 3.9, 0.29, length).rotation.x = tilt
-    for (const s of [-1, 1]) {
-      for (const [y, w, t] of [
-        [-0.09, 0.32, 0.36],
-        [0.14, 0.27, 0.16],
-        [0.56, 0.14, 0.118],
-        [0.96, 0.21, 0.14],
-      ]) {
-        f.box(white, s * 1.92, y + h, z, w, t, length).rotation.x = tilt
-      }
+      f.box(lime, 1.92 * s, y + 0.568, z, 0.215, 0.968, 0.217)
+      f.box(lime, 1.92 * s, y + 1.043, z, 0.282, 0.063, 0.282)
+      f.box(lime, 1.92 * s, y + 0.198, z, 0.322, 0.246, 0.301)
+      f.box(lime, 1.92 * s, y + 0.325, z, 0.274, 0.074, 0.255)
     }
   }
   const bushes: number[][] = [],
@@ -276,7 +421,19 @@ function buildPond() {
     }
   }
   const group = f.finish()
-  group.add(grove(372, plants, bushes), surfaceLevel)
+  const edge: number[][] = []
+  for (const s of [-1, 1]) {
+    for (const wing of [-1, 1]) {
+      for (let i = 0; i < 103; i++) {
+        const x = s * (2.7 + rand() * 21)
+        edge.push([x, wing * (bank(x) + 0.37 + rand() * 0.61), 0.11 + rand() ** 2 * 0.46])
+      }
+      for (let i = 0; i < 55; i++)
+        edge.push([s * (2.16 + 0.93 * rand()), wing * (10.1 + rand() * 10.6), 0.055 + 0.15 * rand() ** 2])
+    }
+  }
+  group.add(grove(372, plants, bushes), surfaceLevel, plantingMargin(edge))
+  for (const s of [-1, 1]) group.add(shade(0, s * 10.82, 6.19, 1.94, 0.43, 0.078))
   return pond.place(group)
 }
 
@@ -304,11 +461,19 @@ function buildGate() {
     for (let i = 0; i < 6; i++) {
       const h = 1.76 + 0.084 * (6 - i) ** 2
       const x = s * (5.52 + 1.89 * i)
-      f.box(i < 2 ? stone : stonePool, x, h / 2, 0, 1.9, h, 1.25, 2.5)
+      f.box(stonePool, x, h / 2, 0, 1.9, h, 1.25, 2.5)
       f.box(black, x, h + 0.069, 0, 1.96, 0.14, 1.41)
       f.box(brick, x, h + 0.24, 0, 1.88, 0.2, 1.32)
       f.box(dark, x, h + 0.38, 0, 1.92, 0.11, 1.42)
-      if (i < 3) f.box(stone, x, h * 0.36, 0.675, 1.5, h * 0.68, 0.15)
+      // Thin stepped borders and recessed rubble infill, with the leaf face
+      // of the wall offset from the arch jambs to preserve contact shadows.
+      for (const edge of [-1, 1]) {
+        f.box(stone, x + edge * 0.833, h * 0.5, 0.656, 0.187, h, 0.19, 2.6)
+        f.box(dark, x + edge * 0.699, h * 0.5, 0.645, 0.063, h, 0.112)
+      }
+      f.box(stone, x, h - 0.174, 0.68, 1.779, 0.321, 0.208)
+      f.box(dark, x, 0.31, 0.68, 1.84, 0.46, 0.278)
+      f.box(stone, x, 0.61, 0.705, 1.86, 0.118, 0.242)
     }
     const x = s * 3.9
     f.box(dark, x, 1.57, 0, 1.52, 3.14, 2.03)
@@ -321,6 +486,9 @@ function buildGate() {
       f.box(stone, x, h, 0, w, t, 2.27)
     }
     f.box(black, s * 3.26, 1.66, 0, 0.17, 1.99, 2.08)
+    f.box(stonePool, x, 1.694, 1.037, 0.92, 1.78, 0.11, 1.5)
+    for (const edge of [-1, 1]) f.box(stone, x + edge * 0.566, 1.694, 1.05, 0.105, 2.04, 0.146)
+    for (const y of [0.757, 2.628]) f.box(stone, x, y, 1.064, 1.194, 0.104, 0.16)
     for (let j = 0; j < 30; j++) {
       const a = ((j + 0.5) * PI) / 30,
         r = 3.51
@@ -395,6 +563,12 @@ function buildGate() {
       ]),
     ),
   )
+  const edge: number[][] = []
+  for (let i = 0; i < 150; i++) {
+    const s = i % 2 ? -1 : 1
+    edge.push([s * (4.46 + rand() * 11.27), 1.6 + rand() * 1.91, 0.09 + rand() ** 2 * 0.51])
+  }
+  group.add(plantingMargin(edge), shade(0, 0, 11.5, 5.49, 0.62, 0.061))
   return gate.place(group)
 }
 
@@ -404,6 +578,80 @@ function squarePillar(f: Forms, x: number, z: number, h: number, w: number) {
   f.box(dark, x, h - 0.4, z, 1.15 * w, 0.26, 1.15 * w)
   f.box(stone, x, h - 0.15, z, 1.58 * w, 0.3, 1.58 * w)
 }
+// A shallow four-sided roof meets the raised vault. The aerial view
+// supports the outline and colour family, not an exact cladding pattern.
+function bathRoof(f: Forms) {
+  const tileMat = surface('clay', 0xd9d2f6, 0.88)
+  tileMat.color.multiplyScalar(0.93)
+  const roof = new T.CylinderGeometry(1, 1, 2.25, 4, 1, false, PI / 4)
+  const { position, uv } = roof.attributes
+  for (let i = 0; i < position.count; i++) {
+    const low = position.getY(i) < 0
+    const x = position.getX(i) * Math.SQRT2 * (low ? 37.55 : 22)
+    const z = position.getZ(i) * Math.SQRT2 * (low ? 37.55 : 1.6)
+    position.setX(i, x)
+    position.setZ(i, z)
+    uv.setXY(i, x / 6.3, z / 6.3)
+  }
+  const panels = roof.toNonIndexed()
+  panels.computeVertexNormals()
+  f.add(panels, tileMat, 0, 6.655)
+  for (const s of [-1, 1]) {
+    for (const q of [-1, 1]) {
+      f.rod(tileMat, [s * 37.56, 5.55, q * 37.56], [s * 22, 7.8, q * 1.6], 0.16, 0.16, 8)
+    }
+    for (let i = -36; i <= 36; i += 1.5) {
+      const u = Math.min(1, (37.55 - abs(i)) / 15.55)
+      f.rod(tileMat, [i, 5.55, 37.55 * s], [i, 5.55 + 2.25 * u, (37.55 - 35.95 * u) * s], 0.059, 0.059, 4)
+      const v = Math.min(1, (37.55 - abs(i)) / 35.95)
+      f.rod(tileMat, [37.55 * s, 5.55, i], [(37.55 - 15.55 * v) * s, 5.55 + 2.25 * v, i], 0.059, 0.059, 4)
+    }
+    // Narrow stone cornices shield the deep setback beyond the eaves.
+    f.box(dark, 0, 5.41, s * 37.43, 75, 0.2, 0.18)
+    f.box(dark, s * 37.43, 5.41, 0, 0.18, 0.2, 75)
+    f.box(stonePool, 0, 5.26, s * 37.27, 74.65, 0.123, 0.28)
+    f.box(stonePool, s * 37.27, 5.26, 0, 0.28, 0.123, 74.65)
+  }
+}
+
+function bathVault(f: Forms) {
+  // A continuous cylindrical skin avoids daylight showing between adjacent
+  // tangent boards. The end trim is slightly proud of the arch face.
+  const patina = surface('granite', 0xffdeb0, 0.48, 0.27)
+  patina.color.multiplyScalar(2.77)
+  patina.onBeforeCompile = (shader) => {
+    shader.vertexShader =
+      'varying vec3 vaultPoint;\n' +
+      shader.vertexShader.replace(
+        '#include <begin_vertex>',
+        '#include <begin_vertex>\nvaultPoint=position;',
+      )
+    shader.fragmentShader =
+      'varying vec3 vaultPoint;\n' +
+      shader.fragmentShader.replace(
+        '#include <map_fragment>',
+        `
+        #include <map_fragment>
+        float weather=texture2D(map,vaultPoint.zy*vec2(.29,.045)).r;
+        float contact=smoothstep(6.3,9.1,vaultPoint.y);
+        float sheet=smoothstep(.11,.19,.5-abs(fract(vaultPoint.z/2.84)-.5));
+        diffuseColor.rgb*=mix(vec3(.53,.47,.42),vec3(1.),contact)*(.72+.89*weather+.08*sheet);
+      `,
+      )
+  }
+  const shell = tile(new T.CylinderGeometry(6.58, 6.58, 43.2, 64, 1, true, -PI / 2, PI), 3.8, 6.2)
+  shell.rotateX(-PI / 2)
+  f.add(shell, patina, 0, 6.5, 0)
+  for (const s of [-1, 1]) f.box(stonePool, 6.515 * s, 6.91, 0, 0.31, 0.69, 43.22, 5)
+  for (let i = -7; i <= 7; i++) {
+    f.add(new T.TorusGeometry(6.58, 0.064, 5, 32, PI), bronze, 0, 6.5, 2.84 * i)
+  }
+  for (const s of [-1, 1]) {
+    f.add(new T.TorusGeometry(6.72, 0.132, 6, 32, PI), bronze, 0, 6.5, s * 21.25)
+    f.add(new T.TorusGeometry(6.14, 0.119, 6, 32, PI), stonePool, 0, 6.5, s * 21.87)
+  }
+}
+
 function buildBath() {
   // Exterior only. The interior floor and stair below the campus datum are omitted.
   const f = new Forms()
@@ -416,23 +664,25 @@ function buildBath() {
       squarePillar(f, i * 5.85, s * 35.1, 5.5, 0.81)
       if (abs(i) < 6) squarePillar(f, 35.1 * s, i * 5.85, 5.5, 0.81)
     }
-    f.box(stone, 0, 5.64, 35.1 * s, 71.4, 0.28, 1.14)
-    f.box(stone, s * 35.1, 5.64, 0, 1.14, 0.28, 71.4)
+    f.box(stone, 0, 5.435, 35.1 * s, 71.4, 0.24, 1.14)
+    f.box(stone, s * 35.1, 5.435, 0, 1.14, 0.24, 71.4)
     f.box(deep, 0, 2.53, s * 30.7, 61.8, 5.06, 0.64, 3.6)
     f.box(deep, s * 30.7, 2.53, 0, 0.64, 5.06, 61.8, 3.6)
     f.box(black, 0, 5.1, s * 30, 61.8, 1.65, 0.96)
     f.box(black, s * 30, 5.1, 0, 0.96, 1.65, 60)
-    f.box(rust, 0, 6.55, s * 20.94, 75, 0.34, 33.4, 5.4).rotation.x = s * 0.072
-    f.box(rust, s * 30.3, 6.52, 0, 14.4, 0.38, 9.9, 5.4)
     for (let i = -36; i <= 36; i += 2) f.box(dark, i, 5.38, s * 35.84, 0.16, 0.16, 3.18)
-    f.box(tileRed, 0, 5.32, s * 37.5, 75, 0.35, 0.25, 4)
-    f.box(tileRed, s * 37.5, 5.32, 0, 0.25, 0.35, 75, 4)
+    f.box(stone, 0, 1.07, s * 31.06, 61.76, 0.28, 0.22, 3)
+    f.box(stone, 0, 4.81, s * 31.06, 61.76, 0.21, 0.22, 3)
+    for (let i = -5; i <= 5; i++) {
+      f.box(stonePool, i * 5.85, 2.85, s * 31.11, 0.52, 4.31, 0.34, 3)
+      f.box(stone, i * 5.85, 0.67, s * 35.1, 1.07, 0.19, 1.07)
+      f.box(stone, i * 5.85, 4.81, s * 35.1, 0.95, 0.24, 0.95)
+    }
   }
-  // Cover the narrow strip between the two roof slopes and the barrel ends.
-  for (const s of [-1, 1]) f.box(rust, s * 22.4, 6.53, 0, 2.2, 0.43, 10.3, 4)
+  bathRoof(f)
   // Long axis of vault is north–south. Orient the vault's local Z along local X.
   const barrel = new Forms()
-  vault(barrel, 6.5, 6.58, 43.2, bronze, 32)
+  bathVault(barrel)
   for (const s of [-1, 1]) {
     barrel.box(brick, s * 6.6, 4.64, 0, 1, 4.28, 44.4)
     for (let i = 0; i < 28; i++) {
