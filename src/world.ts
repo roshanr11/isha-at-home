@@ -1,7 +1,7 @@
 import * as T from 'three'
 import {workshop,workshopBlocked} from './workshop'
 import {terrain} from './terrain'
-import {Forms,surface,V} from './forms'
+import {Forms,surface,V,random} from './forms'
 import {illumination,sanctuary,stambha,core} from './dhyanalinga'
 import {gardens,woodland} from './grove'
 import {atmosphere} from './sky'
@@ -59,6 +59,8 @@ export function create(canvas:HTMLCanvasElement){
  // The enclosed arcade occludes the rest of the campus for its westward views.
  const outer=[remote,context,routes,bull,deity,bust,garland]
  for(const o of outer)o.traverse(m=>m.layers.set(1))
+ const shower=rain()
+ scene.add(shower)
  const hardware=renderer.getContext(),dbg=hardware.getExtension('WEBGL_debug_renderer_info')
  const gpu=dbg?hardware.getParameter(dbg.UNMASKED_RENDERER_WEBGL):'unknown'
  const low=/swiftshader|llvmpipe/i.test(gpu)
@@ -70,25 +72,33 @@ export function create(canvas:HTMLCanvasElement){
  }
  resize()
  const ray=new T.Raycaster()
+ type PickLayer={mask:number,targets:T.Object3D[],date:string}
+ let current:PickLayer,earlier:PickLayer,split=0
+ function pickLayer(date:string):PickLayer{
+  return {mask:cam.layers.mask,date,targets:[temple,first,bull,deity,bust,...context.children].filter(o=>o.visible)}
+ }
  function pick(x:number,y:number){
-  ray.layers.enableAll();ray.setFromCamera(new T.Vector2(x/innerWidth*2-1,1-y/innerHeight*2),cam)
-  const targets=[temple,first,bull,deity,bust,...context.children].filter(o=>o.visible)
+  const layer=x<innerWidth*split?earlier:current
+  if(!layer)return null
+  const {targets}=layer
+  ray.layers.mask=layer.mask;ray.setFromCamera(new T.Vector2(x/innerWidth*2-1,1-y/innerHeight*2),cam)
   const hit=ray.intersectObjects(targets,true)[0]
   if(hit){
    let p=hit.object
    while(p.parent&&!targets.includes(p as T.Group))p=p.parent
-   if(hit.distance<170&&p.name)return p.name
+   if(hit.point.y<.85 && hit.face && hit.face.normal.clone().transformDirection(hit.object.matrixWorld).y>.93 && !blocked(layer.date,hit.point.x,hit.point.z))return hit.point
+   if(hit.distance<170&&p.name)return {id:p.name,date:layer.date}
   }
   return ray.ray.intersectPlane(new T.Plane(new V(0,1,0),0),new V())
  }
- function draw(date:string,hour:number,compare=0,past='1995-01-01',mist=false,moving=false,highlight=false,festival=false){
+ function draw(date:string,hour:number,compare=0,past='1995-01-01',mist=false,moving=false,highlight=false,festival=false,month=12,wet=false){
   if(moving!== (scale<.95))resize(moving)
   const day=hour>=6&&hour<18
   renderer.shadowMap.enabled=true
   illumination.value=day?.16:1
   const {x,z,y}=cam.position
   const cx=Math.round(x/12)*12,cz=Math.round(z/12)*12
-  light(hour,new V(cx,3,cz),mist)
+  light(hour,new V(cx,3,cz),mist,wet,month)
   const nearby=(o:T.Object3D,r:number)=>Math.hypot(x-o.position.x,z-o.position.z)<r||y>45
   function paint(d:string){
    const modern=active(d,'context'),arcade=active(d,'temple')
@@ -108,10 +118,16 @@ export function create(canvas:HTMLCanvasElement){
     c.visible=!p||Math.hypot(x-p[0],z-p[1])<(low?104:166)
    }
    const [u,v]=local('dhyanalinga',x,z)
+   shower.visible=wet
+   if(wet){
+    shower.material.uniforms.center.value.copy(cam.position)
+    shower.material.uniforms.shelter.value=arcade
+    shower.material.uniforms.tick.value=matchMedia('(prefers-reduced-motion: reduce)').matches?0:performance.now()*.001
+   }
    const facing=cam.getWorldDirection(new V()).dot(new V(0,0,-1).applyQuaternion(temple.quaternion))
    const enclosed=arcade&&Math.abs(u)<2.72&&v>=14&&v<32.1&&y<2.6&&facing>.982&&cam.fov<85
    if(enclosed)cam.layers.disable(1);else cam.layers.enable(1)
-   const key=[phase(d).id,cx,cz,hour,garland.visible,enclosed].join('/')
+   const key=[phase(d).id,cx,cz,hour,month,wet,garland.visible,enclosed].join('/')
    if(renderer.shadowMap.enabled&&key!==shadow){renderer.shadowMap.needsUpdate=true;shadow=key}
 
    if(highlight&&d===date){
@@ -126,11 +142,51 @@ export function create(canvas:HTMLCanvasElement){
    for(const obj of [...scene.children])if(obj instanceof T.BoxHelper){scene.remove(obj);obj.geometry.dispose();obj.material.dispose()}
   }
   paint(date)
+  split=compare
+  current=pickLayer(date)
   if(compare){
-   renderer.setScissor(0,0,innerWidth*compare,innerHeight);renderer.setScissorTest(true);paint(past);renderer.setScissorTest(false)
+   renderer.setScissor(0,0,innerWidth*compare,innerHeight);renderer.setScissorTest(true);paint(past);earlier=pickLayer(past);renderer.setScissorTest(false)
    if(renderer.shadowMap.enabled)shadow=''
   }
   Object.assign(window,{stats:{gpu,triangles:renderer.info.render.triangles,drawCalls:renderer.info.render.calls,...renderer.info.memory,garland:garland.visible,active:scene.children.filter(s=>s.visible&&s.name).map(s=>s.name)}})
  }
  return {cam,draw,resize,renderer,scene,pick}
+}
+
+// Reuse the same seeded rain volume and animation phase on both halves of the wipe.
+function rain(){
+ const n=2600,rand=random(2361),points=[]
+ for(let i=0;i<n;i++){
+   const x=rand()*24,y=rand()*13,z=rand()*24
+   points.push(x,y,z,x,y,z)
+ }
+ const geo=new T.BufferGeometry()
+ geo.setAttribute('position',new T.Float32BufferAttribute(points,3))
+ const origin=site('dhyanalinga')
+ const matrix=new T.Matrix4().makeRotationY(-toYaw(origin.bearing!)).multiply(new T.Matrix4().makeTranslation(-origin.x!,0,-origin.z!))
+ const mat=new T.ShaderMaterial({
+  transparent:true,depthWrite:false,
+  uniforms:{center:{value:new V()},tick:{value:0},shrine:{value:matrix},shelter:{value:false}},
+  vertexShader:`
+    uniform vec3 center;
+    uniform float tick;
+    uniform mat4 shrine;
+    uniform bool shelter;
+    out float opacity;
+    void main(){
+      vec3 extent=vec3(24.,13.,24.);
+      vec3 fall=vec3(.62,-7.2,.18);
+      vec3 drop=mod(position+fall*tick-center,extent)-extent*.5+center;
+      vec3 p=(shrine*vec4(drop,1.)).xyz;
+      bool covered=shelter&&((length(p.xz)<11.8 && p.y<9.7)||
+       (p.z>10. && p.z<32.5 && abs(p.x)<9. && (abs(p.x)>2.79 || p.z<14.) && p.y<4.));
+      float endPoint=mod(float(gl_VertexID),2.);
+      opacity=covered?0.:(.04+.14*endPoint)*(1.-smoothstep(5.,12.,length(drop-center)))*smoothstep(.1,.55,drop.y);
+      gl_Position=projectionMatrix*viewMatrix*vec4(drop+endPoint*.017*fall,1.);
+    }`,
+  fragmentShader:`in float opacity;void main(){gl_FragColor=vec4(.83,.87,.91,opacity);}`
+ })
+ const lines=new T.LineSegments(geo,mat)
+ lines.frustumCulled=false
+ return lines
 }

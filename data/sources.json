@@ -891,5 +891,29 @@
       "The report does not specify a path, walking distance, date of structural completion or state of the pavilion."
     ],
     "sha256": "6524d8839ecc9195192f37573fc648fdb99061287b94d4e259e1f11dd3f3ac05"
+  },
+  {
+    "id": "isha-day-2026",
+    "title": "Isha Day • Coimbatore timetable",
+    "publisher": "aliscie2 on GitHub",
+    "url": "https://github.com/aliscie2/isha-day/blob/7b2a5175ae4e0d1659de87313294bd33c15c2f0f/app.js#L1-L38",
+    "accessed": "2026-12-14",
+    "publicationDate": "2026-09-13",
+    "eventDate": null,
+    "captureDate": null,
+    "location": "Isha Yoga Center, Coimbatore, Tamil Nadu, India",
+    "locator": "app.js lines 1–38, schedule for Asia/Kolkata. Each scene in data/daily.json links to its individual line.",
+    "claims": [
+      "The September 2026 timetable lists daily practices, meal sittings, temple hours and evening projection times.",
+      "A separate September schedule agrees on meal sittings and the morning and evening hours of Dhyanalinga. See research/daily.md for checks."
+    ],
+    "rights": "No license for reuse assumed. Factual times and original summaries only.",
+    "status": "read",
+    "attribution": "Isha Day by aliscie2. Independent project.",
+    "permittedUse": "Reference link and factual schedule extracts.",
+    "conflicts": [
+      "The September timetable lists 06:30 at Kalabhairava, while a March announcement gives 06:00. The September schedule cannot establish when a change happened or whether the published hours applied on a particular day."
+    ],
+    "sha256": "ddf7fd6ed041fe45a65331ae0dc26c50d9e334d161bba027cd34e6c0663e4e28"
   }
 ]

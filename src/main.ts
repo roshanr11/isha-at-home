@@ -1,3 +1,4 @@
+import daily from '../data/daily.json'
 import {Ambience} from './sound'
 import '@fontsource/libre-caslon-display/latin-400.css'
 import './style.css'
@@ -13,6 +14,9 @@ const q=new URLSearchParams(location.search)
 const num=(k:string,n:number,lo:number,hi:number)=>q.has(k)&&Number.isFinite(Number(q.get(k)))?clamp(Number(q.get(k)),lo,hi):n
 const day=(s:string|null,def:string)=>s&&/^\d{4}-\d\d-\d\d$/.test(s)&&s>=start&&s<=end&&isFinite(Date.parse(s))?s:def
 let date=day(q.get('date'),end),past=day(q.get('past'),'1995-01-01'),idx=Math.round(num('v',0,0,views.length-1))
+let month=Math.round(num('month',12,1,12)),rain=q.get('rain')==='1'
+const reduce=matchMedia('(prefers-reduced-motion: reduce)')
+let showerTimer=0
 let hour=num('hour',views[idx].hour,0,23.99),wipe=num('compare',0,0,.97),speed=1
 let panel='',playTimer=0,mist=q.get('mist')==='1',highlight=q.get('changes')==='1',quiet=false,wide=idx>=6&&idx<=8
 let mode=views[idx].fly?'fly':'walk',selected=views[idx].id,festival=q.get('festival')==='1'
@@ -70,7 +74,7 @@ function notify(s:string){$('toast').textContent=s;$('toast').hidden=false;clear
 function pose(){return [...cam.position.toArray(),cam.rotation.x,cam.rotation.y,cam.fov].join(',')}
 function address(){
  const link=new URL(location.href);link.search='';link.hash=''
- for(const [k,v] of Object.entries({date,v:idx,cam:pose(),hour,mode,compare:wipe,past,changes:+highlight,mist:+mist,festival:+festival}))link.searchParams.set(k,String(v))
+ for(const [k,v] of Object.entries({date,v:idx,cam:pose(),hour,mode,compare:wipe,past,changes:+highlight,mist:+mist,festival:+festival,month,rain:+rain}))link.searchParams.set(k,String(v))
  if(noGL)link.searchParams.set('map','1')
  return link.href
 }
@@ -80,14 +84,16 @@ let pending=false,isMoving=false,settle=0
 function paint(){
  pending=false
  ambience.update(cam,date,hour)
- const frame=[phase(date).id,hour,wipe,phase(past).id,mist,isMoving,highlight,pose(),innerWidth,innerHeight,festival,date==='2017-02-24',past==='2017-02-24'].join("/")
- if(frame!==lastFrame)w?.draw(date,hour,wipe,past,mist,isMoving,highlight,festival)
+ const frame=[phase(date).id,hour,month,rain,wipe,phase(past).id,mist,isMoving,highlight,pose(),innerWidth,innerHeight,festival,date==='2017-02-24',past==='2017-02-24'].join("/")
+ if(frame!==lastFrame || rain)w?.draw(date,hour,wipe,past,mist,isMoving,highlight,festival,month,rain)
+ clearTimeout(showerTimer)
+ if(rain&&!reduce.matches&&!noGL&&!document.hidden)showerTimer=window.setTimeout(()=>draw(),55)
  lastFrame=frame
  if(noGL){
   $('fallback').hidden=false
   $('fallback').innerHTML=mapSVG(date,cam.position.x,cam.position.z,heading(),wide)+'<div>Map mode · <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a></div>'
  }
- if(!isMoving&&location.protocol!=='file:')history.replaceState(null,'',address())
+ if(!isMoving&&location.protocol!=='file:'&&location.href!==address())history.replaceState(null,'',address())
  document.body.dataset.ready='true'
 }
 function draw(moving=false){
@@ -161,20 +167,34 @@ function settings(){
  <label class="row"><input type="checkbox" id="fest" ${festival?'checked':''}>Festival layer · select a festival date</label>
  <button class="line" data-panel="credits">Evidence & credits ${icon(ChevronRight)}</button>`
 }
+function clock(h:number){
+ const value=Math.round(h*60)
+ return [Math.floor(value/60),value%60].map(n=>String(n).padStart(2,'0')).join(':')
+}
+function dayTour(){
+ return `<div class="kicker">September 2026 · IST</div><h2>A day at Isha</h2>
+ <p>Choose a time from the Isha Day timetable. Each stop pairs the present landscape with September light. The schedule may vary. Ceremonies and attendance are unmodeled.</p>
+ ${daily.map((v,i)=>`<button class="line" data-moment="${i}"><small>${clock(v.hour)}</small><span>${v.title}</span>${icon(ChevronRight)}</button>
+ <details class="ref"><summary>About this time</summary><p>${v.description}</p><a target="_blank" rel="noopener" href="${v.url}">${v.period} ${icon(ArrowUpRight)}</a></details>`).join('')}
+ <button class="line" data-panel="sun">Light and atmosphere ${icon(ChevronRight)}</button>`
+}
 function sunPanel(){
- return `<div class="kicker">India standard time</div><h2>Light & atmosphere</h2><p>Solar direction uses mid-December in Coimbatore. The lighting stays fixed across dates.</p>
+ return `<div class="kicker">India standard time</div><h2>Light & atmosphere</h2><p>${clock(hour)} IST · Solar direction uses the middle of the selected month in Coimbatore. Light and weather stay fixed across the timeline.</p>
  <div class="options">${[6,9,12,16,18,20].map((h,i)=>`<button data-hour="${h}" aria-pressed="${h===hour}">${['Dawn','Morning','Noon','Afternoon','Dusk','Night'][i]}</button>`).join('')}</div>
+ <label>Solar month<select id="season">${Array.from({length:12},(_,i)=>`<option value="${i+1}" ${month===i+1?'selected':''}>${new Date(Date.UTC(2026,i,15)).toLocaleDateString('en-GB',{month:'long',timeZone:'UTC'})}</option>`).join('')}</select></label>
+ <label class="row"><input id="rain" type="checkbox" ${rain?'checked':''}>Passing shower</label>
  <label class="row"><input id="mist" type="checkbox" ${mist?'checked':''}>Foothill mist</label>
- <h3>A day at Isha</h3><p>The March 2026 schedule at Kalabhairava Sthanam lists arati at 6 am, noon and 6 pm. Use these light settings from any viewpoint.</p>
+ <button class="line" data-panel="daily">A day at Isha · 10 stops ${icon(ChevronRight)}</button>
+ <h3>March 2026</h3><p>The March 2026 schedule at Kalabhairava Sthanam lists arati at 6 am, noon and 6 pm. Use these light settings from any viewpoint.</p>
  <button class="line" data-date="2026-03-05">See the schedule and source ${icon(ArrowUpRight)}</button>`
 }
-function open(id:string){
+function open(id:string,recordDate=date){
  stop()
  panel=id
  $('drawer').hidden=$('scrim').hidden=false
  $('bottom').inert=$('tools').inert=document.querySelector('header')!.inert=true
  const pos=cam.position
- $('content').innerHTML=id==='map'?directory(date,pos.x,pos.z,heading(),wide):id==='history'?book():id==='event'?eventPanel(milestone(date),date):id==='settings'?settings():id==='sun'?sunPanel():id==='date'?dateFields(date,past,speed):id==='credits'?credits():record(id,date)
+ $('content').innerHTML=id==='map'?directory(date,pos.x,pos.z,heading(),wide):id==='history'?book():id==='event'?eventPanel(milestone(date),date):id==='settings'?settings():id==='sun'?sunPanel():id==='date'?dateFields(date,past,speed):id==='credits'?credits():id==='daily'?dayTour():record(id,recordDate)
  $('drawer').scrollTop=0;$('close').focus({preventScroll:true})
  if(id==='map'){
   $('scale').onclick=()=>{wide=!wide;open('map')}
@@ -185,7 +205,11 @@ function open(id:string){
   $<HTMLInputElement>('past').onchange=e=>{past=day((e.target as HTMLInputElement).value,past);wipe=wipe||.5;update();draw()}
   $('speed').onchange=e=>speed=Number((e.target as HTMLSelectElement).value)
  }
- if(id==='sun')$('mist').onchange=()=>{mist=!mist;draw()}
+ if(id==='sun'){
+  $('mist').onchange=()=>{mist=!mist;draw()}
+  $('rain').onchange=()=>{rain=!rain;draw()}
+  $('season').onchange=e=>{month=+(e.target as HTMLSelectElement).value;draw()}
+ }
  if(id==='settings'){
   $('view').onchange=e=>visit(Number((e.target as HTMLSelectElement).value))
   $('share').onclick=async()=>{try{await navigator.clipboard.writeText(address());notify('View link copied')}catch{const t=document.createElement('input');t.value=address();$('share').after(t);t.select()}}
@@ -200,6 +224,16 @@ $('content').onclick=ev=>{
  const b=(ev.target as Element).closest('button')
  if(!b)return
  const a=b.dataset
+ if(a.moment){
+  const entry=daily[+a.moment]
+  date=end;wipe=0;month=9
+  visit(views.findIndex(v=>v.id===entry.placeId));hour=entry.hour;update();draw()
+  notify(clock(hour)+' IST · '+entry.title+' · Sep 2026')
+ }
+ if(a.match){
+  date=end;wipe=0;month=12;mist=false;rain=false
+  visit(+a.match)
+ }
  if(a.go)visit(+a.go)
  if(a.date){change(a.date);open('event')}
  if(a.panel)open(a.panel)
@@ -219,7 +253,7 @@ $('close').onclick=$('scrim').onclick=close
 $('year').onclick=$('then').onclick=$('now').onclick=()=>open('date')
 $('center').onclick=()=>{setPose(idx);update();draw()}
 $('home').onclick=()=>{date=end;wipe=0;visit(0)}
-$('compare').onclick=()=>{wipe=wipe?0:.5;if(wipe&&past===date)past=end;update();draw()}
+$('compare').onclick=()=>{wipe=wipe?0:.5;if(wipe&&past===date)past=date===end?'1995-01-01':end;update();draw()}
 $('back').onclick=()=>{stop();step(-1)}
 $('next').onclick=()=>{stop();step(1)}
 $('play').onclick=play
@@ -283,7 +317,7 @@ canvas.onpointerup=e=>{
  const click=drag&&drag[2]<6;drag=undefined
  if(!click||quiet)return
  const target=w?.pick(e.clientX,e.clientY)
- if(typeof target==='string'){if(site(target))open(target);return}
+ if(target&&'id' in target){if(site(target.id))open(target.id,target.date);return}
  if(target){
   const delta=target.sub(cam.position);delta.y=0
   travel(delta.clampLength(0,18))
@@ -316,6 +350,8 @@ window.onkeydown=e=>{
 }
 window.onkeyup=e=>keys.delete(e.key.toLowerCase())
 window.onblur=()=>keys.clear()
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)draw()})
+reduce.addEventListener('change',()=>draw())
 window.onresize=()=>{w?.resize();draw()}
 update()
 if(noGL)draw()

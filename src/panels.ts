@@ -16,9 +16,16 @@ function cite(ids:string[]){
   return `<details class="ref"><summary>${s.title}</summary><small>${s.publisher} · ${s.publicationDate??'Publication date unknown'}</small><p>${s.claims?.join(' ')||'Research lead. Not independently verified.'}</p><small>${s.rights}</small><a href="${s.url}" target="_blank" rel="noopener">View source ${icon(ArrowUpRight)}</a>${s.videoPages?.map(u=>`<a href="${u}" target="_blank" rel="noopener">Original video ${icon(ArrowUpRight)}</a>`).join('')||''}</details>`
  }).join('')
 }
-const titles:Record<string,string>={dhyanalinga:'The colonnade frames a shallow stone arch beneath a hood of seven serpents. The apparent width of each bay and the dome profile were checked against a night photograph. The 76 ft span provides scale. The six relief panels stand in for the carvings.',adiyogi:'The steel face rises about 34.14 m. The front silhouette and the ridge behind it were compared with photographs. The profile, hair and pavilion are less certain. The date records the unveiling, not the first appearance of the steelwork.',devi:'The openwork triangle and the forehall are an interpretation of a secondary campus model. No surveyed plan or matched exterior photograph was available. The sanctum remains closed in this study.',nandi:'This reclining form looks along the temple axis. Its dimensions, bells and silhouette are a study from written accounts and the secondary plan.'}
+const titles:Record<string,string>={dhyanalinga:'The colonnade frames a shallow stone arch beneath a hood of seven serpents. The apparent width of each bay and the dome profile were checked against a night photograph. A provisional 76 ft span sets the scale. The six relief panels stand in for the carvings.',adiyogi:'The steel face rises about 34.14 m. The front silhouette and the ridge behind it were compared with photographs. The profile, hair and pavilion are less certain. The date records the unveiling, not the first appearance of the steelwork.',devi:'The openwork triangle and the forehall are an interpretation of a secondary campus model. No surveyed plan or matched exterior photograph was available. The sanctum remains closed in this study.',nandi:'This reclining form looks along the temple axis. Its dimensions, bells and silhouette are a study from written accounts and the secondary plan.'}
 const extra:Record<string,string[]>={dhyanalinga:['dh-night-axial','dh-portal-close','ta-corpus','ta-dhyanalinga','dh-tour-2026'],adiyogi:['kovai-front','kovai-angle','pm-2017','guru-2019','ridge-holdout'],devi:['devi-ritual','devi-sanctum','ta-biography'],nandi:['dh-tour-2026']}
 const section=`<figure><svg viewBox="0 0 320 148" fill="none" stroke="currentColor" stroke-width="1"><path d="M14 116H306 M36 116V96 A124 86 0 0 1 284 96 V116 M40 116V96 A120 82 0 0 1 280 96V116 M157 9v-6h6v6"/><path stroke-dasharray="3 4" d="M36 92H284M160 10V120 M22 10H160 M22 10V116"/><path d="M36 122v12m248-12v12M36 127h248M146 116v-9h9V78q5-8 10 0v29h9v9"/><g font-size="10" text-anchor="middle" fill="currentColor" stroke="none"><text x="160" y="142">76 ft · 23.16 m</text><text x="16" y="62" transform="rotate(-90 16 62)">≈ 10 m</text></g></svg><figcaption>Illustrative section · elliptic profile and stone base. Wall thickness is schematic.</figcaption></figure>`
+function photoViews(){
+ return `<h3>Through the lens</h3><p>Compare these two views with photographs attributed to Isha. The photographers and exposure dates are unknown. The dates below identify copies in public archives.</p>
+ ${(['dh-night-axial','dh-portal-close']).map((id,i)=>{
+ const source=sources.find(s=>s.id===id)!
+ return `<button class="line" data-match="${i*2}">${i?'Stone threshold · 16∶9':'Axial approach · 5∶3'}${icon(ChevronRight)}</button><a target="_blank" rel="noopener" href="${source.url}">View photograph · archived by ${i?'January 2024':'July 2025'} ${icon(ArrowUpRight)}</a>`
+ }).join('')}`
+}
 export function record(id:string,d:string){
  const l=site(id)
  const history=events.filter(e=>(l.events as string[]).includes(e.id)||id==='devi'&&e.id==='devi-arati')
@@ -26,7 +33,7 @@ export function record(id:string,d:string){
  ${!visible(d,id)?'<aside>Not drawn at this date. A blank site represents a gap in the model, not evidence of absence.</aside>':''}
  <dl>${[['Location',l.locationConfidence],['Geometry',l.geometryConfidence],['Date',l.dateConfidence]].map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>
  <p>${titles[id]?l.description:''} ${l.dimensions||''}</p>
- ${id==='dhyanalinga'?section:''}
+ ${id==='dhyanalinga'?section+photoViews():''}
  <small>${l.locationBasis} · ${l.lat?.toFixed(5)??'—'}° N, ${l.lon?.toFixed(5)??'—'}° E</small>
  ${views.map((v,i)=>v.id!==id?'':`<button class="line" data-go="${i}">${v.name}${icon(ChevronRight)}</button>`).join('')}
  ${history.length?'<h3>Place history</h3>'+history.map(e=>eventButton(e)).join(''):''}
@@ -40,6 +47,7 @@ function eventButton(e:typeof events[number]){
 }
 export const book=()=>`<div class="kicker">1993 — 2026</div><h2>Through time</h2>
  <p>Before there was a campus, a Tamil account traces yoga classes in Coimbatore to 1989. In 1993 the search for land began. Choose an event to stand at the same point on another date.</p>
+ <button class="line" data-panel="daily">A day at Isha · September 2026 ${icon(ChevronRight)}</button>
  ${events.map(eventButton).join('')}<h3>Interpretation</h3><p>Where the source gives only a year, the timeline selects its first day. Models appear at the first represented state, not necessarily on their construction date.</p>${cite(['ta-biography','ta-foundation'])}`
 export function eventPanel(e:typeof events[number],d:string){
  return `<div class="kicker">${e.type} · ${human(e.date)}</div><h2>${e.title}</h2><p>${e.description}</p><aside>${e.uncertainty}</aside><p>${phase(d).note}</p>

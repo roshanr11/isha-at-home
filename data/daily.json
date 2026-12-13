@@ -1,0 +1,92 @@
+[
+  {
+    "title": "Guru Pooja at Suryakund",
+    "hour": 5.5,
+    "description": "The timetable places one morning practice group in the Suryakund mandapam and another in Sadhana Hall 1.",
+    "period": "September 2026 · Isha Day timetable",
+    "sourceId": "isha-day-2026",
+    "url": "https://github.com/aliscie2/isha-day/blob/7b2a5175ae4e0d1659de87313294bd33c15c2f0f/app.js#L4",
+    "placeId": "suryakund"
+  },
+  {
+    "title": "Dhyanalinga opens",
+    "hour": 6.0,
+    "description": "The doors open in the morning. The first sound offering follows later, at 11:45.",
+    "period": "September 2026 · Isha Day timetable",
+    "sourceId": "isha-day-2026",
+    "url": "https://github.com/aliscie2/isha-day/blob/7b2a5175ae4e0d1659de87313294bd33c15c2f0f/app.js#L5",
+    "placeId": "dhyanalinga"
+  },
+  {
+    "title": "Morning arati at Devi",
+    "hour": 7.666666666666667,
+    "description": "The first of three listed aratis at Linga Bhairavi follows the morning opening.",
+    "period": "September 2026 · Isha Day timetable",
+    "sourceId": "isha-day-2026",
+    "url": "https://github.com/aliscie2/isha-day/blob/7b2a5175ae4e0d1659de87313294bd33c15c2f0f/app.js#L9",
+    "placeId": "devi"
+  },
+  {
+    "title": "Brunch at Bhiksha Hall",
+    "hour": 9.833333333333334,
+    "description": "The first sitting begins. Two more follow at 10:35 and 11:10.",
+    "period": "September 2026 · Isha Day timetable",
+    "sourceId": "isha-day-2026",
+    "url": "https://github.com/aliscie2/isha-day/blob/7b2a5175ae4e0d1659de87313294bd33c15c2f0f/app.js#L12",
+    "placeId": "bhiksha"
+  },
+  {
+    "title": "Nada Aradhana",
+    "hour": 11.75,
+    "description": "The first sound offering at Dhyanalinga spans the turn of noon, ending at 12:10.",
+    "period": "September 2026 · Isha Day timetable",
+    "sourceId": "isha-day-2026",
+    "url": "https://github.com/aliscie2/isha-day/blob/7b2a5175ae4e0d1659de87313294bd33c15c2f0f/app.js#L16",
+    "placeId": "dhyanalinga"
+  },
+  {
+    "title": "Aumkar initiation",
+    "hour": 12.5,
+    "description": "The afternoon session in Sadhana Hall 1 runs until 13:15 in this timetable.",
+    "period": "September 2026 · Isha Day timetable",
+    "sourceId": "isha-day-2026",
+    "url": "https://github.com/aliscie2/isha-day/blob/7b2a5175ae4e0d1659de87313294bd33c15c2f0f/app.js#L18",
+    "placeId": "sadhana"
+  },
+  {
+    "title": "Evening Nada Aradhana",
+    "hour": 17.75,
+    "description": "The second sound offering at Dhyanalinga lasts until 18:10.",
+    "period": "September 2026 · Isha Day timetable",
+    "sourceId": "isha-day-2026",
+    "url": "https://github.com/aliscie2/isha-day/blob/7b2a5175ae4e0d1659de87313294bd33c15c2f0f/app.js#L23",
+    "placeId": "dhyanalinga"
+  },
+  {
+    "title": "Dinner at Bhiksha Hall",
+    "hour": 18.833333333333332,
+    "description": "The evening meal begins in three sittings, with later groups at 19:35 and 20:10.",
+    "period": "September 2026 · Isha Day timetable",
+    "sourceId": "isha-day-2026",
+    "url": "https://github.com/aliscie2/isha-day/blob/7b2a5175ae4e0d1659de87313294bd33c15c2f0f/app.js#L26",
+    "placeId": "bhiksha"
+  },
+  {
+    "title": "Divya Darshanam",
+    "hour": 19.0,
+    "description": "The timetable lists a fourteen-minute projection at Adiyogi. This view shows the evening light on the sculpture.",
+    "period": "September 2026 · Isha Day timetable",
+    "sourceId": "isha-day-2026",
+    "url": "https://github.com/aliscie2/isha-day/blob/7b2a5175ae4e0d1659de87313294bd33c15c2f0f/app.js#L27",
+    "placeId": "adiyogi"
+  },
+  {
+    "title": "Dhyanalinga closes",
+    "hour": 20.5,
+    "description": "The timetable gives a fourteen-and-a-half-hour visiting window, from 06:00 to 20:30.",
+    "period": "September 2026 · Isha Day timetable",
+    "sourceId": "isha-day-2026",
+    "url": "https://github.com/aliscie2/isha-day/blob/7b2a5175ae4e0d1659de87313294bd33c15c2f0f/app.js#L35",
+    "placeId": "dhyanalinga"
+  }
+]
