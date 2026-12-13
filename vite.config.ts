@@ -1,33 +1,19 @@
 import { defineConfig } from 'vite'
 import { readFileSync, readdirSync } from 'node:fs'
 export default defineConfig({
+  server:{watch:{ignored:['**/.cache/**','**/release/**']}},
   plugins: [
     {
       name: 'documentation',
       generateBundle() {
         for (const fileName of [
           'SPEC.md',
-          'research/skyline-audit.svg',
-          'research/survey-plan.svg',
           ...readdirSync('research')
-            .filter((n) => /\.(md|txt)$/.test(n))
+            .filter((n) => /\.(md|txt|svg)$/.test(n))
             .map((n) => 'research/' + n),
-          ...[
-            'routes',
-            'barrier-fit',
-            'chamber-fit',
-            'seated-check',
-            'gallery-fit',
-            'plan',
-            'landmarks',
-            'geo-sources',
-            'osm-sample',
-            'versions',
-            'source-index',
-            'timeline',
-            'daily',
-            'assets',
-          ].map((n) => 'data/' + n + '.json'),
+          ...readdirSync('data')
+            .filter((n) => n.endsWith('.json'))
+            .map((n) => 'data/' + n),
         ]) {
           this.emitFile({ type: 'asset', fileName, source: readFileSync(fileName) })
         }

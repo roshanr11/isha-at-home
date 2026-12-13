@@ -49,6 +49,11 @@ export function canopyRelief() {
       )
     }
   }
+  // Lower branches and understory can show through gaps in the overstory.
+  // Without them a fifth of the map has exactly zero height, making dark
+  // holes in the distance and clipping the slope at their edges.
+  for (let t = 0; t < 3700; t++)
+    crown(sample()*n,sample()*n,2.3+sample()*5.6,5.8+sample()*4.9,.1+sample()*.68)
   for (let z = 0; z < n; z++)
     for (let x = 0; x < n; x++) {
       const i = index(x, z)
@@ -60,10 +65,10 @@ export function canopyRelief() {
         surface[index(x, z + 5)] +
         surface[index(x, z - 5)]
       const isolation = surface[i] - radial / 4
-      out[i * 4] = surface[i] * 12
+      out[i * 4] = surface[i] * 10.7
       out[i * 4 + 1] = 128 - dx * 26
       out[i * 4 + 2] = 128 - dz * 26
-      out[i * 4 + 3] = (tint[i] * 0.53 + 0.12 + sample() * 0.23 + isolation * 0.044) * 255
+      out[i * 4 + 3] = (tint[i] * 0.52 + 0.11 + sample() * 0.23 + isolation * 0.044) * 255
     }
   const texture = new THREE.DataTexture(new Uint8Array(out.buffer), n, n)
   texture.wrapS = texture.wrapT = THREE.RepeatWrapping
@@ -84,29 +89,46 @@ export const woodland = /* glsl */ `
     sunlight = normalize((vec4(directionalLights[0].direction, 0.) * viewMatrix).xyz);
   #endif
   vec2 p = vMapUv;
-  vec4 groves = texture2D(map, mat2(.132, -.096, .096, .132) * p);
-  vec2 groveOffset = (groves.ra - .5) * .016;
+  vec4 groves = texture2D(map, mat2(.132, -.106, .106, .132) * p);
+  vec2 groveOffset = (groves.ra - .5) * .019;
   vec2 crownUv = p + groveOffset;
   vec4 crown = texture2D(map, crownUv);
-  vec4 branch = texture2D(map, mat2(.86, 1.94, -1.94, .86) * p + groveOffset);
-  // A second projection includes height, keeping small crown detail
-  // legible where the steep west-facing slopes turn edge-on.
   vec3 ray = -(vec4(vViewPosition, 0.) * viewMatrix).xyz;
   vec3 point = cameraPosition + ray;
-  vec2 side = vec2(.91*point.z - .37*point.x, .18*point.z + .11*point.x - point.y);
-  vec4 spray = texture2D(map, side / 118.);
+  // Elevations on two axes carry crown detail where the horizontal layer
+  // is strongly foreshortened. Weighting uses a fixed world origin, so
+  // flying past the crown leaves the pattern attached to the measured slope.
+  float r = max(length(point.xz),1.);
+  float east = smoothstep(.29,.86,abs(point.x)/r);
+  float v = point.y + .14*r;
+  vec4 west = texture2D(map, vec2(point.z,v) / 294. + groveOffset);
+  vec4 north = texture2D(map, vec2(point.x,v) / 282. + groveOffset);
+  vec4 side = mix(north,west,east);
+  vec4 branch = texture2D(map, (vec2(.76*point.z-.65*point.x,v) / 119.) - groveOffset);
   vec3 hillside = normalize((vec4(vNormal, 0.) * viewMatrix).xyz);
-  float oblique = 1. - smoothstep(.03,.43,abs(dot(hillside,normalize(point))));
+  float oblique = 1. - smoothstep(.03,.67,abs(dot(hillside,normalize(point))));
   float sunward = texture2D(map, crownUv + sunlight.xz * (5.4 / 372.)).r;
   float shade = smoothstep(-.06, .24, sunward - crown.r - sunlight.y * .16);
-  float layers = dot(crown.ra - .5, vec2(.9, 1.26))
-               + dot(branch.ra - .5, vec2(.75,1.58))
-               + dot(groves.ra - .5, vec2(.58, .84))
-               + dot(spray.ra - .5, vec2(.68,1.66) * (.8 + .78*oblique));
-  float brightness = clamp(.637 + .42 * layers, .24, 1.66);
-  vec3 leaves = mix(vec3(.43,.83,.85), vec3(1.20,1.07,.68), smoothstep(.12,.91,crown.a));
-  vec2 crownTilt = (crown.gb - .5) * 2.85;
-  vec3 reflectedSky = mix(vec3(1.),vec3(1.06,1.3,1.39),oblique);
+  // The most exposed trees receive the full sun. Dark folds and short
+  // sprays stay blue-green in reflected skylight.
+  float layers = dot(crown.ra - .5, vec2(.82,1.03))*(1.-.60*oblique)
+               + dot(branch.ra - .5, vec2(.52,1.25))
+               + dot(groves.ra - .5, vec2(1.47,1.54))
+               + dot(side.ra - .5, vec2(.99,1.78)) * (1. + .64*oblique);
+  // Flat valley floors have a mix of cover. Preserve measured geology
+  // and let fine crown detail fall away with real optical distance.
+  float cover = max(smoothstep(.005,.052,1.-hillside.y),smoothstep(0.,61.,point.y));
+  float detail = mix(.19,1.,cover) * (1. - .38*smoothstep(2220.,5100.,length(ray)));
+  float brightness = clamp(.724 + (.082+.45*detail)*layers, .17, 1.82);
+  float flush = smoothstep(.18,.88,.28*crown.a+.54*side.a+.18*groves.a);
+  vec3 leaves = mix(vec3(.38,.82,1.18),vec3(1.41,1.07,.48),flush);
+  leaves = mix(vec3(.85,.87,.91),leaves,detail);
+  leaves.b *= (.53 + .75*side.r + .82*(groves.a-.5)*detail) * mix(.91,1.11,smoothstep(80.,290.,point.y));
+  shade *= detail;
+  vec3 slopeNormal = vec3(crown.g, .5, crown.b)-.5;
+  vec3 sprayNormal = mix(vec3(north.g,north.b,.5),vec3(.5,west.b,west.g),east)-.5;
+  vec3 crownTilt = (slopeNormal*(1.91-1.10*oblique) + sprayNormal * (1.76+.62*oblique))*detail;
+  vec3 reflectedSky = mix(vec3(1.),vec3(.98,1.23,1.31),oblique);
   diffuseColor.rgb *= brightness * leaves * reflectedSky;
 `
 
@@ -161,7 +183,7 @@ export const valleyAir = /* glsl */ `
       haze = mix(haze, fogColor * mix(vec3(.27,.44,.72),vec3(1.),weather), dusk);
       outgoingLight *= 1. - .43*dusk;
       outgoingLight = outgoingLight * t + haze * (1. - t);
-      outgoingLight += vec3(.039,.045,.045) * floorHaze * (1. - weather) * (1.-.88*dusk);
+      outgoingLight += vec3(.018,.024,.024) * floorHaze * (1. - weather) * (1.-.88*dusk);
       float lowMist = 1. - smoothstep(0., 118., point.y);
       outgoingLight = mix(outgoingLight, fogColor, lowMist * bank * smoothstep(200., 950., dist) * .82);
     }

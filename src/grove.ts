@@ -68,42 +68,76 @@ function foliage(map: string, cutoff: number, distant = false) {
     // In the last few mip levels a grazing plane can filter together several
     // atlas tiles and turn into a solid streak. Thin it out before that angle.
     if (distant) {
+      const cover = 'varying vec3 stand;\n'
       shader.vertexShader =
-        'attribute vec3 axis; varying float facing;\n' +
+        'attribute vec3 axis;\n' + cover +
         shader.vertexShader.replace(
           '#include <begin_vertex>',
           `#include <begin_vertex>
-         facing = abs(dot(axis,normalize(cameraPosition-position)));`,
+           vec3 eye = normalize(cameraPosition-position);
+           stand.x = abs(dot(axis,eye));
+           // The atlas has two rows of elevations, then one viewed from above.
+           stand.y = mix(fract(uv.y*3.),.85,axis.y);
+           stand.z = sin(dot(position.xz,vec2(.074,.117))) * .23
+                   + cos(dot(position.xz,vec2(-.052,.021))) * .34;
+           // Bend the normals out towards the viewer, never the cards.
+           vec3 facing = axis * sign(dot(axis,eye)) * (1.-axis.y);
+           vNormal = normalMatrix * (normal + facing * .19
+                                   + vec3(0.,stand.y-.47,0.));`,
         )
       shader.fragmentShader =
-        'varying float facing;\n' +
-        shader.fragmentShader.replace(
-          '#include <alphatest_fragment>',
-          'diffuseColor.a *= smoothstep(0.19,0.59,facing);\n#include <alphatest_fragment>',
-        )
-      shader.fragmentShader = shader.fragmentShader.replace(
-        '#include <fog_fragment>',
-        `#include <fog_fragment>
-          #if defined(USE_FOG) && defined(FOG_EXP2)
-           float air = min(.22,.83*fogDensity*max(vFogDepth-85.,0.));
-           gl_FragColor.rgb = mix(gl_FragColor.rgb,fogColor*vec3(.57,.77,1.03),air);
-          #endif`,
-      )
+        cover + shader.fragmentShader
+          .replace(
+            '#include <alphatest_fragment>',
+            `diffuseColor.a *= smoothstep(.19,.59,stand.x);
+             // A one-sided alpha ramp erases trunks and crown lobes at a
+             // dozen pixels per tree. Centre the edge near the measured
+             // 12-texel cutout coverage of the atlas, including its mipmaps.
+             #if defined(ALPHA_TO_COVERAGE)
+               float span = min(.42,fwidth(diffuseColor.a));
+               diffuseColor.a = smoothstep(alphaTest-.31*span,alphaTest+.69*span+.001,diffuseColor.a);
+               if (diffuseColor.a == 0.) discard;
+             #else
+               #include <alphatest_fragment>
+             #endif`,
+          )
+          .replace(
+            '#include <normal_fragment_begin>',
+            `#include <normal_fragment_begin>
+             // Both sides of a card represent the visible half of a crown.
+             normal *= faceDirection;`,
+          )
+          .replace(
+            '#include <opaque_fragment>',
+            `// Shade beneath overlapping crowns, warmer vertical tips.
+             float top = smoothstep(.23,.99,stand.y + stand.z*.12);
+             vec3 tint = mix(vec3(.35,.42,.54),vec3(1.17,1.51,1.05),top);
+             outgoingLight *= tint * (1.+stand.z*vec3(.59,.34,-.13));
+             #if defined(USE_FOG) && defined(FOG_EXP2)
+               // Ray length, as on the surrounding DEM. Mix before tonemapping
+               // and only once, or a pale belt appears above every forest.
+               float dist = length(vViewPosition);
+               float dusk = 1.-smoothstep(.16,.4,fogColor.r);
+               vec3 air = mix(vec3(.34,.49,.57),fogColor*vec3(.27,.44,.72),dusk);
+               vec3 transmittance = exp(-vec3(.00003,.000039,.000059)*dist);
+               // Mist and rain still use the site's dense ground-level fog.
+               float optical = fogDensity*vFogDepth;
+               float wet = smoothstep(.0003,.00115,fogDensity);
+               vec3 clearCanopy = mix(air,outgoingLight,transmittance);
+               vec3 wetCanopy = mix(fogColor,outgoingLight,exp(-optical*optical));
+               outgoingLight = mix(clearCanopy,wetCanopy,wet);
+             #endif
+             #include <opaque_fragment>`,
+          )
+          .replace('#include <fog_fragment>', '')
     } else {
       shader.fragmentShader = shader.fragmentShader.replace(
         '#include <alphatest_fragment>',
         `diffuseColor.a *= smoothstep(.064,.28,abs(dot(normalize(vNormal),normalize(vViewPosition))));
           #include <alphatest_fragment>`,
       )
+      leafLight(shader)
     }
-    if (!distant) return leafLight(shader)
-    // Preserve the sky-oriented normal of the distant crowns.
-    shader.fragmentShader = shader.fragmentShader.replace(
-      '#include <normal_fragment_begin>',
-      `#include <normal_fragment_begin>
-        vec3 up = viewMatrix[1].xyz;
-        normal = normalize(normal * sign(dot(normal,up)) + up * 0.55);`,
-    )
   }
   return mat
 }
@@ -502,7 +536,7 @@ export function woodland() {
     trees.castShadow = true
     g.add(trees)
     // Small permanent occlusion halo under trunks.
-    const smudge = shade(0, 0, 1, 1, 0.38)
+    const smudge = shade(0, 0, 1, 1, 0.58)
     const shadows = new T.InstancedMesh(smudge.geometry, smudge.material, feet.length)
     const matrix = new T.Matrix4(),
       s = new V()
@@ -553,7 +587,7 @@ export function woodland() {
       if (!sun) return
       dir.value.subVectors(sun.position, sun.target.position).normalize()
       shadeMaterial.opacity =
-        0.188 * Math.min(1, sun.intensity * 0.49) * T.MathUtils.clamp(dir.value.y * 4, 0, 1)
+        0.258 * Math.min(1, sun.intensity * 0.49) * T.MathUtils.clamp(dir.value.y * 4, 0, 1)
     }
     g.add(projected)
   }

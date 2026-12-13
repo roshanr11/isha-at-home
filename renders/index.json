@@ -1140,6 +1140,26 @@
     "type": "WebGL reconstruction"
   },
   {
+    "path": "renders/field/relief-after-18.png",
+    "sha256": "eb04250b0fb0d4675358e6dd105dcc35a0edb1752b589cec66478b61eeb08059",
+    "type": "WebGL reconstruction"
+  },
+  {
+    "path": "renders/field/relief-after-8.png",
+    "sha256": "0ca760da6b8a470d0fb0cdd02600e7f146a7f3d76ff032b791c69ea342df0b2e",
+    "type": "WebGL reconstruction"
+  },
+  {
+    "path": "renders/field/relief-before-18.png",
+    "sha256": "03f07b75740ec60e6b527b43d8e6d97e0de4dbfb232951ad38ff55bc47fd436e",
+    "type": "WebGL reconstruction"
+  },
+  {
+    "path": "renders/field/relief-before-8.png",
+    "sha256": "d3f89e9558175db9c0c7210b26a5585e9de595926f0c3f2d3b59ea32b4fd5217",
+    "type": "WebGL reconstruction"
+  },
+  {
     "path": "renders/forecourt/2026-12-14-pond-after.jpg",
     "sha256": "31fc8be8e97c15479fe90d0626d52e77e39f92ed453b8be4add54b58cce612f5",
     "type": "WebGL reconstruction"
@@ -1722,6 +1742,11 @@
   {
     "path": "renders/registration/ashlar-through.png",
     "sha256": "30ebfd7cf7e7e002203c1d3a8714ab460d42764e326161957eb354b3054ac37d",
+    "type": "WebGL reconstruction"
+  },
+  {
+    "path": "renders/registration/ashlar-wide.png",
+    "sha256": "a888246ffed7ef5eb9d87cd283fc89c0290c206a81a1b473f82f821b86490137",
     "type": "WebGL reconstruction"
   },
   {

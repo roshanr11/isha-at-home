@@ -57,10 +57,10 @@ export function terrain(): THREE.Group {
   const colours = new Float32Array(3 * count)
   const normal = new THREE.Vector3(),
     colour = new THREE.Color()
-  const forest = new THREE.Color('#345f40'),
-    scrub = new THREE.Color('#708c56')
+  const forest = new THREE.Color('#316d44'),
+    scrub = new THREE.Color('#729552')
   const stone = new THREE.Color('#636c63')
-  const fringe = new THREE.Color('#5d714b')
+  const fringe = new THREE.Color('#55693d')
   const saturate = (v: number) => Math.min(1, Math.max(0, v))
   for (let i = 0; i < count; i++) {
     const offset = 8 + i * 10
@@ -79,13 +79,13 @@ export function terrain(): THREE.Group {
     uv[2 * i + 1] = (z * radial) / 372
     // Slope and curvature heuristics for exposed escarpments and shaded gullies.
     const patch = Math.sin(x / 93 + y / 97) * Math.cos(z / 109) + Math.cos(z / 43 + x / 107)
-    const growth = saturate(0.13 + 0.15 * patch + ambient + (y - 590) / 1430)
+    const growth = saturate(0.18 + 0.13 * patch + ambient * 0.81 + (y - 590) / 1430)
     colour.copy(forest).lerp(scrub, growth)
     colour.lerp(stone, saturate((0.8 - normal.y) * 5.2 + patch * 0.14))
     // Blend the level foreground into the toe of the measured spur, where
     // dense tree cover is unresolved by the district surface.
-    colour.lerp(fringe, 1 - saturate((y - 8) / 74))
-    colour.multiplyScalar(1.04 + ambient * 0.37 + patch * 0.084)
+    colour.lerp(fringe, 1 - saturate(y / 48 + (1 - normal.y) * 8))
+    colour.multiplyScalar(1.09 + ambient * 0.69 + patch * 0.066)
     colour.toArray(colours, 3 * i)
   }
   const geometry = new THREE.BufferGeometry()
@@ -103,8 +103,8 @@ export function terrain(): THREE.Group {
       .replace(
         '#include <normal_fragment_maps>',
         `
-        vec3 bump = mat3(viewMatrix) * vec3(crownTilt.x, 0., crownTilt.y);
-        normal = normalize(normal + .88 * (bump - normal * dot(normal, bump)));
+        vec3 bump = mat3(viewMatrix) * crownTilt;
+        normal = normalize(normal + .66 * (bump - normal * dot(normal, bump)));
       `,
       )
       .replace(
