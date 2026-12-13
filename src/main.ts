@@ -38,7 +38,7 @@ import {
 } from 'lucide'
 import { views, site } from './views'
 import { create, height, blocked } from './world'
-import { events, iso, start, end, milestone, visible, phase, asYear } from './years'
+import { events, iso, start, end, milestone, sitePhase, phase, asYear } from './years'
 import { record, directory, book, eventPanel, dateFields, human, credits, icon, mapSVG } from './panels'
 const $ = <E extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id)! as E
 const clamp = T.MathUtils.clamp
@@ -54,8 +54,12 @@ const day = (s: string | null, def: string) =>
   new Date(s).toISOString().slice(0, 10) === s
     ? s
     : def
-let date = day(q.get('date'), end),
-  past = day(q.get('past'), '1995-01-01'),
+const linkDate = (key: string, fallback: string) => {
+  const s = q.get(key)
+  return day(s && /^\d{4}$/.test(s) ? iso(s) : s, fallback)
+}
+let date = linkDate('date', end),
+  past = linkDate('past', '1995-01-01'),
   idx = Math.round(num('v', 0, 0, views.length - 1))
 let month = Math.round(num('month', 12, 1, 12)),
   rain = q.get('rain') === '1'
@@ -181,6 +185,7 @@ function paint() {
   ambience.update(cam, date, hour)
   const frame = [
     phase(date).id,
+    idx === 19,
     hour,
     month,
     rain,
@@ -197,7 +202,7 @@ function paint() {
     past === '2017-02-24',
   ].join('/')
   if (frame !== lastFrame || rain)
-    w?.draw(date, hour, wipe, past, mist, isMoving, highlight, festival, month, rain)
+    w?.draw(date, hour, wipe, past, mist, isMoving, highlight, festival, month, rain, idx === 19)
   clearTimeout(showerTimer)
   if (rain && !reduce.matches && !noGL && !document.hidden)
     showerTimer = window.setTimeout(() => draw(), 55)
@@ -226,22 +231,28 @@ function draw(moving = false) {
     requestAnimationFrame(paint)
   }
 }
+function caption() {
+  const v = views[idx]
+  if (idx === 18) return ['Velliangiri foothills', 'Terrain study · Illustrative']
+  const layer = sitePhase(date, selected)
+  if (!layer) return ['Velliangiri foothills', 'Illustrative · Layout unknown']
+  if (layer.id === 'workshop') return ['Stone carving', 'Illustrative · Location unknown']
+  const name = site(selected).name
+  if (layer.id === 'core') return [name, 'Central form · Illustrative']
+  if (layer.id === 'temple') return [name, 'Dome · Illustrative']
+  if (idx === 19) return [name, (date === end ? v.name : 'Inside the dome') + ' · Illustrative']
+  const view = v.name === 'The unveiling' && date !== '2017-02-24' ? 'Front view' : v.name
+  const study = layer.id === 'devi' || layer.id === 'halls' || (layer.id === 'gallery' && date !== end)
+  return [name, view + (study ? ' · Illustrative' : ' · Reconstruction')]
+}
 function update() {
-  const v = views[idx],
+  const [place, tag] = caption(),
     e = milestone(date),
     current = date === end
-  $('place').querySelector('span')!.textContent = idx === 18 ? 'Velliangiri foothills' : site(selected).name
-  $('tag').textContent = current
-    ? (idx === 18 ? 'Terrain study' : v.name) +
-      (selected === 'devi' ? ' · Illustrative' : ' · Reconstruction')
-    : e.id === 'msr-1995'
-      ? '1995 gathering · Illustrative'
-      : e.id === 'stone' && selected === 'dhyanalinga'
-        ? 'Stone carving · Illustrative'
-        : !visible(date, selected)
-          ? 'Site only · Layout unknown'
-          : e.title
-  $('tag').title = e.title + ' · ' + human(e.date)
+  $('place').querySelector('span')!.textContent = place
+  $('tag').textContent = tag
+  $('tag').title =
+    phase(date).id === 'land' ? 'Timeline · ' + e.title + ' · ' + human(e.date) : 'Open field notes'
   $('year').innerHTML = asYear(date) + ' ' + icon(ChevronDown)
   $('year').ariaLabel = 'Choose date, ' + human(date)
   slider.value = String(days(date))
@@ -252,8 +263,13 @@ function update() {
   $('sun').innerHTML = icon(hour >= 18 || hour < 6 ? Moon : Sun)
   $('compare').setAttribute('aria-pressed', String(!!wipe))
   $('pair').hidden = $('divider').hidden = !wipe
-  $('then').textContent = asYear(past) + (past < '1999-06-24' ? ' · Illustrative' : '')
-  $('now').textContent = String(asYear(date))
+  const sameYear = asYear(past) === asYear(date)
+  $('then').textContent = sameYear
+    ? human(past)
+    : asYear(past) + (past < '1999-06-24' ? ' · Illustrative' : '')
+  $('now').textContent = sameYear ? human(date) : String(asYear(date))
+  $('then').title = $('then').ariaLabel = 'Comparison date, ' + human(past)
+  $('now').title = $('now').ariaLabel = 'Scene date, ' + human(date)
   $('divider').style.left = wipe * 100 + '%'
   $('drag').ariaValueNow = String(Math.round(wipe * 100))
   $('safe').hidden = mode !== 'walk' || !blocked(date, cam.position.x, cam.position.z)
@@ -261,7 +277,7 @@ function update() {
     !festival || !(date.startsWith('1995') || date === '2017-02-24' || date === '2026-02-15')
   $('festival').textContent =
     e.id === 'msr-1995'
-      ? 'First gathering · Layout unverified'
+      ? '1995 gathering · Location unverified'
       : e.id === 'adiyogi'
         ? 'Mahashivratri · Unveiling, 24 Feb 2017'
         : 'Mahashivratri · Announced for 18:00 IST'
@@ -281,7 +297,7 @@ function visit(i: number) {
   close()
   update()
   draw()
-  if (!visible(date, selected) && !(phase(date).id === 'workshop' && selected === 'dhyanalinga'))
+  if (idx !== 18 && !sitePhase(date, selected))
     notify('Site only at this date. Open History for the next change.')
 }
 function change(d: string) {
@@ -327,7 +343,8 @@ function settings() {
   return `<div class="kicker">Navigation</div><h2>Viewing controls</h2>
  <div class="options">${['walk', 'orbit', 'fly'].map((m) => `<button data-mode="${m}" aria-pressed="${mode === m}">${m}</button>`).join('')}</div>
  <p>Drag to look around. Tap a building for its record or tap open ground to move. Use the arrow keys or WASD to travel. Hold Shift to move faster. In fly mode, use Q and E to go down and up. Scroll to zoom.</p>
- <h3>Viewpoints</h3><select id="view" aria-label="Choose camera">${views.map((v, i) => `<option value="${i}" ${i === idx ? 'selected' : ''}>${site(v.id).name} · ${v.name}</option>`).join('')}</select>
+ <h3>Viewpoints</h3>${date === end ? '' : '<small>Camera names follow the present-day campus. Travel keeps your selected date.</small>'}
+ <select id="view" aria-label="Choose camera">${views.map((v, i) => `<option value="${i}" ${i === idx ? 'selected' : ''}>${site(v.id).name} · ${v.name}</option>`).join('')}</select>
  <button class="line" id="share">${icon(Share2)}Copy view link</button>
  <button class="line" id="save">${icon(Bookmark)}Save this view</button>
  ${bookmark() ? '<button id="load" class="line">Restore bookmark</button>' : ''}
@@ -382,7 +399,7 @@ function open(id: string, recordDate = date) {
             : id === 'sun'
               ? sunPanel()
               : id === 'date'
-                ? dateFields(date, past, speed)
+                ? dateFields(date, noGL ? null : past, speed)
                 : id === 'credits'
                   ? credits()
                   : id === 'daily'
@@ -394,22 +411,26 @@ function open(id: string, recordDate = date) {
     $('scale').onclick = () => {
       wide = !wide
       open('map')
+      if (noGL) draw()
     }
-    $<HTMLInputElement>('find').oninput = () =>
+    $<HTMLInputElement>('find').oninput = () => {
+      const query = $<HTMLInputElement>('find').value.trim().toLowerCase()
+      const other = $<HTMLDetailsElement>('other-places')
+      if (other) other.open = !!query
       document
         .querySelectorAll<HTMLElement>('[data-name]')
-        .forEach(
-          (el) => (el.hidden = !el.dataset.name!.includes($<HTMLInputElement>('find').value.toLowerCase())),
-        )
+        .forEach((el) => (el.hidden = !el.dataset.name!.includes(query)))
+    }
   }
   if (id === 'date') {
     $<HTMLInputElement>('exact').onchange = (e) => change((e.target as HTMLInputElement).value)
-    $<HTMLInputElement>('past').onchange = (e) => {
-      past = day((e.target as HTMLInputElement).value, past)
-      wipe = wipe || 0.5
-      update()
-      draw()
-    }
+    if (!noGL)
+      $<HTMLInputElement>('past').onchange = (e) => {
+        past = day((e.target as HTMLInputElement).value, past)
+        wipe = wipe || 0.5
+        update()
+        draw()
+      }
     $('speed').onchange = (e) => (speed = Number((e.target as HTMLSelectElement).value))
   }
   if (id === 'sun') {
@@ -519,7 +540,7 @@ $('content').onclick = (ev) => {
 }
 for (const id of ['history', 'settings', 'map', 'sun']) $(id).onclick = () => open(id)
 $('place').onclick = () => open(idx === 18 ? 'credits' : selected)
-$('tag').onclick = () => open(date === end ? selected : 'event')
+$('tag').onclick = () => (phase(date).id === 'land' ? open('event') : $('place').click())
 $('close').onclick = $('scrim').onclick = close
 $('year').onclick = $('then').onclick = $('now').onclick = () => open('date')
 $('center').onclick = () => {
@@ -671,7 +692,9 @@ canvas.onpointerup = (e) => {
   if (!click || quiet) return
   const target = w?.pick(e.clientX, e.clientY)
   if (target && 'id' in target) {
-    if (site(target.id)) open(target.id, target.date)
+    // A cached geometry frame can span several exact dates. Read the date
+    // from the current side of the wipe even if no redraw was necessary.
+    if (site(target.id)) open(target.id, e.clientX < innerWidth * wipe ? past : date)
     return
   }
   if (target) {

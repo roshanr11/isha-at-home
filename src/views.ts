@@ -30,7 +30,7 @@ export const views = [
   view('adiyogi', 'Across the plaza', [34, 1.65, 47], [0, 13, 1], 46, 16),
   view('adiyogi', 'In profile', [57, 6, 4], [0, 14, 0], 49, 8, true),
   view('nandi', 'Facing the dome', [6, 1.68, 11], [0, 2.24, 0], 48, 10),
-  view('ponds', 'Lotus ponds', [-23, 1.7, -3], [0, 1.2, 0], 55, 8),
+  view('ponds', 'Lotus ponds', [-22.66, 1.7, -4.11], [0.154, 1.2, -1.215], 55, 8),
   view('sarpa', 'Sarpa Vasal', [0, 1.7, 23], [0, 3, 0]),
   view('suryakund', 'Suryakund', [5, 22, 65], [0, 2, 0], 50, 10, true),
   view('spanda', 'Spanda Hall', [20, 14, 78], [0, 5, 0], 54, 10, true),
@@ -39,4 +39,7 @@ export const views = [
   view('bhiksha', 'Bhiksha Hall', [25, 16, 104], [0, 4, 0], 55, 10, true),
   view('sadhana', 'Sadhana halls', [20, 22, 44], [0, 4, 0], 55, 10, true),
   view('dhyanalinga', 'Velliangiri foothills', [55, 87, 340], [0, 60, -220], 56, 8, true),
+  // Archive study inside the ordinary walk boundary. Fly mode never
+  // changes the visitor path or implies access to the photo position.
+  view('dhyanalinga', 'Chamber lamps', [0, 1.25533712, 11.07878651], [0, 4.7347103, 0], 64.00345087, 20, true),
 ]

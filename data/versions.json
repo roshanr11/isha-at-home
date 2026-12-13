@@ -45,10 +45,9 @@
     "confidence": "illustrative",
     "sources": [
       "ta-dhyanalinga",
-      "dh-night-axial",
-      "dh-portal-close"
+      "ta-biography"
     ],
-    "note": "The open temple uses the later photographed approach as a proxy. Construction dates of the arcade, panels and stairs remain unknown."
+    "note": "The dome stands for public opening, using its documented form. Its completion date is unknown. The later entrance hall and paving are withheld until the archive describes the hall."
   },
   {
     "id": "devi",
@@ -75,6 +74,20 @@
     "note": "Unveiling with Yogeshwar Linga. Plaza and shrine details use later references."
   },
   {
+    "id": "gallery",
+    "from": "2018-03-01",
+    "event": "halls",
+    "precision": "archive",
+    "confidence": "illustrative",
+    "sources": [
+      "ta-corpus",
+      "ta-dhyanalinga",
+      "dh-night-axial",
+      "dh-portal-close"
+    ],
+    "note": "The archive describes a hall with six reliefs and a stone pillar at the entrance. The colonnade and paving follow later photos. Their exact form in 2018 and their construction dates are unknown."
+  },
+  {
     "id": "halls",
     "event": "halls",
     "confidence": "documented",
@@ -93,7 +106,13 @@
     "confidence": "unknown",
     "sources": [
       "osm-campus",
-      "dh-campus-aerial"
+      "dh-campus-aerial",
+      "osm-ponds",
+      "osm-shrines",
+      "osm-nandi",
+      "pond-bridge-photo",
+      "pond-court-photo",
+      "dh-inner-wide"
     ],
     "note": "Undated features are shown only in the present study. Their construction dates are unknown. No absence is asserted for earlier periods."
   }

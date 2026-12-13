@@ -163,7 +163,7 @@ export class Ambience {
     const [u, v] = local('dhyanalinga', x, z),
       [a, b] = local('devi', x, z)
     const covered =
-      (active(this.date, 'temple') && Math.abs(u) < 8.6 && v > 10 && v < 33 && y < 3.6) ||
+      (active(this.date, 'gallery') && Math.abs(u) < 8.6 && v > 10 && v < 33 && y < 3.6) ||
       (active(this.date, 'devi') && Math.abs(a) < 8.5 && b > 0 && b < 16.5 && y < 5.4)
     ease(shelter.frequency, covered ? 1720 : 7600)
     ease(master.gain, covered ? 0.29 : 0.54)

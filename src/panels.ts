@@ -1,8 +1,10 @@
 import inventory from '../data/landmarks.json'
 import routes from '../data/routes.json'
-import { events, end, iso, phase, visible, start } from './years'
+import versions from '../data/versions.json'
+import { events, end, iso, siteLayers, sitePhase, visible, start } from './years'
 import { views, site } from './views'
 import { toGeo } from './geo'
+import { pondRings } from './shore'
 import { createElement, ArrowUpRight, ChevronRight, MapPin } from 'lucide'
 type Source = {
   id: string
@@ -13,6 +15,8 @@ type Source = {
   status?: string
   captureDate?: string
   publicationDate?: string
+  observedBy?: string
+  repositoryDate?: string
   videoPages?: string[]
   claims: string[]
 }
@@ -35,7 +39,8 @@ function cite(ids: string[]) {
     .map((id) => {
       const s = sources.find((s) => s.id === id)
       if (!s) return ''
-      return `<details class="ref"><summary>${s.title}</summary><small>${s.publisher} · ${s.publicationDate ?? 'Publication date unknown'}</small><p>${s.claims?.join(' ') || 'Research lead. Not independently verified.'}</p><small>${s.rights}</small><a href="${s.url}" target="_blank" rel="noopener">View source ${icon(ArrowUpRight)}</a>${s.videoPages?.map((u) => `<a href="${u}" target="_blank" rel="noopener">Original video ${icon(ArrowUpRight)}</a>`).join('') || ''}</details>`
+      const archive = s.observedBy ?? s.repositoryDate
+      return `<details class="ref"><summary>${s.title}</summary><small>${s.publisher} · ${s.publicationDate ?? 'Publication date unknown'}${archive ? ' · Archived by ' + human(archive) : ''}</small><p>${s.claims?.join(' ') || 'Research lead. Not independently verified.'}</p><small>${s.rights}</small><a href="${s.url}" target="_blank" rel="noopener">View source ${icon(ArrowUpRight)}</a>${s.videoPages?.map((u) => `<a href="${u}" target="_blank" rel="noopener">Original video ${icon(ArrowUpRight)}</a>`).join('') || ''}</details>`
     })
     .join('')
 }
@@ -44,33 +49,51 @@ const titles: Record<string, string> = {
     'The colonnade frames a shallow stone arch beneath a hood of seven serpents. The apparent width of each bay and the dome profile were checked against a night photograph. A provisional 76 ft span sets the scale. The six reliefs follow a Tamil account of the gallery. Their poses and the granite surface are AI-generated studies. The exact carvings and lamp positions remain unverified.',
   adiyogi:
     'The steel face rises about 34.14 m. The front silhouette and the ridge behind it were compared with photographs. The profile, hair and pavilion are less certain. The date records the unveiling, not the first appearance of the steelwork.',
-  devi: 'The openwork triangle and the forehall are an interpretation of a secondary campus model. No surveyed plan or matched exterior photograph was available. The sanctum remains closed in this study.',
+  devi: 'An annotated overhead view shows a pale roof around a darker triangle. A campus overview helps place the adjoining forehall. The precise opening and entrance remain uncertain. The sanctum remains closed in this study.',
   nandi:
     'This reclining form looks along the temple axis. Its dimensions, bells and silhouette are a study from written accounts and the secondary plan.',
 }
 const extra: Record<string, string[]> = {
-  dhyanalinga: ['dh-night-axial', 'dh-portal-close', 'ta-corpus', 'ta-dhyanalinga', 'dh-tour-2026'],
-  adiyogi: ['kovai-front', 'kovai-angle', 'pm-2017', 'guru-2019', 'ridge-holdout'],
-  devi: ['devi-ritual', 'devi-sanctum', 'ta-biography'],
-  nandi: ['dh-tour-2026'],
+  dhyanalinga: [
+    'dh-night-axial',
+    'dh-portal-close',
+    'dh-inner-wide',
+    'ta-corpus',
+    'ta-dhyanalinga',
+    'dh-tour-2026',
+  ],
+  adiyogi: ['kovai-front', 'kovai-angle', 'kovai-walk', 'pm-2017', 'guru-2019', 'ridge-holdout'],
+  devi: ['devi-roof', 'dh-campus-aerial', 'devi-ritual', 'devi-sanctum', 'ta-biography'],
+  nandi: ['osm-nandi', 'pond-court-photo', 'dh-tour-2026'],
 }
 const section = `<figure><svg viewBox="0 0 320 148" fill="none" stroke="currentColor" stroke-width="1"><path d="M14 116H306 M36 116V96 A124 86 0 0 1 284 96 V116 M40 116V96 A120 82 0 0 1 280 96V116 M157 9v-6h6v6"/><path stroke-dasharray="3 4" d="M36 92H284M160 10V120 M22 10H160 M22 10V116"/><path d="M36 122v12m248-12v12M36 127h248M146 116v-9h9V78q5-8 10 0v29h9v9"/><g font-size="10" text-anchor="middle" fill="currentColor" stroke="none"><text x="160" y="142">76 ft · 23.16 m</text><text x="16" y="62" transform="rotate(-90 16 62)">≈ 10 m</text></g></svg><figcaption>Illustrative section · elliptic profile and stone base. Wall thickness is schematic.</figcaption></figure>`
 function photoViews() {
-  return `<h3>Through the lens</h3><p>Compare these two views with photographs attributed to Isha. The photographers and exposure dates are unknown. The dates below identify copies in public archives.</p>
- ${['dh-night-axial', 'dh-portal-close']
-   .map((id, i) => {
-     const source = sources.find((s) => s.id === id)!
-     return `<button class="line" data-match="${i * 2}">${i ? 'Stone threshold · 16∶9' : 'Axial approach · 5∶3'}${icon(ChevronRight)}</button><a target="_blank" rel="noopener" href="${source.url}">View photograph · archived by ${i ? 'January 2024' : 'July 2025'} ${icon(ArrowUpRight)}</a>`
+  const cameras = [
+    ['dh-night-axial', 0, 'Axial approach · 5∶3'],
+    ['dh-portal-close', 2, 'Stone threshold · 16∶9'],
+    ['dh-inner-wide', 19, 'Inside the dome · 5∶3'],
+  ] as const
+  return `<h3>Through the lens</h3><p>These cameras return to the present study. Compare them with the linked photographs. The dates identify archived copies. The exposure dates are unknown.</p>
+ ${cameras
+   .map(([id, i, name]) => {
+     const source = sources.find((s) => s.id === id)
+     if (!source || views[i]?.id !== 'dhyanalinga') return ''
+     const archive = source.observedBy ?? source.repositoryDate
+     return `<button class="line" data-match="${i}">${name}${icon(ChevronRight)}</button><a target="_blank" rel="noopener" href="${source.url}">View photograph${archive ? ' · archived by ' + human(archive) : ''} ${icon(ArrowUpRight)}</a>`
    })
    .join('')}`
 }
 export function record(id: string, d: string) {
   const l = site(id)
-  const history = events.filter(
-    (e) => (l.events as string[]).includes(e.id) || (id === 'devi' && e.id === 'devi-arati'),
-  )
-  return `<div class="kicker">Field notes · ${human(d)}</div><h2>${l.name}</h2><p>${titles[id] ?? l.description}</p>
- ${!visible(d, id) ? '<aside>Not drawn at this date. A blank site represents a gap in the model, not evidence of absence.</aside>' : ''}
+  const layer = sitePhase(d, id)
+  const linkedEvents = new Set([...l.events, ...siteLayers(id).map((v) => v.event)])
+  const history = events.filter((e) => e.id !== 'present' && linkedEvents.has(e.id))
+  const heading = layer?.id === 'workshop' ? 'Stone carving' : layer ? l.name : 'Site only'
+  const note =
+    layer?.note ?? 'We lack a model of this place on the selected date. The layout here is unknown.'
+  return `<div class="kicker">Field notes · ${human(d)}</div><h2>${heading}</h2>
+ ${d === end ? '' : `<aside>${note}</aside><h3>Present-day reference · ${l.name}</h3>`}
+ <p>${titles[id] ?? l.description}</p>
  <dl>${[
    ['Location', l.locationConfidence],
    ['Geometry', l.geometryConfidence],
@@ -83,7 +106,7 @@ export function record(id: string, d: string) {
  <small>${l.locationBasis} · ${l.lat?.toFixed(5) ?? '—'}° N, ${l.lon?.toFixed(5) ?? '—'}° E</small>
  ${views.map((v, i) => (v.id !== id ? '' : `<button class="line" data-go="${i}">${v.name}${icon(ChevronRight)}</button>`)).join('')}
  ${history.length ? '<h3>Place history</h3>' + history.map((e) => eventButton(e)).join('') : ''}
- <h3>Evidence</h3>${cite([...(extra[id] ?? []), ...l.sources, ...history.flatMap((e) => e.sources)])}
+ <h3>Evidence</h3>${cite([...(layer?.sources ?? []), ...(extra[id] ?? []), ...l.sources, ...history.flatMap((e) => e.sources)])}
  <h3>Reading the model</h3>
  <p>Documented means one account supports a claim. Corroborated means independent accounts agree. Inferred from geometry means a spatial estimate. Illustrative features stand in for unknown details. Unknown means evidence is missing.</p>
  <button class="line" data-panel="credits">Sources and rights ${icon(ChevronRight)}</button>`
@@ -96,10 +119,12 @@ export const book = () => `<div class="kicker">1993 — 2026</div><h2>Through ti
  <button class="line" data-panel="daily">A day at Isha · September 2026 ${icon(ChevronRight)}</button>
  ${events.map(eventButton).join('')}<h3>Interpretation</h3><p>Where the source gives only a year, the timeline selects its first day. Models appear at the first represented state, not necessarily on their construction date.</p>${cite(['ta-biography', 'ta-foundation'])}`
 export function eventPanel(e: (typeof events)[number], d: string) {
-  return `<div class="kicker">${e.type} · ${human(e.date)}</div><h2>${e.title}</h2><p>${e.description}</p><aside>${e.uncertainty}</aside><p>${phase(d).note}</p>
+  const layers = versions.filter((v) => v.event === e.id && v.from <= d)
+  return `<div class="kicker">${e.type} · ${human(e.date)}</div><h2>${e.title}</h2><p>${e.description}</p><aside>${e.uncertainty}</aside>
+ ${layers.map((v) => `<p>${v.note}</p>`).join('')}
  <small>Event · ${e.confidence}</small>
  ${views.some((v) => v.id === e.id) ? `<button class="line" data-go="${views.findIndex((v) => v.id === e.id)}">Visit ${site(e.id).name} ${icon(ChevronRight)}</button>` : ''}
- <h3>Evidence</h3>${cite(e.sources)}
+ <h3>Evidence</h3>${cite([...e.sources, ...layers.flatMap((v) => v.sources)])}
  <button class="line" data-panel="history">All milestones ${icon(ChevronRight)}</button>`
 }
 export function credits() {
@@ -123,6 +148,7 @@ export function mapSVG(date: string, x: number, z: number, heading: number, wide
   return `<svg viewBox="${-ox} ${-oz} ${w} ${w * 0.89}" role="img" aria-label="Campus map, true north up" class="carto">
  <rect x="${-ox}" y="${-oz}" width="${w}" height="${w}" fill="#253d33"/>
  <g stroke="#52614b" fill="none" stroke-width="${w * 0.0022}">${Array.from({ length: 18 }, (_, i) => `<path d="M${-355 + 12 * i} -490 Q${-74 + i * 16} -211 ${-184 + i * 12} -38 T${-210 + i * 17} 760"/>`).join('')}</g>
+ ${date === end ? pondRings.map((r) => `<polygon points="${path(r)}" fill="#43787b"/>`).join('') : ''}
  ${date === end ? routes.map((r) => `<polyline points="${path(r.points)}" fill="none" stroke="#b09b76" stroke-width="${Math.max(w / 240, r.width)}" stroke-linecap="round"/>`).join('') : ''}
  ${inventory.map((l) => (l.x === null || !visible(date, l.id) || !views.find((v) => v.id === l.id) ? '' : `<circle cx="${l.x}" cy="${l.z}" r="${w / 107}" fill="#f7d193"/>`)).join('')}
  ${(wide
@@ -142,22 +168,29 @@ export function mapSVG(date: string, x: number, z: number, heading: number, wide
 }
 export function directory(d: string, x: number, z: number, heading: number, wide: boolean) {
   const geo = toGeo(x, z)
-  return `<div class="kicker">Coimbatore · ${d.slice(0, 4)}</div><h2>Explore the campus</h2>
- <button class="map" id="scale" title="Change map scale">${mapSVG(d, x, z, heading, wide)}<span>${wide ? 'Temple detail' : 'Full campus'}</span></button>
+  const here: string[] = [],
+    other: string[] = []
+  for (const l of inventory) {
+    const i = views.findIndex((v) => v.id === l.id)
+    const shown = visible(d, l.id)
+    const label = i < 0 ? 'Notes' : shown ? '' : sitePhase(d, l.id) ? 'Carving study' : 'Site only'
+    const list = shown ? here : other
+    list.push(
+      `<button class="line" data-name="${l.name.toLowerCase()}" ${i >= 0 ? 'data-go="' + i + '"' : 'data-record="' + l.id + '"'}>${icon(MapPin)}<span>${l.name}</span><small>${label}</small>${icon(ChevronRight)}</button>`,
+    )
+  }
+  return `<div class="kicker">Coimbatore · ${human(d)}</div><h2>Explore the campus</h2>
+ <button class="map" id="scale" title="Change map scale">${mapSVG(d, x, z, heading, wide)}<span>${wide ? 'Closer view' : 'Full campus'}</span></button>
  <div class="credit"><a target="_blank" href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a> <a target="_blank" href="research/geo.md">Credits</a></div>
  <small>${geo.lat.toFixed(5)}° N, ${geo.lon.toFixed(5)}° E · approximate</small>
  <input type="search" id="find" placeholder="Find a place" aria-label="Search landmarks">
- <div id="places">${inventory
-   .map((l) => {
-     const i = views.findIndex((v) => v.id === l.id)
-     return `<button class="line" data-name="${l.name.toLowerCase()}" ${i >= 0 ? 'data-go="' + i + '"' : 'data-record="' + l.id + '"'}>${icon(MapPin)}<span>${l.name}</span><small>${i < 0 ? 'Notes' : visible(d, l.id) ? '' : 'Site only'}</small>${icon(ChevronRight)}</button>`
-   })
-   .join('')}</div>`
+ <div id="places">${here.join('')}
+ ${other.length ? `<details id="other-places"><summary>Other places by present-day name</summary><small>Travel keeps your date. These sites lack a full model for this period.</small>${other.join('')}</details>` : ''}</div>`
 }
-export function dateFields(date: string, past: string, speed: number) {
+export function dateFields(date: string, past: string | null, speed: number) {
   return `<div class="kicker">Playback</div><h2>Choose a date</h2>
  <label>Scene date<input type="date" id="exact" min="${start}" max="${end}" value="${date}"></label>
- <label>Compare with<input type="date" id="past" min="${start}" max="${end}" value="${past}"></label>
+ ${past ? `<label>Compare with<input type="date" id="past" min="${start}" max="${end}" value="${past}"></label>` : ''}
  <label>Playback speed<select id="speed">${[0.5, 1, 2, 4].map((n) => `<option ${speed === n ? 'selected' : ''} value="${n}">${n}×</option>`).join('')}</select></label>
  <button class="line" data-panel="history">Go to a milestone ${icon(ChevronRight)}</button>
  <p>The slider moves continuously. Buildings change only at modeled stops. Pauses in the evidence are intentional.</p>`

@@ -1,3 +1,5 @@
+import { forecourt, forecourtBlocked } from './forecourt'
+import { chamberLight, perimeterLamps } from './chamber'
 import { reflection } from './floor'
 import { lens } from './lens'
 import * as T from 'three'
@@ -5,7 +7,7 @@ import { workshop, workshopBlocked } from './workshop'
 import { terrain } from './terrain'
 import { Forms, surface, V, random } from './forms'
 import { bays } from './masonry'
-import { illumination, sanctuary, stambha, core } from './dhyanalinga'
+import { illumination, sanctuary, stambha, core, dome } from './dhyanalinga'
 import { gardens, woodland } from './grove'
 import { atmosphere } from './sky'
 import { field, paths, groundMaterial } from './grounds'
@@ -31,8 +33,9 @@ export function blocked(d: string, x: number, z: number) {
     u = Math.abs(a)
   if (active(d, 'workshop') && workshopBlocked(a, b)) return true
   if (active(d, 'halls') && hallBlocked(x, z)) return true
-  if (active(d, 'temple')) {
-    if (a * a + b * b < 12 ** 2 || (u < 8.89 && b >= 9.6 && b <= 14.1)) return true
+  if (active(d, 'temple') && a * a + b * b < 12 ** 2) return true
+  if (active(d, 'gallery')) {
+    if (u < 8.89 && b >= 9.6 && b <= 14.1) return true
     if (u > 8.06 && u < 9.38 && b > 10 && b < 32.5) return true
     if (u > 9.22 && u < 10.53 && b > 27.8 && b < 48.2) return true
     if (Math.abs(u - 3.04) < 0.45 && bays.some((p) => Math.abs(b - p) < 0.48)) return true
@@ -40,17 +43,17 @@ export function blocked(d: string, x: number, z: number) {
     if ((u < 2.1 && Math.abs(b - 36.6) < 2.1) || (Math.abs(u - 7.4) < 0.61 && Math.abs(b - 39.15) < 0.66))
       return true
   } else if (active(d, 'core') && u * u + b * b < 0.85) return true
-  if (active(d, 'devi') && deviBlocked(...local('devi', x, z))) return true
+  if (active(d, 'devi') && deviBlocked(...local('devi', x, z), active(d, 'context'))) return true
   if (active(d, 'adiyogi') && adiyogiBlocked(...local('adiyogi', x, z))) return true
   if (active(d, 'context')) {
     const [nx, nz] = local('nandi', x, z)
-    if ((Math.abs(nx) < 2.3 && Math.abs(nz) < 3.8) || campusBlocked(x, z)) return true
+    if ((Math.abs(nx) < 2.3 && Math.abs(nz) < 3.8) || forecourtBlocked(nx, nz) || campusBlocked(x, z)) return true
   }
   return false
 }
 export function height(d: string, x: number, z: number) {
   const [a, b] = local('dhyanalinga', x, z)
-  if (active(d, 'temple') && Math.abs(a) > 2.79 && Math.abs(a) < 8.95 && b > 10 && b < 33) return 0.26
+  if (active(d, 'gallery') && Math.abs(a) > 2.79 && Math.abs(a) < 8.95 && b > 10 && b < 33) return 0.26
   return Math.max(
     active(d, 'devi') ? deviHeight(...local('devi', x, z)) : 0,
     active(d, 'adiyogi') ? adiyogiHeight(...local('adiyogi', x, z)) : 0,
@@ -75,19 +78,23 @@ export function create(canvas: HTMLCanvasElement) {
     base = new Forms()
   base.box(groundMaterial(surface('meadow', 0xabc399)), 200, -0.14, 200, 2570, 0.23, 2570, 8)
   const temple = place('dhyanalinga', sanctuary(), stambha()),
-    first = place('dhyanalinga', core())
+    first = place('dhyanalinga', core()),
+    dedication = place('dhyanalinga', dome())
+  const lamps = perimeterLamps()
+  temple.add(lamps)
   const trees = place('dhyanalinga', gardens()),
     early = field(),
     { remote, canopy } = woodland(),
     mountains = terrain()
   const carving = place('dhyanalinga', workshop())
   carving.name = 'Carving study'
-  scene.add(carving, temple, first, trees, base.group, remote, canopy, mountains, early)
+  scene.add(carving, temple, first, dedication, trees, base.group, remote, canopy, mountains, early)
   const context = campus(),
     routes = paths(),
-    bull = place('nandi', nandi()),
+    bull = place('nandi', nandi(), forecourt()),
     deity = place('devi', devi(illumination)),
     bust = place('adiyogi', adiyogi(illumination))
+  const deviPlants = deity.getObjectByName('devi-planting')
   const garland = place('adiyogi', unveiling())
   scene.add(routes, context, deity, bust, bull, garland)
   // The enclosed arcade occludes the rest of the campus for its westward views.
@@ -120,7 +127,7 @@ export function create(canvas: HTMLCanvasElement) {
     return {
       mask: cam.layers.mask,
       date,
-      targets: [temple, first, bull, deity, bust, ...context.children].filter((o) => o.visible),
+      targets: [temple, first, dedication, bull, deity, bust, ...context.children].filter((o) => o.visible),
     }
   }
   function pick(x: number, y: number) {
@@ -155,12 +162,19 @@ export function create(canvas: HTMLCanvasElement) {
     festival = false,
     month = 12,
     wet = false,
+    lampStudy = false,
   ) {
     if (moving !== scale < 0.95) resize(moving)
     const day = hour >= 6 && hour < 18
     renderer.shadowMap.enabled = true
     illumination.value = day ? 0.16 : 1
     const { x, z, y } = cam.position
+    // Preserve the depth precision of the thin landscape layers in high flight.
+    const near = y > 65 ? 1 : 0.092
+    if (cam.near !== near) {
+      cam.near = near
+      cam.updateProjectionMatrix()
+    }
     const cx = Math.round(x / 12) * 12,
       cz = Math.round(z / 12) * 12
     light(hour, new V(cx, 3, cz), mist, wet, month)
@@ -170,12 +184,17 @@ export function create(canvas: HTMLCanvasElement) {
       wet && !matchMedia('(prefers-reduced-motion: reduce)').matches ? performance.now() * 0.001 : 0
     function paint(d: string) {
       const modern = active(d, 'context'),
-        arcade = active(d, 'temple')
+        arcade = active(d, 'gallery')
       temple.visible = arcade && nearby(temple, 500)
+      lamps.visible = lampStudy && modern && !day
+      chamberLight.value = lamps.visible ? 1 : 0
       first.visible = active(d, 'core') && !arcade
+      dedication.visible = active(d, 'temple') && !arcade
       carving.visible = active(d, 'workshop')
-      early.visible = !arcade
+      early.visible = !active(d, 'temple')
+      base.group.visible = !early.visible
       trees.visible = modern && nearby(trees, 230)
+      if (deviPlants) deviPlants.visible = modern
       bull.visible = modern && nearby(bull, 300)
       deity.visible = active(d, 'devi') && nearby(deity, 440)
       bust.visible = active(d, 'adiyogi')
@@ -209,7 +228,8 @@ export function create(canvas: HTMLCanvasElement) {
 
       if (highlight && d === date) {
         for (const [o, id] of [
-          [temple, 'temple'],
+          [temple, 'gallery'],
+          [dedication, 'temple'],
           [first, 'core'],
           [carving, 'workshop'],
           [bull, 'context'],
@@ -257,6 +277,10 @@ export function create(canvas: HTMLCanvasElement) {
         drawCalls: renderer.info.render.calls,
         ...renderer.info.memory,
         garland: garland.visible,
+        gallery: temple.visible,
+        chamberLamps: lamps.visible,
+        dedication: dedication.visible,
+        paths: routes.visible,
         active: scene.children.filter((s) => s.visible && s.name).map((s) => s.name),
       },
     })

@@ -25,7 +25,10 @@ try {
   await page.mouse.click(707, 226)
   await page.locator('#drawer').waitFor({ state: 'visible' })
   assert.match(await page.innerText('#content'), /14 Dec 2026/i)
-  assert.equal(await page.locator('[data-match]').count(), 2)
+  assert.deepEqual(
+    await page.locator('[data-match]').evaluateAll((buttons) => buttons.map((b) => b.dataset.match)),
+    ['0', '2', '19'],
+  )
   await click('[data-match="2"]')
   await until('v', '2')
   assert.equal(query('compare'), '0')

@@ -64,6 +64,8 @@ try {
     const t = performance.now()
     await setDate(d)
     const layers = await page.evaluate(() => window.stats.active)
+    const states = await page.evaluate(() => [window.stats.dedication, window.stats.gallery, window.stats.paths])
+    assert.deepEqual(states, [d >= '1999-11-23' && d < '2018-03-01', d >= '2018-03-01', d === end], d)
     assert.equal(layers.includes('nandi'), d === end, d)
     assert.equal(layers.includes('present-planting'), d === end, d)
     assert.equal(layers.includes('devi'), d >= '2010-01-30', d)

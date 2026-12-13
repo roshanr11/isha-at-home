@@ -22,19 +22,35 @@ export const events = [
     type: 'snapshot',
   },
 ]
-export function active(date: string, id: string) {
-  const v = versions.find((v) => v.id === id)!
-  return date >= v.from && (!v.until || date < v.until)
-}
+const inPeriod = (date: string, v: (typeof versions)[number]) =>
+  date >= v.from && (!v.until || date < v.until)
+export const active = (date: string, id: string) => inPeriod(date, versions.find((v) => v.id === id)!)
 export const milestone = (date: string) => events.filter((e) => iso(e.date) <= date).at(-1) ?? events[0]
 export const asYear = (date: string) => Number(date.slice(0, 4))
+
+// A milestone elsewhere on campus must not relabel a place. Read the latest
+// represented layer for this site independently of the global timeline.
+const layers: Record<string, string[]> = {
+  dhyanalinga: ['workshop', 'core', 'temple', 'gallery'],
+  adiyogi: ['adiyogi'],
+  yogeshwar: ['adiyogi'],
+  alayam: ['halls'],
+  spanda: ['halls'],
+  devi: ['devi'],
+}
+export function siteLayers(id: string) {
+  const ids = layers[id] ?? ['context']
+  return versions.filter((v) => ids.includes(v.id))
+}
+export function sitePhase(date: string, id: string) {
+  return siteLayers(id)
+    .filter((v) => inPeriod(date, v))
+    .at(-1)
+}
 export function visible(date: string, id: string) {
-  if (id === 'dhyanalinga') return active(date, 'core')
-  if (id === 'adiyogi' || id === 'yogeshwar') return active(date, 'adiyogi')
-  if (id === 'alayam' || id === 'spanda') return active(date, 'halls')
-  if (id === 'devi') return active(date, 'devi')
-  return active(date, 'context')
+  const layer = sitePhase(date, id)
+  return !!layer && layer.id !== 'workshop'
 }
 export function phase(date: string) {
-  return versions.filter((v) => active(date, v.id)).at(-1) ?? versions[0]
+  return versions.filter((v) => inPeriod(date, v)).at(-1) ?? versions[0]
 }
