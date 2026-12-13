@@ -106,6 +106,11 @@ def material(m, label):
     if surface=='granite' and max(albedo)<.05:
         bs.inputs['Roughness'].default_value=.242
         albedo=(.024,.021,.019)
+    split = surface=='granite' and abs(albedo[0]-.768)<.002
+    if split:
+        # Split-faced blocks are both darker and rougher than the lintel.
+        albedo=(.23,.19,.166)
+        bs.inputs['Roughness'].default_value=.97
     if surface=='granite' and min(albedo)>.76:
         # Reduce over-strong high-frequency contrast on smoothed granite.
         grit=nodes.new('ShaderNodeMixRGB')
@@ -137,7 +142,8 @@ def material(m, label):
         link(col,lime.inputs[1])
         link(ramp.outputs[0],lime.inputs[2])
         col=lime.outputs[0]
-    if surface=='granite' and abs(albedo[0]-1.36)<.01:
+    paving = surface=='granite' and abs(albedo[0]-1.85)<.01
+    if paving or (surface=='granite' and abs(albedo[0]-1.36)<.01):
         # Shallow joints on the walkway, in local metric object coordinates.
         tex = nodes.new('ShaderNodeTexCoord')
         tile = nodes.new('ShaderNodeTexBrick')
@@ -146,8 +152,8 @@ def material(m, label):
         tile.inputs['Scale'].default_value = 1
         tile.inputs['Mortar Size'].default_value=.004
         tile.inputs['Mortar Smooth'].default_value=1
-        tile.inputs['Brick Width'].default_value = 1.89
-        tile.inputs['Row Height'].default_value = 2.14
+        tile.inputs['Brick Width'].default_value = .79 if paving else 1.89
+        tile.inputs['Row Height'].default_value = 1.15 if paving else 2.14
         tile.inputs['Color1'].default_value=(.84,.75,.68,1)
         tile.inputs['Color2'].default_value=(.96,.91,.88,1)
         tile.inputs['Mortar'].default_value=(.32,.29,.22,1)
@@ -163,7 +169,17 @@ def material(m, label):
     bump = nodes.new('ShaderNodeBump')
     bump.inputs['Distance'].default_value = .008 if surface!='granite' else .0016
     bump.inputs['Strength'].default_value = .29
-    link(col,bump.inputs['Height'])
+    if split:
+        noise=nodes.new('ShaderNodeTexNoise')
+        noise.inputs['Scale'].default_value=19
+        noise.inputs['Roughness'].default_value=.69
+        noise.inputs['Detail'].default_value=3.3
+        link(nodes.new('ShaderNodeTexCoord').outputs['Object'],noise.inputs['Vector'])
+        bump.inputs['Distance'].default_value=.027
+        bump.inputs['Strength'].default_value=.67
+        link(noise.outputs[0],bump.inputs['Height'])
+    else:
+        link(col,bump.inputs['Height'])
     link(bump.outputs['Normal'],bs.inputs['Normal'])
     return mat
 
@@ -217,7 +233,7 @@ for s in (-1,1):
     area('Rim',(s*1.81,.75,25.37),(s*2.94,1.62,25.64),13,(1,.52,.26),1.3,95)
     area('Dome flood',(s*7.33,5.6,14.7),(s*4.5,8.05,4),1150 if s==-1 else 1392,(1,.85,.174),2.9,114)
     area('Dome return',(s*8.5,10.1,3),(s*3,10.4,0),3050,(1,.71,.157),1.6,90)
-    area('Inner vault',(s*4.25,3.6,-4.4),(s*.65,4.1,-10.6),508,(1,.435,.12),2.45,140)
+    area('Inner vault',(s*4.25,3.6,-4.4),(s*.65,4.1,-10.6),646,(1,.435,.12),2.45,140)
     area('Cross aisle',(s*4.2,2.85,18),(s*3.31,1.57,14.4),143,(1,.565,.212),1.,104)
     for z in [11.99,16.83,20.42]:
         area('Relief',(s*7.09,3.46,z),(s*8.42,1.57,z),84,(1,.677,.179),.62,83)
@@ -230,7 +246,8 @@ area("Upper crown",(0,10.13,16.36),(0,6.4,8.12),547,(1,.41,.135),6.4,108)
 area('Walk',(0,5,32),(0,1,22),86,(1,.42,.19),4.3)
 area('Portal',(0,2.6,21.7),(0,2,12),16,(1,.362,.199),3.9,69)
 for s in (-1,1):
-    area('Interior glow',(s*3.68,3.36,5.42),(s*2.1,.15,5.8),418,(1,.584,.189),1.63,125)
+    area('Interior glow',(s*3.68,3.36,5.42),(s*2.1,.15,5.8),267,(1,.518,.151),1.63,125)
+    area('Basin rim',(s*.23,1.91,3.04),(s*.84,.31,5.21),74,(1,.568,.164),.36,102)
 area('Crown pin',(0,6.09,1.14),(0,4.06,0),198,(1,.7,.32),.417,73)
 area('Threshold',(0,2.23,8.86),(0,.14,10.22),109,(1,.457,.112),1.73,113)
 area('Doorway',(0,2.08,9.7),(0,.95,1.),139,(1,.45,.13),1.61,112)

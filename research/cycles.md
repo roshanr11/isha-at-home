@@ -16,6 +16,7 @@ Use Linux x86-64 with Blender 4.3.2 including Cycles and NumPy, Node 24, Chromiu
 ```sh
 npm ci
 sh scripts/cycles/build.sh
+node scripts/cycles/measure.mjs
 ```
 
 The script refreshes the scene export and renders both full frames sequentially. The Blender command alone uses the most recent export. For a faster local lighting trial use the following. This lower sample count leaves substantial noise without a denoiser.
@@ -31,7 +32,7 @@ Add `--portal` after the Blender separator to inspect the second lens. For the f
 ## How the frames were made
 
 * [export.mjs](../scripts/cycles/export.mjs) serves the app locally using Vite with a separate dependency cache. Headless Chromium imports [the model](../src/dhyanalinga.ts) directly. Object transforms are applied before writing the float32 triangle positions, shading normals and UV coordinates, material settings and texture identifiers to `.cache/cycles/sanctuary.json`. The export excludes transparent glows and does not execute the WebGL lighting shader.
-* At the reviewed revision, 26 mesh batches contained 113,586 triangles. All exported attributes passed finite-value and size checks. The SHA-256 of the serialized `meshes` array was `ea104391597f82fc29941741f9cc4f8be1c2696fcbb4009cd47d3e544ad25d0a`. This digest stayed unchanged after a WebGL-only shader change. The export separately records file hashes, since a shader edit can change the source file hash without changing the mesh.
+* The current export has 28 mesh batches and 127,424 triangles. All attributes passed finite-value and size checks. The serialized `meshes` array has SHA-256 `6a5637643cf2dbbd279969e3122762cfb38333545def4ac8f43e3e987954934c`. The export records source hashes separately because WebGL shader edits can change a file hash while preserving the mesh.
 * [render.py](../scripts/cycles/render.py) maps the Three.js axes (X, Y, Z) to Blender (X, −Z, Y) and reverses the inner shell's back faces. It uses the original WebP maps, adjusted tints, shallow bump mapping, object-space grain over the dome and metre-scale paving joints. Warm area lights model ceiling pools, indirect bounce, the relief wash, dome floodlighting and the altar. Their locations and powers are visual estimates. No photometric or surveyed lighting plan was available. There is no image plane or photograph in the scene.
 * CPU path tracing uses two threads, a fixed seed, adaptive sampling and up to five bounces. The installed Blender package has no linked denoiser. The full render passes the linear HDR, albedo and normal buffers to the standalone Intel Open Image Denoise RT filter. Blender then writes the final PNG through its AgX medium-high contrast transform. CPU, driver and software version differences may change image bytes.
 * [lens.py](../scripts/cycles/lens.py) produces an additional interpretation of each linear render in Blender’s compositor. Off-axis falloff, stronger at the threshold, a six-point lens streak at the brightest sources, soft glare and color balance bring the response closer to the reference. These are camera effects applied only to the project’s render. The neutral frames remain available for comparison. No geometry, pose or field of view changes.
@@ -44,14 +45,34 @@ The main guide was [dh-night-axial](https://github.com/Siddhiamup/IshaFoundation
 1. [Early arcade](../renders/cycles/01-arcade-study.png) revealed severe plaster streaking, a dark middle aisle and only one visible relief on each side. The nearest panels were outside the camera and a farther pair aligned behind the front pillars.
 2. [Light study](../renders/cycles/02-light-study.png) used the corrected panel positions and a softer plaster response. A bright frontal fill flattened the first pillars. Subsequent changes reduced this fill and emphasized side incidence.
 3. [Threshold study](../renders/cycles/03-threshold-study.png) showed a dark band behind the lip and an abrupt spotlight cut across the floor. The next setup widened the inner wash, lit the sill and brought a tighter light onto the crown.
+4. The previous [axial](../renders/cycles/04-axial-before.png) and [inward](../renders/cycles/05-portal-before.png) frames used 26 batches and 113,586 triangles. The earlier export at revision `52a48e3` had mesh digest `ea104391597f82fc29941741f9cc4f8be1c2696fcbb4009cd47d3e544ad25d0a`. Its stone return projected too far into the opening and the dark coils appeared to float. The full frames took 114 and 133 seconds respectively.
+5. I kept both camera poses and the exterior arch fixed. I moved the deeper rectangular backing away from the sightline, estimated a 1.787 m half-opening at local z = 10.01 m and let each wall converge by 58 mm per metre toward the entrance. These dimensions fit the images and await survey confirmation. [WebGL threshold](../renders/cycles/06-portal-review.png) and [axial check](../renders/cycles/07-axial-review.png) showed a better opening but also flat dark blocks and stripes along the widened sill.
+6. [A small Cycles trial](../renders/cycles/08-portal-draft.png) and [another WebGL pass](../renders/cycles/09-portal-review.png) informed the split-face material and grazing light. Five unequal courses now have staggered vertical joints, recessed mortar, shallow chips and individually offset UVs. The new plinth carries the coils and small lamps. The fine barrier is three numerical catenaries over a grounded basin. Their actual sag, finish and distances from the camera remain estimates. The final WebGL checks show the [threshold](../renders/cycles/10-portal-review.png) and [approach](../renders/cycles/11-axial-review.png) after those corrections.
 
-## Review of the full-resolution views
+## Fixed-camera comparison
 
-The axial frame took 114 s wall time including denoising on two CPU threads. The hood, tip and post spacing follow the [earlier projection review](dhyanalinga.md). The better-resolved amber pools and natural contact shadows reveal remaining departures. The nearest pillar faces are still lighter than in the photo. The repeated yogi reliefs differ from the actual carvings. The wide lintel behind the serpent and the deeply shaded side returns need an oblique architectural reference. The illuminated dome and dark sky do not validate the distant terrain.
+[measure.mjs](../scripts/cycles/measure.mjs) projects the exported triangles into the two camera frames. It intersects screen-space edges of the threshold masonry with a horizontal line for the jambs and a vertical line for the top of the opening. It reads the current scene by default and accepts a path to a different export for comparisons. The earlier scene used the previous digest above. The threshold readings use the original 1920 × 1080 reference multiplied numerically by 0.7. Axial readings are at the photograph’s 1000 × 600 dimensions. These targets are approximate visual readings, with uncertainty of several pixels where highlights or shadows conceal the edge.
 
-The threshold frame took 133 s including denoising. With the 1920 × 1080 reference scaled numerically by 0.7 to compare at 1344 × 756, the silhouette center reads x ≈ 668 px in the render versus ≈ 670 px in the reference. The upper point of the black stone is at approximately y = 116 versus 133 px, and the lower lip at y ≈ 569 versus 564 px. The inside jambs at mid-height span roughly 530 px in the render versus 635 px in the photo. The portal is visibly too narrow, and a bright floor wash and even block courses replace an irregular dark reveal. Address the local width and coursing with a measured tunnel cross-section before moving the camera again. The distances are hand readings from two projected views. They do not measure real-world dimensions.
+| Projected feature in pixels | Earlier model | Revised model | Reference, approximate |
+| --- | ---: | ---: | ---: |
+| Threshold left edge at y = 378 | 413.2 | 356.5 | 358 |
+| Threshold right edge at y = 378 | 940.6 | 999.7 | 993 |
+| Threshold width at y = 378 | 527.4 | 643.2 | 635 |
+| Threshold arch top at x = 672 | 64.8 | 42.5 | 43 |
+| Approach opening at y = 313 | 86.5 | 99.8 | 90–103 |
+| Approach arch top at x = 474 | 278.8 | 279.1 | 290 |
 
-The two compositor stages took a few additional seconds each. [Render hashes](../renders/cycles/sha256.txt) identify the delivered files including development studies, which retain earlier lighting and geometry iterations.
+The inward view’s width discrepancy fell from about 108 to 8 pixels. The smaller remaining error on the left and larger error on the right may reflect the inferred splay, crop or camera position. The stone silhouette still centers near x = 668 against roughly 670 in the photograph. The crown remains about 17 px high, at y = 116 versus 133. The front sill remains about 5 px low, at y = 569 versus 564. In the approach image the left and right transitions between lit stone and shadow are indistinct. Depending on which contour is followed, the total opening reads about 90 to 103 pixels wide. The top of the opening remains about 11 pixels too high in that view. The numerical precision of the projected mesh does not imply equivalent knowledge of the real building.
+
+## Review of the revised full-resolution views
+
+The revised approach took about 154 s of path tracing and denoising, the threshold about 163 s. The final lens pass took roughly 2 s per view. All stages used two CPU threads. These estimates exclude scene export and file transfers.
+
+At the threshold the new dark courses retain texture, the sill meets both reveals and the basin casts a visible contact shadow. The stronger glare on the centre of the floor and outer arch stones visible at the top corners differ from the reference. The rear bays are too dark and uniform. The barrier feet at y ≈ 439 still sit about 22 px above their position in the scaled photograph. A measured section through the floor and sill would help resolve their depth.
+
+In the axial view the hood, tip and post spacing follow the [earlier projection review](dhyanalinga.md). The better-resolved amber pools and contact shadows reveal remaining departures. The nearest pillar faces are lighter than in the photo. The repeated yogi reliefs differ from the actual carvings. The wide lintel behind the serpent and the deeply shaded side returns need an oblique architectural reference. The illuminated dome and dark sky do not validate the distant terrain.
+
+[Render hashes](../renders/cycles/sha256.txt) identify the delivered files including development studies, which retain earlier lighting and geometry iterations.
 
 ## Credits
 
