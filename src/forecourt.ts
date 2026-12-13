@@ -20,7 +20,8 @@ const inner = first - 0.79
 const landing = row - 0.6
 const tread = 0.258
 const base = landing - 7 * tread
-const back = 31.8
+const returnStart = 26.54
+const back = 29.42
 const treeX = -3.03,
   treeZ = 19.2
 
@@ -31,7 +32,7 @@ export function forecourtBlocked(x: number, z: number) {
   const side = Math.abs(x)
   if (side < inner - 0.29 || side > edge + 0.29 || z < base - 0.29 || z > back + 0.29) return false
   // The first pier returns at the entrance. The flanks finish farther back.
-  if (side < 11.3 && z > 27.12) return false
+  if (side < 11.3 && z > returnStart + 0.29) return false
   return true
 }
 
@@ -76,7 +77,7 @@ export function forecourt(): T.Group {
       uv.setXY(i, seed + (north ? q : u) / finish, (flat ? q : v) / finish)
       const contact =
         1 - 0.23 * Math.exp(-Math.abs(y + v - 1.2) * 3) - 0.29 * Math.exp(-Math.abs(y + v - 0.08) * 3)
-      const depth = T.MathUtils.clamp((z + q - row) / 5.3, 0, 1)
+      const depth = T.MathUtils.clamp((z + q - row) / (back - row - 0.5), 0, 1)
       const soffit = 1 - (0.32 + depth * 0.3) * Math.exp(-Math.abs(y + v - top) * 1.16)
       const shade = strength * contact * (y >= top ? 1 : soffit) * (y > top ? 1 : 1 - depth * 0.48)
       // Neutralise the warm tint of the common granite grain.
@@ -93,8 +94,10 @@ export function forecourt(): T.Group {
     // close the middle with an inferred doorway or block the Devi branch.
     const wing = (sign * (edge + 11.3)) / 2
     const flank = edge - 11.3
+    const middle = (returnStart + back) / 2
+    const depth = back - returnStart
     piece(centre, 0.61, 25.97, width, 1.22, 1.14, ash, 0.81)
-    piece(wing, 0.61, 29.17, flank, 1.22, 5.26, ash, 0.82)
+    piece(wing, 0.61, middle, flank, 1.22, depth, ash, 0.82)
     for (let i = 0; i < 7; i++) {
       const y = 0.169 * i + 0.03
       const z = base + tread * (i + 0.5)
@@ -103,11 +106,11 @@ export function forecourt(): T.Group {
     }
     // The low grey cap reads as a single continuous line over both returns.
     piece(centre, top + 0.21, 25.79, width + 0.7, 0.42, 1.5, slate, 0.93, 0.036)
-    piece(wing, top + 0.21, 29.21, flank + 0.7, 0.42, 5.34, slate, 0.93, 0.036)
+    piece(wing, top + 0.21, middle + 0.04, flank + 0.7, 0.42, depth + 0.08, slate, 0.93, 0.036)
     piece(centre, top - 0.052, 25.19, width + 0.58, 0.13, 0.23, 0x453e36)
     piece(centre, top + 0.393, 25.15, width + 0.76, 0.101, 0.21, 0xa09885)
-    piece(wing, (top + 1.2) / 2, 31.61, flank, top - 1.2, 0.36, lime, 0.59)
-    piece(wing, 1.48, 31.37, flank, 0.55, 0.21, 0x867d6c, 0.86)
+    piece(wing, (top + 1.2) / 2, back - 0.19, flank, top - 1.2, 0.36, lime, 0.59)
+    piece(wing, 1.48, back - 0.43, flank, 0.55, 0.21, 0x867d6c, 0.86)
     for (let j = 0; j < 5; j++) {
       const x = sign * (first + j * bay)
       piece(x, (top + 1.22) / 2, row, 1.36, top - 1.22, 1.21, lime, 0.97 + rand() * 0.048, 0.035)
@@ -121,13 +124,13 @@ export function forecourt(): T.Group {
       piece(m, top - 0.289, row + 0.11, 0.235, 0.079, 0.17, 0x4c4438)
       piece(m, top - 0.34, row + 0.11, 0.195, 0.035, 0.129, 0xe4d7ad)
       if (j > 1) {
-        piece(m, top - 0.079, 29.12, 0.132, 0.158, 4.46, 0x6e6251, 0.78)
+        piece(m, top - 0.079, middle - 0.05, 0.132, 0.158, depth - 0.8, 0x6e6251, 0.78)
         if (j === 3) {
-          piece(m, 3.49, 31.385, 2.28, 1.21, 0.14, 0x453d36)
-          piece(m, 3.49, 31.3, 2.08, 1.04, 0.04, 0x8a7863)
+          piece(m, 3.49, back - 0.415, 2.28, 1.21, 0.14, 0x453d36)
+          piece(m, 3.49, back - 0.5, 2.08, 1.04, 0.04, 0x8a7863)
         } else {
-          piece(m, 2.64, 31.38, 1.28, 2.87, 0.105, 0x565049)
-          piece(m, 2.59, 31.306, 1.106, 2.71, 0.063, 0x272522)
+          piece(m, 2.64, back - 0.42, 1.28, 2.87, 0.105, 0x565049)
+          piece(m, 2.59, back - 0.494, 1.106, 2.71, 0.063, 0x272522)
         }
       }
     }
@@ -162,7 +165,7 @@ export function forecourt(): T.Group {
   // and the approximate height are observed. Leave the centreline clear.
   const tree = grove(211, [[0, 0, 14.4]])
   tree.position.set(treeX, 0.034, treeZ)
-  tree.scale.set(1.15, 1, 1)
+  tree.scale.set(1.37, 0.95, 1)
   result.add(mesh, tree)
   return result
 }

@@ -2,6 +2,8 @@ import * as T from 'three'
 import routes from '../data/routes.json'
 import { Forms, surface, random, pavers, PI, texture } from './forms'
 import { grove } from './grove'
+import { forecourtBlocked } from './forecourt'
+import { local } from './views'
 // Decorrelate periodic ground detail while preserving continuous UVs.
 export function groundMaterial(m: T.MeshStandardMaterial) {
   const meadow = m.map === texture('meadow')
@@ -104,7 +106,11 @@ export function paths() {
               (pz < 6 && px < 94 && px > 70)
             )
               continue
-            plants.push([px, pz, 8 + rand() * 5, rand() < 0.87 ? 1 : 0])
+            // Keep the path palm out of the Nandi platform. Draw the same
+            // seeded values so the following stretches keep their planting.
+            const plant = [px, pz, 8 + rand() * 5, rand() < 0.87 ? 1 : 0]
+            if (id === 'nandi-devi' && forecourtBlocked(...local('nandi', px, pz))) continue
+            plants.push(plant)
           }
         }
       for (let k = 0; k < plants.length; k += 6) {
