@@ -141,6 +141,75 @@ const lighting = /* glsl */ `
     glow+=vec3(.11,.21,.49)*openSky;
     outgoingLight+=night*(blue*diffuseColor.rgb*visibility+
       glow*brdf*mirrorVisibility+amber*sqrt(max(diffuseColor.rgb,vec3(0.)))*2.83);
+    // Civil twilight reference. Directional light is the sun until the
+    // sky changes to the night field. Ordinary daylight and late-evening
+    // lighting use the paths above. Flood locations are estimates.
+    float twilight=night*(1.-smoothstep(.106,.186,sunDir.y));
+    if(twilight>.0) {
+      vec3 east=vec3(17.3,3.47,27.3)-P;
+      vec3 west=vec3(-21.9,1.57,21.4)-P;
+      float e2=dot(east,east),w2=dot(west,west);
+      east=normalize(east);
+      west=normalize(west);
+      float eCone=dot(east,normalize(vec3(12.2,-16.8,21.3)));
+      float wCone=dot(west,normalize(vec3(-15.7,-11.1,19.1)));
+      float wrapEast=smoothstep(-.18,1.,dot(N,east));
+      float wrapWest=smoothstep(-.18,1.,dot(N,west));
+      float eLight=smoothstep(.693,.958,eCone)*wrapEast*1261./(133.+e2);
+      float wLight=smoothstep(.675,.975,wCone)*wrapWest*637./(138.+w2);
+      // The broad shoulder wash overlaps only along the neck. Each
+      // shoulder catches its own pool from below, near the collar line.
+      vec3 shoulder=vec3(sign(P.x)*14.68,1.38,15.49)-P;
+      float s2=dot(shoulder,shoulder);
+      shoulder=normalize(shoulder);
+      float sCone=dot(shoulder,normalize(vec3(sign(P.x)*-.74,-2.61,6.231)));
+      float sLight=smoothstep(.849,.985,sCone)*smoothstep(-.12,1.,dot(N,shoulder))*132./(22.+s2);
+      vec3 irradiance=eLight*vec3(.131,.698,2.588)+wLight*vec3(.126,.235,2.277)+sLight*vec3(.061,.111,4.566);
+      vec3 skyAmbient=vec3(.093,.214,.891)*(.61+.39*bent.y);
+      // Azimuths on the lateral banks separate the throat and the
+      // temples from the face without painting light onto the mesh.
+      vec3 rake=normalize(vec3(24.92,28.02,21.53)-P);
+      float eastEdge=smoothstep(-.061,.93,dot(rake,N));
+      skyAmbient+=vec3(.019,.493,.823)*eastEdge;
+      vec3 neck=vec3(-5.18,2.431,21.81)-P;
+      float n2=dot(neck,neck);
+      neck=normalize(neck);
+      float bank=smoothstep(.913,.995,dot(neck,normalize(vec3(-.347,-.527,.864))));
+      bank*=smoothstep(-.236,.93,dot(N,neck))*347./(23.+n2);
+      irradiance+=vec3(.158,.12,2.286)*bank;
+      // Grazing banks on each side point across the chest. The local
+      // clavicle, deltoid and central fold govern the light boundary.
+      vec3 crossLight=vec3(sign(P.x)*1.32,1.17,15.58)-P;
+      float c2=dot(crossLight,crossLight);
+      crossLight=normalize(crossLight);
+      float wash=smoothstep(.632,.93,dot(crossLight,normalize(vec3(-sign(P.x)*.868,-.313,.452))));
+      wash*=smoothstep(-.219,.884,dot(N,crossLight))*233./(44.+c2);
+      irradiance+=vec3(.111,.23,2.966)*wash;
+      vec3 edgeRay=normalize(vec3(18.04,5.071,11.85)-P);
+      float edgeSpot=smoothstep(.907,.99,dot(edgeRay,normalize(vec3(.891,-.381,.361))));
+      float rimAmt=smoothstep(-.003,.827,dot(N,edgeRay));
+      irradiance+=vec3(.101,.061,2.951)*edgeSpot*rimAmt;
+      vec3 reflected=vec3(.139,.573,.88)*(.66+.34*R.x)*openSky;
+      reflected+=vec3(.009,.018,.061)*(1.-openSky);
+      reflected+=vec3(.037,.15,.8)*pow(max(0.,dot(east,R)),17.);
+      reflected+=vec3(.021,.046,.59)*pow(max(0.,dot(west,R)),21.);
+      float ambientAccess=.33+.67*access;
+      vec3 bodyLight=diffuseColor.rgb*(irradiance+skyAmbient)*ambientAccess;
+      vec3 wetSky=reflected*brdf*mirrorVisibility;
+      vec3 blueWash=bodyLight+.431*wetSky;
+      // The copper hoops sit in shadow below the side curls. The bright
+      // crescent above is exposed to the open sky, over the light bank.
+      vec3 rimLight=vec3(.183,.732,1.66)*pow(max(0.,dot(R,east)),12.);
+      rimLight+=vec3(.14,.182,1.521)*pow(max(0.,dot(R,west)),17.);
+      vec3 fittings=brdf*(reflected+rimLight)+vec3(.006,.024,.071);
+      fittings+=vec3(.154,.209,.157)*smoothstep(26.1,29.1,P.y);
+      blueWash=mix(blueWash,fittings,metal);
+      // Downward reflections on the bright bottom edge of each hoop.
+      blueWash+=metal*vec3(.098,.051,.026)*smoothstep(-.39,.71,-R.y)*(1.-smoothstep(17.,19.,P.y));
+      float whiteMark=smoothstep(.14,.298,diffuseColor.g)*(1.-metal);
+      blueWash=mix(blueWash,vec3(.036,.142,.276)*(.69+.31*N.y),whiteMark);
+      outgoingLight=mix(outgoingLight,blueWash,twilight);
+    }
   }
   outgoingLight*=mix(.23,1.,smoothstep(.09,1.14,P.y));
   // Keep subpixel metal edges out of the HDR mip chain on all drivers.

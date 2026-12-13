@@ -459,8 +459,8 @@
   {
     "path": "src/steel.ts",
     "kind": "Procedural scene source",
-    "bytes": 8336,
-    "sha256": "462f9575a7e75e66ca55d259553197bb38a6416500d03521fcf79b6074a709d3",
+    "bytes": 12457,
+    "sha256": "a1ff9cff9e7315c9c3f6420a20c64343265aaa0a6b9a8d49355870a2fa66b42d",
     "generate": "npm run build",
     "rights": "Original project work, supplied as editable source and assets. No third-party image pixels or audio recordings included. No separate public licence granted here.",
     "sources": [
@@ -564,8 +564,8 @@
   {
     "path": "src/adiyogi.ts",
     "kind": "Procedural scene source",
-    "bytes": 57088,
-    "sha256": "412b3235216ba27676d69db7df26dcdbfb454d4dd2de57f9a9f03775b392ce31",
+    "bytes": 59810,
+    "sha256": "1a38a0c706b4290b202857cffa37306ff976acda6ef0f93dd06fb1a129ded77f",
     "generate": "npm run build",
     "rights": "Original project work, supplied as editable source and assets. No third-party image pixels or audio recordings included. No separate public licence granted here.",
     "sources": [

@@ -237,8 +237,8 @@ const head: Section[] = [
   [11.45, 0.1, 8.55, 8.45],
   [11.62, 2.82, 9.12, 5.42],
   [12.08, 4.51, 9.57, 2.77],
-  [13.18, 5.89, 9.79, -1.61],
-  [15.8, 6.69, 9.27, -4.27],
+  [13.18, 5.965, 9.805, -1.61],
+  [15.8, 6.761, 9.265, -4.27],
   [18.77, 6.99, 8.96, -6],
   [20.39, 7.09, 8.85, -6.78],
   [22.47, 7.04, 8.43, -6.98],
@@ -248,11 +248,11 @@ const head: Section[] = [
   [31.29, 3.42, 4, -2.25],
   [31.98, 0.09, 0.88, 0.81],
 ]
-const eyeHeight = (x: number) => 21.42 - 0.132 * (x - 2.93) ** 2 - 0.041 * (x - 2.93)
-const browHeight = (x: number) => 24.47 - 0.139 * (x - 2.95) ** 2
+const eyeHeight = (x: number) => 21.37 - 0.164 * (x - 2.941) ** 2 - 0.037 * (x - 2.941)
+const browHeight = (x: number) => 24.57 - 0.14 * (x - 2.87) ** 2
 const mouthHeight = (x: number) => {
-  const t = sat((x - 1.13) / 1.66)
-  return 16.538 - 0.608 * t * t * (3 - 2 * t) + 0.086 * bell(x - 2.97, 0.333)
+  const t = sat((x - 0.927) / 1.967)
+  return 16.469 - 0.443 * t * t * (3 - 2 * t) + 0.113 * bell(x - 2.951, 0.345) - 0.047 * bell(x, 0.366)
 }
 const bridge = [
   [17.16, 0],
@@ -269,50 +269,52 @@ const bridge = [
 // A single continuous surface covers the nose, eyelids, lips and the face.
 function face(x: number, y: number) {
   const a = abs(x),
-    nasalY = y - 0.492 * bell(y - 18.1, 2.12),
+    nasalY = y - 0.445 * bell(y - 18.1, 2.12),
     e = y - eyeHeight(a),
     b = y - browHeight(a),
     l = y - mouthHeight(a)
-  const mouth = bell(a, 3.71) * sat((3.191 - a) / 0.65)
+  const mouth = bell(a, 3.93) * sat((3.272 - a) / 0.633)
   const orbital = bell(a - 3.04, 2.75),
-    eye = bell(a - 3.17, 2.67) * sat((2.53 - abs(a - 3.07)) / 0.82)
-  const noseWidth = 0.803 + 0.257 * bell(y - 18.61, 1.3) + 0.28 * sat((y - 20) / 3)
+    eye = bell(a - 3.267, 2.692) * sat((2.331 - abs(a - 3.19)) / 0.781)
+  const noseWidth = 0.829 + 0.245 * bell(y - 18.61, 1.3) + 0.28 * sat((y - 20) / 3)
   const noseH = sample(bridge, nasalY, 1)
   // The wing folds over the opening. Its rounded sill turns upward
   // where the underside of the nose meets the outer plane.
-  const arch = nasalY - 17.795 - 0.041 * (a - 0.85) - 0.04 * bell(a - 1.18, 0.276)
-  const ellipse = ((a - 0.895) / 0.421) ** 2 + (arch / 0.148) ** 2
+  const arch = nasalY - 17.702 - 0.065 * (a - 0.85) - 0.054 * bell(a - 1.18, 0.306)
+  const ellipse = ((a - 0.966) / 0.469) ** 2 + (arch / 0.174) ** 2
   const nostril = bell(ellipse, 0.809)
   const rim = bell(ellipse - 1.13, 0.676)
   let z = 0
   z += orbital * (-1.12 * bell(e - 0.88, 1.54) + 0.113 * bell(e + 1.04, 0.91))
-  z += eye * 1.47 * bell(e - 0.54, 0.819) + 0.045 * bell(e + 0.333, 0.24) * orbital
-  z -= eye * (0.19 * bell(e, 0.138) + 0.084 * bell(e - 1.29, 0.116))
-  z += bell(a - 2.97, 2.85) * 0.533 * bell(b, 1.26)
+  z += eye * 1.392 * bell(e - 0.61, 0.838) + 0.045 * bell(e + 0.333, 0.24) * orbital
+  z -= eye * (0.179 * bell(e, 0.124) + 0.055 * bell(e - 1.3, 0.118))
+  z += bell(a - 2.97, 2.85) * 0.436 * bell(b, 1.47)
   z += bell(a - 4.23, 2.31) * 0.483 * bell(y - 18.68, 2.04)
   z -= bell(a - 4.64, 1.69) * 0.11 * bell(y - 16.26, 1.93)
   const rounded = 1 + 0.263 * bell(nasalY - 18.18, 0.616)
   z +=
     0.909 * noseH * bell((a / noseWidth) ** rounded, 1) +
-    1.015 * bell(a - 1.214, 0.575) * bell(nasalY - 18.081, 0.617)
-  z -= 0.15 * bell(a - 1.739, 0.205) * bell(nasalY - 18.18, 0.571)
-  z -= 0.246 * nostril
-  z += 0.137 * rim - 0.079 * bell(nasalY - 17.297, 0.124) * bell(a - 0.71, 0.913)
+    1.099 * bell(a - 1.317, 0.572) * bell(nasalY - 18.021, 0.637)
+  z -= 0.169 * bell(a - 1.816, 0.239) * bell(nasalY - 18.14, 0.51)
+  z -= 0.329 * nostril
+  z += 0.084 * rim - 0.079 * bell(nasalY - 17.297, 0.124) * bell(a - 0.71, 0.913)
   z += 0.289 * bell(a, 2.31) * bell(y - 16.25, 1.79)
   z += 0.067 * bell(a - 0.464, 0.21) * bell(y - 17.31, 0.37)
-  z += mouth * (0.84 * bell(l - 0.314, 0.423) - 0.152 * bell(l, 0.165))
-  z += 0.861 * bell(a * a, 3.04) * bell(l + 0.341, 0.362)
-  z -= 0.129 * bell(a - 2.919, 0.24) * bell(l, 0.294)
+  z += mouth * (0.777 * bell(l - 0.311, 0.394) - 0.141 * bell(l, 0.141))
+  z += 0.723 * bell(a * a, 3.158) * bell(l + 0.313, 0.318)
+  z -= 0.146 * bell(a - 2.918, 0.251) * bell(l, 0.174)
   z -= 0.212 * bell(l + 0.877, 0.278) * bell(a, 1.691)
   z += 0.246 * bell(y - 13.06, 1.207) * bell(a, 2.66)
   const shade =
     (1 - 0.78 * eye * bell(e, 0.136)) *
     (1 - 0.17 * orbital * bell(e - 0.89, 1.96)) *
-    (1 - 0.669 * sat(mouth * 2) * bell(l - 0.247, 0.489)) *
-    (1 - 0.87 * nostril) *
-    (1 + 1.11 * rim) *
+    (1 - 0.544 * sat(mouth * 2) * bell(l - 0.176, 0.416)) *
+    (1 - 0.388 * sat(mouth * 3) * bell(l, 0.101)) *
+    (1 - 0.294 * bell(a - 1.637, 0.25) * bell(nasalY - 17.74, 0.53)) *
+    (1 - 0.939 * nostril) *
+    (1 + 0.204 * rim) *
     (1 - 0.26 * bell(l + 1.036, 0.43) * bell(a, 2.12)) *
-    (1 + 1.99 * bell(l + 0.336, 0.312) * bell(a * a, 3.37)) *
+    (1 + 0.619 * bell(l + 0.362, 0.341) * bell(a * a, 3.37)) *
     (1 + 0.394 * eye * bell(e - 0.64, 0.51))
   return [z, shade]
 }
@@ -352,11 +354,11 @@ function mask(s: Batch) {
     s.color(0x11131b)
     const line: P[] = []
     for (let i = 0; i <= 16; i++) {
-      const x = 1.06 + i * 0.277,
+      const x = 1.309 + i * 0.255,
         y = eyeHeight(x)
       line.push([x * d, y, maskDepth(x, y) + 0.169])
     }
-    s.sweep(line, (t) => 0.014 + 0.087 * pow(sin(PI * t), 0.63) * (1.15 - 0.4 * t), 7, 26)
+    s.sweep(line, (t) => 0.01 + 0.083 * pow(sin(PI * t), 0.63) * (1.15 - 0.4 * t), 7, 26)
     s.color(0x2b3340)
     // Continuous auricle, with turned helix, recessed bowl,
     // raised antihelix, narrowing lower lobe and copper attachment.
@@ -383,7 +385,7 @@ function mask(s: Batch) {
       const forward = sat(f * 3)
       return [
         d * (x + 0.042),
-        y - 0.171 - 0.389 * bell(y - 15.54, 1.341),
+        y - 0.181 - 0.541 * bell(y - 15.54, 1.341),
         z - 0.829 + forward * (0.371 * lip - 0.561 * bowl + 0.488 * arc),
         1 + forward * (0.512 * lip - 0.45 * bowl + 0.361 * arc),
       ]
@@ -420,15 +422,15 @@ function torsoPoint(angle: number, y: number): SurfacePoint {
   // The throat flares into a broad clavicular shelf. Deltoid insertion
   // and sternum catch separate glints on either side of the midline.
   const neck =
-    bell(a - y * 0.305, 1.43) * 0.309 * bell(y - 11.58, 4.49) +
-    0.165 * bell(x, 1.18) * bell(y - 11.63, 2.72) -
-    0.197 * bell(x, 0.92) * bell(y - 6.58, 1.03)
+    bell(a - y * 0.305, 1.43) * 0.344 * bell(y - 11.58, 4.49) +
+    0.261 * bell(x, 0.81) * bell(y - 10.04, 3.81) -
+    0.217 * bell(x, 0.63) * bell(y - 6.58, 1.03)
   const collar = 0.19 * bell(y - 0.071 * a - 5.38, 0.78) * bell(a - 6.28, 4.87)
   const chest =
     0.714 * bell(a - 7.81, 4.46) * bell(y - 2.59, 3.36) - 0.207 * bell(x, 1.58) * bell(y - 2.16, 2.99)
   const shoulder =
     0.96 * bell(a - 16.81, 3.27) * bell(y - 3.382, 2.39) -
-    0.367 * bell(a - 13.44 + 0.26 * y, 1.48) * bell(y - 2.69, 2.67)
+    0.672 * bell(a - 14.571 + 0.394 * y, 1.167) * bell(y - 2.103, 3.21)
   return [x, y, z + sat(c * 2) * (neck + collar + chest + shoulder), 1 - 0.19 * sat((y - 9) / 6)]
 }
 function torso(s: Batch) {
@@ -438,7 +440,7 @@ function torso(s: Batch) {
   // Steel plinth.
   s.surface(96, 3, (u, v) => {
     const radius = v > 0.98 ? 0.72 : 1
-    return [radius * 22.54 * sin(TAU * u), -0.015 + 0.23 * min(1, v * 2), radius * 11.27 * cos(TAU * u)]
+    return [radius * 22.54 * sin(TAU * u), -0.015 + 0.23 * min(1, v * 2), radius * 10.88 * cos(TAU * u)]
   })
 }
 
@@ -449,9 +451,9 @@ function crest(s: Batch) {
   for (let index = -3; index <= 3; index++) {
     const d = Math.sign(index),
       i = abs(index)
-    const x = d * [0, 2.16, 4.12, 5.59][i]
-    const w = [1.013, 1.229, 1.275, 1.373][i]
-    const front = [3.98, 3.89, 3.317, 3.051][i]
+    const x = d * [0, 2.063, 3.921, 5.594][i]
+    const w = [1.086, 1.147, 1.261, 1.354][i]
+    const front = [4.133, 3.975, 3.581, 3.244][i]
     const high = [33.438, 32.652, 30.384, 26.624][i] + d * 0.128
     const back = [11.38, 10.94, 9.51, 7.02][i]
     const strand: P[] = [
@@ -484,7 +486,7 @@ function crest(s: Batch) {
       const angle = TAU * u
       const groove = pow(0.5 + 0.5 * cos(4 * angle + 1.54 * v + 0.37 * sin(13 * v + i)), 3)
       const widen = (0.62 + 0.38 * sat(v * 8)) * (1 - 0.052 * groove)
-      const power = 0.492 + 0.086 * min(1, i) + 0.151 * sat((v - 0.35) * 7)
+      const power = 0.443 + 0.076 * min(1, i) + 0.151 * sat((v - 0.35) * 7)
       const across =
         widen *
         w *
@@ -494,7 +496,7 @@ function crest(s: Batch) {
       const depth =
         widen * Math.sign(sin(angle)) * pow(abs(sin(angle)), power) * (1.014 + 0.31 * sat((v - 0.42) * 4.2))
       const temple = bell(v - 0.24, 0.192)
-      const rake = d * across * [0, 0.231, 0.426, 0.516][i]
+      const rake = d * across * [0.106, 0.317, 0.431, 0.53][i]
       const arch = across * across * [0.109, 0.219, 0.235, 0.11][i]
       return [
         c.x + a.x * across + b.x * depth + d * 0.177 * temple,
@@ -517,11 +519,11 @@ function hair(s: Batch) {
         [4.48 * d, 26.35, 2.58],
         [5.71 * d, 25.52, 2.47],
         [6.25 * d, 24.91, 1.91],
-        [6.51 * d, 23.18, 0.56],
+        [6.24 * d, 23.27, 0.816],
         [6.11 * d, 19.16, -0.84],
         [7.31 * d, 13.82, -2.71],
       ],
-      (t) => 0.498 + 1.13 * pow(sin(PI * t), 0.58),
+      (t) => 0.483 + 1.051 * pow(sin(PI * t), 0.58),
       18,
       38,
       3,
@@ -535,11 +537,11 @@ function hair(s: Batch) {
       [5.44, 8.71, 14.12, 5.79, -5.31, 1.93],
       [6.47, 7.31, 13.45, 6.31, -6.02, 1.96],
       [7.2, 6.51, 12.17, 6.24, -6.73, 1.86],
-      [8.95, 5.66, 10.399, 5.78, -7.63, 1.79],
+      [8.95, 5.66, 10.013, 5.98, -7.63, 1.79],
       [11.47, 5.12, 9.83, 5.207, -8.47, 1.661],
-      [13.64, 5.14, 9.36, 4.57, -9.32, 1.38],
-      [15.63, 5.28, 9.52, 3.365, -8.99, 0.86],
-      [18.36, 5.27, 9.236, 2.311, -8.42, 0.72],
+      [13.64, 5.14, 9.176, 4.77, -9.32, 1.38],
+      [15.63, 5.154, 9.35, 3.598, -8.99, 0.86],
+      [18.36, 5.16, 8.821, 2.481, -8.42, 0.72],
       [20.63, 4.93, 8.54, 1.828, -7.69, 0.594],
       [22.7, 4.43, 7.751, 1.62, -7.03, 0.4],
       [25.13, 3.68, 6.55, 1.44, -5.77, 0.346],
@@ -606,15 +608,15 @@ function ornaments(s: Batch, metal: Batch) {
     // The two horns sit at different depths. Splay the middle of
     // the arc forward so it clears the lock over the temple.
     return [
-      8.108 - 0.102 * v + r * cos(a),
-      31.26 - 1.169 * v - 0.737 * sin(v * PI) + r * sin(a),
-      3.754 + 0.206 * v + 0.51 * sin(v * PI) + 0.224 * w * sin(TAU * u),
+      8.232 + 0.055 * v + r * cos(a),
+      31.544 - 1.451 * v - 0.737 * sin(v * PI) + r * sin(a),
+      3.681 + 0.143 * v + 0.51 * sin(v * PI) + 0.224 * w * sin(TAU * u),
     ]
   })
   s.color(0x202430)
   s.sweep(
     [
-      [4.9, 29.287, 4.193],
+      [4.992, 29.296, 4.134],
       [4.735, 29.718, 3.561],
       [4.513, 29.413, 2.374],
     ],
@@ -626,26 +628,26 @@ function ornaments(s: Batch, metal: Batch) {
   for (const d of [-1, 1]) {
     metal.surface(14, 48, (u, v) => {
       const a = TAU * v,
-        r = 0.604 + (0.136 - 0.082 * cos(a)) * cos(TAU * u)
+        r = 0.548 + (0.122 - 0.068 * cos(a)) * cos(TAU * u)
       return [
-        d * (5.66 + r * sin(a)),
-        16.549 + r * cos(a) * 1.1,
-        3.437 + (0.132 - 0.084 * cos(a)) * sin(TAU * u) - 0.15 * cos(a),
+        d * (5.766 + r * sin(a)),
+        16.392 + r * cos(a) * 1.119,
+        3.441 + (0.122 - 0.075 * cos(a)) * sin(TAU * u) - 0.15 * cos(a),
         1 + 0.48 * bell(v - 0.5, 0.076),
       ]
     })
-    metal.ellipsoid([d * 5.66, 17.248, 3.231], [0.112, 0.19, 0.213])
+    metal.ellipsoid([d * 5.722, 17.083, 3.254], [0.11, 0.206, 0.215])
     // Narrow binding across the lower arc, visible in the west-side view.
     if (s.fine) {
       metal.color(0xa57a42)
       for (const k of [-1, 1]) {
         metal.surface(12, 4, (u, v) => {
           const a = PI + k * 0.423 + (v - 0.5) * 0.074
-          const tube = 0.22 + 0.011 * sin(v * PI)
-          const r = 0.604 + tube * cos(TAU * u)
+          const tube = 0.189 + 0.012 * sin(v * PI)
+          const r = 0.548 + tube * cos(TAU * u)
           return [
-            d * (5.66 + r * sin(a)),
-            16.549 + r * cos(a) * 1.1,
+            d * (5.766 + r * sin(a)),
+            16.392 + r * cos(a) * 1.119,
             3.437 + tube * sin(TAU * u) - 0.15 * cos(a),
           ]
         })
@@ -718,9 +720,9 @@ function cobra(s: Batch) {
     const tongue = 0.111 * bell(y - 13.92, 0.171) * bell(x, 0.777)
     const lip = 0.048 * bell(y - 13.44, 0.08) * bell(x, 0.84)
     return [
-      x - 8.132 + 0.129 * bell(y - 10.68, 2.67),
-      y + 0.216 * v * v,
-      z - 0.179 * v + roll + (tongue - lip) * sat(c * 2),
+      x - 8.132 - 0.17 * v * v + 0.129 * bell(y - 10.68, 2.67),
+      y + 0.039 * v * v,
+      z - 0.318 * v + roll + (tongue - lip) * sat(c * 2),
       1 - 0.174 * abs(x / 2.32),
     ]
   })
@@ -947,25 +949,37 @@ function forecourt(fine: boolean) {
       dressed(roof, 0, top + 1.586, z + d * 1.18, 5.009, 0.073, 0.157)
     }
   }
-  if (fine)
-    for (let i = -22; i <= 22; i++) {
-      const x = i * 0.135
-      // The frontal study resolves a repeating openwork edge motif.
-      f.rod(bronze, [x - 0.052, top + 1.82, z + 1.987], [x + 0.052, top + 1.82, z + 1.987], 0.007, 0.007, 5)
-      for (const dx of [-1, 1]) {
-        f.rod(bronze, [x, top + 1.82, z + 1.987], [x + 0.045 * dx, top + 1.86, z + 1.99], 0.008, 0.008, 5)
-        f.rod(
-          bronze,
-          [x + 0.045 * dx, top + 1.86, z + 1.99],
-          [x + 0.039 * dx, top + 1.893, z + 1.99],
-          0.008,
-          0.006,
-          5,
-        )
-      }
-      f.rod(bronze, [x, top + 1.82, z + 1.987], [x, top + 1.914, z + 1.987], 0.01, 0.004, 5)
-      if (Math.abs(i) < 21) f.box(roof, x, top + 1.601, z, 0.07, 0.055, 3.31)
+  if (fine) {
+    // The dated study resolves seven spaced gilt marks on the front
+    // fascia. Their symbols are too small to identify. Each is a pair
+    // of rounded relief strokes on the inward-sloping bronze sheet.
+    const fascia = surface('', 0x886741, 0.49, 0.58)
+    for (const d of [-1, 1]) {
+      f.box(fascia, 0, top + 1.865, z + d * 1.917, 6.191, 0.261, 0.045).rotation.x = -0.516 * d
+      f.box(fascia, 0, top + 1.972, z + d * 1.855, 6.141, 0.025, 0.055)
+      f.box(fascia, d * 3.079, top + 1.865, z, 0.045, 0.261, 3.84).rotation.z = 0.516 * d
     }
+    for (let i = -3; i <= 3; ++i) {
+      const cx = i * 0.834
+      const point = (x: number, y: number) => [cx + x, top + 1.863 + y, z + 1.945 - y * 0.574]
+      for (const d of [-1, 1]) {
+        const design = [
+          [0, -0.049],
+          [d * 0.046, -0.049],
+          [d * 0.054, -0.01],
+          [d * 0.02, 0.019],
+          [d * 0.041, 0.049],
+        ]
+        for (let j = 1; j < design.length; j++) {
+          const a = design[j - 1],
+            b = design[j]
+          f.rod(gold, point(a[0], a[1]), point(b[0], b[1]), 0.007, 0.007, 6)
+        }
+      }
+      f.rod(gold, point(0, -0.053), point(0, 0.064), 0.011, 0.004, 7)
+    }
+    for (let i = -20; i <= 20; i++) f.box(roof, i * 0.135, top + 1.601, z, 0.07, 0.055, 3.31)
+  }
   f.lathe(
     surface('granite', 0xce8a7b, 0.55, 0.16),
     0,
@@ -1353,6 +1367,35 @@ function lighting(root: T.Group, intensity: { value: number }) {
         vec3 copper=amber*lampMetal*(.144*warmEdge+.246*streak+.073*edge);
         vec3 indirectWarm=pow(diffuseColor.rgb,vec3(.71))*amber*(.64+.48*abs(plazaN.y));
         outgoingLight+=night*(blue*diffuseColor.rgb+indirectWarm*(1.-.836*lampMetal)+copper);
+        // Blue spill on the roof and a warm pool below the eave at civil
+        // twilight. Keep the bright back screen and the unlit side bays
+        // separate. This wash leaves daytime and full dark unchanged.
+        #if NUM_DIR_LIGHTS > 0
+        vec3 dir=inverseTransformDirection(directionalLights[0].direction,viewMatrix);
+        float twilight=night*(1.-smoothstep(.106,.186,dir.y));
+        if(twilight>0.) {
+          float roof=smoothstep(2.544,2.667,q.y)*(1.-smoothstep(3.221,3.294,q.y));
+          float column=smoothstep(.641,.766,q.y)*(1.-smoothstep(2.219,2.316,q.y))*postContact;
+          float lip=smoothstep(2.274,2.446,q.y)*(1.-smoothstep(2.614,2.68,q.y));
+          float rear=smoothstep(-1.41,-1.24,dz)*(1.-smoothstep(-.89,-.799,dz));
+          float recess=smoothstep(.412,.579,metalness);
+          float bowlGlow=exp(-.36*q.x*q.x)*exp(-.17*dz*dz);
+          vec3 twilightLight=outgoingLight*vec3(.77,.638,.455);
+          twilightLight*=1.-.683*column;
+          twilightLight+=vec3(.158,.083,.016)*bowlGlow*(1.-smoothstep(.69,.783,q.y));
+          twilightLight*=1.-.84*rear*recess;
+          float key=exp(-.743*q.x*q.x)*exp(-1.56*abs(q.y-1.359));
+          float brushing=.661+.604*fract(22.*diffuseColor.r+13.*diffuseColor.g);
+          twilightLight+=vec3(1.029,.461,.037)*screen*(1.-recess)*(.153+1.075*key)*brushing;
+          twilightLight+=vec3(.162,.063,.017)*rear*recess*pow(1.-max(0.,plazaN.z),3.);
+          twilightLight+=vec3(.341,.126,.019)*exp(-4.52*length(vec3(q.x,q.y-.916,dz-2.64)))*(1.-.916*recess);
+          twilightLight+=vec3(.021,.012,.009)*lip;
+          twilightLight*=1.-.437*exp(-.673*dot(p,p))*smoothstep(.96,1.35,q.y)*(1.-smoothstep(1.66,1.82,q.y))*(1.-rear);
+          vec3 cap=vec3(.0019,.031,.047)*(.861+.863*max(0.,dot(plazaN,vec3(-.81,.58,.45))));
+          twilightLight=mix(twilightLight,cap,roof);
+          outgoingLight=mix(outgoingLight,twilightLight,twilight);
+        }
+        #endif
       `
       shader.fragmentShader =
         'uniform float bustLamp; varying vec3 plazaP; varying vec3 plazaN;\n' +
