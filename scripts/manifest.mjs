@@ -131,6 +131,7 @@ for (const [file, refs] of Object.entries({
     refs,
   )
 }
+entry('src/spanda-pillars.ts', 'Isolated source-based architectural detail', 'node scripts/spanda-study.mjs', original, ['spanda-garden-photo'])
 for (const path of ['src/terrain.b64', 'data/terrain-horizon.json'])
   entry(
     path,
