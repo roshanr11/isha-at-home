@@ -1,0 +1,152 @@
+// One source index for research, the packaged assets and the independent checks.
+// Source records live in topical registers so concurrent edits are easy to review.
+import fs from 'node:fs'
+import { createHash } from 'node:crypto'
+import assert from 'node:assert/strict'
+
+const json = (path) => JSON.parse(fs.readFileSync(path, 'utf8'))
+const read = (path) => fs.readFileSync(path)
+const digest = (path) => createHash('sha256').update(read(path)).digest('hex')
+const checking = process.argv.includes('--check')
+function record(path, value) {
+  const bytes = JSON.stringify(value, null, 2) + '\n'
+  if (checking)
+    assert.equal(
+      fs.readFileSync(path, 'utf8') === bytes,
+      true,
+      'Regenerate ' + path + ' with npm run manifest',
+    )
+  else fs.writeFileSync(path, bytes)
+}
+const registers = fs
+  .readdirSync('data')
+  .filter((n) => n.endsWith('sources.json'))
+  .sort()
+const index = registers.flatMap((n) => json('data/' + n).map((s) => ({ ...s, register: 'data/' + n })))
+index.sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0))
+const sources = new Map(index.map((s) => [s.id, s]))
+assert.equal(index.length, sources.size, 'Duplicate source ID')
+for (const s of index) {
+  assert(s.url && s.title && s.rights, s.id)
+  if (s.url === 'SPEC.md') assert.equal(s.sha256, digest(s.url))
+}
+for (const file of ['landmarks', 'timeline', 'routes', 'versions', 'daily']) {
+  for (const row of json('data/' + file + '.json')) {
+    const refs = row.sources ?? [row.sourceId]
+    assert(refs.length)
+    for (const id of refs) assert(sources.has(id), 'Unknown source ' + id)
+  }
+}
+const places = json('data/landmarks.json')
+for (const stop of json('data/daily.json')) {
+  assert(places.some((place) => place.id === stop.placeId))
+  assert(stop.hour >= 0 && stop.hour < 24 && stop.url.startsWith('https://'))
+}
+record('data/source-index.json', index)
+const assets = []
+function entry(path, kind, generate, rights, refs = []) {
+  for (const id of refs) assert(sources.has(id), id)
+  assets.push({
+    path,
+    kind,
+    bytes: fs.statSync(path).size,
+    sha256: digest(path),
+    generate,
+    rights,
+    sources: refs,
+  })
+}
+const original =
+  'Original project work, supplied as editable source and assets. No third-party image pixels or audio recordings included. No separate public licence granted here.'
+entry(
+  'public/arrival.jpg',
+  'Loading image from default WebGL camera',
+  'npm run build && node scripts/first-view.mjs',
+  original,
+)
+for (const file of fs.readdirSync('public/materials').sort()) {
+  const atlas = file === 'arcade.webp'
+  entry(
+    'public/materials/' + file,
+    atlas ? 'Area light visibility, occlusion and open-sky atlas' : 'Generated material',
+    atlas
+      ? 'node scripts/cycles/export.mjs && .venv/bin/python scripts/bake.py'
+      : '.venv/bin/python scripts/materials.py',
+    original,
+  )
+}
+for (const [file, refs] of Object.entries({
+  dhyanalinga: ['dh-night-axial', 'dh-portal-close', 'ta-dhyanalinga'],
+  nandi: ['dh-tour-2026'],
+  workshop: ['ta-construction'],
+  devi: ['devi-ritual', 'osm-campus'],
+  adiyogi: ['pm-2017', 'kovai-front', 'guru-2019', 'kovai-angle'],
+  campus: ['osm-campus'],
+  grounds: ['osm-campus'],
+  grove: [],
+  sky: [],
+  terrain: ['dem-velliangiri'],
+  sound: [],
+  forms: [],
+})) {
+  entry(
+    'src/' + file + '.ts',
+    file === 'sound' ? 'Web Audio synthesis' : 'Procedural scene source',
+    'npm run build',
+    original,
+    refs,
+  )
+}
+for (const path of ['src/terrain.b64', 'data/terrain-horizon.json'])
+  entry(
+    path,
+    'Modified elevation data',
+    '.venv/bin/python scripts/generate-terrain.py',
+    sources.get('dem-velliangiri').rights,
+    ['dem-velliangiri'],
+  )
+for (const path of ['data/landmarks.json', 'data/routes.json'])
+  entry(
+    path,
+    'Derived geographic database',
+    'node scripts/generate-geo.mjs',
+    '© OpenStreetMap contributors, ODbL 1.0. See research/geo.md and research/isha-tour-MIT.txt.',
+    ['osm-anchor', 'osm-campus'],
+  )
+for (const path of ['scripts/cycles/render.py', 'scripts/cycles/lens.py'])
+  entry(path, 'Offline renderer', 'sh scripts/cycles/build.sh', original, [
+    'dh-night-axial',
+    'dh-portal-close',
+  ])
+for (const name of Object.keys(json('package.json').dependencies).sort()) {
+  const path = 'node_modules/' + name
+  const pkg = json(path + '/package.json')
+  entry(
+    path + '/LICENSE',
+    'Runtime dependency notice for ' + name + ' ' + pkg.version,
+    'npm ci',
+    pkg.license + ' · dist/licenses/' + name.split('/').at(-1) + '.txt',
+  )
+}
+record('data/assets.json', assets)
+const renders = fs
+  .readdirSync('renders', { recursive: true })
+  .filter((n) => /\.(png|jpg)$/.test(n))
+  .sort()
+record(
+  'renders/index.json',
+  renders.map((n) => ({
+    path: 'renders/' + n,
+    sha256: digest('renders/' + n),
+    type:
+      n.startsWith('cycles/') && !n.includes('review') ? 'Cycles reconstruction' : 'WebGL reconstruction',
+  })),
+)
+console.log(
+  index.length +
+    ' sources and leads, ' +
+    assets.length +
+    ' assets, ' +
+    renders.length +
+    ' render checksums',
+)

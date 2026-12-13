@@ -11,7 +11,9 @@
     "capture": "node scripts/capture.mjs",
     "portable": "npm run build && node scripts/portable.mjs",
     "smoke": "node scripts/smoke.mjs",
-    "check": "node scripts/test-geo.mjs && node scripts/test-navigation.mjs && node scripts/test-terrain.mjs && python3 scripts/check-history.py"
+    "check": "node scripts/test-geo.mjs && node scripts/test-navigation.mjs && node scripts/test-terrain.mjs && python3 scripts/check-history.py",
+    "manifest": "node scripts/manifest.mjs",
+    "verify": "node scripts/manifest.mjs --check"
   },
   "dependencies": {
     "@fontsource-variable/dm-sans": "^5.3.1",

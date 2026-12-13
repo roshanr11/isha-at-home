@@ -1,37 +1,42 @@
-import {Vector3} from 'three'
+import { Vector3 } from 'three'
 import landmarks from '../data/landmarks.json'
-import {toYaw} from './geo'
-export const site=(id:string)=>landmarks.find(p=>p.id===id)!
-export function at(id:string,x:number,y:number,z:number){
- const l=site(id)
- return new Vector3(x,y,z).applyAxisAngle(new Vector3(0,1,0),toYaw(l.bearing??180)).add(new Vector3(l.x!,0,l.z!))
+import { toYaw } from './geo'
+export const site = (id: string) => landmarks.find((p) => p.id === id)!
+export function at(id: string, x: number, y: number, z: number) {
+  const l = site(id)
+  return new Vector3(x, y, z)
+    .applyAxisAngle(new Vector3(0, 1, 0), toYaw(l.bearing ?? 180))
+    .add(new Vector3(l.x!, 0, l.z!))
 }
-export function local(id:string,x:number,z:number){
- const p=site(id),a=toYaw(p.bearing??180),dx=x-p.x!,dz=z-p.z!
- return [dx*Math.cos(a)-dz*Math.sin(a),dz*Math.cos(a)+dx*Math.sin(a)] as const
+export function local(id: string, x: number, z: number) {
+  const p = site(id),
+    a = toYaw(p.bearing ?? 180),
+    dx = x - p.x!,
+    dz = z - p.z!
+  return [dx * Math.cos(a) - dz * Math.sin(a), dz * Math.cos(a) + dx * Math.sin(a)] as const
 }
-function view(id:string,name:string,eye:number[],aim:number[],fov=53,hour=9,fly=false){
- const point=([x,y,z]:number[])=>at(id,x,y,z)
- return {id,name,eye:point(eye),aim:point(aim),fov,hour,fly}
+function view(id: string, name: string, eye: number[], aim: number[], fov = 53, hour = 9, fly = false) {
+  const point = ([x, y, z]: number[]) => at(id, x, y, z)
+  return { id, name, eye: point(eye), aim: point(aim), fov, hour, fly }
 }
-export const views=[
- view('dhyanalinga','Axial approach',[0,1.85,31.6],[1.37,1.71,0],53,20),
- view('dhyanalinga','Along the colonnade',[1.9,1.85,31.6],[1.37,1.71,0],53,15),
- view('dhyanalinga','Stone threshold',[-.09458,1.52,16.10996],[.0573,.61,0],38.1631,19),
- view('dhyanalinga','Above the dome',[20,21,43],[0,3,5],49,9,true),
- view('devi','The forecourt',[3,1.65,30],[0,2.6,14],53,9),
- view('devi','Triangular plan',[5,51,24],[0,0,1],54,15,true),
- view('adiyogi','The unveiling',[0,1.65,49.1],[.35,13.99,0],44.41,10),
- view('adiyogi','Across the plaza',[34,1.65,47],[0,13,1],46,16),
- view('adiyogi','In profile',[57,6,4],[0,14,0],49,8,true),
- view('nandi','Facing the dome',[6,1.68,11],[0,2.24,0],48,10),
- view('ponds','Lotus ponds',[-23,1.7,-3],[0,1.2,0],55,8),
- view('sarpa','Sarpa Vasal',[0,1.7,23],[0,3,0]),
- view('suryakund','Suryakund',[5,22,65],[0,2,0],50,10,true),
- view('spanda','Spanda Hall',[20,14,78],[0,5,0],54,10,true),
- view('alayam','Adiyogi Alayam',[36,22,100],[0,5,0],55,9,true),
- view('chandrakund','Chandrakund',[14,12,30],[0,2,0],55,10,true),
- view('bhiksha','Bhiksha Hall',[25,16,104],[0,4,0],55,10,true),
- view('sadhana','Sadhana halls',[20,22,44],[0,4,0],55,10,true),
- view('dhyanalinga','Velliangiri foothills',[55,87,340],[0,60,-220],56,8,true)
+export const views = [
+  view('dhyanalinga', 'Axial approach', [0, 1.85, 31.6], [1.37, 1.71, 0], 53, 20),
+  view('dhyanalinga', 'Along the colonnade', [1.9, 1.85, 31.6], [1.37, 1.71, 0], 53, 15),
+  view('dhyanalinga', 'Stone threshold', [-0.09458, 1.52, 16.10996], [0.0573, 0.61, 0], 38.1631, 19),
+  view('dhyanalinga', 'Above the dome', [20, 21, 43], [0, 3, 5], 49, 9, true),
+  view('devi', 'The forecourt', [3, 1.65, 30], [0, 2.6, 14], 53, 9),
+  view('devi', 'Triangular plan', [5, 51, 24], [0, 0, 1], 54, 15, true),
+  view('adiyogi', 'The unveiling', [0, 1.65, 49.1], [0.35, 13.99, 0], 44.41, 10),
+  view('adiyogi', 'Across the plaza', [34, 1.65, 47], [0, 13, 1], 46, 16),
+  view('adiyogi', 'In profile', [57, 6, 4], [0, 14, 0], 49, 8, true),
+  view('nandi', 'Facing the dome', [6, 1.68, 11], [0, 2.24, 0], 48, 10),
+  view('ponds', 'Lotus ponds', [-23, 1.7, -3], [0, 1.2, 0], 55, 8),
+  view('sarpa', 'Sarpa Vasal', [0, 1.7, 23], [0, 3, 0]),
+  view('suryakund', 'Suryakund', [5, 22, 65], [0, 2, 0], 50, 10, true),
+  view('spanda', 'Spanda Hall', [20, 14, 78], [0, 5, 0], 54, 10, true),
+  view('alayam', 'Adiyogi Alayam', [36, 22, 100], [0, 5, 0], 55, 9, true),
+  view('chandrakund', 'Chandrakund', [14, 12, 30], [0, 2, 0], 55, 10, true),
+  view('bhiksha', 'Bhiksha Hall', [25, 16, 104], [0, 4, 0], 55, 10, true),
+  view('sadhana', 'Sadhana halls', [20, 22, 44], [0, 4, 0], 55, 10, true),
+  view('dhyanalinga', 'Velliangiri foothills', [55, 87, 340], [0, 60, -220], 56, 8, true),
 ]

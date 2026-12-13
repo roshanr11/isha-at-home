@@ -1,0 +1,355 @@
+[
+  {
+    "path": "public/arrival.jpg",
+    "kind": "Loading image from default WebGL camera",
+    "bytes": 83439,
+    "sha256": "375f549907c92ff975115965fe1003217fb787b063d1cbc774669abba52f4f0b",
+    "generate": "npm run build && node scripts/first-view.mjs",
+    "rights": "Original project work, supplied as editable source and assets. No third-party image pixels or audio recordings included. No separate public licence granted here.",
+    "sources": []
+  },
+  {
+    "path": "public/materials/arcade.webp",
+    "kind": "Area light visibility, occlusion and open-sky atlas",
+    "bytes": 315408,
+    "sha256": "76fc48e4ffd72043271641d3e1eb8881e59da7c38d828289c4dc303ffe869c7d",
+    "generate": "node scripts/cycles/export.mjs && .venv/bin/python scripts/bake.py",
+    "rights": "Original project work, supplied as editable source and assets. No third-party image pixels or audio recordings included. No separate public licence granted here.",
+    "sources": []
+  },
+  {
+    "path": "public/materials/bark.webp",
+    "kind": "Generated material",
+    "bytes": 316138,
+    "sha256": "480f1937acaca386dbffaf706df0cd68c2eb7a610cd00c7b1453fa28ab68d2d8",
+    "generate": ".venv/bin/python scripts/materials.py",
+    "rights": "Original project work, supplied as editable source and assets. No third-party image pixels or audio recordings included. No separate public licence granted here.",
+    "sources": []
+  },
+  {
+    "path": "public/materials/basalt.webp",
+    "kind": "Generated material",
+    "bytes": 345272,
+    "sha256": "8238e029b24a5010e2ff619b1c6c8cd09164ab155d45892a246d65858c9777b2",
+    "generate": ".venv/bin/python scripts/materials.py",
+    "rights": "Original project work, supplied as editable source and assets. No third-party image pixels or audio recordings included. No separate public licence granted here.",
+    "sources": []
+  },
+  {
+    "path": "public/materials/brick.webp",
+    "kind": "Generated material",
+    "bytes": 374692,
+    "sha256": "bc6537c52e35116257e0a0f30142b42e930013b9cddf80a51b9fa1d58552a99e",
+    "generate": ".venv/bin/python scripts/materials.py",
+    "rights": "Original project work, supplied as editable source and assets. No third-party image pixels or audio recordings included. No separate public licence granted here.",
+    "sources": []
+  },
+  {
+    "path": "public/materials/clay.webp",
+    "kind": "Generated material",
+    "bytes": 385906,
+    "sha256": "ffe134d86d1b36bed958abaffdeeb4dec1fad5534b07d5aeb1ef30e07c9eaeb7",
+    "generate": ".venv/bin/python scripts/materials.py",
+    "rights": "Original project work, supplied as editable source and assets. No third-party image pixels or audio recordings included. No separate public licence granted here.",
+    "sources": []
+  },
+  {
+    "path": "public/materials/granite.webp",
+    "kind": "Generated material",
+    "bytes": 549442,
+    "sha256": "cff75af16e6809ecedd6399b38e98839508be94bc53b874802dc76938b308eeb",
+    "generate": ".venv/bin/python scripts/materials.py",
+    "rights": "Original project work, supplied as editable source and assets. No third-party image pixels or audio recordings included. No separate public licence granted here.",
+    "sources": []
+  },
+  {
+    "path": "public/materials/leaves.webp",
+    "kind": "Generated material",
+    "bytes": 169612,
+    "sha256": "3ceec43423fc1ca16510ab63218d84707c9297116d6527a5bfcdc63a18d50dac",
+    "generate": ".venv/bin/python scripts/materials.py",
+    "rights": "Original project work, supplied as editable source and assets. No third-party image pixels or audio recordings included. No separate public licence granted here.",
+    "sources": []
+  },
+  {
+    "path": "public/materials/loam.webp",
+    "kind": "Generated material",
+    "bytes": 640932,
+    "sha256": "7dda947e1101959d474313ed768972a28bab3573d6200a6e0927510352d8d29a",
+    "generate": ".venv/bin/python scripts/materials.py",
+    "rights": "Original project work, supplied as editable source and assets. No third-party image pixels or audio recordings included. No separate public licence granted here.",
+    "sources": []
+  },
+  {
+    "path": "public/materials/meadow.webp",
+    "kind": "Generated material",
+    "bytes": 625484,
+    "sha256": "c80160576a1e5fe96f6d1100f1bfcf3ddac4d2e5f83e8082ad010ed5fdaaf382",
+    "generate": ".venv/bin/python scripts/materials.py",
+    "rights": "Original project work, supplied as editable source and assets. No third-party image pixels or audio recordings included. No separate public licence granted here.",
+    "sources": []
+  },
+  {
+    "path": "public/materials/palm.webp",
+    "kind": "Generated material",
+    "bytes": 131968,
+    "sha256": "5e2782c9a998a4bfd9d4009344d0a56f91b744700f173c5b3591ed520aa7f3b7",
+    "generate": ".venv/bin/python scripts/materials.py",
+    "rights": "Original project work, supplied as editable source and assets. No third-party image pixels or audio recordings included. No separate public licence granted here.",
+    "sources": []
+  },
+  {
+    "path": "public/materials/pavers.webp",
+    "kind": "Generated material",
+    "bytes": 419094,
+    "sha256": "a49bc627ccce4299f7b83de70e1953404ca5090b4d31961b57fba463ee14ca7c",
+    "generate": ".venv/bin/python scripts/materials.py",
+    "rights": "Original project work, supplied as editable source and assets. No third-party image pixels or audio recordings included. No separate public licence granted here.",
+    "sources": []
+  },
+  {
+    "path": "public/materials/plaster.webp",
+    "kind": "Generated material",
+    "bytes": 272380,
+    "sha256": "d0fe4b8a47dad9caa7bf53f018f6b11c1b6848b304f9225e923a14c7358fe4dd",
+    "generate": ".venv/bin/python scripts/materials.py",
+    "rights": "Original project work, supplied as editable source and assets. No third-party image pixels or audio recordings included. No separate public licence granted here.",
+    "sources": []
+  },
+  {
+    "path": "src/dhyanalinga.ts",
+    "kind": "Procedural scene source",
+    "bytes": 29474,
+    "sha256": "eaa631e43b8df86ca8448589b0e206cceb26404c27f3d7cf63b2487b3e80acfa",
+    "generate": "npm run build",
+    "rights": "Original project work, supplied as editable source and assets. No third-party image pixels or audio recordings included. No separate public licence granted here.",
+    "sources": [
+      "dh-night-axial",
+      "dh-portal-close",
+      "ta-dhyanalinga"
+    ]
+  },
+  {
+    "path": "src/nandi.ts",
+    "kind": "Procedural scene source",
+    "bytes": 9800,
+    "sha256": "d78c40351d4ec146d3bcc6bd38994747796d44030e7390c7c9b9f1592859dd3c",
+    "generate": "npm run build",
+    "rights": "Original project work, supplied as editable source and assets. No third-party image pixels or audio recordings included. No separate public licence granted here.",
+    "sources": [
+      "dh-tour-2026"
+    ]
+  },
+  {
+    "path": "src/workshop.ts",
+    "kind": "Procedural scene source",
+    "bytes": 2088,
+    "sha256": "87af3dec8982545dada7bb498d84184772ddb5df25860ad8214cca4c528bb224",
+    "generate": "npm run build",
+    "rights": "Original project work, supplied as editable source and assets. No third-party image pixels or audio recordings included. No separate public licence granted here.",
+    "sources": [
+      "ta-construction"
+    ]
+  },
+  {
+    "path": "src/devi.ts",
+    "kind": "Procedural scene source",
+    "bytes": 28249,
+    "sha256": "adabe51dfc9ce1eaccc2e377cdd800e5480a50c7cf4947cafe0ac05341031a9f",
+    "generate": "npm run build",
+    "rights": "Original project work, supplied as editable source and assets. No third-party image pixels or audio recordings included. No separate public licence granted here.",
+    "sources": [
+      "devi-ritual",
+      "osm-campus"
+    ]
+  },
+  {
+    "path": "src/adiyogi.ts",
+    "kind": "Procedural scene source",
+    "bytes": 33019,
+    "sha256": "dc9fb54bb0ee4c8b163cd868ca4964951d171d7ba590734b1bb30f2924dd7f24",
+    "generate": "npm run build",
+    "rights": "Original project work, supplied as editable source and assets. No third-party image pixels or audio recordings included. No separate public licence granted here.",
+    "sources": [
+      "pm-2017",
+      "kovai-front",
+      "guru-2019",
+      "kovai-angle"
+    ]
+  },
+  {
+    "path": "src/campus.ts",
+    "kind": "Procedural scene source",
+    "bytes": 24461,
+    "sha256": "986359be5c167b8a92e255eb39aa0c41451f957b36f34d7984c9ef05444e3805",
+    "generate": "npm run build",
+    "rights": "Original project work, supplied as editable source and assets. No third-party image pixels or audio recordings included. No separate public licence granted here.",
+    "sources": [
+      "osm-campus"
+    ]
+  },
+  {
+    "path": "src/grounds.ts",
+    "kind": "Procedural scene source",
+    "bytes": 11018,
+    "sha256": "78ae2d49ffa7c5fd2d92bf9508cf4ada52bd7611987af8325f20bdd0409675c3",
+    "generate": "npm run build",
+    "rights": "Original project work, supplied as editable source and assets. No third-party image pixels or audio recordings included. No separate public licence granted here.",
+    "sources": [
+      "osm-campus"
+    ]
+  },
+  {
+    "path": "src/grove.ts",
+    "kind": "Procedural scene source",
+    "bytes": 11436,
+    "sha256": "2d1778e4f43ff802401331634991063454f22c04923b3413f371d4de65f6a07e",
+    "generate": "npm run build",
+    "rights": "Original project work, supplied as editable source and assets. No third-party image pixels or audio recordings included. No separate public licence granted here.",
+    "sources": []
+  },
+  {
+    "path": "src/sky.ts",
+    "kind": "Procedural scene source",
+    "bytes": 3739,
+    "sha256": "59985ff06f777bdc4d597854378ee7b2730633dac4046db7f9a08e368da2f2f9",
+    "generate": "npm run build",
+    "rights": "Original project work, supplied as editable source and assets. No third-party image pixels or audio recordings included. No separate public licence granted here.",
+    "sources": []
+  },
+  {
+    "path": "src/terrain.ts",
+    "kind": "Procedural scene source",
+    "bytes": 7663,
+    "sha256": "8aef95b4e0c3091bd1b490de60d6884df8e19700eec15ef9432bb54b78f28794",
+    "generate": "npm run build",
+    "rights": "Original project work, supplied as editable source and assets. No third-party image pixels or audio recordings included. No separate public licence granted here.",
+    "sources": [
+      "dem-velliangiri"
+    ]
+  },
+  {
+    "path": "src/sound.ts",
+    "kind": "Web Audio synthesis",
+    "bytes": 6884,
+    "sha256": "d7b1a1bf94b060938fccc8f6f7810f921a908d7429852eba70049b28947025ae",
+    "generate": "npm run build",
+    "rights": "Original project work, supplied as editable source and assets. No third-party image pixels or audio recordings included. No separate public licence granted here.",
+    "sources": []
+  },
+  {
+    "path": "src/forms.ts",
+    "kind": "Procedural scene source",
+    "bytes": 4456,
+    "sha256": "be2daa0b685562a4a1c399f1b4ba7163f90dc04a4ed308dc24a291f349f37789",
+    "generate": "npm run build",
+    "rights": "Original project work, supplied as editable source and assets. No third-party image pixels or audio recordings included. No separate public licence granted here.",
+    "sources": []
+  },
+  {
+    "path": "src/terrain.b64",
+    "kind": "Modified elevation data",
+    "bytes": 826473,
+    "sha256": "590c0c81f3a0e5134b2ce087c979bda1c2362d2d28ade7f514926ad11180c570",
+    "generate": ".venv/bin/python scripts/generate-terrain.py",
+    "rights": "Copernicus GLO-30 Public. Produced using Copernicus WorldDEM-30 © DLR e.V. 2010–2014 and © Airbus Defence and Space GmbH 2014–2018 provided under COPERNICUS by the European Union and ESA. All rights reserved.",
+    "sources": [
+      "dem-velliangiri"
+    ]
+  },
+  {
+    "path": "data/terrain-horizon.json",
+    "kind": "Modified elevation data",
+    "bytes": 21027,
+    "sha256": "abf91ba543772c2280afc9af0433624cd673736c3cfcd6110d8aef4082f13e6d",
+    "generate": ".venv/bin/python scripts/generate-terrain.py",
+    "rights": "Copernicus GLO-30 Public. Produced using Copernicus WorldDEM-30 © DLR e.V. 2010–2014 and © Airbus Defence and Space GmbH 2014–2018 provided under COPERNICUS by the European Union and ESA. All rights reserved.",
+    "sources": [
+      "dem-velliangiri"
+    ]
+  },
+  {
+    "path": "data/landmarks.json",
+    "kind": "Derived geographic database",
+    "bytes": 20137,
+    "sha256": "a9cb5f3058f4ea210c226d66da4a2f170f93a103c58f93eba0a70b49c3ee9484",
+    "generate": "node scripts/generate-geo.mjs",
+    "rights": "© OpenStreetMap contributors, ODbL 1.0. See research/geo.md and research/isha-tour-MIT.txt.",
+    "sources": [
+      "osm-anchor",
+      "osm-campus"
+    ]
+  },
+  {
+    "path": "data/routes.json",
+    "kind": "Derived geographic database",
+    "bytes": 6331,
+    "sha256": "8c02e2c0e5a132c2c2e1a09d91c331963c84a3b06c421a6eecf2278d650b78d7",
+    "generate": "node scripts/generate-geo.mjs",
+    "rights": "© OpenStreetMap contributors, ODbL 1.0. See research/geo.md and research/isha-tour-MIT.txt.",
+    "sources": [
+      "osm-anchor",
+      "osm-campus"
+    ]
+  },
+  {
+    "path": "scripts/cycles/render.py",
+    "kind": "Offline renderer",
+    "bytes": 13379,
+    "sha256": "f7b6e230a5cf4936472106afd989eac951de3f9711e312f3876da5b57b370bf1",
+    "generate": "sh scripts/cycles/build.sh",
+    "rights": "Original project work, supplied as editable source and assets. No third-party image pixels or audio recordings included. No separate public licence granted here.",
+    "sources": [
+      "dh-night-axial",
+      "dh-portal-close"
+    ]
+  },
+  {
+    "path": "scripts/cycles/lens.py",
+    "kind": "Offline renderer",
+    "bytes": 2839,
+    "sha256": "9bfbac593fd48d5369610b58efd16f93300527394ce780a228f018980867bd71",
+    "generate": "sh scripts/cycles/build.sh",
+    "rights": "Original project work, supplied as editable source and assets. No third-party image pixels or audio recordings included. No separate public licence granted here.",
+    "sources": [
+      "dh-night-axial",
+      "dh-portal-close"
+    ]
+  },
+  {
+    "path": "node_modules/@fontsource-variable/dm-sans/LICENSE",
+    "kind": "Runtime dependency notice for @fontsource-variable/dm-sans 5.3.1",
+    "bytes": 4502,
+    "sha256": "6fbd040a29c2037a765dfb9f2561e9965b5c95c6dcb5dce516089d63d5f17af7",
+    "generate": "npm ci",
+    "rights": "OFL-1.1 · dist/licenses/dm-sans.txt",
+    "sources": []
+  },
+  {
+    "path": "node_modules/@fontsource/libre-caslon-display/LICENSE",
+    "kind": "Runtime dependency notice for @fontsource/libre-caslon-display 5.3.1",
+    "bytes": 4402,
+    "sha256": "78c9f56e0d8a7ad7b9d26842a8eae728337a8671d8ddc6e889fa10645935dc7b",
+    "generate": "npm ci",
+    "rights": "OFL-1.1 · dist/licenses/libre-caslon-display.txt",
+    "sources": []
+  },
+  {
+    "path": "node_modules/lucide/LICENSE",
+    "kind": "Runtime dependency notice for lucide 1.91.0",
+    "bytes": 3208,
+    "sha256": "b495047bd93a9b06913511076f504daba17d5bbeb3e0650f3bb53a4220329c57",
+    "generate": "npm ci",
+    "rights": "ISC · dist/licenses/lucide.txt",
+    "sources": []
+  },
+  {
+    "path": "node_modules/three/LICENSE",
+    "kind": "Runtime dependency notice for three 0.187.0",
+    "bytes": 1081,
+    "sha256": "8b378ebe60e2fe500158cb0ac71cb5e8b7d92953c2abcc63a0eb90499653b5bc",
+    "generate": "npm ci",
+    "rights": "MIT · dist/licenses/three.txt",
+    "sources": []
+  }
+]

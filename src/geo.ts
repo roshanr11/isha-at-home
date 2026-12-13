@@ -11,8 +11,8 @@ const e2 = flattening * (2 - flattening)
 const latitude = origin.lat * radian
 const w = Math.sqrt(1 - e2 * Math.sin(latitude) ** 2)
 export const metresPerDegree = Object.freeze({
-  lat: radian * equatorialRadius * (1 - e2) / w ** 3,
-  lon: radian * equatorialRadius * Math.cos(latitude) / w,
+  lat: (radian * equatorialRadius * (1 - e2)) / w ** 3,
+  lon: (radian * equatorialRadius * Math.cos(latitude)) / w,
 })
 
 export function toLocal(lat: number, lon: number): { x: number; z: number } {

@@ -1,173 +1,282 @@
 import * as T from 'three'
-import {workshop,workshopBlocked} from './workshop'
-import {terrain} from './terrain'
-import {Forms,surface,V,random} from './forms'
-import {illumination,sanctuary,stambha,core} from './dhyanalinga'
-import {gardens,woodland} from './grove'
-import {atmosphere} from './sky'
-import {field,paths,groundMaterial} from './grounds'
-import {devi,deviHeight,deviBlocked} from './devi'
-import {unveiling,adiyogi,adiyogiHeight,adiyogiBlocked} from './adiyogi'
-import {campus,hallBlocked,campusBlocked,campusHeight} from './campus'
-import {nandi} from './nandi'
-import {toYaw} from './geo'
-import {site,local} from './views'
-import {active,phase} from './years'
-function place(id:string,...children:T.Object3D[]){
- const l=site(id),group=new T.Group();group.name=id;group.position.set(l.x!,0,l.z!);group.rotation.y=toYaw(l.bearing??180);group.add(...children);return group
+import { workshop, workshopBlocked } from './workshop'
+import { terrain } from './terrain'
+import { Forms, surface, V, random } from './forms'
+import { illumination, sanctuary, stambha, core } from './dhyanalinga'
+import { gardens, woodland } from './grove'
+import { atmosphere } from './sky'
+import { field, paths, groundMaterial } from './grounds'
+import { devi, deviHeight, deviBlocked } from './devi'
+import { unveiling, adiyogi, adiyogiHeight, adiyogiBlocked } from './adiyogi'
+import { campus, hallBlocked, campusBlocked, campusHeight } from './campus'
+import { nandi } from './nandi'
+import { toYaw } from './geo'
+import { site, local } from './views'
+import { active, phase } from './years'
+function place(id: string, ...children: T.Object3D[]) {
+  const l = site(id),
+    group = new T.Group()
+  group.name = id
+  group.position.set(l.x!, 0, l.z!)
+  group.rotation.y = toYaw(l.bearing ?? 180)
+  group.add(...children)
+  return group
 }
-export function blocked(d:string,x:number,z:number){
- if(x< -140||x>824||z< -490||z>1130)return true
- const [a,b]=local('dhyanalinga',x,z),u=Math.abs(a)
- if(active(d,'workshop')&&workshopBlocked(a,b))return true
- if(active(d,'halls')&&hallBlocked(x,z))return true
- if(active(d,'temple')){
-  if(a*a+b*b<12**2||u<8.89&&b>=9.6&&b<=14.1)return true
-  if(u>8.06&&u<9.38&&b>10&&b<32.5)return true
-  if(u>9.22&&u<10.53&&b>27.8&&b<48.2)return true
-  if(Math.abs(u-3.04)<.45&&[25.84,20.29,14.74].some(p=>Math.abs(b-p)<.48))return true
-  if(u<2.1&&Math.abs(b-36.6)<2.1||Math.abs(u-7.4)<.61&&Math.abs(b-39.15)<.66)return true
- }else if(active(d,'core')&&u*u+b*b<.85)return true
- if(active(d,'devi')&&deviBlocked(...local('devi',x,z)))return true
- if(active(d,'adiyogi')&&adiyogiBlocked(...local('adiyogi',x,z)))return true
- if(active(d,'context')){
-  const [nx,nz]=local('nandi',x,z)
-  if(Math.abs(nx)<2.3&&Math.abs(nz)<3.8||campusBlocked(x,z))return true
- }
- return false
-}
-export function height(d:string,x:number,z:number){
- const [a,b]=local('dhyanalinga',x,z)
- if(active(d,'temple')&&Math.abs(a)>2.79&&Math.abs(a)<8.95&&b>10&&b<33)return .26
- return Math.max(active(d,'devi')?deviHeight(...local('devi',x,z)):0,active(d,'adiyogi')?adiyogiHeight(...local('adiyogi',x,z)):0,active(d,'context')?campusHeight(x,z):0)
-}
-export function create(canvas:HTMLCanvasElement){
- const renderer=new T.WebGLRenderer({canvas,antialias:true,alpha:false,preserveDrawingBuffer:true})
- renderer.shadowMap.type=T.PCFShadowMap;renderer.shadowMap.autoUpdate=false
- renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.10
- const scene=new T.Scene(),cam=new T.PerspectiveCamera(53,innerWidth/innerHeight,.092,19000)
- cam.rotation.order='YXZ'
- const light=atmosphere(scene),base=new Forms()
- base.box(groundMaterial(surface('meadow',0xd8c7a7)),200,-.14,200,2570,.23,2570,8)
- const temple=place('dhyanalinga',sanctuary(),stambha()),first=place('dhyanalinga',core())
- const trees=place('dhyanalinga',gardens()),early=field(),remote=woodland(),mountains=terrain()
- const carving=place('dhyanalinga',workshop());carving.name='Carving study'
- scene.add(carving,temple,first,trees,base.group,remote,mountains,early)
- const context=campus(),routes=paths(),bull=place('nandi',nandi()),deity=place('devi',devi(illumination)),bust=place('adiyogi',adiyogi(illumination))
- const garland=place('adiyogi',unveiling())
- scene.add(routes,context,deity,bust,bull,garland)
- // The enclosed arcade occludes the rest of the campus for its westward views.
- const outer=[remote,context,routes,bull,deity,bust,garland]
- for(const o of outer)o.traverse(m=>m.layers.set(1))
- const shower=rain()
- scene.add(shower)
- const hardware=renderer.getContext(),dbg=hardware.getExtension('WEBGL_debug_renderer_info')
- const gpu=dbg?hardware.getParameter(dbg.UNMASKED_RENDERER_WEBGL):'unknown'
- const low=/swiftshader|llvmpipe/i.test(gpu)
- let shadow='',scale=1
- function resize(moving=false){
-  scale=moving?(low?.48:.85):Math.min(devicePixelRatio,innerWidth<700?1.3:1.6)
-  cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix()
-  renderer.setPixelRatio(scale);renderer.setSize(innerWidth,innerHeight)
- }
- resize()
- const ray=new T.Raycaster()
- type PickLayer={mask:number,targets:T.Object3D[],date:string}
- let current:PickLayer,earlier:PickLayer,split=0
- function pickLayer(date:string):PickLayer{
-  return {mask:cam.layers.mask,date,targets:[temple,first,bull,deity,bust,...context.children].filter(o=>o.visible)}
- }
- function pick(x:number,y:number){
-  const layer=x<innerWidth*split?earlier:current
-  if(!layer)return null
-  const {targets}=layer
-  ray.layers.mask=layer.mask;ray.setFromCamera(new T.Vector2(x/innerWidth*2-1,1-y/innerHeight*2),cam)
-  const hit=ray.intersectObjects(targets,true)[0]
-  if(hit){
-   let p=hit.object
-   while(p.parent&&!targets.includes(p as T.Group))p=p.parent
-   if(hit.point.y<.85 && hit.face && hit.face.normal.clone().transformDirection(hit.object.matrixWorld).y>.93 && !blocked(layer.date,hit.point.x,hit.point.z))return hit.point
-   if(hit.distance<170&&p.name)return {id:p.name,date:layer.date}
+export function blocked(d: string, x: number, z: number) {
+  if (x < -140 || x > 824 || z < -490 || z > 1130) return true
+  const [a, b] = local('dhyanalinga', x, z),
+    u = Math.abs(a)
+  if (active(d, 'workshop') && workshopBlocked(a, b)) return true
+  if (active(d, 'halls') && hallBlocked(x, z)) return true
+  if (active(d, 'temple')) {
+    if (a * a + b * b < 12 ** 2 || (u < 8.89 && b >= 9.6 && b <= 14.1)) return true
+    if (u > 8.06 && u < 9.38 && b > 10 && b < 32.5) return true
+    if (u > 9.22 && u < 10.53 && b > 27.8 && b < 48.2) return true
+    if (Math.abs(u - 3.04) < 0.45 && [25.84, 20.29, 14.74].some((p) => Math.abs(b - p) < 0.48)) return true
+    if ((u < 2.1 && Math.abs(b - 36.6) < 2.1) || (Math.abs(u - 7.4) < 0.61 && Math.abs(b - 39.15) < 0.66))
+      return true
+  } else if (active(d, 'core') && u * u + b * b < 0.85) return true
+  if (active(d, 'devi') && deviBlocked(...local('devi', x, z))) return true
+  if (active(d, 'adiyogi') && adiyogiBlocked(...local('adiyogi', x, z))) return true
+  if (active(d, 'context')) {
+    const [nx, nz] = local('nandi', x, z)
+    if ((Math.abs(nx) < 2.3 && Math.abs(nz) < 3.8) || campusBlocked(x, z)) return true
   }
-  return ray.ray.intersectPlane(new T.Plane(new V(0,1,0),0),new V())
- }
- function draw(date:string,hour:number,compare=0,past='1995-01-01',mist=false,moving=false,highlight=false,festival=false,month=12,wet=false){
-  if(moving!== (scale<.95))resize(moving)
-  const day=hour>=6&&hour<18
-  renderer.shadowMap.enabled=true
-  illumination.value=day?.16:1
-  const {x,z,y}=cam.position
-  const cx=Math.round(x/12)*12,cz=Math.round(z/12)*12
-  light(hour,new V(cx,3,cz),mist,wet,month)
-  const nearby=(o:T.Object3D,r:number)=>Math.hypot(x-o.position.x,z-o.position.z)<r||y>45
-  function paint(d:string){
-   const modern=active(d,'context'),arcade=active(d,'temple')
-   temple.visible=arcade&&nearby(temple,500)
-   first.visible=active(d,'core')&&!arcade
-   carving.visible=active(d,'workshop')
-   early.visible=!arcade
-   trees.visible=modern&&nearby(trees,230)
-   bull.visible=modern&&nearby(bull,300)
-   deity.visible=active(d,'devi')&&nearby(deity,440)
-   bust.visible=active(d,'adiyogi')
-   garland.visible=festival&&d==='2017-02-24'
-   context.visible=active(d,'halls');routes.visible=modern
-   for(const c of context.children)c.visible=(modern||context.visible&&['spanda','alayam'].includes(c.name))&&nearby(c,420)
-   for(const c of routes.children){
-    const p=c.userData.center
-    c.visible=!p||Math.hypot(x-p[0],z-p[1])<(low?104:166)
-   }
-   const [u,v]=local('dhyanalinga',x,z)
-   shower.visible=wet
-   if(wet){
-    shower.material.uniforms.center.value.copy(cam.position)
-    shower.material.uniforms.shelter.value=arcade
-    shower.material.uniforms.tick.value=matchMedia('(prefers-reduced-motion: reduce)').matches?0:performance.now()*.001
-   }
-   const facing=cam.getWorldDirection(new V()).dot(new V(0,0,-1).applyQuaternion(temple.quaternion))
-   const enclosed=arcade&&Math.abs(u)<2.72&&v>=14&&v<32.1&&y<2.6&&facing>.982&&cam.fov<85
-   if(enclosed)cam.layers.disable(1);else cam.layers.enable(1)
-   const key=[phase(d).id,cx,cz,hour,month,wet,garland.visible,enclosed].join('/')
-   if(renderer.shadowMap.enabled&&key!==shadow){renderer.shadowMap.needsUpdate=true;shadow=key}
-
-   if(highlight&&d===date){
-    for(const [o,id] of [[temple,'temple'],[first,'core'],[carving,'workshop'],[bull,'context'],[deity,'devi'],[bust,'adiyogi'],[context,'context']] as const){
-     if(o.visible&&!active(past,id)){
-      const outline=new T.BoxHelper(o,0xffbe4a)
-      outline.name='difference';scene.add(outline)
-     }
+  return false
+}
+export function height(d: string, x: number, z: number) {
+  const [a, b] = local('dhyanalinga', x, z)
+  if (active(d, 'temple') && Math.abs(a) > 2.79 && Math.abs(a) < 8.95 && b > 10 && b < 33) return 0.26
+  return Math.max(
+    active(d, 'devi') ? deviHeight(...local('devi', x, z)) : 0,
+    active(d, 'adiyogi') ? adiyogiHeight(...local('adiyogi', x, z)) : 0,
+    active(d, 'context') ? campusHeight(x, z) : 0,
+  )
+}
+export function create(canvas: HTMLCanvasElement) {
+  const renderer = new T.WebGLRenderer({
+    canvas,
+    antialias: true,
+    alpha: false,
+    preserveDrawingBuffer: true,
+  })
+  renderer.shadowMap.type = T.PCFShadowMap
+  renderer.shadowMap.autoUpdate = false
+  renderer.toneMapping = T.ACESFilmicToneMapping
+  renderer.toneMappingExposure = 1.1
+  const scene = new T.Scene(),
+    cam = new T.PerspectiveCamera(53, innerWidth / innerHeight, 0.092, 19000)
+  cam.rotation.order = 'YXZ'
+  const light = atmosphere(scene),
+    base = new Forms()
+  base.box(groundMaterial(surface('meadow', 0xd8c7a7)), 200, -0.14, 200, 2570, 0.23, 2570, 8)
+  const temple = place('dhyanalinga', sanctuary(), stambha()),
+    first = place('dhyanalinga', core())
+  const trees = place('dhyanalinga', gardens()),
+    early = field(),
+    remote = woodland(),
+    mountains = terrain()
+  const carving = place('dhyanalinga', workshop())
+  carving.name = 'Carving study'
+  scene.add(carving, temple, first, trees, base.group, remote, mountains, early)
+  const context = campus(),
+    routes = paths(),
+    bull = place('nandi', nandi()),
+    deity = place('devi', devi(illumination)),
+    bust = place('adiyogi', adiyogi(illumination))
+  const garland = place('adiyogi', unveiling())
+  scene.add(routes, context, deity, bust, bull, garland)
+  // The enclosed arcade occludes the rest of the campus for its westward views.
+  const outer = [remote, context, routes, bull, deity, bust, garland]
+  for (const o of outer) o.traverse((m) => m.layers.set(1))
+  const shower = rain()
+  scene.add(shower)
+  const hardware = renderer.getContext(),
+    dbg = hardware.getExtension('WEBGL_debug_renderer_info')
+  const gpu = dbg ? hardware.getParameter(dbg.UNMASKED_RENDERER_WEBGL) : 'unknown'
+  const low = /swiftshader|llvmpipe/i.test(gpu)
+  let shadow = '',
+    scale = 1
+  function resize(moving = false) {
+    scale = moving ? (low ? 0.48 : 0.85) : Math.min(devicePixelRatio, innerWidth < 700 ? 1.3 : 1.6)
+    cam.aspect = innerWidth / innerHeight
+    cam.updateProjectionMatrix()
+    renderer.setPixelRatio(scale)
+    renderer.setSize(innerWidth, innerHeight)
+  }
+  resize()
+  const ray = new T.Raycaster()
+  type PickLayer = { mask: number; targets: T.Object3D[]; date: string }
+  let current: PickLayer,
+    earlier: PickLayer,
+    split = 0
+  function pickLayer(date: string): PickLayer {
+    return {
+      mask: cam.layers.mask,
+      date,
+      targets: [temple, first, bull, deity, bust, ...context.children].filter((o) => o.visible),
     }
-   }
-   renderer.render(scene,cam)
-   for(const obj of [...scene.children])if(obj instanceof T.BoxHelper){scene.remove(obj);obj.geometry.dispose();obj.material.dispose()}
   }
-  paint(date)
-  split=compare
-  current=pickLayer(date)
-  if(compare){
-   renderer.setScissor(0,0,innerWidth*compare,innerHeight);renderer.setScissorTest(true);paint(past);earlier=pickLayer(past);renderer.setScissorTest(false)
-   if(renderer.shadowMap.enabled)shadow=''
+  function pick(x: number, y: number) {
+    const layer = x < innerWidth * split ? earlier : current
+    if (!layer) return null
+    const { targets } = layer
+    ray.layers.mask = layer.mask
+    ray.setFromCamera(new T.Vector2((x / innerWidth) * 2 - 1, 1 - (y / innerHeight) * 2), cam)
+    const hit = ray.intersectObjects(targets, true)[0]
+    if (hit) {
+      let p = hit.object
+      while (p.parent && !targets.includes(p as T.Group)) p = p.parent
+      if (
+        hit.point.y < 0.85 &&
+        hit.face &&
+        hit.face.normal.clone().transformDirection(hit.object.matrixWorld).y > 0.93 &&
+        !blocked(layer.date, hit.point.x, hit.point.z)
+      )
+        return hit.point
+      if (hit.distance < 170 && p.name) return { id: p.name, date: layer.date }
+    }
+    return ray.ray.intersectPlane(new T.Plane(new V(0, 1, 0), 0), new V())
   }
-  Object.assign(window,{stats:{gpu,triangles:renderer.info.render.triangles,drawCalls:renderer.info.render.calls,...renderer.info.memory,garland:garland.visible,active:scene.children.filter(s=>s.visible&&s.name).map(s=>s.name)}})
- }
- return {cam,draw,resize,renderer,scene,pick}
+  function draw(
+    date: string,
+    hour: number,
+    compare = 0,
+    past = '1995-01-01',
+    mist = false,
+    moving = false,
+    highlight = false,
+    festival = false,
+    month = 12,
+    wet = false,
+  ) {
+    if (moving !== scale < 0.95) resize(moving)
+    const day = hour >= 6 && hour < 18
+    renderer.shadowMap.enabled = true
+    illumination.value = day ? 0.16 : 1
+    const { x, z, y } = cam.position
+    const cx = Math.round(x / 12) * 12,
+      cz = Math.round(z / 12) * 12
+    light(hour, new V(cx, 3, cz), mist, wet, month)
+    const nearby = (o: T.Object3D, r: number) =>
+      Math.hypot(x - o.position.x, z - o.position.z) < r || y > 45
+    const tick =
+      wet && !matchMedia('(prefers-reduced-motion: reduce)').matches ? performance.now() * 0.001 : 0
+    function paint(d: string) {
+      const modern = active(d, 'context'),
+        arcade = active(d, 'temple')
+      temple.visible = arcade && nearby(temple, 500)
+      first.visible = active(d, 'core') && !arcade
+      carving.visible = active(d, 'workshop')
+      early.visible = !arcade
+      trees.visible = modern && nearby(trees, 230)
+      bull.visible = modern && nearby(bull, 300)
+      deity.visible = active(d, 'devi') && nearby(deity, 440)
+      bust.visible = active(d, 'adiyogi')
+      garland.visible = festival && d === '2017-02-24'
+      context.visible = active(d, 'halls')
+      routes.visible = modern
+      for (const c of context.children)
+        c.visible = (modern || (context.visible && ['spanda', 'alayam'].includes(c.name))) && nearby(c, 420)
+      for (const c of routes.children) {
+        const p = c.userData.center
+        c.visible = !p || Math.hypot(x - p[0], z - p[1]) < (low ? 104 : 166)
+      }
+      const [u, v] = local('dhyanalinga', x, z)
+      shower.visible = wet
+      if (wet) {
+        shower.material.uniforms.center.value.copy(cam.position)
+        shower.material.uniforms.shelter.value = arcade
+        shower.material.uniforms.tick.value = tick
+      }
+      const facing = cam.getWorldDirection(new V()).dot(new V(0, 0, -1).applyQuaternion(temple.quaternion))
+      const enclosed =
+        arcade && Math.abs(u) < 2.72 && v >= 14 && v < 32.1 && y < 2.6 && facing > 0.982 && cam.fov < 85
+      if (enclosed) cam.layers.disable(1)
+      else cam.layers.enable(1)
+      const key = [phase(d).id, cx, cz, hour, month, wet, garland.visible, enclosed].join('/')
+      if (renderer.shadowMap.enabled && key !== shadow) {
+        renderer.shadowMap.needsUpdate = true
+        shadow = key
+      }
+
+      if (highlight && d === date) {
+        for (const [o, id] of [
+          [temple, 'temple'],
+          [first, 'core'],
+          [carving, 'workshop'],
+          [bull, 'context'],
+          [deity, 'devi'],
+          [bust, 'adiyogi'],
+          [context, 'context'],
+        ] as const) {
+          if (o.visible && !active(past, id)) {
+            const outline = new T.BoxHelper(o, 0xffbe4a)
+            outline.name = 'difference'
+            scene.add(outline)
+          }
+        }
+      }
+      renderer.render(scene, cam)
+      for (const obj of [...scene.children])
+        if (obj instanceof T.BoxHelper) {
+          scene.remove(obj)
+          obj.geometry.dispose()
+          obj.material.dispose()
+        }
+    }
+    paint(date)
+    split = compare
+    current = pickLayer(date)
+    if (compare) {
+      renderer.setScissor(0, 0, innerWidth * compare, innerHeight)
+      renderer.setScissorTest(true)
+      paint(past)
+      earlier = pickLayer(past)
+      renderer.setScissorTest(false)
+      if (renderer.shadowMap.enabled) shadow = ''
+    }
+    Object.assign(window, {
+      stats: {
+        gpu,
+        triangles: renderer.info.render.triangles,
+        drawCalls: renderer.info.render.calls,
+        ...renderer.info.memory,
+        garland: garland.visible,
+        active: scene.children.filter((s) => s.visible && s.name).map((s) => s.name),
+      },
+    })
+  }
+  return { cam, draw, resize, renderer, scene, pick }
 }
 
 // Reuse the same seeded rain volume and animation phase on both halves of the wipe.
-function rain(){
- const n=2600,rand=random(2361),points=[]
- for(let i=0;i<n;i++){
-   const x=rand()*24,y=rand()*13,z=rand()*24
-   points.push(x,y,z,x,y,z)
- }
- const geo=new T.BufferGeometry()
- geo.setAttribute('position',new T.Float32BufferAttribute(points,3))
- const origin=site('dhyanalinga')
- const matrix=new T.Matrix4().makeRotationY(-toYaw(origin.bearing!)).multiply(new T.Matrix4().makeTranslation(-origin.x!,0,-origin.z!))
- const mat=new T.ShaderMaterial({
-  transparent:true,depthWrite:false,
-  uniforms:{center:{value:new V()},tick:{value:0},shrine:{value:matrix},shelter:{value:false}},
-  vertexShader:`
+function rain() {
+  const n = 2600,
+    rand = random(2361),
+    points = []
+  for (let i = 0; i < n; i++) {
+    const x = rand() * 24,
+      y = rand() * 13,
+      z = rand() * 24
+    points.push(x, y, z, x, y, z)
+  }
+  const geo = new T.BufferGeometry()
+  geo.setAttribute('position', new T.Float32BufferAttribute(points, 3))
+  const origin = site('dhyanalinga')
+  const matrix = new T.Matrix4()
+    .makeRotationY(-toYaw(origin.bearing!))
+    .multiply(new T.Matrix4().makeTranslation(-origin.x!, 0, -origin.z!))
+  const mat = new T.ShaderMaterial({
+    transparent: true,
+    depthWrite: false,
+    uniforms: {
+      center: { value: new V() },
+      tick: { value: 0 },
+      shrine: { value: matrix },
+      shelter: { value: false },
+    },
+    vertexShader: `
     uniform vec3 center;
     uniform float tick;
     uniform mat4 shrine;
@@ -184,9 +293,9 @@ function rain(){
       opacity=covered?0.:(.04+.14*endPoint)*(1.-smoothstep(5.,12.,length(drop-center)))*smoothstep(.1,.55,drop.y);
       gl_Position=projectionMatrix*viewMatrix*vec4(drop+endPoint*.017*fall,1.);
     }`,
-  fragmentShader:`in float opacity;void main(){gl_FragColor=vec4(.83,.87,.91,opacity);}`
- })
- const lines=new T.LineSegments(geo,mat)
- lines.frustumCulled=false
- return lines
+    fragmentShader: `in float opacity;void main(){gl_FragColor=vec4(.83,.87,.91,opacity);}`,
+  })
+  const lines = new T.LineSegments(geo, mat)
+  lines.frustumCulled = false
+  return lines
 }

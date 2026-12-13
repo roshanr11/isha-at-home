@@ -4,7 +4,13 @@
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#191610"><link rel="icon" href="data:,">
 <title>Isha Yoga Center · Through time</title>
-<style>body{margin:0;background:#191610;color:white}canvas{position:fixed;inset:0;touch-action:none}</style>
+<style>body{margin:0;background:#191610;color:white}canvas{position:fixed;inset:0;touch-action:none}
+#arrival{position:fixed;inset:0;z-index:10;display:grid;align-content:end;justify-items:center;background:#191610 center/cover no-repeat;pointer-events:none}
+#arrival span{margin-bottom:8vh;padding:10px 19px;border-radius:40px;background:#110b0699;font:14px system-ui}
+body[data-ready] #arrival{display:none}</style>
 </head>
-<body><canvas id="world" aria-label="Walk through the campus"></canvas><main id="ui"></main><script type="module" src="/src/main.ts"></script></body>
+<body>
+<div id="arrival" role="status"><span>Loading the 3D campus…</span></div>
+<script>if(!location.search)document.getElementById('arrival').style.backgroundImage='url(/arrival.jpg)'</script>
+<canvas id="world" aria-label="Walk through the campus"></canvas><main id="ui"></main><script type="module" src="/src/main.ts"></script></body>
 </html>

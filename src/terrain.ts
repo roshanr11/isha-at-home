@@ -8,7 +8,8 @@ import packed from './terrain.b64?raw'
 // Small, repeating layers of forest roughness. These are synthetic variations
 // on canopy and rock, not remote-sensing observations or historical land cover.
 function woodlandTexture() {
-  const n = 512, rgba = new Uint8Array(n * n * 4)
+  const n = 512,
+    rgba = new Uint8Array(n * n * 4)
   let state = 12304567
   function noise() {
     state = (Math.imul(state, 1664525) + 1013904223) >>> 0
@@ -17,10 +18,14 @@ function woodlandTexture() {
   const lum = new Float32Array(n * n)
   for (const length of [8, 16, 32, 64, 128, 256]) {
     const grid = Float32Array.from({ length: length ** 2 }, noise)
-    const value = (x: number, y: number) => grid[(y % length) * length + x % length]
+    const value = (x: number, y: number) => grid[(y % length) * length + (x % length)]
     for (let i = 0; i < lum.length; i++) {
-      const x = i % n * length / n, y = Math.floor(i / n) * length / n
-      const xi = x | 0, yi = y | 0, tx = x - xi, ty = y - yi
+      const x = ((i % n) * length) / n,
+        y = (Math.floor(i / n) * length) / n
+      const xi = x | 0,
+        yi = y | 0,
+        tx = x - xi,
+        ty = y - yi
       const a = value(xi, yi) * (1 - tx) + value(xi + 1, yi) * tx
       const b = value(xi, yi + 1) * (1 - tx) + value(xi + 1, yi + 1) * tx
       lum[i] += (a * (1 - ty) + b * ty - 0.5) * (length < 32 ? 0.11 : 0.31)
@@ -32,20 +37,25 @@ function woodlandTexture() {
   const crown = new Float32Array(n * n)
   const id = (x: number, y: number) => (y & (n - 1)) * n + (x & (n - 1))
   for (let t = 0; t < 14500; t++) {
-    const x = noise() * n | 0, y = noise() * n | 0
-    const radius = noise() * 4 + 2, height = 2 + noise() * 5
-    for (let i = -6; i <= 6; i++) for (let j = -6; j <= 6; j++) {
-      const d = (i * i + j * j) / (radius * radius)
-      if (d < 1) {
-        const index = id(x + i, y + j)
-        crown[index] = Math.max(crown[index], height * Math.sqrt(1 - d) + noise())
+    const x = (noise() * n) | 0,
+      y = (noise() * n) | 0
+    const radius = noise() * 4 + 2,
+      height = 2 + noise() * 5
+    for (let i = -6; i <= 6; i++)
+      for (let j = -6; j <= 6; j++) {
+        const d = (i * i + j * j) / (radius * radius)
+        if (d < 1) {
+          const index = id(x + i, y + j)
+          crown[index] = Math.max(crown[index], height * Math.sqrt(1 - d) + noise())
+        }
       }
-    }
   }
   for (let i = 0; i < lum.length; i++) {
-    const x = i % n, y = Math.floor(i / n)
-    const local = crown[i] - (crown[id(x + 3, y)] + crown[id(x, y + 3)] +
-      crown[id(x - 3, y)] + crown[id(x, y - 3)]) * 0.25
+    const x = i % n,
+      y = Math.floor(i / n)
+    const local =
+      crown[i] -
+      (crown[id(x + 3, y)] + crown[id(x, y + 3)] + crown[id(x - 3, y)] + crown[id(x, y - 3)]) * 0.25
     const v = Math.max(0.07, Math.min(1, 0.44 + crown[i] * 0.055 + lum[i] * 0.84 + local * 0.05))
     rgba.set([255 * v, 255 * v, 255 * (0.24 + 0.76 * v), 255], i * 4)
   }
@@ -60,20 +70,25 @@ function woodlandTexture() {
 }
 
 export function terrain(): THREE.Group {
-  const bytes = Uint8Array.from(atob(packed.trim()), c => c.charCodeAt(0))
+  const bytes = Uint8Array.from(atob(packed.trim()), (c) => c.charCodeAt(0))
   const data = new DataView(bytes.buffer)
-  const count = data.getUint32(0, true), indexCount = data.getUint32(4, true)
+  const count = data.getUint32(0, true),
+    indexCount = data.getUint32(4, true)
   const positions = new Float32Array(3 * count)
   const normals = new Float32Array(3 * count)
   const uv = new Float32Array(2 * count)
   const colours = new Float32Array(3 * count)
-  const normal = new THREE.Vector3(), colour = new THREE.Color()
-  const forest = new THREE.Color('#455b4c'), scrub = new THREE.Color('#80905c')
-  const stone = new THREE.Color('#7f8070'), haze = new THREE.Color('#64839a')
+  const normal = new THREE.Vector3(),
+    colour = new THREE.Color()
+  const forest = new THREE.Color('#455b4c'),
+    scrub = new THREE.Color('#80905c')
+  const stone = new THREE.Color('#7f8070'),
+    haze = new THREE.Color('#64839a')
   const saturate = (v: number) => Math.min(1, Math.max(0, v))
   for (let i = 0; i < count; i++) {
     const offset = 8 + i * 10
-    const x = data.getInt16(offset, true), y = data.getInt16(offset + 2, true) / 10
+    const x = data.getInt16(offset, true),
+      y = data.getInt16(offset + 2, true) / 10
     const z = data.getInt16(offset + 4, true)
     const ambient = data.getInt8(offset + 8) / 64
     normal.set(data.getInt8(offset + 6) / 64, 1, data.getInt8(offset + 7) / 64).normalize()
@@ -87,7 +102,7 @@ export function terrain(): THREE.Group {
     const patch = Math.sin(x / 93 + y / 97) * Math.cos(z / 109) + Math.cos(z / 43 + x / 107)
     const growth = saturate(0.13 + 0.15 * patch + ambient + (y - 590) / 1430)
     colour.copy(forest).lerp(scrub, growth)
-    colour.lerp(stone, saturate((0.80 - normal.y) * 5.2 + patch * 0.14))
+    colour.lerp(stone, saturate((0.8 - normal.y) * 5.2 + patch * 0.14))
     colour.multiplyScalar(1.1 + ambient + patch * 0.11)
     colour.lerp(haze, 0.48 * saturate((Math.hypot(x, z) - 340) / 4310))
     colour.toArray(colours, 3 * i)
@@ -101,8 +116,10 @@ export function terrain(): THREE.Group {
   const material = new THREE.MeshLambertMaterial({ vertexColors: true, map: woodlandTexture() })
   // Skylight scattered across kilometres is cooler than the immediate haze.
   // Keep the same scene density control for mist and nocturnal lighting.
-  material.onBeforeCompile = shader => {
-    shader.fragmentShader = shader.fragmentShader.replace('#include <fog_fragment>', `
+  material.onBeforeCompile = (shader) => {
+    shader.fragmentShader = shader.fragmentShader.replace(
+      '#include <fog_fragment>',
+      `
       #if defined(USE_FOG) && defined(FOG_EXP2)
         float optical = fogDensity * vFogDepth;
         float strength = 1. - exp(-0.43 * optical * optical);
@@ -111,7 +128,8 @@ export function terrain(): THREE.Group {
       #else
         #include <fog_fragment>
       #endif
-    `)
+    `,
+    )
   }
   const hills = new THREE.Mesh(geometry, material)
   hills.name = 'Velliangiri · Copernicus GLO-30'
@@ -124,10 +142,14 @@ export function terrain(): THREE.Group {
   const edges = new Set<number>()
   const indices = geometry.index!.array
   for (let i = 0; i < indices.length; i++) {
-    const a = indices[i], b = indices[i % 3 === 2 ? i - 2 : i + 1]
+    const a = indices[i],
+      b = indices[i % 3 === 2 ? i - 2 : i + 1]
     if (!edges.delete(b * count + a)) edges.add(a * count + b)
   }
-  const wallP: number[] = [], wallN: number[] = [], wallC: number[] = [], wallUV: number[] = []
+  const wallP: number[] = [],
+    wallN: number[] = [],
+    wallC: number[] = [],
+    wallUV: number[] = []
   function edgePoint(i: number, bottom = false) {
     wallP.push(positions[3 * i], bottom ? -300 : positions[3 * i + 1], positions[3 * i + 2])
     wallN.push(normals[3 * i], normals[3 * i + 1], normals[3 * i + 2])
@@ -135,9 +157,14 @@ export function terrain(): THREE.Group {
     wallUV.push(uv[2 * i], uv[2 * i + 1] + (bottom ? 1 : 0))
   }
   for (const pair of edges) {
-    const a = Math.floor(pair / count), b = pair % count
-    edgePoint(b); edgePoint(a); edgePoint(a, true)
-    edgePoint(b); edgePoint(a, true); edgePoint(b, true)
+    const a = Math.floor(pair / count),
+      b = pair % count
+    edgePoint(b)
+    edgePoint(a)
+    edgePoint(a, true)
+    edgePoint(b)
+    edgePoint(a, true)
+    edgePoint(b, true)
   }
   const wall = new THREE.BufferGeometry()
   wall.setAttribute('position', new THREE.Float32BufferAttribute(wallP, 3))
