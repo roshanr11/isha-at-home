@@ -121,5 +121,26 @@
     "permittedUse":"Factual lead and external link only.",
     "status":"read",
     "sha256":"eec2c4d2bf239982d327d332b39578b490c9391c9ff6e7de93c437b225672d31"
+  },
+  {
+    "id":"dh-inner-wide",
+    "title":"Dhyanalinga chamber with radiating lamp light",
+    "publisher":"Isha.Sadhguru.org watermark, mirrored by prakr on GitHub",
+    "url":"https://github.com/prakr/wedding_nov_coimbatore/blob/f35b6ccdb97a620145c97f262ef4de6e223a2525/assets/images/isha2.jpg",
+    "accessed":"2026-12-14",
+    "publicationDate":null,
+    "eventDate":null,
+    "captureDate":null,
+    "observedBy":"2026-03-01",
+    "location":"Dhyanalinga chamber, Coimbatore",
+    "locator":"1000 × 600, consecutive recesses, central stone, basin, upper fitting, border lights. Earlier mirror in commit 3ab1f3b1ca1968281e4d5c34ff870d26a024a2f9.",
+    "camera":"Wide view looking inward on the entrance axis, camera angle and focal length inferred. No original lens metadata.",
+    "claims":["Light fans spread from alternate openings over the brick rings. Rows of small lamps circle the wall and border the platform and basin.","The dark opening above the center contains a rounded gold-colored object. The shadowed cells beneath the openings have dressed masonry around the sides."],
+    "conflicts":["The threshold view shows a different light arrangement. This photograph cannot date the installation or demonstrate that it belongs to a specific festival."],
+    "attribution":"Isha.Sadhguru.org mark, original photographer unknown",
+    "rights":"No redistribution grant established.",
+    "permittedUse":"Visual comparison and external link. The photograph is not packaged.",
+    "status":"inspected",
+    "sha256":"fb0d4884caeb19e963e8e9c650fc3756d48bf03d790e146a0df58291c5d0a114"
   }
 ]

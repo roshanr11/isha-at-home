@@ -49,6 +49,12 @@ export function assignLighting(group: T.Group) {
 }
 export function illuminate(shader: T.WebGLProgramParametersWithUniforms, o: T.Mesh, shell: number) {
   const layer = o.userData
+  if (o.geometry.hasAttribute('bed')) {
+    shader.vertexShader =
+      'attribute vec4 bed; varying vec4 margins;\n' +
+      shader.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n margins=bed;')
+    shader.fragmentShader = '#define SPLIT_STONE\n varying vec4 margins;\n' + shader.fragmentShader
+  }
   if (!shell && !layer.aligned) return
   shader.uniforms.mirrorRadiance = specular
   shader.uniforms.mirrorStrength = strength
@@ -90,10 +96,34 @@ const gallery = `
      float split=stoneSample(q*.313+vec2(.007,ridges*.097),footprint*0.89).r;
      float fracture=max(.084,.87+(vein-.33)*2.73+(ridges-.37)*1.54+(split-.38)*2.94);
      float distant=smoothstep(.13,2.7,z-10.);
-     outgoingLight*=rough*fracture*(1.18-.59*distant);
+     #ifdef SPLIT_STONE
+       // Only an inward-facing chipped edge catches a strong ray from the
+       // chamber. A fresh fracture scatters more than the recessed joints.
+       float chip=clamp((vein-.32)*.053+(ridges-.31)*.086,-.015,.019);
+       float inside=min(min(margins.x,margins.y),min(margins.z,margins.w));
+       float joint=smoothstep(.001,.012,inside+.4*chip);
+       float edge=exp(-abs(margins.x+chip-.013)*69.)+.79*exp(-abs(margins.z+chip-.01)*93.);
+       float rake=max(0.,.041-axisNormal.z+.4*axisNormal.y+chip*9.);
+       float near=1.-distant;
+       outgoingLight*=rough*fracture*(.25+.39*near)*(.07+.93*joint);
+       outgoingLight+=lamp*vec3(.43,.154,.043)*(.05+.95*near)*fracture*
+                  (.1+.9*joint)*(.69*edge+2.05*rake);
+     #else
+       outgoingLight*=.06;
+     #endif
      outgoingLight+=lamp*vec3(.062,.022,.009)*rough*max(0.,graze+.08);
+     outgoingLight*=vec3(.62,.29,.154);
    }else if(y>1.658 && y<3.17){
-     outgoingLight*=rough*(1.+.26*graze)*vec3(1.31,.8,.76);
+     float distanceIn=max(0.,z-10.36);
+     outgoingLight*=rough*(1.+.26*graze)*vec3(.91,.46,.26)*exp(-distanceIn*.86);
+     float overhead=smoothstep(1.8,2.72,y);
+     float arc=atan(local.x/1.74,(y-2.024)/max(.4,1.-.237*(z-10.22)))*7.6394;
+     vec2 bed=vec2(arc,(z-10.014)/.418);
+     float seam=max(abs(fract(bed.x)-.5),abs(fract(bed.y)-.5));
+     float archStone=(.71+.56*variation(floor(bed)))*(1.-.49*smoothstep(.441,.499,seam));
+     float high=exp(-.94*distanceIn)*(.36+.64*overhead);
+     outgoingLight+=lamp*vec3(.685,.177,.009)*rough*high*archStone;
+     outgoingLight*=vec3(1.,.88,.35);
      outgoingLight+=lamp*vec3(.092,.029,.011)*exp(-.61*(z-10.))*rough;
    }
  }
@@ -107,14 +137,20 @@ const gallery = `
      float rim=pow(1.-min(1.,abs(dot(e,axisNormal))),3.);
      float crown=smoothstep(3.767,4.18,y);
      outgoingLight=outgoingLight*.19+lamp*vec3(.78,.331,.118)*
-       (.014+4.13*spot+.239*rim+2.26*crown*crown);
+       (.006+24.1*spot+.61*rim+7.06*crown*crown*crown);
    }
    if(y>.462 && y<1.493 && abs(z)<1.446 && x<1.46){
      float line=pow(.5+.5*cos(41.612*(y-.509)),4.);
      float glow=pow(max(0.,ray.z),9.)+.55*pow(max(0.,ray.y),4.);
      float pool=pow(.5+.5*cos(3.04*local.x),6.);
-     outgoingLight*=.31+.57*line;
+     outgoingLight*=.25+.43*line;
      outgoingLight+=lamp*vec3(.83,.318,.078)*(.23*glow+.54*line*(.42+.69*pool));
+   }
+   if(y<1.52 && y>.541 && z<3.21 && x<1.49)outgoingLight*=vec3(.73,.391,.209);
+   if(z>6.84 && z<7.108 && y<1.268 && x>.515 && x<.764){
+     float up=clamp(dot(axisNormal,normalize(vec3(-sign(local.x),.52,-.5))),0.,1.);
+     outgoingLight*=vec3(.61,.19,.025);
+     outgoingLight+=lamp*vec3(.24,.058,.004)*(.31+.79*up);
    }
    if(z>5.82 && z<7.02 && y<.604 && x<.674){
      outgoingLight*=.5;
@@ -123,16 +159,55 @@ const gallery = `
  }
  if(x<2.62 && z<3.39 && y>.381 && y<.56){
     float lampFall=exp(-7.39*(2.432-x)*(2.432-x));
-    outgoingLight+=lamp*vec3(1.83,.754,.169)*lampFall;
+    if(y<.47){
+      vec2 p=local.xz;
+      float flecks=variation(floor(p*26.));
+      float flicker=stoneSample(p*2.61,footprint*2.61).g;
+      float halo=smoothstep(.76,2.22,x);
+      float sparkle=smoothstep(.73,1.19,.62*flecks+flicker);
+      outgoingLight*=vec3(.61,.151,.046);
+      outgoingLight+=lamp*halo*vec3(3.95,1.69,.424)*(.199+sparkle*5.95)*max(0.,axisNormal.y);
+    }
+    outgoingLight+=lamp*vec3(2.73,.978,.194)*lampFall;
+ }
+ // Light reaching the worn approach varies across a flagstone. Constrain
+ // broad bounce to the chamber, with shadows cast toward the camera.
+ if(y>.31 && y<.33 && z<10.55 && axisNormal.y>.85){
+   float soft=smoothstep(.0,.49,z-6.92);
+   float gap=abs(x-.643-.22*max(0.,z-6.92));
+   float shadow=exp(-9.*max(0.,gap-.085))*exp(-2.35*abs(z-6.92));
+   float patina=stoneSample(local.xz*.29,footprint*.29).r;
+   float pool=exp(-.18*(z-6.91)*(z-6.91));
+   vec3 base=vec3(2.48,.727,.113)*lamp*(.89+.21*patina)*(.59+.41*pool);
+   float dark=1.-.86*shadow*(1.-soft*.53);
+   float contactBowl=length(vec2(x,z-6.45));
+   dark*=.06+.94*smoothstep(.2,.56,contactBowl);
+   vec2 slab=abs(fract(local.xz/vec2(.85,.86))-.5);
+   float line=1.-smoothstep(.001,.006,min(slab.x,slab.y));
+   float polishBand=1.-.16*line;
+   outgoingLight=mix(outgoingLight*vec3(.79,.46,.22),base,.36+.24*pool)*dark*polishBand;
  }
  if(y>.7 && y<3.13 && x>1.99 && x<3.05 && z<13.75 && z>10.75){
     float wash=pow(max(0.,axisNormal.z),2.)*exp(-2.2*(x-2.28)*(x-2.28));
     outgoingLight+=lamp*vec3(.098,.031,.007)*wash;
  }
- if(y>.3 && y<.35 && z<14.47 && z>5. && x<2.1){
+ if(y>.305 && y<.372 && z>10.36 && z<11.02 && x<1.81){
+   outgoingLight*=axisNormal.y>.8?vec3(.926,.431,.23):vec3(.071,.028,.014);
+ }
+ if(y>.3 && y<.35 && z<14.47 && z>11. && x<2.1){
    float falloff=1.-.48*smoothstep(11.3,14.46,z);
    float gleam=stoneSample(local.xz*.67,footprint*0.67).g;
    outgoingLight*=falloff*(.85+.45*gleam);
+   if(y<.32 && axisNormal.y>.85){
+     vec2 v=vec2(local.x/.83,(z-.11)/.79);
+     vec2 b=abs(fract(v)-.5);
+     float joint=min(b.x,b.y);
+     float sheen=exp(-abs(z-11.8)*.83);
+     float pooled=1.-smoothstep(.24,1.82,x);
+     vec3 tint=lamp*vec3(.853,.212,.048)*(.28+.74*gleam+.66*pooled+.29*sheen)*(1.-.21*smoothstep(.46,1.52,x));
+     outgoingLight=mix(outgoingLight*vec3(.85,.49,.282),tint,.57)*(.61+.39*smoothstep(.001,.008,joint));
+     outgoingLight+=vec3(.341,.161,.043)*lamp*exp(-abs(joint-.008)*265.);
+   }
  }
 
  if(z>10. && z<33.98 && x<8.86 && (x>2.8 || z>14.93) && y<4.13){
@@ -329,8 +404,11 @@ const crown = `
    float joint=smoothstep(.42,.5,abs(fract(p.x/.277+.5*mod(floor(h),2.))-.5));
    float burn=variation(vec2(floor(h),floor(p.x/.277)));
    float textureValue=.74+.41*noise+.29*burn-.21*mortar-.06*joint;
-   vec3 terracotta=mix(vec3(1.341,.129,.022),vec3(2.41,.477,.063),smoothstep(2.93,6.78,y));
+   vec3 terracotta=mix(vec3(1.251,.073,.002),vec3(2.03,.324,.013),smoothstep(2.93,6.78,y));
    outgoingLight=(solar*.37+lamp*terracotta*textureValue)*(.91+.06*sin(3.1*y));
+   float scar=fract((y+.028*noise)*1.38);
+   outgoingLight*=.99-.22*exp(-scar*27.);
+   outgoingLight*=.92+.19*stoneSample(p*vec2(.3,.92),footprint*.64).g;
  }else if(y<1.84 && y>.05 && z<1.){
     vec2 q=vec2(atan(local.x,-local.z)*24.,y*4.1);
     q.x+=mod(floor(q.y),2.)*.48;
@@ -339,8 +417,24 @@ const crown = `
     float level=(.61+.98*variation(floor(q)))*(.31+.93*(1.-smoothstep(.25,1.61,y)));
     outgoingLight=lamp*vec3(.482,.165,.047)*(level+.432*joints)+solar*.23;
  }
+ if(z<0. && y>1.467 && y<2.073){
+   outgoingLight+=lamp*vec3(.917,.236,.041);
+ }
  #else
+ if(z<0. && y>.28 && y<1.934){
+   // Irregular dressed courses under the ring. The bays are recessed
+   // and still catch some warm light on the back wall.
+   vec2 p=vec2(atan(local.x,-local.z)*27.,y*4.1);
+   p.x+=.37*mod(floor(p.y),2.);
+   float q=variation(floor(p));
+   vec2 beds=abs(fract(p)-.5);
+   float mortar=smoothstep(.412,.477,max(beds.x,beds.y));
+   float dark=smoothstep(.02,.16,diffuseColor.r);
+   vec3 lining=vec3(.731,.16,.018)*(.074+.52*q+.34*mortar+.19*dark)*lamp;
+   outgoingLight=mix(outgoingLight,lining,.9);
+   if(y>1.47)outgoingLight+=lamp*vec3(.876,.19,.032)*(.68+.32*q);
 
+ }
  if(y>2.08 && y<9.86 && length(local.xz)>.17 && dot(axisNormal.xz,local.xz)>0. && diffuseColor.r>.036){
    vec3 n=normalize(axisNormal);
    vec3 p=local*.268;

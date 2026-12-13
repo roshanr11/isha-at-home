@@ -70,7 +70,7 @@ function column(f: Forms, x: number, y: number, z: number, h: number, w: number)
   f.post(stone, x, y + h - 0.28, z, w * 0.83, 0.27, w * 1.17, 4).rotation.y = PI / 4
   f.box(stone, x, y + h - 0.084, z, w * 1.93, 0.17, w * 1.55)
 }
-function dome() {
+export function dome() {
   const f = new Forms()
   // Rise over the shoulder, not a spherical cap. Elliptic section pending surveys.
   const profile = Array.from({ length: 53 }, (_, i) => {
@@ -177,7 +177,7 @@ function lit(group: T.Group, shell = 0) {
   group.traverse((obj) => {
     if (!(obj instanceof T.Mesh) || !(obj.material instanceof T.MeshStandardMaterial)) return
     const m = (obj.material = obj.material.clone())
-    m.customProgramCacheKey = () => 'arcade' + shell
+    m.customProgramCacheKey = () => 'arcade' + shell + (obj.geometry.hasAttribute('bed') ? '-split' : '')
     m.onBeforeCompile = (shader: T.WebGLProgramParametersWithUniforms) => {
       shader.uniforms.lamp = illumination
       shader.uniforms.irradianceAtlas = { value: irradiance }
@@ -484,6 +484,10 @@ function glimpse(f: Forms) {
         // phases vary its texture independently of the dimensions of the course.
         const mesh = new T.BoxGeometry(0.395, h, d, 1, 4, 7)
         const { position, uv } = mesh.attributes
+        // Distances to this particular stone's edges in metres. Interpolating
+        // paired signed distances preserves the outline through batching.
+        const bed = new T.Float32BufferAttribute(new Float32Array(position.count * 4), 4)
+        mesh.setAttribute('bed', bed)
         const phase = rng(),
           u = rng(),
           v = rng()
@@ -491,6 +495,7 @@ function glimpse(f: Forms) {
           const x = position.getX(j),
             y = position.getY(j),
             q = position.getZ(j)
+          bed.setXYZW(j, q + d / 2, d / 2 - q, h / 2 - y, y + h / 2)
           if (x * s < 0) {
             const chip = Math.abs(y) > 0.49 * h || Math.abs(q) > 0.49 * d
             const slope =
