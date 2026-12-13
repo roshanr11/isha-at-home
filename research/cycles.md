@@ -1,5 +1,7 @@
 # Two night views from the web geometry
 
+For the later carved panels, roof, beveled stone and revised optics see [the detailed Cycles study](cycles-detail.md). The renders below preserve the preceding iteration at revision `da79b73`.
+
 14 December 2026 IST. These are original offline architectural studies rendered from the same `sanctuary()` meshes as the interactive walk. They are reconstructions. Neither image is an archival photograph. The live WebGL renderer has a separate, less costly lighting model.
 
 | View | Eye, in Dhyanalinga local metres | Target | Vertical field of view | Cycles frame |
@@ -11,7 +13,7 @@
 
 ## Reproduce
 
-Use Linux x86-64 with Blender 4.3.2 including Cycles and NumPy, Node 24, Chromium, curl, tar, sha256sum and the checked-in materials. The website and production build do not require this offline toolchain. From the project root run the following.
+Use Linux x86-64 with Blender 4.3.2 including Cycles and NumPy, Node 24, Chromium, curl, tar, sha256sum and the checked-in materials. The website and production build do not require this offline toolchain. To reproduce these earlier images use a separate checkout of `da79b73`. The original build script writes to these baseline paths. From that checkout run the following.
 
 ```sh
 npm ci
@@ -32,7 +34,7 @@ Add `--portal` after the Blender separator to inspect the second lens. For the f
 ## How the frames were made
 
 * [export.mjs](../scripts/cycles/export.mjs) serves the app locally using Vite with a separate dependency cache. Headless Chromium imports [the model](../src/dhyanalinga.ts) directly. Object transforms are applied before writing the float32 triangle positions, shading normals and UV coordinates, material settings and texture identifiers to `.cache/cycles/sanctuary.json`. The export excludes transparent glows and does not execute the WebGL lighting shader.
-* The current export has 28 mesh batches and 127,424 triangles. All attributes passed finite-value and size checks. The serialized `meshes` array has SHA-256 `6a5637643cf2dbbd279969e3122762cfb38333545def4ac8f43e3e987954934c`. The export records source hashes separately because WebGL shader edits can change a file hash while preserving the mesh.
+* The baseline export has 28 mesh batches and 127,424 triangles. All attributes passed finite-value and size checks. The serialized `meshes` array has SHA-256 `6a5637643cf2dbbd279969e3122762cfb38333545def4ac8f43e3e987954934c`. The export records source hashes separately because WebGL shader edits can change a file hash while preserving the mesh.
 * [render.py](../scripts/cycles/render.py) maps the Three.js axes (X, Y, Z) to Blender (X, −Z, Y) and reverses the inner shell's back faces. It uses the original WebP maps, adjusted tints, shallow bump mapping, object-space grain over the dome and metre-scale paving joints. Warm area lights model ceiling pools, indirect bounce, the relief wash, dome floodlighting and the altar. Their locations and powers are visual estimates. No photometric or surveyed lighting plan was available. There is no image plane or photograph in the scene.
 * CPU path tracing uses two threads, a fixed seed, adaptive sampling and up to five bounces. The installed Blender package has no linked denoiser. The full render passes the linear HDR, albedo and normal buffers to the standalone Intel Open Image Denoise RT filter. Blender then writes the final PNG through its AgX medium-high contrast transform. CPU, driver and software version differences may change image bytes.
 * [lens.py](../scripts/cycles/lens.py) produces an additional interpretation of each linear render in Blender’s compositor. Off-axis falloff, stronger at the threshold, a six-point lens streak at the brightest sources, soft glare and color balance bring the response closer to the reference. These are camera effects applied only to the project’s render. The neutral frames remain available for comparison. No geometry, pose or field of view changes.

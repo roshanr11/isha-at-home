@@ -20,9 +20,19 @@ parser.add_argument('--samples', type=int, default=4)
 parser.add_argument('--name', default='test')
 parser.add_argument('--portal', action='store_true')
 parser.add_argument('--x', type=float, default=0)
+parser.add_argument('--detail',action='store_true',help='Render the physically refined material study')
+parser.add_argument('--input',type=Path,default=cache/'sanctuary.json')
 parser.add_argument("--denoise",action="store_true")
 args = parser.parse_args(sys.argv[sys.argv.index('--') + 1:])
 
+if args.detail:
+    sys.path.insert(0,str(Path(__file__).resolve().parent))
+    import detail
+    cache_frames=cache/'detail'
+    out=out/'detail'
+    out.mkdir(exist_ok=True)
+else:
+    cache_frames=cache
 bpy.ops.wm.read_factory_settings(use_empty=True)
 scene = bpy.context.scene
 scene.render.engine = 'CYCLES'
@@ -190,7 +200,8 @@ def coords(encoded):
     xyz = unpack(encoded,3)
     return np.ascontiguousarray(xyz[:,[0,2,1]] * np.array([1,-1,1],np.float32))
 
-source = json.loads((cache/'sanctuary.json').read_text())
+source = json.loads(args.input.read_text())
+print('Scene digest',source.get('meshDigest'), flush=True)
 for i,m in enumerate(source['meshes']):
     label = f"{i:02d}-{m['texture'] or 'solid'}"
     mesh = bpy.data.meshes.new(label)
@@ -202,6 +213,10 @@ for i,m in enumerate(source['meshes']):
         xyz = xyz.reshape(-1,3,3)[:,::-1,:].copy().reshape(-1,3)
         uv = uv.reshape(-1,3,2)[:,::-1,:].copy().reshape(-1,2)
         normals = -normals.reshape(-1,3,3)[:,::-1,:].reshape(-1,3)
+    if args.detail:
+        detail.attach(m,label,xyz,uv,normals,root)
+        bpy.data.meshes.remove(mesh)
+        continue
     mesh.vertices.add(nf*3)
     mesh.vertices.foreach_set('co',xyz.ravel())
     mesh.loops.add(nf*3)
@@ -224,36 +239,39 @@ def area(name,location,target,power,color,size,spread=160):
     data.spread=math.radians(spread)
     orient(object_(name,data),location,target)
 
-warm = (1,.55,.159)
-for s in (-1,1):
-    for i,z in enumerate((15.39,20.94,26.49,31.7)):
-        area('Aisle',(s*5.87,3.42,z),(s*4.6,.1,z),344 if i<3 else 38,(1,.583,.133),.65,93)
+if args.detail:
+    detail.illuminate(scene,cam,area,args.portal)
+else:
+    warm = (1,.55,.159)
+    for s in (-1,1):
+        for i,z in enumerate((15.39,20.94,26.49,31.7)):
+            area('Aisle',(s*5.87,3.42,z),(s*4.6,.1,z),344 if i<3 else 38,(1,.583,.133),.65,93)
 
-        area('Soffit',(s*5.37,3.35,z),(s*6,3.9,z),46,(1,.52,.265),1.6)
-    area('Rim',(s*1.81,.75,25.37),(s*2.94,1.62,25.64),13,(1,.52,.26),1.3,95)
-    area('Dome flood',(s*7.33,5.6,14.7),(s*4.5,8.05,4),1150 if s==-1 else 1392,(1,.85,.174),2.9,114)
-    area('Dome return',(s*8.5,10.1,3),(s*3,10.4,0),3050,(1,.71,.157),1.6,90)
-    area('Inner vault',(s*4.25,3.6,-4.4),(s*.65,4.1,-10.6),646,(1,.435,.12),2.45,140)
-    area('Cross aisle',(s*4.2,2.85,18),(s*3.31,1.57,14.4),143,(1,.565,.212),1.,104)
-    for z in [11.99,16.83,20.42]:
-        area('Relief',(s*7.09,3.46,z),(s*8.42,1.57,z),84,(1,.677,.179),.62,83)
-    area('Capital',(s*.97,2.68,27.1),(s*2.8,2.,25.46),30,(1,.53,.25),1.15,81)
-    area('Return',(s*6.,2.93,12.36),(s*7.88,.16,12.8),78,warm,.84,110)
-    area('Cloister',(s*5,2.93,15.43),(s*4.23,.12,13.75),167,warm,.81,92)
-    area('Bounce',(s*1.88,1.2,23),(s*2.86,2.16,20.23),63,(1,.51,.322),2.6,119)
-    area('Altar',(s*1.6,4,1.6),(0,.41,0),62,(1,.5,.16),.6)
-area("Upper crown",(0,10.13,16.36),(0,6.4,8.12),547,(1,.41,.135),6.4,108)
-area('Walk',(0,5,32),(0,1,22),86,(1,.42,.19),4.3)
-area('Portal',(0,2.6,21.7),(0,2,12),16,(1,.362,.199),3.9,69)
-for s in (-1,1):
-    area('Interior glow',(s*3.68,3.36,5.42),(s*2.1,.15,5.8),267,(1,.518,.151),1.63,125)
-    area('Basin rim',(s*.23,1.91,3.04),(s*.84,.31,5.21),74,(1,.568,.164),.36,102)
-area('Crown pin',(0,6.09,1.14),(0,4.06,0),198,(1,.7,.32),.417,73)
-area('Threshold',(0,2.23,8.86),(0,.14,10.22),109,(1,.457,.112),1.73,113)
-area('Doorway',(0,2.08,9.7),(0,.95,1.),139,(1,.45,.13),1.61,112)
-area('Skylight',(0,6.74,23.3),(0,.3,24.),93,(1,.543,.22),4.,72)
-area('Front wash',(0,3.2,34.),(0,2.33,23.7),67,(1,.39,.52),4.8)
-area('Finial',(0,11.33,3.8),(0,10.28,0),11,warm,.31,48)
+            area('Soffit',(s*5.37,3.35,z),(s*6,3.9,z),46,(1,.52,.265),1.6)
+        area('Rim',(s*1.81,.75,25.37),(s*2.94,1.62,25.64),13,(1,.52,.26),1.3,95)
+        area('Dome flood',(s*7.33,5.6,14.7),(s*4.5,8.05,4),1150 if s==-1 else 1392,(1,.85,.174),2.9,114)
+        area('Dome return',(s*8.5,10.1,3),(s*3,10.4,0),3050,(1,.71,.157),1.6,90)
+        area('Inner vault',(s*4.25,3.6,-4.4),(s*.65,4.1,-10.6),646,(1,.435,.12),2.45,140)
+        area('Cross aisle',(s*4.2,2.85,18),(s*3.31,1.57,14.4),143,(1,.565,.212),1.,104)
+        for z in [11.99,16.83,20.42]:
+            area('Relief',(s*7.09,3.46,z),(s*8.42,1.57,z),84,(1,.677,.179),.62,83)
+        area('Capital',(s*.97,2.68,27.1),(s*2.8,2.,25.46),30,(1,.53,.25),1.15,81)
+        area('Return',(s*6.,2.93,12.36),(s*7.88,.16,12.8),78,warm,.84,110)
+        area('Cloister',(s*5,2.93,15.43),(s*4.23,.12,13.75),167,warm,.81,92)
+        area('Bounce',(s*1.88,1.2,23),(s*2.86,2.16,20.23),63,(1,.51,.322),2.6,119)
+        area('Altar',(s*1.6,4,1.6),(0,.41,0),62,(1,.5,.16),.6)
+    area("Upper crown",(0,10.13,16.36),(0,6.4,8.12),547,(1,.41,.135),6.4,108)
+    area('Walk',(0,5,32),(0,1,22),86,(1,.42,.19),4.3)
+    area('Portal',(0,2.6,21.7),(0,2,12),16,(1,.362,.199),3.9,69)
+    for s in (-1,1):
+        area('Interior glow',(s*3.68,3.36,5.42),(s*2.1,.15,5.8),267,(1,.518,.151),1.63,125)
+        area('Basin rim',(s*.23,1.91,3.04),(s*.84,.31,5.21),74,(1,.568,.164),.36,102)
+    area('Crown pin',(0,6.09,1.14),(0,4.06,0),198,(1,.7,.32),.417,73)
+    area('Threshold',(0,2.23,8.86),(0,.14,10.22),109,(1,.457,.112),1.73,113)
+    area('Doorway',(0,2.08,9.7),(0,.95,1.),139,(1,.45,.13),1.61,112)
+    area('Skylight',(0,6.74,23.3),(0,.3,24.),93,(1,.543,.22),4.,72)
+    area('Front wash',(0,3.2,34.),(0,2.33,23.7),67,(1,.39,.52),4.8)
+    area('Finial',(0,11.33,3.8),(0,10.28,0),11,warm,.31,48)
 
 scene.render.filepath = str(out / (args.name+'.png'))
 print('Rendering',args,flush=True)
@@ -264,7 +282,7 @@ if args.denoise:
     tool = cache / 'oidn-2.4.1.x86_64.linux' / 'bin' / 'oidnDenoise'
     if not tool.is_file():
         raise RuntimeError('Run sh scripts/cycles/get-oidn.sh first')
-    folder = cache / args.name
+    folder = cache_frames / args.name
     folder.mkdir(parents=True,exist_ok=True)
     scene.use_nodes = True
     scene.view_layers[0].cycles.denoising_store_passes = True
@@ -288,8 +306,10 @@ if args.denoise:
             f.write(f'PF\n{width} {height}\n-1.0\n'.encode())
             f.write(rgba[:,:,:3].astype('<f4').tobytes())
         bpy.data.images.remove(buf)
+    # Procedural microrelief and lens blur also introduce variance into the auxiliary passes.
+    distinctions=[] if args.detail else ['--clean_aux']
     subprocess.run([str(tool),'-d','cpu','--threads','2','--hdr','color.pfm',
-        '--alb','albedo.pfm','--nrm','normal.pfm','--clean_aux','-o','clean.pfm'],
+        '--alb','albedo.pfm','--nrm','normal.pfm',*distinctions,'-o','clean.pfm'],
         cwd=folder,check=True)
     with (folder/'clean.pfm').open('rb') as f:
         if f.readline().strip()!=b'PF' or f.readline().split()!=[str(width).encode(),str(height).encode()] or float(f.readline())>=0:
