@@ -1,4 +1,5 @@
 import * as T from 'three'
+import {workshop,workshopBlocked} from './workshop'
 import {terrain} from './terrain'
 import {Forms,surface,V} from './forms'
 import {illumination,sanctuary,stambha,core} from './dhyanalinga'
@@ -7,7 +8,7 @@ import {atmosphere} from './sky'
 import {field,paths} from './grounds'
 import {devi,deviHeight,deviBlocked} from './devi'
 import {unveiling,adiyogi,adiyogiHeight,adiyogiBlocked} from './adiyogi'
-import {campus,campusBlocked,campusHeight} from './campus'
+import {campus,hallBlocked,campusBlocked,campusHeight} from './campus'
 import {nandi} from './nandi'
 import {toYaw} from './geo'
 import {site,local} from './views'
@@ -18,6 +19,8 @@ function place(id:string,...children:T.Object3D[]){
 export function blocked(d:string,x:number,z:number){
  if(x< -140||x>824||z< -490||z>1130)return true
  const [a,b]=local('dhyanalinga',x,z),u=Math.abs(a)
+ if(active(d,'workshop')&&workshopBlocked(a,b))return true
+ if(active(d,'halls')&&hallBlocked(x,z))return true
  if(active(d,'temple')){
   if(a*a+b*b<12**2||u<8.89&&b>=9.6&&b<=14.1)return true
   if(u>8.06&&u<9.38&&b>10&&b<32.5)return true
@@ -48,7 +51,8 @@ export function create(canvas:HTMLCanvasElement){
  base.box(surface('meadow',0xe2cba9),200,-.14,200,2570,.23,2570,8)
  const temple=place('dhyanalinga',sanctuary(),stambha()),first=place('dhyanalinga',core())
  const trees=place('dhyanalinga',gardens()),early=field(),remote=woodland(),mountains=terrain()
- scene.add(temple,first,trees,base.group,remote,mountains,early)
+ const carving=place('dhyanalinga',workshop());carving.name='Carving study'
+ scene.add(carving,temple,first,trees,base.group,remote,mountains,early)
  const context=campus(),routes=paths(),bull=place('nandi',nandi()),deity=place('devi',devi(illumination)),bust=place('adiyogi',adiyogi(illumination))
  const garland=place('adiyogi',unveiling())
  scene.add(routes,context,deity,bust,bull,garland)
@@ -87,14 +91,15 @@ export function create(canvas:HTMLCanvasElement){
    const modern=active(d,'context'),arcade=active(d,'temple')
    temple.visible=arcade&&nearby(temple,500)
    first.visible=active(d,'core')&&!arcade
+   carving.visible=active(d,'workshop')
    early.visible=!arcade
    trees.visible=modern&&nearby(trees,230)
    bull.visible=modern&&nearby(bull,300)
    deity.visible=active(d,'devi')&&nearby(deity,440)
    bust.visible=active(d,'adiyogi')
    garland.visible=festival&&d==='2017-02-24'
-   context.visible=routes.visible=modern
-   for(const c of context.children)c.visible=modern&&nearby(c,420)
+   context.visible=active(d,'halls');routes.visible=modern
+   for(const c of context.children)c.visible=(modern||context.visible&&['spanda','alayam'].includes(c.name))&&nearby(c,420)
    for(const c of routes.children){
     const p=c.userData.center
     c.visible=!p||Math.hypot(x-p[0],z-p[1])<(low?104:166)
@@ -103,7 +108,7 @@ export function create(canvas:HTMLCanvasElement){
    if(renderer.shadowMap.enabled&&key!==shadow){renderer.shadowMap.needsUpdate=true;shadow=key}
 
    if(highlight&&d===date){
-    for(const [o,id] of [[temple,'temple'],[first,'core'],[bull,'context'],[deity,'devi'],[bust,'adiyogi'],[context,'context']] as const){
+    for(const [o,id] of [[temple,'temple'],[first,'core'],[carving,'workshop'],[bull,'context'],[deity,'devi'],[bust,'adiyogi'],[context,'context']] as const){
      if(o.visible&&!active(past,id)){
       const outline=new T.BoxHelper(o,0xffbe4a)
       outline.name='difference';scene.add(outline)

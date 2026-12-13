@@ -52,3 +52,18 @@ Run `python3 scripts/check-history.py --archives /path/to/scratch`. The optional
 1. Check [the Wholeness retrospective](https://www.youtube.com/watch?v=H97zcniZUTQ), [an account of the first two gatherings](https://www.youtube.com/watch?v=A9QdXyyAw8M) and [the 31-year comparison](https://www.youtube.com/watch?v=9a6ag1J7UG8). Seek recoverable alignments, recording timestamps, capture date and copyright holder separately.
 2. Trace the original consecration record and building logs to resolve 23 vs 24 June, dome completion and the November entry sequence. Search “தியானலிங்கம் கட்டுமானம்”, “ஈஷா யோக மையம் பழைய புகைப்படங்கள்” and “தியானலிங்கம் பிரதிஷ்டை ஜூன் 1999”.
 3. Find phase-specific public elevations of Devi, November 1999 exterior photographs and pre-unveiling construction photos of the Coimbatore Adiyogi. Check [festival preparations](https://www.youtube.com/watch?v=63Itz0u9FbY) and [January preparations for Kalabhairava](https://www.youtube.com/watch?v=e9iW2_7X-qs) for links to older material.
+
+## Early landscape and festival interpretation
+
+A closer reading of the 2018 Tamil corpus adds two useful distinctions. In `ta-track`, an unnamed writer describes riding out after dark on an “ஒற்றையடிப்பாதை”, a narrow track through trees. The account goes on to describe the stone carvers. The same narrative describes a festival gathering under bright lights, with live music, dancing and vehicles on open ground near the forest. Neither the camera position nor the year survives. The author’s description of a road queue over several kilometres does not give a walkable campus distance.
+
+In `ta-two-sites`, an advance report says people were already visiting both Dhyanalinga and the new Adiyogi face before the ceremony. This helps distinguish the unveiling from completion. Its relative chronology alone cannot establish a particular day on which the steel body first stood complete.
+
+| Scene | Defensible visual treatment | Keep unresolved |
+| --- | --- | --- |
+| 1994 | A single thatched shelter as a separate illustrative detail from `yt-1994` | Ground position, construction, size, number of other structures |
+| 1995 | A retrospective title and a clearly uncertain landscape | Do not transfer the floodlit concert to this gathering |
+| 1996–99 | An illustrative stone-working study with rough boulders, one dark granite workpiece and no added permanent construction, combining `ta-construction`, `ta-biography` and `ta-track` | Date of the writer’s visit, route, exact work site, progress by year |
+| 2017 | An optional festival interpretation in the public space in front of the face. Music and a garland are supported by `ta-festival`. White and dark clothing appear in the advance report | Stage, audience footprint and decorations beyond the account |
+
+The regional coverage associates agricultural parcels with the wider development, but the accounts in lines 32350 and 32580 contain opposing positions about land conversion. They supply no identifiable 1990s field boundaries or crop evidence for the camera site. The tour text at [Isha Yatra](https://github.com/AdrijaHimavat/isha-yatra/blob/1bc48059963c9b97c8ebea64931e5e82e267ab36/tour/kb.json) and searches for transcripts yielded no additional construction dates. These leads have no role in the geometry.

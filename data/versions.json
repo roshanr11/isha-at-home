@@ -1,8 +1,100 @@
 [
- {"id":"land","from":"1993-01-01","precision":"year","event":"selection","confidence":"illustrative","sources":["brief","dem-velliangiri"],"note":"Terrain is modern. Field cover is illustrative for every era. The same landscape lets you compare the ridge."},
- {"id":"core","from":"1999-06-24","precision":"day","event":"dhyanalinga","confidence":"inferred from geometry","sources":["ta-dhyanalinga","dh-portal-close"],"note":"The consecration is represented by the central form alone. The state of the roof and approach is unresolved."},
- {"id":"temple","from":"1999-11-23","precision":"day","event":"opening","confidence":"illustrative","sources":["ta-dhyanalinga","dh-night-axial","dh-portal-close"],"note":"The open temple uses the later photographed approach as a proxy. Construction dates of the arcade, panels and stairs remain unknown."},
- {"id":"devi","from":"2010-01-30","precision":"day","event":"devi","confidence":"illustrative","sources":["ta-biography","osm-campus"],"note":"The date marks consecration. The visible portico and walls are an approximate exterior study."},
- {"id":"adiyogi","from":"2017-02-24","precision":"day","event":"adiyogi","confidence":"documented","sources":["pm-2017","kovai-front"],"note":"Unveiling with Yogeshwar Linga. Plaza and shrine details use later references."},
- {"id":"context","from":"2026-12-14","precision":"snapshot","event":"present","confidence":"unknown","sources":["osm-campus","dh-campus-aerial"],"note":"Undated features are shown only in the present study. Their construction dates are unknown. No absence is asserted for earlier periods."}
+  {
+    "id": "land",
+    "from": "1993-01-01",
+    "precision": "year",
+    "event": "selection",
+    "confidence": "illustrative",
+    "sources": [
+      "brief",
+      "dem-velliangiri"
+    ],
+    "note": "Terrain is modern. Field cover is illustrative for every era. The same landscape lets you compare the ridge."
+  },
+  {
+    "id": "workshop",
+    "event": "stone",
+    "confidence": "illustrative",
+    "precision": "year",
+    "sources": [
+      "ta-biography",
+      "ta-track",
+      "ta-construction"
+    ],
+    "note": "A stone-working study stands in for an undated recollection. The placement and stage of work are unknown.",
+    "from": "1996-01-01",
+    "until": "1999-06-24"
+  },
+  {
+    "id": "core",
+    "from": "1999-06-24",
+    "precision": "day",
+    "event": "dhyanalinga",
+    "confidence": "inferred from geometry",
+    "sources": [
+      "ta-dhyanalinga",
+      "dh-portal-close"
+    ],
+    "note": "The consecration is represented by the central form alone. The state of the roof and approach is unresolved."
+  },
+  {
+    "id": "temple",
+    "from": "1999-11-23",
+    "precision": "day",
+    "event": "opening",
+    "confidence": "illustrative",
+    "sources": [
+      "ta-dhyanalinga",
+      "dh-night-axial",
+      "dh-portal-close"
+    ],
+    "note": "The open temple uses the later photographed approach as a proxy. Construction dates of the arcade, panels and stairs remain unknown."
+  },
+  {
+    "id": "devi",
+    "from": "2010-01-30",
+    "precision": "day",
+    "event": "devi",
+    "confidence": "illustrative",
+    "sources": [
+      "ta-biography",
+      "osm-campus"
+    ],
+    "note": "The date marks consecration. The visible portico and walls are an approximate exterior study."
+  },
+  {
+    "id": "adiyogi",
+    "from": "2017-02-24",
+    "precision": "day",
+    "event": "adiyogi",
+    "confidence": "documented",
+    "sources": [
+      "pm-2017",
+      "kovai-front"
+    ],
+    "note": "Unveiling with Yogeshwar Linga. Plaza and shrine details use later references."
+  },
+  {
+    "id": "halls",
+    "event": "halls",
+    "confidence": "documented",
+    "precision": "archive",
+    "sources": [
+      "ta-corpus"
+    ],
+    "note": "Two meditation halls are on record by the 2018 archive. The modeled exteriors are illustrative.",
+    "from": "2018-03-01"
+  },
+  {
+    "id": "context",
+    "from": "2026-12-14",
+    "precision": "snapshot",
+    "event": "present",
+    "confidence": "unknown",
+    "sources": [
+      "osm-campus",
+      "dh-campus-aerial"
+    ],
+    "note": "Undated features are shown only in the present study. Their construction dates are unknown. No absence is asserted for earlier periods."
+  }
 ]

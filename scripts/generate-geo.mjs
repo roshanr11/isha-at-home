@@ -38,7 +38,7 @@ function place(id, name, position, bearing, description, dimensions = null, mate
   if (['sadhana','bhiksha','sarpa','spanda','alayam','suryakund','chandrakund','ponds'].includes(id)) sources.push('tour-locales')
   const otherEvents = {
     dhyanalinga:['stone','opening'], devi:['devi-arati'], kalabhairava:['kala-hours'],
-    festival:['msr-1995','msr-2026']
+    spanda:['halls'],alayam:['halls'], festival:['msr-1995','msr-2026']
   }
   const linked = timeline.filter(t => t.id===event || otherEvents[id]?.includes(t.id))
   for (const e of linked) for (const ref of e.sources) if (!sources.includes(ref)) sources.push(ref)

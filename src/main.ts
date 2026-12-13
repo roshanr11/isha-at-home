@@ -96,7 +96,7 @@ function draw(moving=false){
 function update(){
  const v=views[idx],e=milestone(date),current=date===end
  $('place').querySelector('span')!.textContent=idx===18?'Velliangiri foothills':site(selected).name
- $('tag').textContent=current?(idx===18?'Terrain study':v.name)+(selected==='devi'?' · Illustrative':' · Reconstruction'):(e.id==='msr-1995'?'1995 gathering · Illustrative':!visible(date,selected)?'Site only · Layout unknown':e.title)
+ $('tag').textContent=current?(idx===18?'Terrain study':v.name)+(selected==='devi'?' · Illustrative':' · Reconstruction'):(e.id==='msr-1995'?'1995 gathering · Illustrative':e.id==='stone'&&selected==='dhyanalinga'?'Stone carving · Illustrative':!visible(date,selected)?'Site only · Layout unknown':e.title)
  $('tag').title=e.title+' · '+human(e.date)
  $('year').innerHTML=asYear(date)+' '+icon(ChevronDown)
  $('year').ariaLabel='Choose date, '+human(date)
@@ -123,7 +123,7 @@ function visit(i:number){
  $('toast').hidden=true
  setPose(i);hour=views[i].hour
  wide=i>=6&&i<=8;close();update();draw()
- if(!visible(date,selected))notify('Site only at this date. Open History for the next change.')
+ if(!visible(date,selected)&&!(phase(date).id==='workshop'&&selected==='dhyanalinga'))notify('Site only at this date. Open History for the next change.')
 }
 function change(d:string){
  $('toast').hidden=true

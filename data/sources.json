@@ -842,5 +842,54 @@
       "The passages support the sequence through the description of the unveiling. No separate stage dimensions, procession route or numeric event dates survive."
     ],
     "sha256": "6524d8839ecc9195192f37573fc648fdb99061287b94d4e259e1f11dd3f3ac05"
+  },
+  {
+    "id": "ta-track",
+    "title": "TamilRing58M • The woodland approach and an early festival",
+    "publisher": "TamilCorpus, ajithalbus on GitHub",
+    "url": "https://github.com/ajithalbus/TamilCorpus/tree/c92f371464e028cd43ddad87b8de74180bb224a4/files",
+    "accessed": "2026-12-14",
+    "publicationDate": null,
+    "repositoryDate": "2018-03-01",
+    "eventDate": null,
+    "captureDate": null,
+    "location": "Velliangiri foothills, Coimbatore, Tamil Nadu, India",
+    "locator": "TamilRing58M, line 48439. Read characters 294560–294835 for the track, 296840–297160 for the sculptors and 297580–298418 for the festival. Count lines from one, decoded characters from zero.",
+    "claims": [
+      "A writer recalls a narrow wooded approach by motorbike in the narrative surrounding work on Dhyanalinga.",
+      "The writer describes an undated Mahashivratri with vehicles on open ground along the forest, bright lighting, live music and dancing."
+    ],
+    "rights": "Content attributed to Tamil Wikipedia and The Hindu Tamil. Rights and dates of individual texts are unresolved.",
+    "status": "read",
+    "attribution": "TamilCorpus by ajithalbus. Descriptions translated and summarized for this project.",
+    "permittedUse": "Reference link and factual summaries only",
+    "conflicts": [
+      "The article boundaries and date are missing from the corpus. The festival cannot be identified with 1995. The track may lie wholly outside the present campus. No stage plan or path alignment can be inferred."
+    ],
+    "sha256": "6524d8839ecc9195192f37573fc648fdb99061287b94d4e259e1f11dd3f3ac05"
+  },
+  {
+    "id": "ta-two-sites",
+    "title": "TamilRing58M • Visitors before the Adiyogi unveiling",
+    "publisher": "TamilCorpus, ajithalbus on GitHub",
+    "url": "https://github.com/ajithalbus/TamilCorpus/tree/c92f371464e028cd43ddad87b8de74180bb224a4/files",
+    "accessed": "2026-12-14",
+    "publicationDate": null,
+    "repositoryDate": "2018-03-01",
+    "eventDate": null,
+    "captureDate": null,
+    "location": "Velliangiri foothills, Coimbatore, Tamil Nadu, India",
+    "locator": "TamilRing58M, line 58398, characters 152105–152606 and 154510–154845. Count lines from one, decoded characters from zero.",
+    "claims": [
+      "An advance report places the established Dhyanalinga and the Adiyogi face in the Velliangiri foothills at Isha Yoga Center. It describes visitors going to both before the unveiling, some in white clothing and dark robes."
+    ],
+    "rights": "Content attributed to Tamil Wikipedia and The Hindu Tamil. Rights and dates of individual texts are unresolved.",
+    "status": "read",
+    "attribution": "TamilCorpus by ajithalbus. Descriptions translated and summarized for this project.",
+    "permittedUse": "Reference link and factual summaries only",
+    "conflicts": [
+      "The report does not specify a path, walking distance, date of structural completion or state of the pavilion."
+    ],
+    "sha256": "6524d8839ecc9195192f37573fc648fdb99061287b94d4e259e1f11dd3f3ac05"
   }
 ]

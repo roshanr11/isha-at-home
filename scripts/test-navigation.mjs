@@ -18,6 +18,7 @@ try {
     const check = (ok,details) => { if(!ok && failures.length<32) failures.push(details) }
     const points = [
       ['core','dhyanalinga',0,0],
+      ['workshop','dhyanalinga',-.8,19.6],
       ['temple','dhyanalinga',0,6],
       ['temple','dhyanalinga',0,36.6],
       ['devi','devi',0,-5],
@@ -28,10 +29,10 @@ try {
       ['context','sarpa',4,0],
       ['context','ponds',0,10],
       ['context','suryakund',0,0],
-      ['context','spanda',0,0],
+      ['halls','spanda',0,0],
       ['context','chandrakund',0,0],
       ['context','bhiksha',0,0],
-      ['context','alayam',0,0],
+      ['halls','alayam',0,0],
       ['context','sadhana',0,0],
     ]
     const dates=new Set([start,end])

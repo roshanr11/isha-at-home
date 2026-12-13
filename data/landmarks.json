@@ -34,6 +34,7 @@
       "ta-corpus",
       "dh-campus-aerial",
       "ta-biography",
+      "ta-construction",
       "ta-dhyanalinga"
     ]
   },
@@ -106,7 +107,10 @@
       "ta-corpus",
       "dh-campus-aerial",
       "ta-adiyogi",
-      "news-2017"
+      "news-2017",
+      "ta-construction",
+      "ta-festival",
+      "ta-two-sites"
     ]
   },
   {
@@ -165,7 +169,10 @@
       "kovai-angle",
       "ta-adiyogi",
       "news-adiyogi",
-      "news-2017"
+      "news-2017",
+      "ta-construction",
+      "ta-festival",
+      "ta-two-sites"
     ]
   },
   {
@@ -291,7 +298,9 @@
     "locationBasis": "Reported OSM building centroid",
     "bearingConfidence": "illustrative",
     "dimensionBasis": "Approximate secondary model scale, no survey",
-    "events": [],
+    "events": [
+      "halls"
+    ],
     "sources": [
       "brief",
       "osm-anchor",
@@ -299,7 +308,8 @@
       "osm-campus",
       "ta-corpus",
       "dh-campus-aerial",
-      "tour-locales"
+      "tour-locales",
+      "ta-foundation"
     ]
   },
   {
@@ -319,7 +329,9 @@
     "locationBasis": "Secondary plan offset from Dhyanalinga",
     "bearingConfidence": "illustrative",
     "dimensionBasis": "Approximate secondary model scale, no survey",
-    "events": [],
+    "events": [
+      "halls"
+    ],
     "sources": [
       "brief",
       "osm-anchor",
@@ -327,7 +339,8 @@
       "osm-campus",
       "ta-corpus",
       "dh-campus-aerial",
-      "tour-locales"
+      "tour-locales",
+      "ta-foundation"
     ]
   },
   {

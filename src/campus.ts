@@ -41,6 +41,10 @@ export function campusHeight(x:number,z:number) {
   const [t,d]=pond.local(x,z)
   return abs(t)<1.95 && abs(d)<11.5 ? .07+rise(d) : 0
 }
+export function hallBlocked(x:number,z:number){
+  const [p,q]=spanda.local(x,z),[r,s]=alayam.local(x,z)
+  return abs(p)<34&&abs(q)<29 || abs(r)<44&&abs(s)<44
+}
 export function campusBlocked(x:number,z:number) {
   const [t,d]=pond.local(x,z)
   if (abs(t)>1.58 && abs(t)<25.55 && abs(d)<max(bank(t)+.75, abs(t)<2.54?11.45:1)) return true
@@ -48,10 +52,7 @@ export function campusBlocked(x:number,z:number) {
   if (abs(a)>2.85 && abs(a)<16.5 && abs(b)<1.45) return true
   const [u,v]=bath.local(x,z)
   if (abs(u)<36.8 && abs(v)<36.8) return true
-  const [p,q]=spanda.local(x,z)
-  if (abs(p)<34 && abs(q)<29) return true
-  const [r,s]=alayam.local(x,z)
-  if (abs(r)<44 && abs(s)<44) return true
+  if(hallBlocked(x,z))return true
   const [f,g]=chandra.local(x,z)
   if ((abs(f)<10.5 && g>-12.5 && g<3.64) || (abs(abs(f)-5.24)<1.24 && g>3.5 && g<16.5)) return true
   const [h,j]=sadhana.local(x,z)

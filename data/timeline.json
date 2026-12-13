@@ -146,20 +146,37 @@
     "title": "Unveiling of Adiyogi",
     "type": "unveiling",
     "description": "On Mahashivratri, Narendra Modi unveiled the 112-foot face of Adiyogi in Coimbatore. His speech also places Yogeshwar Linga here. A Tamil account describes singing and dancing through the night.",
-    "uncertainty": "A report attributes two and a half years to the design. The construction dates, stage dimensions and pavilion layout remain unresolved.",
+    "uncertainty": "An advance report already describes visitors at the face. This is the unveiling date. The completion date, stage and festival layout remain unknown.",
     "sources": [
       "pm-2017",
       "ta-adiyogi",
       "news-adiyogi",
       "news-2017",
       "ta-construction",
-      "ta-festival"
+      "ta-festival",
+      "ta-two-sites"
     ],
     "leads": [
       "isha-adiyogi",
       "isha-msr"
     ],
     "confidence": "corroborated",
+    "status": "documented"
+  },
+  {
+    "id": "halls",
+    "date": "2018-03-01",
+    "precision": "day",
+    "type": "archive",
+    "title": "Two meditation halls on record",
+    "description": "The March 2018 Tamil corpus names Spanda Hall and Adiyogi Alayam. The latter is an indoor hall distinct from the outdoor face of Adiyogi unveiled the previous year.",
+    "uncertainty": "This is the archive date. Both halls may have existed much earlier. Their appearance here uses later plan estimates.",
+    "sources": [
+      "ta-corpus",
+      "ta-foundation"
+    ],
+    "leads": [],
+    "confidence": "documented",
     "status": "documented"
   },
   {

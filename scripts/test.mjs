@@ -41,6 +41,7 @@ try{
   assert.equal(layers.includes('devi'),d>='2010-01-30',d)
   assert.equal(layers.includes('adiyogi'),d>='2017-02-24',d)
   assert.equal(layers.includes('dhyanalinga'),d>='1999-06-24',d)
+  assert.equal(layers.includes('Carving study'),d>='1996-01-01'&&d<'1999-06-24',d)
   assert.equal(url('cam'),camera)
   durations.push(performance.now()-t)
  }
