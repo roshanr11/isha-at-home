@@ -239,7 +239,7 @@ export function deviHeight(x: number, z: number) {
   return 0.06
 }
 
-export function deviBlocked(x: number, z: number) {
+export function deviBlocked(x: number, z: number, includePlanting = true) {
   const a = Math.abs(x)
   if (z < 0.76 && z > -25 && a < 12.1 + (Math.min(0, z) * 11.5) / 24) return true
   if (Math.hypot(x, z - 20.5) < 0.94 || Math.hypot(a - 3.6, z - 19.6) < 0.82) return true
@@ -249,7 +249,10 @@ export function deviBlocked(x: number, z: number) {
     if ([1.6, 7.5, 13.4].some((c) => Math.abs(z - c) < 0.8)) return true
   // Access the raised plinth by the steps only.
   if (a > 4.24 && a < 8.78 && z > 0 && z < 16.26 && (a > 8.22 || z > 15.74)) return true
-  return plants.some(([u, v, h, palm]) => Math.hypot(x - u, z - v) < 0.3 + h * (palm ? 0.017 : 0.038))
+  return (
+    includePlanting &&
+    plants.some(([u, v, h, palm]) => Math.hypot(x - u, z - v) < 0.3 + h * (palm ? 0.017 : 0.038))
+  )
 }
 
 // Small pools of indirect light in the local frame avoid a separate WebGL
@@ -391,6 +394,13 @@ export function devi(intensity = { value: 0.16 }): T.Group {
     apothem = edge / (2 * Math.sqrt(3))
   const top = 7.35,
     door = 3.2
+  // The annotated overhead view (devi-roof) distinguishes a pale triangular
+  // roof from a darker, shorter forehall cover. Dimensions are illustrative.
+  const roof = tint(0xf7efe1)
+  const cover = 15.4
+  const eave = -6.3,
+    span = 9.6,
+    half = 5
   const point = (x: number, y: number, z: number): Point => [x, y, z]
 
   // Local frame per face, tangent X and outward Z.
@@ -560,7 +570,7 @@ export function devi(intensity = { value: 0.16 }): T.Group {
       centre = point(0, top, -8)
     distant.face(A, B, C, D, tint(0xd8cebb), 0.5)
     distant.face(D, C, F, E, tint(0x9e563e))
-    distant.face(E, F, centre, centre, tint(0x958677))
+    distant.face(E, F, centre, centre, roof)
     band(-0.08, 0.21, 0.25, dark)
     band(0.13, 0.23, 0.17, granite())
     band(0.36, 0.12, 0.21, granite())
@@ -569,7 +579,7 @@ export function devi(intensity = { value: 0.16 }): T.Group {
     band(top - 0.26, 0.065, 0.14, granite())
     band(top - 0.195, 0.12, 0.27, deep)
     band(top - 0.075, 0.09, 0.31, tint(0x655c4f))
-    band(top + 0.015, 0.04, 0.25, tint(0xa59585))
+    band(top + 0.015, 0.04, 0.25, roof)
     const intervals = front
       ? [
           [-edge / 2, -door],
@@ -624,7 +634,7 @@ export function devi(intensity = { value: 0.16 }): T.Group {
   block(0, 0, 15, 20, 0.055, 30, tint(0x897f71), distant)
   block(0, 0.055, 8, 17, 0.54, 16, joint, distant)
   block(0, 0.055, 16.74, 9, 0.27, 1.48, joint, distant)
-  block(0, 5.23, 8.28, 19.56, 0.64, 16.56, tint(0x6d6155), distant)
+  block(0, 5.23, cover / 2, 19.56, 0.64, cover, tint(0x807e7f), distant)
   for (const sign of [-1, 1]) {
     block(sign * 1.6, 0.6, 0.08, 3.2, 4.9, 0.2, tint(sign > 0 ? 0x334a35 : 0x781615), distant)
     block(sign * 3.6, 0.055, 19.6, 0.35, 3.47, 0.35, patina, distant)
@@ -637,12 +647,13 @@ export function devi(intensity = { value: 0.16 }): T.Group {
   // Roof lattice in a shallow triangular recess. The opaque shadow below
   // retains the unknown interior.
   const cap = top + 0.071,
-    grille = tint(0x8c806e)
-  const eave = -4.66,
-    span = 11.93,
-    half = 5.8
-  const tip = point(0, cap, eave - span)
-  stone.face(point(-half, cap, eave), point(half, cap, eave), tip, tip, tint(0x3f3734))
+    grille = tint(0x57595a)
+  const left = point(-half, cap, eave),
+    right = point(half, cap, eave),
+    tip = point(0, cap, eave - span)
+  stone.face(left, right, tip, tip, tint(0x36383d))
+  // Retain the opening during flight when individual bars are subpixel.
+  distant.face(left, right, tip, tip, tint(0x404348))
   // Clip each crossbar to the true sloped edge of the roof aperture.
   for (let i = 0; i < 17; i++) {
     const f = i / 17
@@ -717,32 +728,41 @@ export function devi(intensity = { value: 0.16 }): T.Group {
     ebony = tint(0x64412c)
   course(
     0,
-    8.2,
+    (cover - 0.16) / 2,
     [
-      [5.38, 19.02, 16.32],
-      [5.45, 19.12, 16.4],
-      [5.545, 19.12, 16.4],
-      [5.59, 19.08, 16.37],
-      [5.7, 19.08, 16.37],
+      [5.38, 19.02, cover - 0.24],
+      [5.45, 19.12, cover - 0.16],
+      [5.545, 19.12, cover - 0.16],
+      [5.59, 19.08, cover - 0.19],
+      [5.7, 19.08, cover - 0.19],
     ],
     teak,
     wood,
   )
   course(
     0,
-    8.28,
+    cover / 2,
     [
-      [5.69, 19.36, 16.39],
-      [5.734, 19.56, 16.56],
-      [5.84, 19.56, 16.56],
-      [5.87, 19.48, 16.48],
+      [5.69, 19.36, cover - 0.17],
+      [5.734, 19.56, cover],
+      [5.84, 19.56, cover],
+      [5.87, 19.48, cover - 0.08],
     ],
-    granite(),
+    tint(0x85868d, 0.95 + rand() * 0.1),
   )
-  block(0, 5.58, 8.21, 19.22, 0.07, 16.42, dark, wood)
-  block(0, 5.34, 16.36, 19.14, 0.07, 0.18, tint(0xb67a54), wood)
+  block(0, 5.58, (cover - 0.14) / 2, 19.22, 0.07, cover - 0.14, dark, wood)
+  block(0, 5.34, cover - 0.2, 19.14, 0.07, 0.18, tint(0xb67a54), wood)
   for (let j = -20; j <= 20; j++) {
-    block(j * 0.45, 5.26, 8.1, 0.138, 0.145, 16.2, tint(0x79492f, 0.78 + rand() * 0.42), wood)
+    block(
+      j * 0.45,
+      5.26,
+      (cover - 0.36) / 2,
+      0.138,
+      0.145,
+      cover - 0.36,
+      tint(0x79492f, 0.78 + rand() * 0.42),
+      wood,
+    )
   }
   for (const z of [1.6, 7.5, 13.4]) {
     course(
@@ -1220,6 +1240,7 @@ export function devi(intensity = { value: 0.16 }): T.Group {
   }
   // Keep nearby branches and masonry detailed, cull them beyond the courtyard.
   const foliage = new T.LOD().addLevel(planting(), 0)
+  foliage.name = 'devi-planting'
   foliage.addLevel(new T.Group(), 104)
   const detail = new T.Group()
   group.add(foliage)

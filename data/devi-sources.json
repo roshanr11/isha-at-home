@@ -1,5 +1,34 @@
 [
   {
+    "id": "devi-roof",
+    "title": "Linga Bhairavi Temple, Isha Yoga Center · annotated overhead view",
+    "publisher": "ehky2882, TRAVEL-GUIDED-TOUR on GitHub, crediting @blessedarch",
+    "url": "https://github.com/ehky2882/TRAVEL-GUIDED-TOUR/blob/e221e4480bb8f5cc3a2b362ff5bb89096da561e0/images/linga-bhairavi-temple-isha-yoga-center-blessedarch_hero.webp",
+    "accessed": "2026-12-14",
+    "publicationDate": null,
+    "eventDate": null,
+    "captureDate": null,
+    "observedBy": "2026-09-13",
+    "location": "Isha Yoga Center, Coimbatore per the accompanying Tours.json record",
+    "locator": "1200 × 900 WebP. Central roof and adjacent cover. Tours.json stop 58123474-016F-566D-BECF-C134F42472FE links the still to Coimbatore and credits the reel.",
+    "camera": "Near-overhead view rotated in presentation, triangular tip towards top. Platform, scale and original orientation unknown.",
+    "claims": [
+      "A pale roof around a smaller dark triangular feature adjoins a darker grey rectangular surface. Repeated curved roofs are visible to the right.",
+      "The accompanying travel listing names Coimbatore. The adjacent roof group is consistent with the separate campus overview."
+    ],
+    "conflicts": [
+      "Large red graphic triangles, blur and vegetation obscure portions of the roofs. The annotation is not a measured plan. Neither the material of the dark opening nor the public entrance is resolved.",
+      "The 13 September 2026 repository date records the archived copy. Neither the reel nor the underlying image has a verified capture date or established original provider."
+    ],
+    "rights": "Third-party image and graphic. Original imagery provider, attribution terms and redistribution rights unresolved.",
+    "status": "inspected",
+    "sha256": "d462992cbbddd85ca69f0d4246ecca64f016f70d35a7ceb1f9dee223d7c68b91",
+    "attribution": "@blessedarch per the public travel listing. Underlying image uncredited in the available copy.",
+    "permittedUse": "External link and qualitative visual comparison only. No tracing, extracted geometry, map redistribution or source pixels in the build.",
+    "contextURL": "https://github.com/ehky2882/TRAVEL-GUIDED-TOUR/commit/4217465b97bcfab91baa3bab905ce056cf3385b4",
+    "originalLead": "https://www.instagram.com/reel/DUnwcFEj22H/"
+  },
+  {
     "id": "devi-ritual",
     "title": "Ritual photograph with square basin, filename dated 20100128",
     "publisher": "Siddhiamup on GitHub, Isha Foundation website study",
