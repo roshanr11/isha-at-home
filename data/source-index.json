@@ -1,5 +1,34 @@
 [
   {
+    "id": "adiyogi-invite17",
+    "title": "Mahashivratri notice ahead of the Adiyogi unveiling",
+    "publisher": "Australian Isha Sathsang newsletter template, archived by ram-manthry",
+    "url": "https://github.com/ram-manthry/emails/blob/1d4ab69acc2c521538ccfb5537770e654c094b27/src/pages/au/2017/sathsang-201702.html#L174-L185",
+    "accessed": "2026-12-14",
+    "publicationDate": null,
+    "eventDate": "2017-02-24",
+    "captureDate": null,
+    "observedBy": "2017-02-03",
+    "location": "Isha Yoga Center, Coimbatore",
+    "locator": "Lines 174–185 of the 3 February 2017 commit.",
+    "claims": [
+      "The program announces a February 24 Mahashivratri observance and the consecration of the face of Adiyogi at Isha Yoga Center."
+    ],
+    "conflicts": [
+      "This is a template. Its archive date cannot establish a mailing date, physical completion or the stage of work."
+    ],
+    "attribution": "Australian Isha Sathsang newsletter template, archived by ram-manthry",
+    "rights": "Copyright presumed retained by the author or publisher.",
+    "permittedUse": "External link and brief factual summary only.",
+    "status": "read",
+    "sha256": "12fd51e4d8cf40d0fc851bee5ce5858f81d2d756cfe42771001a7078fb2d35d8",
+    "eventDateBasis": "Announced date, independently reported in toi-2017-structure.",
+    "relatedSourceIds": [
+      "toi-2017-structure"
+    ],
+    "register": "data/expansion-sources.json"
+  },
+  {
     "id": "brief",
     "title": "Isha Yoga Center through time",
     "publisher": "Project brief supplied by the user",
@@ -116,6 +145,37 @@
     "attribution": "Produced using Copernicus WorldDEM-30 © DLR e.V. 2010–2014 and © Airbus Defence and Space GmbH 2014–2018 provided under COPERNICUS by the European Union and ESA. All rights reserved.",
     "permittedUse": "Attributed modified terrain under the Copernicus DEM licence. Only elevation samples used. No third-party application code, imagery or boundary file redistributed.",
     "register": "data/terrain-sources.json"
+  },
+  {
+    "id": "devi-poornima16",
+    "title": "Full-moon procession from Linga Bhairavi and the Dhyanalinga ceremony",
+    "publisher": "Gulf region Isha tour newsletter template, archived by ram-manthry",
+    "url": "https://github.com/ram-manthry/emails/blob/497d0bf06bba6228230f3e1d5650be219e258114/src/pages/gulf/2016/isha-pournami-pooja.html#L199",
+    "accessed": "2026-12-14",
+    "publicationDate": null,
+    "eventDate": null,
+    "captureDate": null,
+    "observedBy": "2016-07-31",
+    "location": "Isha Yoga Center, Coimbatore",
+    "locator": "The 31 July 2016 commit contains a newsletter labeled August 2016. Lines 38–42 name the site and event, 61 and 76 describe accommodation and meals, and 199 gives the procession endpoint.",
+    "claims": [
+      "For Pournami, the text describes dance and music during Abhishekam, a procession with the Linga Bhairavi Utsavamurti, then Maha Aarti in front of Dhyanalinga.",
+      "The offer includes shared air-conditioned cottage accommodation and two vegetarian meals daily in the ashram dining area."
+    ],
+    "conflicts": [
+      "This is a proposed trip. The description of a recurring practice cannot demonstrate a ceremony on a particular day, its exact route, crowd size or a specific building plan.",
+      "The 2018 procession to Adiyogi was a different observance at Mahashivratri."
+    ],
+    "attribution": "Gulf region Isha tour newsletter template, archived by ram-manthry",
+    "rights": "Copyright presumed retained by the author or publisher.",
+    "permittedUse": "External link and brief factual summary only.",
+    "status": "read",
+    "sha256": "ec5ebeccb7edc20057f1f597c6f2b3a820ab6c2d93772644b225756146b738a8",
+    "relatedSourceIds": [
+      "toi-2018-procession",
+      "retreat-2017"
+    ],
+    "register": "data/expansion-sources.json"
   },
   {
     "id": "devi-puzzle",
@@ -301,6 +361,54 @@
     "status": "inspected",
     "sha256": "fb0d4884caeb19e963e8e9c650fc3756d48bf03d790e146a0df58291c5d0a114",
     "register": "data/dhyanalinga-sources.json"
+  },
+  {
+    "id": "dh-lit14",
+    "title": "Dhyanalinga chamber lit with radiating fans of light",
+    "publisher": "Isha Foundation material, archived by simple-git-user",
+    "url": "https://github.com/simple-git-user/html-css-js/blob/e887fd981a5dc6e6b5fa28d88006e79f994bd8dc/gp_files/dhyanalinga-ishafoundation.jpg",
+    "accessed": "2026-12-14",
+    "publicationDate": null,
+    "eventDate": null,
+    "captureDate": null,
+    "observedBy": "2014-07-08",
+    "location": "Dhyanalinga chamber, Coimbatore",
+    "locator": "640 × 360 JPEG. The 8 July 2014 copy also appears under gurupurnima_files, captioned Dhyanalinga at lines 509–510 in guru-2014.",
+    "camera": "Low, centered axial view. No focal length or capture timestamp. See research/expansion.md for registration against dh-inner-wide.",
+    "dimensionsPx": [
+      640,
+      360
+    ],
+    "exif": {
+      "DateTimeOriginal": null,
+      "DateTimeDigitized": null,
+      "DateTime": null,
+      "model": null,
+      "focalLengthMm": null,
+      "equivalent35Mm": null
+    },
+    "claims": [
+      "Two rows of lights mark the platform and small lamps surround the front basin. Rays brighten the concentric brick courses above alternating openings.",
+      "A suspended gold-colored fitting is visible against a dark opening. A pair of garlands descends either side of the central stone."
+    ],
+    "conflicts": [
+      "An archive date establishes that this lighting arrangement was depicted by July 2014. The image does not establish the day of installation or a link to Guru Purnima.",
+      "The view matches the composition of dh-inner-wide with different framing, tones and watermark. Treat them as related views without an independent camera constraint."
+    ],
+    "attribution": "IshaFoundation.org watermark. Photographer unknown.",
+    "rights": "No image reuse grant established.",
+    "permittedUse": "External link, metadata and visual comparison only. Image excluded from distribution.",
+    "status": "inspected",
+    "sha256": "d29181449fe6c8a3f588fc00d16d87baf8325dd7e440766e837a400e73b68523",
+    "context": {
+      "url": "https://github.com/simple-git-user/html-css-js/blob/a114e4c6d47921f0b83e4dd8a9a8e5d107c8a155/gurupurnima_files/dhyanalinga-ishafoundation.jpg",
+      "sha256": "d29181449fe6c8a3f588fc00d16d87baf8325dd7e440766e837a400e73b68523"
+    },
+    "relatedSourceIds": [
+      "dh-inner-wide",
+      "guru-2014"
+    ],
+    "register": "data/expansion-sources.json"
   },
   {
     "id": "dh-night-axial",
@@ -568,6 +676,38 @@
     "status": "read",
     "sha256": "e2b13ef40ddabf966101dc23f5775c6868fa965d972d5015f7cfced8a439c7ec",
     "register": "data/dhyanalinga-sources.json"
+  },
+  {
+    "id": "guru-2014",
+    "title": "Guru Purnima 2014 program and Dhyanalinga offerings",
+    "publisher": "Isha Foundation material, archived by simple-git-user",
+    "url": "https://github.com/simple-git-user/html-css-js/blob/a114e4c6d47921f0b83e4dd8a9a8e5d107c8a155/gurupurnima.htm#L503-L510",
+    "accessed": "2026-12-14",
+    "publicationDate": null,
+    "eventDate": "2014-07-12",
+    "captureDate": null,
+    "observedBy": "2014-07-08",
+    "location": "Isha Yoga Center, Coimbatore",
+    "locator": "Page lines 498–510. The registration link names 2014. The repository copy predates the announced July 12 program. Copyright information appears at line 574.",
+    "claims": [
+      "The page announces a July 12 evening sathsang from 18:00 until 00:30 July 13 at Isha Yoga Center.",
+      "The adjoining Dhyanalinga section lists Ksheera milk offerings from 06:30 to 12:30 and Jala water offerings from 12:30 to 20:00. It captions a copy of dh-lit14."
+    ],
+    "conflicts": [
+      "The page announces an Adiyogi statue without dimensions or a precise site. It cannot identify the 112-foot bust unveiled in 2017.",
+      "The archived program is an announcement. The offerings paragraph mixes past and present tense. Neither attendance nor a routine daily schedule follows from this copy."
+    ],
+    "attribution": "Isha Foundation material, archived by simple-git-user",
+    "rights": "Copyright presumed retained by the author or publisher.",
+    "permittedUse": "External link and brief factual summary only.",
+    "status": "read",
+    "sha256": "c10614718064633ac2121bbed8b2792b9967b633d246084229a9450be91a833d",
+    "eventDateBasis": "Announced date only.",
+    "relatedSourceIds": [
+      "dh-lit14",
+      "toi-2017-structure"
+    ],
+    "register": "data/expansion-sources.json"
   },
   {
     "id": "guru-2019",
@@ -1024,6 +1164,53 @@
     "register": "data/sources.json"
   },
   {
+    "id": "iyc-pond14",
+    "title": "Lily pond, lawn and garden path",
+    "publisher": "Isha Foundation material, archived by simple-git-user",
+    "url": "https://github.com/simple-git-user/html-css-js/blob/f2ceff1b2abbf244083d24e088c4e7938c3388fc/aboutus_files/pond.jpg",
+    "accessed": "2026-12-14",
+    "publicationDate": null,
+    "eventDate": null,
+    "captureDate": null,
+    "observedBy": "2014-07-05",
+    "location": "Isha Yoga Center, Coimbatore",
+    "locator": "248 × 161 JPEG. The accompanying aboutus.htm, lines 2, 11 and 105, identifies the source page, author and IYC Pond. The copy and page share a 5 July 2014 archive commit.",
+    "camera": "Oblique garden view. Camera position and focal length unknown.",
+    "dimensionsPx": [
+      248,
+      161
+    ],
+    "exif": {
+      "DateTimeOriginal": null,
+      "DateTimeDigitized": null,
+      "DateTime": null,
+      "model": null,
+      "focalLengthMm": null,
+      "equivalent35Mm": null
+    },
+    "claims": [
+      "Rounded pads and pale pink flowers cover the near water. Dark stones edge the garden bank. A path of uneven, flat gray slabs borders the pond on the right.",
+      "Clipped turf and scattered shrubs separate the water from a reddish wall on the left and a low shaded structure on the right."
+    ],
+    "conflicts": [
+      "The label gives no coordinates or orientation. This could be a different pond from the one mentioned by the 2013 visitor. No basis for extending a modern shoreline into 2014.",
+      "The XMP software version and the page footer do not establish a capture date."
+    ],
+    "attribution": "Isha Yoga website, IYC Pond label. No individual photographer credit.",
+    "rights": "No image reuse grant established.",
+    "permittedUse": "External link, metadata and visual comparison only. Image excluded from distribution.",
+    "status": "inspected",
+    "sha256": "e6b5dbccb13cd89e5cac3ae1eca8b7a1ec15678daee49033775b2b8863e72b36",
+    "context": {
+      "url": "https://github.com/simple-git-user/html-css-js/blob/f2ceff1b2abbf244083d24e088c4e7938c3388fc/aboutus.htm#L105",
+      "sha256": "59ee9be425008359da0b85e1554bc18d551a34fdf9ac7b25beac0335c07588e8"
+    },
+    "relatedSourceIds": [
+      "prem-2013"
+    ],
+    "register": "data/expansion-sources.json"
+  },
+  {
     "id": "kovai-angle",
     "title": "Adiyogi, oblique view",
     "publisher": "Explore-Kovai on GitHub",
@@ -1169,6 +1356,34 @@
     "permittedUse": "Visual reference and link only.",
     "sha256": "a7a60584151d9344b5eea6462f7f01c4a114f2474a97368f10a7a5ef5aac6be4",
     "register": "data/adiyogi-sources.json"
+  },
+  {
+    "id": "ml-iyc-guide",
+    "title": "ഈശ യോഗ കേന്ദ്രം · Malayalam visitor guide",
+    "publisher": "TDex, PrasanthMarimuthuk",
+    "url": "https://github.com/PrasanthMarimuthuk/TDex/blob/9499a1d130572f87518e11c671d5a88022e6c960/app/src/main/res/values-ml/strings.xml#L121",
+    "accessed": "2026-12-14",
+    "publicationDate": null,
+    "eventDate": null,
+    "captureDate": null,
+    "observedBy": "2025-03-16",
+    "location": "Isha Yoga Center, Coimbatore",
+    "locator": "Malayalam resource isha_yoga_centre_description at line 121 in the repository copy dated 16 March 2025.",
+    "claims": [
+      "The guide locates the center at the Velliangiri foothills outside Coimbatore and describes residential facilities used by brahmacharis, full-time volunteers and visitors."
+    ],
+    "conflicts": [
+      "The translation source is unspecified. The passage supplies no date of construction, capacity, building location or independent visit."
+    ],
+    "attribution": "TDex, PrasanthMarimuthuk",
+    "rights": "Copyright presumed retained by the author or publisher.",
+    "permittedUse": "External link and brief factual summary only.",
+    "status": "read",
+    "sha256": "00fe04b17df75b84c3d3cdd5a612bc3d5980a640c2559bd81099c994689af670",
+    "relatedSourceIds": [
+      "retreat-2017"
+    ],
+    "register": "data/expansion-sources.json"
   },
   {
     "id": "news-2017",
@@ -1538,6 +1753,53 @@
     "attribution": "Isha Sangha frontend by neelmani07 on GitHub",
     "permittedUse": "Visual comparison and link only. No source pixels distributed.",
     "register": "data/geo-sources.json"
+  },
+  {
+    "id": "ppc-adiyogi",
+    "title": "Adiyogi plaza in low sunlight, wider east view",
+    "publisher": "PPCs of India, archived by praneethsaichunduru",
+    "url": "https://github.com/praneethsaichunduru/ppcsofindia.github.io/blob/f4558c6fe738f8c1935a95c3f80c0b8b10e65f31/blog/blog-related-pictures/monuments/AdiYogi.jpg",
+    "accessed": "2026-12-14",
+    "publicationDate": null,
+    "eventDate": null,
+    "captureDate": null,
+    "observedBy": "2025-03-18",
+    "location": "Adiyogi forecourt, Coimbatore",
+    "locator": "1000 × 600 JPEG. The archive commit is dated 18 March 2025. Lines 46 and 55 of the Ishana Vihar entry identify the subject.",
+    "camera": "Oblique east study. No original lens metadata or capture timestamp. See research/expansion.md for the crop comparison.",
+    "dimensionsPx": [
+      1000,
+      600
+    ],
+    "exif": {
+      "DateTimeOriginal": null,
+      "DateTimeDigitized": null,
+      "DateTime": null,
+      "model": null,
+      "focalLengthMm": null,
+      "equivalent35Mm": null
+    },
+    "claims": [
+      "The oblique frame shows a shallow canopy with an orange top, low posts along the approach, long parallel paving strips and warm light on the sculpture.",
+      "The left side extends about 96–97 pixels beyond the 900 × 600 TNXR version. This changes the principal point used when registering the image."
+    ],
+    "conflicts": [
+      "The wider view and the TNXR east study are consistent with a single exposure. The frame cannot independently verify a date or a second camera station."
+    ],
+    "attribution": "Isha mark on the image. No individual photographer credit.",
+    "rights": "No image reuse grant established.",
+    "permittedUse": "External link, metadata and visual comparison only. Image excluded from distribution.",
+    "status": "inspected",
+    "sha256": "bb9fcdfa9dae5a78b945ab3d123e404bd9d65bbada88b38b38cbe5ae9c977c9f",
+    "context": {
+      "url": "https://github.com/praneethsaichunduru/ppcsofindia.github.io/blob/9f6d79ff514c959236925de2972385662becfe1e/blog/tn/641114-ishana-vihar-bo.html#L46-L55",
+      "sha256": "8d2dcb7721773ba3e22236895d707f691b3bd0ff70f3f07376a1740ec2f11b80"
+    },
+    "relatedImage": {
+      "url": "https://github.com/SadhanKumar-07/tnxr.github.io/blob/50b05f5d0432b94e63934e657606dbc6e2c48632/Coimbatore/ImagesCOB/isha.jpg",
+      "sha256": "daf99fcae946510e6aefe5f01f095d263c4f15f3f8da990e646c3be621fbd2ad"
+    },
+    "register": "data/expansion-sources.json"
   },
   {
     "id": "prem-2013",
@@ -2445,6 +2707,68 @@
     "register": "data/sources.json"
   },
   {
+    "id": "ta-adiyogi-land",
+    "title": "Tamil reporting on Adiyogi installation and the surrounding works",
+    "publisher": "TamilCorpus, ajithalbus on GitHub",
+    "url": "https://github.com/ajithalbus/TamilCorpus/tree/c92f371464e028cd43ddad87b8de74180bb224a4/files",
+    "accessed": "2026-12-14",
+    "publicationDate": null,
+    "repositoryDate": "2018-03-01",
+    "eventDate": null,
+    "captureDate": null,
+    "location": "Velliangiri foothills, Coimbatore, Tamil Nadu, India",
+    "locator": "TamilRing58M line 32350 offset 38939, line 32587 offsets 20150, 21058 and 21755. See also line 32688 offset 30509 and line 31443 offset 229628. Lines count from one, Unicode code point offsets from zero. See research/history.md for retrieval.",
+    "claims": [
+      "The first passage describes a planning response concerning conversion of cultivated land for the statue and works around it at Ikkarai Poluvampatti.",
+      "The second passage describes the face as installed ahead of an expected visit by the Prime Minister. It also reports the petition and Isha’s response disputing the allegations.",
+      "A notice names Mahashivratri as the intended occasion. A separate report attributes two and a half years of design work to the founder. The number of months for construction is missing."
+    ],
+    "rights": "Content attributed to Tamil Wikipedia and The Hindu Tamil. Rights and dates of individual texts are unresolved.",
+    "status": "read",
+    "attribution": "TamilCorpus by ajithalbus. Descriptions translated and summarized for this project.",
+    "permittedUse": "Reference link and factual summaries only",
+    "conflicts": [
+      "The visit and site suggest the 2017 unveiling. The fragment provides no recoverable publication day. Different accounts may derive from the same petition. No basis for drawing construction stages, a building plan or legal conclusions.",
+      "Digits and some Tamil characters were lost during corpus preparation. Numeric event dates cannot be recovered from these extracts. Article boundaries and original bylines are missing."
+    ],
+    "sha256": "6524d8839ecc9195192f37573fc648fdb99061287b94d4e259e1f11dd3f3ac05",
+    "relatedSourceIds": [
+      "ta-corpus",
+      "toi-2017-farmland",
+      "toi-2017-structure"
+    ],
+    "register": "data/expansion-sources.json"
+  },
+  {
+    "id": "ta-alayam-shade",
+    "title": "Tamil interview mentioning Adiyogi Alayam and a shaded meeting place",
+    "publisher": "TamilCorpus, ajithalbus on GitHub",
+    "url": "https://github.com/ajithalbus/TamilCorpus/tree/c92f371464e028cd43ddad87b8de74180bb224a4/files",
+    "accessed": "2026-12-14",
+    "publicationDate": null,
+    "repositoryDate": "2018-03-01",
+    "eventDate": null,
+    "captureDate": null,
+    "location": "Velliangiri foothills, Coimbatore, Tamil Nadu, India",
+    "locator": "TamilRing58M line 3093 offsets 2066763 and 2067046. Line counts from one, Unicode code point offsets from zero. See research/history.md for retrieval.",
+    "claims": [
+      "The writer introduces Adiyogi Alayam as a place for yoga teaching and separately describes meeting Sadhguru amid shade trees at the Coimbatore Isha Yoga Center."
+    ],
+    "rights": "Content attributed to Tamil Wikipedia and The Hindu Tamil. Rights and dates of individual texts are unresolved.",
+    "status": "read",
+    "attribution": "TamilCorpus by ajithalbus. Descriptions translated and summarized for this project.",
+    "permittedUse": "Reference link and factual summaries only",
+    "conflicts": [
+      "The article supplies no tree species or precise meeting spot. The mention of trees does not locate them at the hall or specify a planting date.",
+      "Digits and some Tamil characters were lost during corpus preparation. Numeric event dates cannot be recovered from these extracts. Article boundaries and original bylines are missing."
+    ],
+    "sha256": "6524d8839ecc9195192f37573fc648fdb99061287b94d4e259e1f11dd3f3ac05",
+    "relatedSourceIds": [
+      "ta-corpus"
+    ],
+    "register": "data/expansion-sources.json"
+  },
+  {
     "publisher": "Tamil Wikipedia contributors via velkadamban/Tamil-Corpus",
     "url": "https://github.com/velkadamban/Tamil-Corpus/blob/06b477783a6a99891e205c66a0c01f2a776c6119/Articles/Wikipedia/TamilWiki.7z",
     "accessed": "2026-12-14",
@@ -2683,6 +3007,96 @@
     "register": "data/sources.json"
   },
   {
+    "id": "tn-residence08",
+    "title": "Ishana Vihar as a residential address in 2008",
+    "publisher": "Tamil Nadu Government Gazette, Part VI Section 4, transcribed by DigitalIndiaArchiver",
+    "url": "https://github.com/DigitalIndiaArchiver/TNGazette/blob/1d2f0538de849b0f607a2901cf0686d63bdadffd/data/markdown/ordinary/2008/40-9-part-vi-section-4.md",
+    "accessed": "2026-12-14",
+    "publicationDate": "2008-10-15",
+    "eventDate": null,
+    "captureDate": null,
+    "location": "Isha Yoga Center, Coimbatore",
+    "locator": "Issue 40, 15 October 2008, private advertisements. The site name appears at line 6694 of the transcription.",
+    "claims": [
+      "A published notice uses Isha Yoga Center, Ishana Vihar, Ikkarai Boluvampatti, Semmedu Post, Coimbatore as a residential address."
+    ],
+    "conflicts": [
+      "This is a private notice printed in the Gazette. An address does not identify a residential building, its location within the center or its date of construction. The original PDF has not been checked against the transcription."
+    ],
+    "attribution": "Tamil Nadu Government Gazette, Part VI Section 4, transcribed by DigitalIndiaArchiver",
+    "rights": "Copyright presumed retained by the author or publisher.",
+    "permittedUse": "External link and brief factual summary only.",
+    "status": "read",
+    "sha256": "fcacd9cbdebb3bf381527400f267a2ef5a90c6f951f4a7ce0613d4726cb7a8ec",
+    "relatedSourceIds": [
+      "tn-residence10",
+      "ml-iyc-guide"
+    ],
+    "register": "data/expansion-sources.json"
+  },
+  {
+    "id": "tn-residence10",
+    "title": "Recurring residential use of the Ishana Vihar address",
+    "publisher": "Tamil Nadu Government Gazette, Part VI Section 4, transcribed by DigitalIndiaArchiver",
+    "url": "https://github.com/DigitalIndiaArchiver/TNGazette/blob/1d2f0538de849b0f607a2901cf0686d63bdadffd/data/markdown/ordinary/2010/28-10-part-visection-4.md",
+    "accessed": "2026-12-14",
+    "publicationDate": "2010-07-21",
+    "eventDate": null,
+    "captureDate": null,
+    "location": "Isha Yoga Center, Coimbatore",
+    "locator": "Issue 28, 21 July 2010, private advertisements. Search for Isha Yoga Centre in lines 7845–8001 of the transcription.",
+    "claims": [
+      "Several notices use Isha Yoga Centre, Ishana Vihar, Semmedu as a residential address. The foothill name appears with multiple spellings."
+    ],
+    "conflicts": [
+      "The notices may have been submitted together. No evidence for the number of dwellings or site capacity. The original PDF has not been checked against the transcription."
+    ],
+    "attribution": "Tamil Nadu Government Gazette, Part VI Section 4, transcribed by DigitalIndiaArchiver",
+    "rights": "Copyright presumed retained by the author or publisher.",
+    "permittedUse": "External link and brief factual summary only.",
+    "status": "read",
+    "sha256": "da84decf575642b19f73fa6e59aedd111885973a856c48527b35bc418a726d38",
+    "relatedSourceIds": [
+      "tn-residence08",
+      "ml-iyc-guide"
+    ],
+    "register": "data/expansion-sources.json"
+  },
+  {
+    "id": "toi-2017-farmland",
+    "title": "PIL challenges clearance for constructing 112-foot Shiva statue near Coimbatore",
+    "publisher": "Times of India, archived by sahitpj",
+    "url": "https://github.com/sahitpj/Article-Analysis/blob/52dada89c498838e8de5bff5e2b57de2de5bb51e/webscrapper/webscrapper/article_data/2017-02-17T04%3A06%3A44%2B05%3A30-%3E147860.txt",
+    "accessed": "2026-12-14",
+    "publicationDate": "2017-02-17",
+    "eventDate": null,
+    "captureDate": null,
+    "location": "Ikkarai Poluvampatti, Coimbatore district",
+    "locator": "Article lines 1–15. The archive filename records publication time in IST. The final long paragraph mentions irrigation and rice. Line 73 of the ICTD-IITD mirror supplies the original headline, article identifier 57191313 and the same publication date.",
+    "claims": [
+      "The article reports a court petition concerning construction of the 112-foot figure and land at Ikkarai Poluvampatti.",
+      "The petition describes standing rice on farmland acquired for construction and cites an irrigation channel called Raja Vaikkal or Raja Canal."
+    ],
+    "conflicts": [
+      "These are attributed claims in a partial report. No surveyed field boundary, canal alignment or planting date was supplied.",
+      "The text cannot establish approval status, identify a specific construction stage or distinguish work on the bust from work on its grounds."
+    ],
+    "attribution": "Times of India, archived by sahitpj",
+    "rights": "Copyright presumed retained by the author or publisher.",
+    "permittedUse": "External link and brief factual summary only.",
+    "status": "read",
+    "sha256": "c31ae6755e179f050771d25c934bc96a91526677bb3bbd35c3b3ca5599d344ce",
+    "context": {
+      "url": "https://github.com/ICTD-IITD/Commodity_Analysis/blob/6f40eaaaeae6246167b06c87299ee96d9651fc68/Data/News/CommodityWise/Split/RICE/2017_00.csv03#L73",
+      "sha256": "5627a76c541b9c7d394703db2d5dbda035d0fc846d7feebb78b23d1516e56e78"
+    },
+    "relatedSourceIds": [
+      "ta-adiyogi-land",
+      "toi-2017-structure"
+    ],
+    "register": "data/expansion-sources.json"
+  },
+  {
     "id": "toi-2017-structure",
     "title": "Adiyogi unveiling and construction duration",
     "publisher": "Times of India, archived by sahitpj",
@@ -2705,6 +3119,31 @@
     "status": "read",
     "sha256": "c713ec2d7f78c01c2385fe3e9065953f0a3c44260341449020466206f136fe1f",
     "register": "data/dating-sources.json"
+  },
+  {
+    "id": "toi-2018-flag",
+    "title": "Republic Day in front of Adiyogi",
+    "publisher": "Times of India, archived by sahitpj",
+    "url": "https://github.com/sahitpj/Article-Analysis/blob/52dada89c498838e8de5bff5e2b57de2de5bb51e/webscrapper/webscrapper/article_data/2018-01-27T10%3A08%3A13%2B05%3A30-%3E19138.txt",
+    "accessed": "2026-12-14",
+    "publicationDate": "2018-01-27",
+    "eventDate": "2018-01-26",
+    "captureDate": null,
+    "location": "Isha Yoga Center, Coimbatore",
+    "locator": "Line 11 identifies the Isha ceremony separately from events in the city. The article opens with Republic Day on Friday. The filename gives the following Saturday in IST.",
+    "claims": [
+      "The report places the founder raising the Indian tricolour in front of the 112-foot sculpture at the center."
+    ],
+    "conflicts": [
+      "The article gives no mast position, layout or evidence of a permanent flagpole. Parade and dance details earlier in the article refer to other venues."
+    ],
+    "attribution": "Times of India, archived by sahitpj",
+    "rights": "Copyright presumed retained by the author or publisher.",
+    "permittedUse": "External link and brief factual summary only.",
+    "status": "read",
+    "sha256": "24ac763aad8663f14a329e8267ece15fba6996a096a4d1569e31b1e4293ecbb3",
+    "eventDateBasis": "Republic Day on the Friday immediately preceding the article.",
+    "register": "data/expansion-sources.json"
   },
   {
     "id": "toi-2018-procession",

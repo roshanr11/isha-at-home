@@ -337,12 +337,16 @@ export function gardens() {
       [s * 16, 17, 15, 1],
       [s * 12, 24, 13, 1],
       [s * 13, 29, 10],
-      [s * 11, 35, 14],
+      [s * 11, s<0?32.5:35, 14],
       [s * 12, 43, 12],
       [s * 9, 49, 15, 1],
       [s * 9, 53, 11],
     )
-    for (let i = 0; i < 58; i++) beds.push([s * (8.58 + r() * 0.83), 27 + r() * 20, 0.49 + r() * 1.3])
+    for (let i=0;i<58;i++) {
+      const bed=[s*(8.58+r()*.83), 27+r()*20, .49+r()*1.3]
+      // Leave the shaded passage beside the outer entrance clear.
+      if(s>0 || bed[1]<36 || bed[1]>42) beds.push(bed)
+    }
   }
   return grove(82, plants, beds)
 }

@@ -116,13 +116,15 @@ export const valleyAir = /* glsl */ `
   #if defined(USE_FOG) && defined(FOG_EXP2)
     float dist = length(ray);
     float weather = smoothstep(.0003,.00115,fogDensity);
-    float nocturnal = 1. - smoothstep(.031,.296,fogColor.r);
-    if (nocturnal > .5) {
+    float nocturnal = 1. - smoothstep(.011,.092,fogColor.r);
+    vec3 nightValue = vec3(0.);
+    if (nocturnal > 0.) {
       float optical = fogDensity * vFogDepth;
-      outgoingLight *= .18;
+      nightValue = outgoingLight * .18;
       float strength = 1. - exp(-.92 * optical - .14 * optical * optical);
-      outgoingLight = mix(outgoingLight, fogColor * mix(vec3(.57,.77,1.03), vec3(1.), weather), strength);
-    } else {
+      nightValue = mix(nightValue, fogColor * mix(vec3(.57,.77,1.03), vec3(1.), weather), strength);
+    }
+    if(nocturnal<1.) {
       float h0 = max(cameraPosition.y,0.);
       float dh = max(cameraPosition.y + ray.y, 0.) - h0;
       float bank = smoothstep(.00116, .0018, fogDensity);
@@ -153,11 +155,17 @@ export const valleyAir = /* glsl */ `
       vec3 sunlightTint = mix(vec3(1.16,1.13,1.08),vec3(.72,.84,.94),cloud);
       outgoingLight *= mix(vec3(1.), sunlightTint, mask*(1.-weather)) * (1. - ridge * .66);
       haze *= mix(vec3(1.), vec3(.75, 1., 1.18), ridge * (1. - weather));
+      // Twilight retains the distance ordering of the ridges. A cool,
+      // increasingly dark sky reflects off the aerosol layer after sunset.
+      float dusk = 1. - smoothstep(.164,.398,fogColor.r);
+      haze = mix(haze, fogColor * mix(vec3(.27,.44,.72),vec3(1.),weather), dusk);
+      outgoingLight *= 1. - .43*dusk;
       outgoingLight = outgoingLight * t + haze * (1. - t);
-      outgoingLight += vec3(.039,.045,.045) * floorHaze * (1. - weather);
+      outgoingLight += vec3(.039,.045,.045) * floorHaze * (1. - weather) * (1.-.88*dusk);
       float lowMist = 1. - smoothstep(0., 118., point.y);
       outgoingLight = mix(outgoingLight, fogColor, lowMist * bank * smoothstep(200., 950., dist) * .82);
     }
+    if(nocturnal>0.) outgoingLight=mix(outgoingLight,nightValue,nocturnal);
   #endif
 `
 

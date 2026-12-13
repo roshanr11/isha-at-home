@@ -20,7 +20,7 @@ try {
   assert.equal(url('mode'),'fly')
   assert.equal(await page.evaluate(()=>window.stats.chamberLamps), true)
   const first = await frame()
-  for(const date of ['2018-03-01','2017-12-31','1995-01-01',end]){
+  for(const date of ['2018-03-01','2017-12-31','2013-09-03','2009-09-03','1995-01-01',end]){
     await page.evaluate((date)=>{
       const bar=document.querySelector('#timeline')
       bar.value=String((Date.parse(date)-Date.parse('1993-01-01'))/86400000)
@@ -31,7 +31,7 @@ try {
     assert.equal(state.chamberLamps,date===end)
     assert.equal(state.paths,date===end)
     assert.equal(state.gallery,date>='2013-09-04')
-    assert.equal(state.dedication,date==='2017-12-31')
+    assert.equal(state.dedication,date>='1999-11-23' && date<'2009-09-04')
     assert.equal(url('cam'),camera)
     assert.equal((await frame())===first,date===end)
   }

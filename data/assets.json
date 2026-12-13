@@ -11,8 +11,8 @@
   {
     "path": "public/materials/arcade.webp",
     "kind": "Area light visibility, occlusion and open-sky atlas",
-    "bytes": 338422,
-    "sha256": "b176ffde91ce6ac362c896845f7b8a31e247afe96cffd1118788b9b813acfbb9",
+    "bytes": 337614,
+    "sha256": "64e9847887d06be4abb848ffeaef44b853b31a0b8b9c896e13bb921c280c052e",
     "generate": "node scripts/cycles/export.mjs && .venv/bin/python scripts/bake.py",
     "rights": "Original project work, supplied as editable source and assets. No third-party image pixels or audio recordings included. No separate public licence granted here.",
     "sources": []
@@ -38,8 +38,8 @@
   {
     "path": "public/materials/bounce.webp",
     "kind": "Direct irradiance, diffuse bounce and visibility",
-    "bytes": 956730,
-    "sha256": "59c039d9c4655356440251cce62abc84b015a865e466ad9b94df0f1166a9fd6b",
+    "bytes": 962668,
+    "sha256": "c801b83d7f49eab77ed2454fa5adcc3b69b2428fbc51b7b49d2efa538b3523f2",
     "generate": "node scripts/cycles/export.mjs && .venv/bin/python scripts/transport.py",
     "rights": "Original project work, supplied as editable source and assets. No third-party image pixels or audio recordings included. No separate public licence granted here.",
     "sources": []
@@ -74,8 +74,8 @@
   {
     "path": "public/materials/court.webp",
     "kind": "Direct irradiance, diffuse bounce and visibility",
-    "bytes": 242960,
-    "sha256": "0f7b2f677a46424fd215a121f799f73d7ccefe4fac4163316982583fe3f9def3",
+    "bytes": 242486,
+    "sha256": "00d7b032b659cd2c6fdf8354762a6e8769138d4211334007183dd8768d031ab8",
     "generate": "node scripts/cycles/export.mjs && .venv/bin/python scripts/transport.py",
     "rights": "Original project work, supplied as editable source and assets. No third-party image pixels or audio recordings included. No separate public licence granted here.",
     "sources": []
@@ -210,6 +210,32 @@
     "sources": []
   },
   {
+    "path": "data/chamber-fit.json",
+    "kind": "Three chamber cameras and residuals",
+    "bytes": 3094,
+    "sha256": "4a6f8504dd80b4172bd869d1422f34da845abaf541af789284d4f2a8764d9aef",
+    "generate": "OPENBLAS_NUM_THREADS=1 .venv/bin/python scripts/fit-basin.py > data/chamber-fit.json",
+    "rights": "Original project work, supplied as editable source and assets. No third-party image pixels or audio recordings included. No separate public licence granted here.",
+    "sources": [
+      "prem-inner",
+      "sojourn-side",
+      "dh-reverse09"
+    ]
+  },
+  {
+    "path": "src/sanctum.glsl",
+    "kind": "Interior radiance and finish models",
+    "bytes": 10154,
+    "sha256": "c741fd185209dea36e6b3bab2af72d13c39efe7145fa40d43ae8ec1897815d00",
+    "generate": "npm run build",
+    "rights": "Original project work, supplied as editable source and assets. No third-party image pixels or audio recordings included. No separate public licence granted here.",
+    "sources": [
+      "prem-inner",
+      "sojourn-side",
+      "dh-reverse09"
+    ]
+  },
+  {
     "path": "data/gallery-fit.json",
     "kind": "Fitted approach and gallery dimensions",
     "bytes": 254,
@@ -232,8 +258,8 @@
   {
     "path": "src/lighting.json",
     "kind": "Bake mesh digest and batch offsets",
-    "bytes": 520,
-    "sha256": "f6debd51246532e161b6a7337e282be32de3141c70c71f92f1f25b07137b05f4",
+    "bytes": 728,
+    "sha256": "9ec014fa9a81a36a63a33c1488e40b3c69863b12679d1c34f04b4a765a34ae06",
     "generate": "node scripts/cycles/export.mjs && .venv/bin/python scripts/transport.py",
     "rights": "Original project work, supplied as editable source and assets. No third-party image pixels or audio recordings included. No separate public licence granted here.",
     "sources": []
@@ -241,8 +267,8 @@
   {
     "path": "src/dhyanalinga.ts",
     "kind": "Procedural scene source",
-    "bytes": 23945,
-    "sha256": "2e4de84b6934c21027f7c876d65cab2d4fd13425d8ab1b175c81408f049779ab",
+    "bytes": 19155,
+    "sha256": "328c35fc97fdf766c280921015a66342ca49b279566942c278ee8f5ce863a5cd",
     "generate": "npm run build",
     "rights": "Original project work, supplied as editable source and assets. No third-party image pixels or audio recordings included. No separate public licence granted here.",
     "sources": [
@@ -251,6 +277,67 @@
       "dh-portal-close",
       "ta-dhyanalinga"
     ]
+  },
+  {
+    "path": "src/inside.ts",
+    "kind": "Procedural scene source",
+    "bytes": 1550,
+    "sha256": "b524aef9e0d4c1bc94a6a03cdc0c75ab897acd05e7f43ef12fdb93a16b162c2c",
+    "generate": "npm run build",
+    "rights": "Original project work, supplied as editable source and assets. No third-party image pixels or audio recordings included. No separate public licence granted here.",
+    "sources": [
+      "prem-inner",
+      "sojourn-side",
+      "dh-reverse09"
+    ]
+  },
+  {
+    "path": "src/basin.ts",
+    "kind": "Procedural scene source",
+    "bytes": 11132,
+    "sha256": "d1ab60f61c7610c1186c7dc1d884dd69fc689473db0d436f478ed354321a7d32",
+    "generate": "npm run build",
+    "rights": "Original project work, supplied as editable source and assets. No third-party image pixels or audio recordings included. No separate public licence granted here.",
+    "sources": [
+      "prem-inner",
+      "sojourn-side",
+      "dh-reverse09",
+      "ta-dhyanalinga"
+    ]
+  },
+  {
+    "path": "src/alcoves.ts",
+    "kind": "Procedural scene source",
+    "bytes": 5891,
+    "sha256": "59a4bd9400d0b40395f4dc7b73311416b370e3c004e64338a007504223f0efdc",
+    "generate": "npm run build",
+    "rights": "Original project work, supplied as editable source and assets. No third-party image pixels or audio recordings included. No separate public licence granted here.",
+    "sources": [
+      "prem-inner",
+      "prem-2013",
+      "sojourn-side"
+    ]
+  },
+  {
+    "path": "src/outer-gate.ts",
+    "kind": "Procedural scene source",
+    "bytes": 28544,
+    "sha256": "40fd55f0c7f2f5ccfcd8ff012902093b9d25ad80d430264e93e832ec58fed26a",
+    "generate": "npm run build",
+    "rights": "Original project work, supplied as editable source and assets. No third-party image pixels or audio recordings included. No separate public licence granted here.",
+    "sources": [
+      "prem-pillar",
+      "prem-2013"
+    ]
+  },
+  {
+    "path": "src/solar.ts",
+    "kind": "Procedural scene source",
+    "bytes": 3899,
+    "sha256": "8a2674298e57e06f3fde95ca649ca8a004e5c82c7e7cec10634c309735c486a3",
+    "generate": "npm run build",
+    "rights": "Original project work, supplied as editable source and assets. No third-party image pixels or audio recordings included. No separate public licence granted here.",
+    "sources": []
   },
   {
     "path": "src/portal.ts",
@@ -551,8 +638,8 @@
   {
     "path": "src/grove.ts",
     "kind": "Procedural scene source",
-    "bytes": 19436,
-    "sha256": "acc46ea097fc37d74ca984554bbdc70c30e2fb5e3ebc64e1e20dbf0b7ea9ba5a",
+    "bytes": 19558,
+    "sha256": "234cda0a46483410b4a2cc5059889b8c31e46dab0ee74ac3631fb09cd08b2e32",
     "generate": "npm run build",
     "rights": "Original project work, supplied as editable source and assets. No third-party image pixels or audio recordings included. No separate public licence granted here.",
     "sources": []
@@ -571,8 +658,8 @@
   {
     "path": "src/sky.ts",
     "kind": "Procedural scene source",
-    "bytes": 4220,
-    "sha256": "d69324f102dd91a16571115466e690cecf698ec93dcef7eec6c8080ee0075238",
+    "bytes": 3764,
+    "sha256": "bc816c0a4780aa96ec78ca2bbf49f1540986e66693b8b329b4a10ee108649f2e",
     "generate": "npm run build",
     "rights": "Original project work, supplied as editable source and assets. No third-party image pixels or audio recordings included. No separate public licence granted here.",
     "sources": []
@@ -594,8 +681,8 @@
   {
     "path": "src/canopy-relief.ts",
     "kind": "Procedural scene source",
-    "bytes": 12251,
-    "sha256": "cdc8976d695bc42234bc297aee3aee56a78ee5a73632254f138ac852b361425e",
+    "bytes": 12722,
+    "sha256": "aafe9631d07dfa59c62713b90bce6623a18fa47de1312797a74fbdaffaf6e0f5",
     "generate": "npm run build",
     "rights": "Original project work, supplied as editable source and assets. No third-party image pixels or audio recordings included. No separate public licence granted here.",
     "sources": [
@@ -607,8 +694,8 @@
   {
     "path": "src/daylight.ts",
     "kind": "Procedural scene source",
-    "bytes": 6697,
-    "sha256": "3febf49ac62e099bd59afd779c0e98062191351facfd178079217c87a257d677",
+    "bytes": 10954,
+    "sha256": "136ab60dd99e5475a2444ba0ca00b4bf7cb1c9fbc55a1b015187d1a33c5639bc",
     "generate": "npm run build",
     "rights": "Original project work, supplied as editable source and assets. No third-party image pixels or audio recordings included. No separate public licence granted here.",
     "sources": [

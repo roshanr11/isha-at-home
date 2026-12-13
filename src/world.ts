@@ -1,6 +1,7 @@
 import { forecourt, forecourtBlocked } from './forecourt'
 import { chamberLight, perimeterLamps } from './chamber'
 import { reflection } from './floor'
+import { sparseLight } from './inside'
 import { lens } from './lens'
 import * as T from 'three'
 import { workshop, workshopBlocked } from './workshop'
@@ -8,7 +9,8 @@ import { terrain, selectTerrain } from './terrain'
 import { rotationPreview } from './rotation-preview'
 import { Forms, surface, V, random } from './forms'
 import { bays, halfSpan, aisleEdge } from './gallery-profile'
-import { illumination, sanctuary, stambha, core, dome } from './dhyanalinga'
+import { stambha, pillarBlocked } from './outer-gate'
+import { illumination, sanctuary, core, dome } from './dhyanalinga'
 import { gardens, woodland } from './grove'
 import { atmosphere } from './sky'
 import { field, paths, groundMaterial } from './grounds'
@@ -35,15 +37,13 @@ export function blocked(d: string, x: number, z: number) {
   if (active(d, 'workshop') && workshopBlocked(a, b)) return true
   if (active(d, 'halls') && hallBlocked(x, z)) return true
   if (active(d, 'temple') && a * a + b * b < 12 ** 2) return true
-  if (active(d, 'pillar') && u < 2.1 && Math.abs(b - 36.6) < 2.1) return true
+  if (active(d, 'pillar') && pillarBlocked(a,b)) return true
   if (active(d, 'gallery')) {
     if (u < 8.89 && b >= 9.6 && b <= 14.1) return true
     if (u > 8.06 && u < 9.38 && b > 10 && b < 32.5) return true
-    if (u > 9.22 && u < 10.53 && b > 27.8 && b < 48.2) return true
+    if (a > 9.22 && a < 10.53 && b > 27.8 && b < 48.2) return true
     if (bays.some((p) => Math.abs(u - halfSpan(p)) < .45 && Math.abs(b - p) < .48)) return true
     if (Math.hypot(a + 4.79, b - 25.06) < 0.67 || Math.hypot(a - 7.26, b - 23.53) < 0.842) return true
-    if (Math.abs(u - 7.4) < 0.61 && Math.abs(b - 39.15) < 0.66)
-      return true
   } else if (active(d, 'core') && u * u + b * b < 0.85) return true
   if (active(d, 'devi') && deviBlocked(...local('devi', x, z), active(d, 'context'))) return true
   if (active(d, 'adiyogi') && adiyogiBlocked(...local('adiyogi', x, z),active(d,'shrine'))) return true
@@ -83,7 +83,8 @@ export function create(canvas: HTMLCanvasElement) {
   const light = atmosphere(scene),
     base = new Forms()
   base.box(groundMaterial(surface('meadow', 0xabc399)), 200, -0.14, 200, 2570, 0.23, 2570, 8)
-  const temple = place('dhyanalinga', sanctuary()),
+  const axis = sanctuary()
+  const temple = place('dhyanalinga', axis),
     pillar = place('dhyanalinga', stambha()),
     first = place('dhyanalinga', core()),
     dedication = place('dhyanalinga', dome())
@@ -175,6 +176,7 @@ export function create(canvas: HTMLCanvasElement) {
     month = 12,
     wet = false,
     lampStudy = false,
+    solarDate?: string,
   ) {
     if (moving !== scale < 0.95) resize(moving)
     const day = hour >= 6 && hour < 18
@@ -189,7 +191,7 @@ export function create(canvas: HTMLCanvasElement) {
     }
     const cx = Math.round(x / 12) * 12,
       cz = Math.round(z / 12) * 12
-    light(hour, new V(cx, 3, cz), mist, wet, month)
+    light(hour, new V(cx, 3, cz), mist, wet, month, solarDate)
     const nearby = (o: T.Object3D, r: number) =>
       Math.hypot(x - o.position.x, z - o.position.z) < r || y > 45
     const tick =
@@ -198,11 +200,16 @@ export function create(canvas: HTMLCanvasElement) {
     function paint(d: string) {
       const modern = active(d, 'context'),
         arcade = active(d, 'gallery')
-      temple.visible = arcade && nearby(temple, 500)
+      const chamber=active(d,'basin')
+      temple.visible=chamber && nearby(temple,500)
+      for(const o of axis.children) {
+        o.visible = o.userData.era==='basin' || (o.userData.era==='gallery'?arcade:modern)
+      }
       lamps.visible = lampStudy && modern && !day
       chamberLight.value = lamps.visible ? 1 : 0
-      first.visible = active(d, 'core') && !arcade
-      dedication.visible = active(d, 'temple') && !arcade
+      sparseLight.value=chamber && !arcade ? 1:0
+      first.visible = active(d, 'core') && !chamber
+      dedication.visible = active(d, 'temple') && !chamber
       carving.visible = active(d, 'workshop')
       early.visible = !active(d, 'temple')
       base.group.visible = !early.visible
@@ -248,7 +255,7 @@ export function create(canvas: HTMLCanvasElement) {
         arcade && Math.abs(u) < 2.72 && v >= 14 && v < 34.1 && y < 2.6 && facing > 0.982 && cam.fov < 85
       if (enclosed) cam.layers.disable(1)
       else cam.layers.enable(1)
-      const key = [phase(d).id, cx, cz, hour, month, wet, garland.visible, enclosed].join('/')
+      const key = [phase(d).id, cx, cz, hour, month, solarDate, wet, garland.visible, enclosed].join('/')
       if (renderer.shadowMap.enabled && key !== shadow) {
         renderer.shadowMap.needsUpdate = true
         shadow = key
@@ -256,7 +263,7 @@ export function create(canvas: HTMLCanvasElement) {
 
       if (highlight && d === date) {
         for (const [o, id] of [
-          [temple, 'gallery'],
+          [temple, 'basin'],
           [dedication, 'temple'],
           [first, 'core'],
           [carving, 'workshop'],
@@ -313,7 +320,9 @@ export function create(canvas: HTMLCanvasElement) {
         drawCalls: renderer.info.render.calls,
         ...renderer.info.memory,
         garland: garland.visible,
-        gallery: temple.visible,
+        gallery: temple.visible && active(split ? past : date, 'gallery'),
+        basin: temple.visible,
+        offerings: temple.visible && axis.children.some(o=>o.userData.era==='offerings' && o.visible),
         chamberLamps: lamps.visible,
         pillar: pillar.visible,
         rail: !!oldRail?.visible,

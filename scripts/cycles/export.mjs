@@ -56,7 +56,7 @@ try {
   })
   if(errors.length || !result.length) throw Error(errors.join('; ')||'Empty scene')
   const sha = name=>createHash('sha256').update(readFileSync(name)).digest('hex')
-  const files=['src/dhyanalinga.ts','src/forms.ts','src/masonry.ts','src/portal.ts','src/gallery-profile.ts','data/gallery-fit.json','src/relief.b64',...new Set(result.flatMap(m=>m.texture?['public/materials/'+m.texture]:[]))]
+  const files=['src/dhyanalinga.ts','src/forms.ts','src/masonry.ts','src/portal.ts','src/basin.ts','src/alcoves.ts','src/gallery-profile.ts','data/gallery-fit.json','src/relief.b64',...new Set(result.flatMap(m=>m.texture?['public/materials/'+m.texture]:[]))]
   const hashes=Object.fromEntries(files.map(file=>[file,sha(file)]))
   const meshDigest=createHash('sha256').update(JSON.stringify(result)).digest('hex')
   console.log('Geometry and material SHA-256',meshDigest)

@@ -1,6 +1,7 @@
 import * as T from 'three'
-import { V, PI } from './forms'
-import { daylight } from './daylight'
+import { V } from './forms'
+import { solarDirection, valleySun } from './solar'
+import { daylight, moonSky } from './daylight'
 export function atmosphere(scene: T.Scene) {
   const hemi = new T.HemisphereLight(0xfff7ef, 0xbaa18e, 1.4),
     sun = new T.DirectionalLight(0xffebcb, 2.95)
@@ -26,13 +27,8 @@ export function atmosphere(scene: T.Scene) {
       uniforms,
       vertexShader: `varying vec3 dir;void main(){dir=position;gl_Position=projectionMatrix*viewMatrix*vec4(position+cameraPosition,1.);}`,
       fragmentShader: `varying vec3 dir; uniform vec3 zenith,rim,light,warm;
- float hash(vec2 p){vec3 p3=fract(vec3(p.xyx)*.1031);p3+=dot(p3,p3.yzx+33.33);return fract((p3.x+p3.y)*p3.z);}
- float n(vec2 p){vec2 a=floor(p),u=fract(p);u=u*u*(3.-2.*u);return mix(mix(hash(a),hash(a+vec2(1,0)),u.x),mix(hash(a+vec2(0,1)),hash(a+vec2(1)),u.x),u.y);}
- void main(){vec3 d=normalize(dir);float h=max(0.,d.y),v=max(0.,dot(d,light));
- vec2 p=d.xz/(.03+h)*1.8;
- float f=.5*n(p)+.25*n(p*2.3)+.15*n(p*4.8)+.07*n(p*11.)+.03*n(p*26.);
- vec3 c=mix(rim,zenith,1.-exp(-h*3.6));c=mix(c,rim*1.18,smoothstep(.43,.75,f)*smoothstep(.02,.3,h)*.86);
- gl_FragColor=vec4(c+warm*(pow(v,9.)*.38+pow(v,270.)*.84+pow(v,12000.)*3.),1.);
+ ${moonSky}
+ void main(){gl_FragColor=vec4(nightAir(normalize(dir),light,zenith,rim,warm),1.);
  #include <tonemapping_fragment>
  #include <colorspace_fragment>
  }`,
@@ -44,41 +40,44 @@ export function atmosphere(scene: T.Scene) {
   sky.renderOrder = -100
   sky.frustumCulled = false
   scene.add(sky)
-  return (hour: number, focus: T.Vector3, mist = false, wet = false, month = 12) => {
-    // Representative fifteenth of the selected month. Longitude is east of Greenwich.
-    // Fixed on both sides of a comparison. 82.5° E is the standard meridian for IST.
-    const doy = 1 + (Date.UTC(2026, month - 1, 15) - Date.UTC(2026, 0, 1)) / 86400000
-    const b = (2 * PI * (doy - 81)) / 365
-    const equation = 9.87 * Math.sin(2 * b) - 7.53 * Math.cos(b) - 1.5 * Math.sin(b)
-    const solar = hour + (4 * (76.735 - 82.5) + equation) / 60
-    const lat = (10.978 * PI) / 180,
-      dec = ((23.44 * PI) / 180) * Math.sin(b),
-      a = ((solar - 12) * PI) / 12
-    const dir = new V(
-      -Math.cos(dec) * Math.sin(a),
-      Math.sin(lat) * Math.sin(dec) + Math.cos(lat) * Math.cos(dec) * Math.cos(a),
-      Math.sin(lat) * Math.cos(dec) * Math.cos(a) - Math.cos(lat) * Math.sin(dec),
-    )
-    const night = dir.y < -0.09
-    if (night) dir.multiplyScalar(-1)
-    // Draw a daytime sky at far depth after opaque geometry, before transparent
-    // leaves and reflections. The sky march never runs behind a solid roof.
+
+  const { smoothstep, clamp } = T.MathUtils
+  return (hour: number, focus: T.Vector3, mist = false, wet = false, month = 12, solarDate?: string) => {
+    const dir = solarDirection(hour, month, solarDate)
+    const y = dir.y
+    const night = y <= -0.208
+    const twilight = 1 - smoothstep(y, -0.068, 0.148)
+    const moon = 1 - smoothstep(y, -0.208, -0.105)
+    // In civil twilight the real sun still lights upper air but its direct
+    // beam has set in the valley. Hand off to the night key at zero flux.
+    const beam = y < -0.105 ? dir.clone().negate() : dir
+    // Draw the volumetric sky at far depth after opaque geometry. The
+    // cloud integration is then skipped behind a solid roof or mountain.
     sky.material = night ? moonlight : (daytime ??= daylight(uniforms.light, overcast))
     sky.renderOrder = night ? -100 : 950
     overcast.value = wet ? 1 : mist ? 0.37 : 0
-    const high = T.MathUtils.clamp(dir.y * 1.6, 0, 1)
-    uniforms.rim.value.set(night ? 0x19131d : 0xffdfbc).lerp(new T.Color(0xdbe8e8), night ? 0 : high * 0.85)
-    if (wet && !night) uniforms.rim.value.set(0xacaead)
-    uniforms.zenith.value.set(night ? 0x07050c : wet ? 0x7c8c91 : 0x4e8dc2)
-    uniforms.warm.value.set(night ? 0x030201 : wet ? 0x3c3935 : 0xffcb86)
-    uniforms.light.value.copy(dir)
+    const high = clamp(y * 1.6, 0, 1)
+    uniforms.rim.value.set(0xffdfbc).lerp(new T.Color(0xdbe8e8), high * 0.85)
+    if (wet) uniforms.rim.value.set(0xacaead)
+    if (twilight > 0) {
+      const duskRim = wet ? new T.Color(0.12, 0.129, 0.156) : new T.Color(0.227, 0.169, 0.189)
+      const dim = 2 ** (Math.min(0, y + 0.068) * 24)
+      uniforms.rim.value.lerp(duskRim.multiplyScalar(dim), twilight)
+    }
+    if (night) uniforms.rim.value.set(0x19131d)
+    else if (moon > 0) uniforms.rim.value.lerp(new T.Color(0x19131d), moon)
+    uniforms.zenith.value.set(0x07050c)
+    uniforms.warm.value.set(0x030201)
+    uniforms.light.value.copy(night ? beam : dir)
     scene.fog!.color.copy(uniforms.rim.value)
     ;(scene.fog as T.FogExp2).density = mist ? 0.0018 : wet ? 0.00115 : 0.00024
-    hemi.intensity = night ? 0.82 : 1.22 + high * 0.54
-    hemi.color.set(night ? 0x91b3e6 : 0xfff8ee)
-    sun.intensity = night ? 0.47 : wet ? 0.55 : 1.37 + high * 1.7
-    sun.color.set(night ? 0xc1d8ff : 0xff9d54).lerp(new T.Color(0xfff1dd), night ? 0 : high)
-    sun.position.copy(focus).addScaledVector(dir, 105)
+    hemi.intensity = night ? 0.82 : T.MathUtils.lerp(1.22 + high * 0.54, 0.82, twilight)
+    hemi.color.set(0xfff8ee)
+    if (night) hemi.color.set(0x91b3e6)
+    else if (twilight > 0) hemi.color.lerp(new T.Color(0x91b3e6), twilight)
+    sun.intensity = y < -0.105 ? 0.47 * moon : (wet ? 0.55 : 1.37 + high * 1.7) * valleySun(dir, focus)
+    sun.color.set(y < -0.105 ? 0xc1d8ff : 0xff9d54).lerp(new T.Color(0xfff1dd), high)
+    sun.position.copy(focus).addScaledVector(beam, 105)
     sun.target.position.copy(focus)
   }
 }

@@ -100,6 +100,8 @@ for (const file of fs.readdirSync('public/materials').sort()) {
       : original,
   )
 }
+entry('data/chamber-fit.json', 'Three chamber cameras and residuals', 'OPENBLAS_NUM_THREADS=1 .venv/bin/python scripts/fit-basin.py > data/chamber-fit.json', original, ['prem-inner','sojourn-side','dh-reverse09'])
+entry('src/sanctum.glsl','Interior radiance and finish models','npm run build',original,['prem-inner','sojourn-side','dh-reverse09'])
 entry('data/gallery-fit.json', 'Fitted approach and gallery dimensions', '.venv/bin/python scripts/fit-gallery.py and see research/registration.md', original, ['dh-night-axial'])
 entry('src/relief.b64', 'Shallow displacement samples', 'node scripts/relief.mjs', original)
 entry(
@@ -110,6 +112,11 @@ entry(
 )
 for (const [file, refs] of Object.entries({
   dhyanalinga: ['dh-inner-wide', 'dh-night-axial', 'dh-portal-close', 'ta-dhyanalinga'],
+  inside: ['prem-inner','sojourn-side','dh-reverse09'],
+  basin: ['prem-inner','sojourn-side','dh-reverse09','ta-dhyanalinga'],
+  alcoves: ['prem-inner','prem-2013','sojourn-side'],
+  'outer-gate': ['prem-pillar','prem-2013'],
+  solar: [],
   portal: ['dh-night-axial','dh-portal-close'],
   masonry: ['dh-night-axial', 'ta-dhyanalinga'],
   'gallery-profile': ['dh-night-axial'],

@@ -1465,6 +1465,11 @@
     "type": "WebGL reconstruction"
   },
   {
+    "path": "renders/registration/above-before.png",
+    "sha256": "9b242a8a0a77ff1e2a4b7521e8903b9c86a18e3cad651a9795b99fd56abd8a5e",
+    "type": "WebGL reconstruction"
+  },
+  {
     "path": "renders/registration/arch-front.png",
     "sha256": "55cbb12598d9b927e22a5b30453b63a737b650734af386526ceb53c09420e5e7",
     "type": "WebGL reconstruction"
@@ -1495,6 +1500,31 @@
     "type": "WebGL reconstruction"
   },
   {
+    "path": "renders/registration/copper-high.png",
+    "sha256": "e2c657d28cdb5562d94c45eacc135e17b5191f91c1977062cad14eccdf4b6f7a",
+    "type": "WebGL reconstruction"
+  },
+  {
+    "path": "renders/registration/copper-low.png",
+    "sha256": "f1535f391cb79a727497c1bfc61e0c72fc24fb0b85165c32ffeeb4d0a725d8ec",
+    "type": "WebGL reconstruction"
+  },
+  {
+    "path": "renders/registration/copper-return.png",
+    "sha256": "d6aa9b822892dda24f83ceaea0d2ffe9984c85db9fed05e92e02235f7bc8da4c",
+    "type": "WebGL reconstruction"
+  },
+  {
+    "path": "renders/registration/copper-through.png",
+    "sha256": "72b2a4e966156926549b46f224c5c8bba1ae7c90315be07d08ec4c2e158bdb06",
+    "type": "WebGL reconstruction"
+  },
+  {
+    "path": "renders/registration/copper-wide.png",
+    "sha256": "05e166ebb98d3e88b463977b395f1f0fc418ae63f41a83070240dfe6fb1f4527",
+    "type": "WebGL reconstruction"
+  },
+  {
     "path": "renders/registration/fitted-before.png",
     "sha256": "02742a79c244a83e17a48acec56063a09867c9e2921dd9e3da66554da621eaf3",
     "type": "WebGL reconstruction"
@@ -1502,6 +1532,11 @@
   {
     "path": "renders/registration/lateral-before.png",
     "sha256": "01f6c20a832a07bb30381a2969dd54f96b483e925e943c6c416ce1fd6a9cf631",
+    "type": "WebGL reconstruction"
+  },
+  {
+    "path": "renders/registration/side-before.png",
+    "sha256": "ba654f69b371154eadac21b73d1163986c18edbe449ff1cf94cb2aec53f34429",
     "type": "WebGL reconstruction"
   },
   {

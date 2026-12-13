@@ -61,6 +61,19 @@ export function cloudVolume() {
   return (field ??= cloudField())
 }
 
+// Use the same night air on either side of the nautical-twilight boundary.
+export const moonSky = /* glsl */ `
+ float hash(vec2 p){vec3 p3=fract(vec3(p.xyx)*.1031);p3+=dot(p3,p3.yzx+33.33);return fract((p3.x+p3.y)*p3.z);}
+ float n(vec2 p){vec2 a=floor(p),u=fract(p);u=u*u*(3.-2.*u);return mix(mix(hash(a),hash(a+vec2(1,0)),u.x),mix(hash(a+vec2(0,1)),hash(a+vec2(1)),u.x),u.y);}
+ vec3 nightAir(vec3 d, vec3 light, vec3 zenith, vec3 rim, vec3 warm){
+   float h=max(0.,d.y),v=max(0.,dot(d,light));
+   vec2 p=d.xz/(.03+h)*1.8;
+   float f=.5*n(p)+.25*n(p*2.3)+.15*n(p*4.8)+.07*n(p*11.)+.03*n(p*26.);
+   vec3 c=mix(rim,zenith,1.-exp(-h*3.6));c=mix(c,rim*1.18,smoothstep(.43,.75,f)*smoothstep(.02,.3,h)*.86);
+   return c+warm*(pow(v,9.)*.38+pow(v,270.)*.84+pow(v,12000.)*3.);
+ }
+`
+
 export function daylight(light: T.IUniform<T.Vector3>, wet: T.IUniform<number>) {
   return new T.ShaderMaterial({
     side: T.BackSide,
@@ -79,6 +92,49 @@ export function daylight(light: T.IUniform<T.Vector3>, wet: T.IUniform<number>) 
       uniform vec3 light;
       uniform float wet;
       uniform highp sampler3D volume;
+
+      ${moonSky}
+      // Residual skylight after local sunset. The higher the viewing ray,
+      // the sooner it crosses the dark inner part of the earth's shadow.
+      // Long paths near the sun retain more red aerosol scattering.
+      vec3 evening(vec3 dir, float mu, float h) {
+        float horizon=exp(-5.55*h);
+        float forward = pow(max(0.,mu), 6.);
+        float opposite = smoothstep(.17,.92,-mu);
+        vec3 air = vec3(.015,.029,.102) + horizon * vec3(.321,.272,.184);
+        air += (vec3(.43,.117,.024)*forward + vec3(.07,.022,.004)*(.5+.5*mu))*exp(-3.7*h);
+        float belt = exp(-78.*(h-.202)*(h-.202));
+        air += vec3(.024,.004,.006)*belt*(1.-forward);
+        air = mix(air, vec3(.128,.137,.177), opposite*(1.-smoothstep(.032,.159,h)));
+
+        // Optical contrast of a thin sheet of ice crystals at ~9.5 km.
+        // Shear and parallax come from the viewing ray and volume, never
+        // from a sliding screen image. Only visible in grazing sunlight.
+        if(h>.054 && wet<.98) {
+          float t = (9500. - cameraPosition.y) / h;
+          vec3 point = (cameraPosition + t*dir) / 30500.;
+          point.xz = mat2(.949,.315,-.315,.949)*point.xz;
+          point.z *= 1.22;
+          float a = textureLod(volume,point,0.).r;
+          float b = textureLod(volume,point*vec3(2.4,1.,6.8)+.12*a,0.).r;
+          float f = textureLod(volume,point*vec3(9.,1.,19.)+.08*b,0.).r;
+          // Suppress frequencies smaller than a few projected pixels
+          // near the horizon. Feedback from b bends the wisps at the edge.
+          float silk = .52*a + .29*mix(.5,b,smoothstep(.086,.215,h))
+                             + .19*mix(.5,f,smoothstep(.17,.316,h));
+          float opacity = smoothstep(.358,.604,silk) * smoothstep(.054,.193,h)
+                         * (1.-smoothstep(.345,.71,h));
+          // Eye and cloud have slightly different solar elevations around
+          // the Earth's limb. Higher, sunward crystals see sunset last.
+          float altitude = light.y + dot(light.xz,dir.xz)*t/6371000.;
+          float lit = smoothstep(-.092,-.049,altitude);
+          float edge = exp(-120.*(silk-.451)*(silk-.451));
+          vec3 cirrus = vec3(.032,.025,.071) + horizon*vec3(.23,.18,.166);
+          cirrus += vec3(.684,.126,.059)*edge*lit*(1.-.63*opposite)*exp(-16.*(h-.303)*(h-.303));
+          air = mix(air,cirrus,opacity*(1.-wet));
+        }
+        return mix(air,vec3(.047,.054,.084) + horizon*vec3(.11,.12,.13), wet*.94);
+      }
 
       // The normalized sun vector uses the same equinox, month and IST model
       // as the directional light. Henyey-Greenstein forward aerosol scattering.
@@ -117,6 +173,9 @@ export function daylight(light: T.IUniform<T.Vector3>, wet: T.IUniform<number>) 
         float sunHeight = max(0.,light.y);
         vec3 sun = exp(-vec3(.043,.104,.236) * inversesqrt(.014 + sunHeight * sunHeight));
         vec3 sky = background(dir,mu,h,sun);
+        float dusk = 1. - smoothstep(-.068,.148,light.y);
+        float brightness = exp2(min(0.,light.y+.068)*24.);
+        if (dusk>0.) sky = mix(sky, evening(dir,mu,h)*brightness, dusk);
         vec3 c = sky;
         if (h > .039) {
           const int STEPS = 15;
@@ -130,6 +189,14 @@ export function daylight(light: T.IUniform<T.Vector3>, wet: T.IUniform<number>) 
           vec3 direct = sun * (1.-.89*wet) * (1.37 + .11 * phase(mu,.64));
           vec3 indirect = mix(vec3(.365,.456,.604),vec3(.38,.43,.49),wet);
           indirect *= mix(.49,1.,smoothstep(-.09,.29,light.y));
+          if(dusk>0.) {
+            // At 1.7 km the geometric dip is about 1.3 degrees. Below it
+            // the cloud base sees diffuse skylight, not the solar disk.
+            float beam = smoothstep(-.042,.018,light.y);
+            vec3 shade = vec3(.022,.036,.103) + vec3(.091,.051,.056)*exp(-5.8*h);
+            indirect = mix(indirect,shade*brightness,dusk);
+            direct = mix(direct, (direct*beam+vec3(.065,.025,.018)*(1.-wet)*(1.-smoothstep(.29,.68,h)))*brightness,dusk);
+          }
           // Stagger samples by a fraction of a cell. At the low view angles
           // just above the peaks, an unstaggered ray leaves horizontal combs.
           vec3 seed = fract(gl_FragCoord.xyx * .1031);
@@ -156,6 +223,12 @@ export function daylight(light: T.IUniform<T.Vector3>, wet: T.IUniform<number>) 
           }
           float atmosphere = smoothstep(.039,.235,h) * (.91+.09*h);
           c = mix(sky,scattered+tr*sky,atmosphere);
+        }
+        if(light.y<-.105) {
+          float moon=1.-smoothstep(-.208,-.105,light.y);
+          vec3 night=nightAir(dir,-light,vec3(.00212469,.00151763,.00367651),
+                vec3(.00972122,.00651209,.01228649),vec3(.00091058,.00060705,.00030353));
+          c=mix(c,night,moon);
         }
         gl_FragColor=vec4(c,1.);
         #include <tonemapping_fragment>

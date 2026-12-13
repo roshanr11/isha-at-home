@@ -61,7 +61,8 @@ const linkDate = (key: string, fallback: string) => {
 let date = linkDate('date', end),
   past = linkDate('past', '1995-01-01'),
   idx = Math.round(num('v', 0, 0, views.length - 1))
-let month = Math.round(num('month', 12, 1, 12)),
+let solarDate=day(q.get('solarDate'),'')
+let month = solarDate ? Number(solarDate.slice(5,7)) : Math.round(num('month', 12, 1, 12)),
   rain = q.get('rain') === '1'
 const reduce = matchMedia('(prefers-reduced-motion: reduce)')
 let showerTimer = 0
@@ -73,7 +74,7 @@ let panel = '',
   mist = q.get('mist') === '1',
   highlight = q.get('changes') === '1',
   quiet = false,
-  wide = idx >= 6 && idx <= 8
+  wide = (idx >= 6 && idx <= 8) || idx===28
 let mode = views[idx].fly ? 'fly' : 'walk',
   selected = views[idx].id,
   festival = q.get('festival') === '1'
@@ -172,6 +173,7 @@ function address() {
     rain: +rain,
   }))
     link.searchParams.set(k, String(v))
+  if(solarDate)link.searchParams.set('solarDate',solarDate)
   if (noGL) link.searchParams.set('map', '1')
   return link.href
 }
@@ -185,6 +187,7 @@ function paint() {
   ambience.update(cam, date, hour)
   const frame = [
     phase(date).id,
+    solarDate,
     idx === 19,
     hour,
     month,
@@ -202,7 +205,7 @@ function paint() {
     past === '2017-02-24',
   ].join('/')
   if (frame !== lastFrame || rain)
-    w?.draw(date, hour, wipe, past, mist, isMoving, highlight, festival, month, rain, idx === 19)
+    w?.draw(date, hour, wipe, past, mist, isMoving, highlight, festival, month, rain, idx === 19, solarDate)
   clearTimeout(showerTimer)
   if (rain && !reduce.matches && !noGL && !document.hidden)
     showerTimer = window.setTimeout(() => draw(), 55)
@@ -296,7 +299,7 @@ function visit(i: number) {
   $('toast').hidden = true
   setPose(i)
   hour = views[i].hour
-  wide = i >= 6 && i <= 8
+  wide = (i >= 6 && i <= 8) || i===28
   close()
   update()
   draw()
@@ -375,7 +378,7 @@ function dayTour() {
  <button class="line" data-panel="sun">Light and atmosphere ${icon(ChevronRight)}</button>`
 }
 function sunPanel() {
-  return `<div class="kicker">India standard time</div><h2>Light & atmosphere</h2><p>${clock(hour)} IST · Solar direction uses the middle of the selected month in Coimbatore. Light and weather stay fixed across the timeline.</p>
+  return `<div class="kicker">India standard time</div><h2>Light & atmosphere</h2><p>${clock(hour)} IST · Sun position in Coimbatore uses ${solarDate?human(solarDate):'the middle of the selected month'}. Light and weather stay fixed across the timeline.</p>
  <div class="options">${[6, 9, 12, 16, 18, 20].map((h, i) => `<button data-hour="${h}" aria-pressed="${h === hour}">${['Dawn', 'Morning', 'Noon', 'Afternoon', 'Dusk', 'Night'][i]}</button>`).join('')}</div>
  <label>Solar month<select id="season">${Array.from({ length: 12 }, (_, i) => `<option value="${i + 1}" ${month === i + 1 ? 'selected' : ''}>${new Date(Date.UTC(2026, i, 15)).toLocaleDateString('en-GB', { month: 'long', timeZone: 'UTC' })}</option>`).join('')}</select></label>
  <label class="row"><input id="rain" type="checkbox" ${rain ? 'checked' : ''}>Passing shower</label>
@@ -447,6 +450,8 @@ function open(id: string, recordDate = date) {
     }
     $('season').onchange = (e) => {
       month = +(e.target as HTMLSelectElement).value
+      solarDate=''
+      open('sun')
       draw()
     }
   }
@@ -504,6 +509,7 @@ $('content').onclick = (ev) => {
     date = end
     wipe = 0
     month = 9
+    solarDate=''
     visit(views.findIndex((v) => v.id === entry.placeId))
     hour = entry.hour
     update()

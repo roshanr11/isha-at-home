@@ -2,6 +2,9 @@ import { fitGallery } from './gallery-profile'
 import { assignLighting, illuminate } from './arcade'
 import { colonnade, edgeDetails, dress } from './masonry'
 import { portal } from './portal'
+import { niches, ventedShell } from './alcoves'
+import { basin } from './basin'
+import { interior } from './inside'
 import * as T from 'three'
 import {
   Forms,
@@ -20,58 +23,8 @@ import {
   texture,
 } from './forms'
 const clay = surface('plaster', 0xfff3d9),
-  ashlar = surface('basalt'),
-  ebony = surface('', 0x170f0b),
-  cream = surface('granite')
-cream.color.multiplyScalar(1.3)
+  ashlar = surface('basalt')
 const lampFire = new T.MeshBasicMaterial({ color: 0xffda76 })
-function diya(f: Forms, x: number, y: number, z: number, h: number) {
-  f.lathe(
-    bronze,
-    x,
-    y,
-    z,
-    [
-      [0, 0],
-      [0.2, 0],
-      [0.21, 0.05],
-      [0.15, 0.09],
-      [0.13, 0.15],
-      [0.065, 0.17],
-      [0.042, h - 0.27],
-      [0.104, h - 0.24],
-      [0.057, h - 0.18],
-      [0.2, h - 0.1],
-      [0.235, h],
-      [0.21, h],
-      [0.07, h - 0.063],
-      [0, h - 0.06],
-    ],
-    16,
-  )
-  f.post(gold, x, y + h + 0.03, z, 0.051, 0.25, 0, 12)
-  for (let i = 0; i < 6; i++)
-    f.ball(
-      lampFire,
-      x + 0.212 * Math.cos((i * PI) / 3),
-      y + h + 0.034,
-      z + 0.212 * Math.sin((i * PI) / 3),
-      0.016,
-      0.045,
-      0.016,
-      7,
-    )
-}
-function column(f: Forms, x: number, y: number, z: number, h: number, w: number) {
-  f.box(dark, x, y + 0.095, z, w * 1.68, 0.19, w * 1.68)
-  f.box(stone, x, y + 0.23, z, w * 1.42, 0.1, w * 1.42)
-  f.box(stone, x, y + 0.42, z, w * 1.18, 0.32, w * 1.18)
-  f.box(dark, x, y + 0.63, z, w * 1.23, 0.11, w * 1.23)
-  f.post(stone, x, y + h / 2 + 0.08, z, w * 0.604, h - 1.13, w * 0.536, 8).rotation.y = PI / 8
-  f.box(dark, x, y + h - 0.45, z, w * 1.13, 0.13, w * 1.13)
-  f.post(stone, x, y + h - 0.28, z, w * 0.83, 0.27, w * 1.17, 4).rotation.y = PI / 4
-  f.box(stone, x, y + h - 0.084, z, w * 1.93, 0.17, w * 1.55)
-}
 export function dome() {
   const f = new Forms()
   // Rise over the shoulder, not a spherical cap. Elliptic section pending surveys.
@@ -90,7 +43,7 @@ export function dome() {
     const low = profile.slice(0, 7),
       high = profile.slice(6)
     for (const geo of [
-      new T.LatheGeometry(low, 132, port, PI * 2 - 2 * port),
+      ventedShell(port,low.at(-1)!.y),
       new T.LatheGeometry(high, 144),
     ]) {
       f.add(tile(geo, mat === inner ? 33 : 9, mat === inner ? 5 : 1), mat).scale.set(scale, 1, scale)
@@ -100,10 +53,7 @@ export function dome() {
     const geom = new T.CylinderGeometry(r, r, h, 136, 1, true, port, PI * 2 - 2 * port)
     f.add(tile(geom, 24, h / 2), m, 0, y, 0)
   }
-  const lining = ashlar.clone()
-  lining.side = T.BackSide
   ring(11.59, 0.92, 1.84, ashlar)
-  ring(11.12, 0.92, 1.84, lining)
   for (const [h, r, d] of [
     [0.19, 11.84, 0.38],
     [1.66, 11.72, 0.13],
@@ -112,35 +62,7 @@ export function dome() {
     [2.06, 11.67, 0.15],
   ])
     ring(r, h, d, h < 1.9 ? dark : clay)
-  const recess = ebony.clone()
-  recess.side = T.DoubleSide
-  // Fit to the independent opening centers in two cameras. The entrance
-  // interrupts the pattern. The number of cells here remains an inference.
-  const pitch = (2 * PI) / 31
-  for (let i = -14; i < 14; i++) {
-    const a = PI + (i + 0.5) * pitch
-    for (const radius of [11.62, 11.02]) {
-      const tri = new T.BufferGeometry().setFromPoints([
-        new T.Vector3(-0.282, 2.065, 0),
-        new T.Vector3(0.282, 2.065, 0),
-        new T.Vector3(0, 2.738, -0.049),
-      ])
-      tri.setAttribute('uv', new T.Float32BufferAttribute([0, 0, 1, 0, 0.5, 1], 2))
-      tri.computeVertexNormals()
-      f.add(tri, recess, Math.sin(a) * radius, 0, Math.cos(a) * radius).rotation.y = a
-    }
-    // Shallow dark bays behind the piers, as seen through the opening.
-    f.box(
-      recess,
-      Math.sin(a + pitch / 2) * 10.98,
-      0.91,
-      Math.cos(a + pitch / 2) * 10.98,
-      1.25,
-      1.13,
-      0.1,
-    ).rotation.y = a + pitch / 2
-    f.box(ashlar, Math.sin(a) * 10.94, 0.84, Math.cos(a) * 10.94, 0.51, 1.68, 0.48).rotation.y = a
-  }
+  niches(f)
   // Underside of the central fitting in the wide view. The rounded surface
   // is visible in projection, but its attachment and depth are uncertain.
   const mounting = surface('', 0x321b16, .83)
@@ -164,20 +86,6 @@ export function dome() {
   f.ball(lampFire, 0, 11.19, 0.034, 0.055)
   return lit(f.finish(), 1)
 }
-export function stambha() {
-  const f = new Forms()
-  for (let i = 0; i < 4; i++)
-    f.box(i < 3 ? dark : stone, 0, 0.1 + i * 0.17, 0, 3.72 - i * 0.52, 0.17, 3.72 - i * 0.52)
-  f.post(cream, 0, 2.9, 0, 0.556, 4.47, 0.49, 8)
-  for (const y of [0.72, 0.85, 4.85, 5.04]) f.post(stone, 0, y, 0, 0.646, 0.11, 0.65, 8)
-  f.post(cream, 0, 5.21, 0, 0.62, 0.28, 0.34, 8)
-  for (const s of [-1, 1]) diya(f, s * 0.86, 0.68, 0.74, 0.9)
-  const g = f.finish()
-  g.scale.y = 0.79
-  g.position.z = 36.6
-  return g
-}
-
 // Procedural pools of indirect and lamp light in local metres, evaluated before tone mapping.
 // All Forms geometry here has its transforms baked into the vertex positions.
 export const illumination = { value: 1 }
@@ -189,6 +97,10 @@ function lit(group: T.Group, shell = 0) {
   group.traverse((obj) => {
     if (!(obj instanceof T.Mesh) || !(obj.material instanceof T.MeshStandardMaterial)) return
     const m = (obj.material = obj.material.clone())
+    if (m.userData.finish) {
+      interior(m, illumination)
+      return
+    }
     m.customProgramCacheKey = () => 'arcade' + shell + (obj.geometry.hasAttribute('bed') ? '-split' : '')
     m.onBeforeCompile = (shader: T.WebGLProgramParametersWithUniforms) => {
       shader.uniforms.lamp = illumination
@@ -412,18 +324,9 @@ function lit(group: T.Group, shell = 0) {
   })
   return group
 }
-// Reconstruct only the visible axis from the approach and threshold references.
-function glimpse(f: Forms) {
-  const copper = surface('', 0xb36c37, 0.49, 0.51)
-  const cloth = surface('', 0xebd197),
-    link = surface('', 0x704426, 0.54, 0.6)
-  const rng = random(4862)
-  // Avoid polar UV compression on the circular floor and model a shallow threshold.
+function passage(f: Forms) {
   const paving = surface('granite')
   paving.color.multiplyScalar(1.85)
-  const floor = new T.CircleGeometry(11.12, 112)
-  tile(floor, 8, 8)
-  f.add(floor, paving, 0, 0.322, 0).rotation.x = -PI / 2
   f.box(paving, 0, 0.163, 12.028, 3.67, 0.31, 2.7, 2.9)
   f.box(stone, 0, 0.33, 10.78, 3.55, 0.055, 0.38)
   for (let i = -6; i <= 6; i++) f.post(stone, i * 0.261, 0.356, 10.78, 0.119, 0.012, 0.121, 16)
@@ -431,71 +334,9 @@ function glimpse(f: Forms) {
   f.post(dark, 0, 0.356, 10.46, 0.109, 0.007, 0.113, 20).scale.x = 1.65
   f.post(stone, 0, 0.36, 10.46, 0.083, 0.005, 0.087, 20).scale.x = 1.73
   portal(f)
-  for (let i = 0; i < 7; i++)
-    f.lathe(
-      copper,
-      0,
-      0.535 + 0.151 * i,
-      0,
-      [
-        [1.31, -0.074],
-        [1.39, -0.062],
-        [1.43, -0.033],
-        [1.44, 0.016],
-        [1.42, 0.052],
-        [1.33, 0.074],
-        [0, 0.078],
-      ],
-      52,
-    )
-  f.lathe(black, 0, 1.32, 0, [
-    [0, 0],
-    [0.57, 0],
-    [0.57, 2.321],
-    [0.559, 2.434],
-    [0.525, 2.549],
-    [0.465, 2.653],
-    [0.387, 2.737],
-    [0.276, 2.809],
-    [0.158, 2.855],
-    [0, 2.871],
-  ])
-  for (let j = 0; j < 6; j++) f.post(gold, 0, 1.57 + 0.379 * j, 0, 0.579, 0.022)
-  f.post(cloth, 0, 2.16, 0, 0.585, 0.091)
-  f.box(cloth, 0, 1.79, 0.6, 0.19, 0.79, 0.061)
-  // Low lamp plinth and descending garland seen in dh-portal-close.
-  f.box(stone, 0, 0.387, 0.865, 5.29, 0.133, 4.72)
-  f.box(cream, 0, 0.456, 0.865, 5.33, 0.026, 4.76)
-  for (const s of [-1, 1]) {
-    for (let j = 0; j < 9; j++) {
-      const z = 3.0 - j * 0.53
-      f.post(bronze, s * 2.48, 0.492, z, 0.061, 0.052, 0.115, 12)
-      f.ball(lampFire, s * 2.48, 0.54, z, 0.022, 0.031, 0.022, 6)
-    }
-    f.rope(
-      gold,
-      [
-        [0, 1.675, 1.432],
-        [s * 0.267, 1.602, 1.47],
-        [s * 0.59, 1.393, 1.48],
-        [s * 0.632, 1.219, 1.483],
-        [s * 0.623, 0.697, 1.48],
-      ],
-      0.028,
-    )
-    for (let j = 0; j <= 19; j++) {
-      const u = j / 19,
-        down = Math.max(0, u - 0.49)
-      const x = Math.min(0.621, u * 1.27),
-        y = 1.667 - 0.291 * Math.pow(Math.min(1, u / 0.48), 1.3) - down * 1.39
-      f.ball(gold, s * x, y, 1.473, 0.031 + rng() * 0.008, 0.038, 0.036, 6)
-    }
-  }
-  f.box(stone, 0, 0.565, 2.806, 1.53, 0.204, 0.618)
-  for (let j = -2; j <= 2; j++) {
-    f.post(bronze, j * 0.28, 0.69, 2.91, 0.049, 0.06, 0.108, 12)
-    f.ball(lampFire, j * 0.28, 0.725, 2.924, 0.022, 0.049, 0.022, 8)
-  }
+}
+function barrier(f: Forms) {
+  const link = surface('', 0x704426, .54, .6)
   // The barrier hangs in three catenaries over the shallow metal basin.
   f.lathe(
     link,
@@ -553,7 +394,7 @@ export function sanctuary() {
   const slab = surface('granite'),
     wall = surface('clay')
   slab.color.multiplyScalar(1.36)
-  f.box(slab, 0, -0.055, 29.6, 18, 0.15, 36, 3.6)
+  f.box(slab, 0, -0.055, 22.78, 18, 0.15, 22.36, 3.6)
   f.box(pavers, 0, -0.053, 61.4, 10, 0.13, 28.4, 3.2)
   // Three packed granite treads. From eye level the dark risers read
   // almost as one strip between the pale lip and the lower pavement.
@@ -574,15 +415,28 @@ export function sanctuary() {
     fitGallery(f.group.children.slice(aisle))
     for (let i = 0; i < 3; i++)
       f.box(stone, s * 6.06, 0.047 + i * 0.043, 32.91 - i * 0.27, 6.26, 0.086 * (i + 1), 0.3)
+    if (s < 0) continue
     f.box(ashlar, s * 9.88, 1.06, 38, 0.65, 2.12, 19.8, 2.75)
     f.box(stone, s * 9.88, 2.2, 38, 0.8, 0.16, 19.8)
     f.box(dark, s * 9.88, 0.28, 38, 0.96, 0.55, 19.8)
-    column(f, s * 7.4, 0.017, 39.15, 3.75, 0.56)
   }
   edgeDetails(f)
-  glimpse(f)
-  const g = lit(f.finish())
-  g.add(dome())
+  passage(f)
+  const g = f.finish()
+  for(const child of g.children) child.userData.era='gallery'
+  const bronzeWork = new Forms(), offerings = new Forms()
+  basin(bronzeWork,offerings)
+  barrier(bronzeWork)
+  for(const [forms,era] of [[bronzeWork,'basin'],[offerings,'offerings']] as const){
+    for(const m of [...forms.finish().children]){
+      m.userData.era=era
+      g.add(m)
+    }
+  }
+  lit(g)
+  const cap=dome()
+  cap.userData.era='basin'
+  g.add(cap)
   // Luminous finial and restrained halation, projected at their actual depths.
   const c = document.createElement('canvas')
   c.width = c.height = 128
@@ -602,11 +456,8 @@ export function sanctuary() {
     [0, 11.14, 0.64, 1.96, 1.96, 0.31],
     [0, 11.14, 0.64, 1.6, 0.051, 0.92],
     [0, 11.14, 0.64, 0.058, 1.4, 0.94],
-    [0, 0.75, 2.958, 2.05, 0.54, 0.086],
-    ...[-2, -1, 0, 1, 2].map((i) => [i * 0.28, 0.744, 2.959, 0.187, 0.204, 1.46]),
-    ...[-1, 1].flatMap((s) =>
-      [0, 1, 2, 3, 4, 5, 6, 7, 8].map((i) => [s * 2.48, 0.549, 3.036 - i * 0.53, 0.192, 0.138, 0.963]),
-    ),
+    [0,.718,3.99,.321,.293,.206],
+    ...[-1,1].flatMap(s=>Array.from({length:9},(_,i)=>[s*2.721,.558,3.361-i*.736,.176,.162,.847])),
     [-6.52, 1.28, 18, 6.7, 4.9, 0.15],
     [6.52, 1.28, 18, 6.7, 4.9, 0.15],
   ]) {
@@ -622,6 +473,7 @@ export function sanctuary() {
     }
     glow.position.set(x, y, z)
     glow.scale.set(w, h, 1)
+    glow.userData.era = y>10 ? 'basin' : z>10 ? 'gallery' : 'offerings'
     g.add(glow)
     if (y > 11 && h < 0.09) {
       for (const r of [PI / 3, (2 * PI) / 3]) {
@@ -632,6 +484,7 @@ export function sanctuary() {
         }
         l.position.copy(glow.position)
         l.scale.set(1.22, 0.057, 1)
+        l.userData.era='basin'
         g.add(l)
       }
     }

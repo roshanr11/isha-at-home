@@ -25,7 +25,7 @@ try {
       ['core', 'dhyanalinga', 0, 0],
       ['workshop', 'dhyanalinga', -0.8, 19.6],
       ['temple', 'dhyanalinga', 0, 6],
-      ['pillar', 'dhyanalinga', 0, 36.6],
+      ['pillar', 'dhyanalinga', 0, 38],
       ['gallery', 'dhyanalinga', 3.04, 20.86],
       ['devi', 'devi', 0, -5],
       ['devi', 'devi', 0, 20.5],
@@ -87,8 +87,14 @@ try {
               ...details,
               problem: 'archive camera outside entrance channel',
             })
-          } else if (view.name === 'Copper coils') {
-            check(Math.hypot(u,v)>4 && Math.hypot(u,v)<10 && y>1, {...details,problem:'lateral chamber camera'})
+          } else if (['Copper coils','September 2009'].includes(view.name)) {
+            check(Math.hypot(u,v)>4 && Math.hypot(u,v)<10.67 && y>1, {...details,problem:'lateral chamber camera'})
+          } else if(view.name==='Stone courses') {
+            check(Math.abs(u)<8.4 && v<2 && v> -10.4 && y> -8.5 && y< -1,{...details,problem:'camera outside north tank'})
+          } else if(view.name==='Pool and steps') {
+            check(Math.abs(u)<15.7 && v> -5.2 && v<17 && y> -1 && y<2,{...details,problem:'camera outside east tank'})
+          } else if(view.name==='January twilight') {
+            check(y>h+1.5 && !blocked(date,x,z),{...details,problem:'camera intersects plaza'})
           } else check(y > h + 3, { ...details, problem: 'fly altitude' })
           flightChecks++
         } else {
