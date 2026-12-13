@@ -1060,6 +1060,46 @@
     "type": "WebGL reconstruction"
   },
   {
+    "path": "renders/devicourt/relief-angle.jpg",
+    "sha256": "2c2dded757005f6c044cc489ef2da63ef0db606b48b60dd6989787f282932e17",
+    "type": "WebGL reconstruction"
+  },
+  {
+    "path": "renders/devicourt/relief-check.jpg",
+    "sha256": "6961fe27deb3b43e8ca9b9ff2f2b863df82f0992f1b3f2455a42bc81f6155b5a",
+    "type": "WebGL reconstruction"
+  },
+  {
+    "path": "renders/devicourt/relief-draft.jpg",
+    "sha256": "594653a6c36a1bb3dc1238e97ddb7b80e9e46241bfcdb5935396a4a61cd1255d",
+    "type": "WebGL reconstruction"
+  },
+  {
+    "path": "renders/devicourt/relief-first.jpg",
+    "sha256": "a380c2dc302a7788c6a89874db3734a7f92b432e1b65bb0434d1ffcc318a133e",
+    "type": "WebGL reconstruction"
+  },
+  {
+    "path": "renders/devicourt/relief-front.jpg",
+    "sha256": "35fba7d0b71247bdbd010023141bd4faf86a27e9b241646579afaed1ac388153",
+    "type": "WebGL reconstruction"
+  },
+  {
+    "path": "renders/devicourt/relief-obstructed.jpg",
+    "sha256": "f52a7294631fdf9a33ead769a6024a64eb3ded5052bccce3ceecc47f93e1ad32",
+    "type": "WebGL reconstruction"
+  },
+  {
+    "path": "renders/devicourt/relief-second.jpg",
+    "sha256": "7b4e54f292e5b9d31c058e90052d9564a8e7fef422d53d8f134955cbf693e0ce",
+    "type": "WebGL reconstruction"
+  },
+  {
+    "path": "renders/devicourt/relief-side-trial.jpg",
+    "sha256": "ddbe765f59a3057bf3fe9fb447e6f615a87dbe670de774c27861996bd95dcd62",
+    "type": "WebGL reconstruction"
+  },
+  {
     "path": "renders/devicourt/side-baseline.jpg",
     "sha256": "2b3347a2743dec2ab78306490b3445273351c992c00c5648f7938a8086a5c01d",
     "type": "WebGL reconstruction"
@@ -1777,6 +1817,81 @@
   {
     "path": "renders/serpent-gate/walk.jpg",
     "sha256": "889bd6e58f3dde9f3dc80c11b961074716c45e58540e50fb3068123ce9999c16",
+    "type": "WebGL reconstruction"
+  },
+  {
+    "path": "renders/sojourn-detail/after-isolated-altar.png",
+    "sha256": "df25be84e6981859f3230d20cabd9b8656519deaacddfe3722fc5bf080f30f3d",
+    "type": "WebGL reconstruction"
+  },
+  {
+    "path": "renders/sojourn-detail/after-isolated-close.png",
+    "sha256": "19fb4da0e66de6855e01330276fccaa4b3df56275135c19fc08393b911c45825",
+    "type": "WebGL reconstruction"
+  },
+  {
+    "path": "renders/sojourn-detail/after-isolated-dawn.png",
+    "sha256": "8509f69837081be45f098d665900c06b2abe482d555cbfaff6d5b0640ca6067a",
+    "type": "WebGL reconstruction"
+  },
+  {
+    "path": "renders/sojourn-detail/after-isolated-face.png",
+    "sha256": "4e1e7dd8e722892403d7e336dca5ad3a050cbc697877f0cbe7fb38e2ee70b60e",
+    "type": "WebGL reconstruction"
+  },
+  {
+    "path": "renders/sojourn-detail/after-isolated-front.png",
+    "sha256": "fbe00d59fd80bcbced64268bad7886f9d7368b97e8b7f4901d5db64a2d94184d",
+    "type": "WebGL reconstruction"
+  },
+  {
+    "path": "renders/sojourn-detail/after-isolated-local.png",
+    "sha256": "a11e341c1cb7c524998a9b58408997690f92cc7aef78a71e6c53bea6a7dc6944",
+    "type": "WebGL reconstruction"
+  },
+  {
+    "path": "renders/sojourn-detail/after-isolated-marker.png",
+    "sha256": "73a1c1e6f84ace574835d446d29eeba26f49e58893722518e46bb1215403eaa4",
+    "type": "WebGL reconstruction"
+  },
+  {
+    "path": "renders/sojourn-detail/after-isolated-steps.png",
+    "sha256": "dab8f58c42ba2ee63c562bfd0a0053d19f84128a3dd5cd7adca4247de3c978a1",
+    "type": "WebGL reconstruction"
+  },
+  {
+    "path": "renders/sojourn-detail/after-isolated-west.png",
+    "sha256": "d4c4ee79a79cc9f61d18d34e75062c9e93555785b8acaf91ba41eb3673c4820f",
+    "type": "WebGL reconstruction"
+  },
+  {
+    "path": "renders/sojourn-detail/after-live-january.png",
+    "sha256": "a3a0f574cb0c950631b33400af8bd2e6328c74d5d4040411ad9a37fb67508039",
+    "type": "WebGL reconstruction"
+  },
+  {
+    "path": "renders/sojourn-detail/interim-isolated-altar.png",
+    "sha256": "7e2a2509d5e6dba845eb6ee09a2616b39358deb6f35c76cf83f6d424d0f4c68e",
+    "type": "WebGL reconstruction"
+  },
+  {
+    "path": "renders/sojourn-detail/interim-isolated-steps.png",
+    "sha256": "e7fe309518f867f66995487c8c60a909afcf566c362d22d44219de1136aae169",
+    "type": "WebGL reconstruction"
+  },
+  {
+    "path": "renders/sojourn-detail/trial-brass-close.png",
+    "sha256": "b683feed7ea8fc492423ec34465b99fb204133dab5cd0746213b49d261fff980",
+    "type": "WebGL reconstruction"
+  },
+  {
+    "path": "renders/sojourn-detail/trial-lids-face.png",
+    "sha256": "67391798659cbdc070c6d7ff5b88b1c9402bc61f3e6d42e58c7d5b7e6f027633",
+    "type": "WebGL reconstruction"
+  },
+  {
+    "path": "renders/sojourn-detail/trial-relief-altar.png",
+    "sha256": "c10fd09a3bf485ec958c0027868c3b9ed334739662d0532c0d8c8244589cb404",
     "type": "WebGL reconstruction"
   },
   {

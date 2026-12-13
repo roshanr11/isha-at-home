@@ -1,0 +1,694 @@
+{
+  "revision": "a152562",
+  "poseOrder": [
+    "eyeXM",
+    "eyeYM",
+    "eyeZM",
+    "aimXM",
+    "aimYM",
+    "verticalDegrees",
+    "principalShiftXPx",
+    "principalShiftYPx",
+    "pavilionPlanScale",
+    "pavilionShiftZM"
+  ],
+  "bounds": [
+    [
+      -4.0,
+      0.45,
+      35.0,
+      -12.0,
+      8.0,
+      28.0,
+      -330.0,
+      -330.0,
+      0.85,
+      -6.0
+    ],
+    [
+      4.0,
+      4.0,
+      92.0,
+      12.0,
+      29.0,
+      80.0,
+      330.0,
+      330.0,
+      1.6,
+      6.0
+    ]
+  ],
+  "fitsBeforeOnly": {
+    "earlierNominal": {
+      "pose": [
+        0.0,
+        1.65,
+        65.336,
+        -0.665,
+        19.472,
+        38.88,
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      "equivalentMm": 34.0,
+      "spanM": 9.59,
+      "centerZM": 25.0,
+      "bustRmsPx": 19.64,
+      "frameRmsPx": 62.07,
+      "roofFrontSpanPx": 800.57
+    },
+    "nominalBustOnly": {
+      "pose": [
+        3.33039,
+        0.45,
+        65.96355,
+        -0.90331,
+        19.52265,
+        38.88,
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      "equivalentMm": 34.0,
+      "spanM": 9.59,
+      "centerZM": 25.0,
+      "bustRmsPx": 15.82,
+      "frameRmsPx": 68.48,
+      "roofFrontSpanPx": 777.76
+    },
+    "nominalAll": {
+      "pose": [
+        0.12768,
+        0.45,
+        61.58442,
+        -0.32652,
+        19.59475,
+        38.88,
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      "equivalentMm": 34.0,
+      "spanM": 9.59,
+      "centerZM": 25.0,
+      "bustRmsPx": 32.76,
+      "frameRmsPx": 53.87,
+      "roofFrontSpanPx": 887.94
+    },
+    "nominalShifted": {
+      "pose": [
+        -0.05303,
+        0.45,
+        61.4838,
+        3.1203,
+        21.8299,
+        38.88,
+        165.70437,
+        -101.80828,
+        1.0,
+        0.0
+      ],
+      "equivalentMm": 34.0,
+      "spanM": 9.59,
+      "centerZM": 25.0,
+      "bustRmsPx": 33.92,
+      "frameRmsPx": 52.95,
+      "roofFrontSpanPx": 900.56
+    },
+    "nominalScaledPavilion": {
+      "pose": [
+        0.6299,
+        1.44186,
+        65.5947,
+        -0.72573,
+        19.51771,
+        38.88,
+        0.0,
+        0.0,
+        1.23577,
+        6.0
+      ],
+      "equivalentMm": 34.0,
+      "spanM": 11.84,
+      "centerZM": 31.0,
+      "bustRmsPx": 18.71,
+      "frameRmsPx": 16.71,
+      "roofFrontSpanPx": 1192.56
+    },
+    "freeFieldAt165": {
+      "pose": [
+        0.32033,
+        1.65,
+        46.75249,
+        -0.5646,
+        19.57997,
+        52.65799,
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      "equivalentMm": 24.25,
+      "spanM": 9.59,
+      "centerZM": 25.0,
+      "bustRmsPx": 16.52,
+      "frameRmsPx": 15.69,
+      "roofFrontSpanPx": 1162.59
+    },
+    "freeField": {
+      "pose": [
+        0.41269,
+        2.16785,
+        46.05057,
+        -0.67516,
+        19.38216,
+        54.24069,
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      "equivalentMm": 23.43,
+      "spanM": 9.59,
+      "centerZM": 25.0,
+      "bustRmsPx": 14.75,
+      "frameRmsPx": 12.99,
+      "roofFrontSpanPx": 1175.16
+    },
+    "freeFieldShifted": {
+      "pose": [
+        0.54384,
+        2.17779,
+        44.62689,
+        -2.05297,
+        12.9069,
+        55.7503,
+        -56.65891,
+        288.77577,
+        1.0,
+        0.0
+      ],
+      "equivalentMm": 22.69,
+      "spanM": 9.59,
+      "centerZM": 25.0,
+      "bustRmsPx": 8.3,
+      "frameRmsPx": 7.19,
+      "roofFrontSpanPx": 1192.67
+    }
+  },
+  "scaledPavilionAtEarlierCameras": {
+    "kovai-front": {
+      "observedPx": 281,
+      "currentPx": 278.11,
+      "scaledPx": 501.87
+    },
+    "ridge-holdout": {
+      "observedPx": 441,
+      "currentPx": 442.36,
+      "scaledPx": 678.65
+    },
+    "kovai-walk": {
+      "observedPx": 162,
+      "currentPx": 157.56,
+      "scaledPx": 233.52
+    }
+  },
+  "comparison": {
+    "sojourn": {
+      "pose": [
+        0.4127,
+        2.1678,
+        46.0506,
+        -0.6752,
+        19.3822,
+        54.2407,
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      "before": {
+        "bustRmsPx": 14.75,
+        "frameRmsPx": 12.99,
+        "roofFrontSpanPx": 1175.15,
+        "projected": {
+          "forehead": [
+            1623.65,
+            595.26
+          ],
+          "leftRing": [
+            1368.09,
+            1085.71
+          ],
+          "rightRing": [
+            1887.94,
+            1081.5
+          ],
+          "upperMoon": [
+            1830.82,
+            496.77
+          ],
+          "rightMoon": [
+            2048.54,
+            632.32
+          ],
+          "nose": [
+            1618.0,
+            811.58
+          ],
+          "hood": [
+            1216.7,
+            1134.98
+          ],
+          "finial": [
+            1608.72,
+            1694.44
+          ],
+          "leftLip": [
+            1017.74,
+            1812.03
+          ],
+          "rightLip": [
+            2192.9,
+            1811.6
+          ],
+          "foot": [
+            2799.34,
+            1969.02
+          ],
+          "crest": [
+            1624.2,
+            471.06
+          ]
+        }
+      },
+      "after": {
+        "bustRmsPx": 11.91,
+        "frameRmsPx": 10.62,
+        "roofFrontSpanPx": 1175.15,
+        "projected": {
+          "forehead": [
+            1623.64,
+            595.18
+          ],
+          "leftRing": [
+            1363.02,
+            1091.27
+          ],
+          "rightRing": [
+            1893.13,
+            1087.01
+          ],
+          "upperMoon": [
+            1835.44,
+            492.14
+          ],
+          "rightMoon": [
+            2059.62,
+            635.37
+          ],
+          "nose": [
+            1626.12,
+            814.55
+          ],
+          "hood": [
+            1208.97,
+            1145.73
+          ],
+          "finial": [
+            1608.72,
+            1694.44
+          ],
+          "leftLip": [
+            1017.74,
+            1812.03
+          ],
+          "rightLip": [
+            2192.9,
+            1811.6
+          ],
+          "foot": [
+            2799.34,
+            1969.02
+          ],
+          "crest": [
+            1624.12,
+            467.26
+          ]
+        }
+      }
+    },
+    "east": {
+      "pose": [
+        44.75,
+        1.65,
+        97.721,
+        -12.011,
+        16.874,
+        28.997,
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      "before": {
+        "bustRmsPx": 6.12,
+        "frameRmsPx": 7.03,
+        "roofFrontSpanPx": null,
+        "projected": {
+          "forehead": [
+            530.31,
+            157.63
+          ],
+          "leftRing": [
+            490.56,
+            282.12
+          ],
+          "rightRing": [
+            603.67,
+            272.54
+          ],
+          "upperMoon": [
+            592.14,
+            109.53
+          ],
+          "rightMoon": [
+            643.68,
+            144.78
+          ],
+          "nose": [
+            516.82,
+            226.44
+          ],
+          "hood": [
+            448.15,
+            304.38
+          ],
+          "finial": [
+            420.32,
+            430.1
+          ],
+          "rightLip": [
+            497.51,
+            445.5
+          ],
+          "foot": [
+            816.48,
+            476.89
+          ],
+          "crest": [
+            552.45,
+            105.94
+          ]
+        }
+      },
+      "after": {
+        "bustRmsPx": 5.79,
+        "frameRmsPx": 6.79,
+        "roofFrontSpanPx": null,
+        "projected": {
+          "forehead": [
+            530.28,
+            157.65
+          ],
+          "leftRing": [
+            489.57,
+            283.57
+          ],
+          "rightRing": [
+            604.81,
+            273.88
+          ],
+          "upperMoon": [
+            593.7,
+            107.56
+          ],
+          "rightMoon": [
+            647.29,
+            144.71
+          ],
+          "nose": [
+            518.46,
+            227.04
+          ],
+          "hood": [
+            447.31,
+            306.59
+          ],
+          "finial": [
+            420.32,
+            430.1
+          ],
+          "rightLip": [
+            497.51,
+            445.5
+          ],
+          "foot": [
+            816.48,
+            476.89
+          ],
+          "crest": [
+            552.49,
+            105.5
+          ]
+        }
+      }
+    },
+    "eastWide": {
+      "pose": [
+        51.29,
+        1.65,
+        111.081,
+        -17.291,
+        17.072,
+        25.58,
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      "before": {
+        "bustRmsPx": 6.63,
+        "frameRmsPx": 7.98,
+        "roofFrontSpanPx": null,
+        "projected": {
+          "forehead": [
+            627.14,
+            157.48
+          ],
+          "leftRing": [
+            587.37,
+            281.59
+          ],
+          "rightRing": [
+            700.9,
+            272.75
+          ],
+          "upperMoon": [
+            689.26,
+            108.61
+          ],
+          "rightMoon": [
+            740.86,
+            144.94
+          ],
+          "nose": [
+            613.8,
+            227.4
+          ],
+          "hood": [
+            545.04,
+            304.44
+          ],
+          "finial": [
+            520.93,
+            430.79
+          ],
+          "rightLip": [
+            595.89,
+            445.67
+          ],
+          "foot": [
+            912.16,
+            476.5
+          ],
+          "crest": [
+            650.92,
+            103.93
+          ]
+        }
+      },
+      "after": {
+        "bustRmsPx": 6.31,
+        "frameRmsPx": 7.76,
+        "roofFrontSpanPx": null,
+        "projected": {
+          "forehead": [
+            627.11,
+            157.5
+          ],
+          "leftRing": [
+            586.38,
+            283.03
+          ],
+          "rightRing": [
+            702.04,
+            274.1
+          ],
+          "upperMoon": [
+            690.84,
+            106.61
+          ],
+          "rightMoon": [
+            744.49,
+            144.86
+          ],
+          "nose": [
+            615.45,
+            228.02
+          ],
+          "hood": [
+            544.19,
+            306.62
+          ],
+          "finial": [
+            520.93,
+            430.79
+          ],
+          "rightLip": [
+            595.89,
+            445.67
+          ],
+          "foot": [
+            912.16,
+            476.5
+          ],
+          "crest": [
+            650.96,
+            103.55
+          ]
+        }
+      }
+    },
+    "west": {
+      "pose": [
+        -19.35,
+        1.65,
+        48.763,
+        1.193,
+        15.702,
+        56.275,
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      "before": {
+        "bustRmsPx": 23.77,
+        "frameRmsPx": 33.78,
+        "roofFrontSpanPx": null,
+        "projected": {
+          "forehead": [
+            1061.53,
+            388.4
+          ],
+          "leftRing": [
+            879.66,
+            668.31
+          ],
+          "rightRing": [
+            1168.95,
+            706.22
+          ],
+          "upperMoon": [
+            1148.07,
+            344.98
+          ],
+          "rightMoon": [
+            1260.51,
+            456.05
+          ],
+          "nose": [
+            1091.88,
+            532.6
+          ],
+          "hood": [
+            837.16,
+            694.78
+          ],
+          "finial": [
+            1451.47,
+            1051.84
+          ],
+          "leftLip": [
+            1171.49,
+            1109.97
+          ],
+          "foot": [
+            272.61,
+            1208.05
+          ],
+          "crest": [
+            1019.3,
+            296.41
+          ]
+        }
+      },
+      "after": {
+        "bustRmsPx": 22.84,
+        "frameRmsPx": 33.26,
+        "roofFrontSpanPx": null,
+        "projected": {
+          "forehead": [
+            1061.61,
+            388.37
+          ],
+          "leftRing": [
+            876.62,
+            671.45
+          ],
+          "rightRing": [
+            1171.53,
+            709.81
+          ],
+          "upperMoon": [
+            1149.88,
+            342.45
+          ],
+          "rightMoon": [
+            1264.69,
+            458.77
+          ],
+          "nose": [
+            1096.34,
+            535.28
+          ],
+          "hood": [
+            830.49,
+            700.79
+          ],
+          "finial": [
+            1451.47,
+            1051.84
+          ],
+          "leftLip": [
+            1171.49,
+            1109.97
+          ],
+          "foot": [
+            272.61,
+            1208.05
+          ],
+          "crest": [
+            1019.06,
+            294.1
+          ]
+        }
+      }
+    }
+  }
+}

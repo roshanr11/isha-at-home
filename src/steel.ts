@@ -163,28 +163,38 @@ const lighting = /* glsl */ `
       float s2=dot(shoulder,shoulder);
       shoulder=normalize(shoulder);
       float sCone=dot(shoulder,normalize(vec3(sign(P.x)*-.74,-2.61,6.231)));
-      float sLight=smoothstep(.849,.985,sCone)*smoothstep(-.12,1.,dot(N,shoulder))*132./(22.+s2);
-      vec3 irradiance=eLight*vec3(.131,.698,2.588)+wLight*vec3(.126,.235,2.277)+sLight*vec3(.061,.111,4.566);
+      float sLight=smoothstep(.571,.96,sCone)*smoothstep(-.12,1.,dot(N,shoulder))*166./(29.+s2);
+      vec3 irradiance=eLight*vec3(.121,.831,3.086)+wLight*vec3(.126,.231,2.846)+sLight*vec3(.061,.131,4.889);
       vec3 skyAmbient=vec3(.093,.214,.891)*(.61+.39*bent.y);
       // Azimuths on the lateral banks separate the throat and the
       // temples from the face without painting light onto the mesh.
       vec3 rake=normalize(vec3(24.92,28.02,21.53)-P);
       float eastEdge=smoothstep(-.061,.93,dot(rake,N));
-      skyAmbient+=vec3(.019,.493,.823)*eastEdge;
+      skyAmbient+=vec3(.014,.633,.934)*eastEdge;
       vec3 neck=vec3(-5.18,2.431,21.81)-P;
       float n2=dot(neck,neck);
       neck=normalize(neck);
-      float bank=smoothstep(.913,.995,dot(neck,normalize(vec3(-.347,-.527,.864))));
-      bank*=smoothstep(-.236,.93,dot(N,neck))*347./(23.+n2);
-      irradiance+=vec3(.158,.12,2.286)*bank;
+      float bank=smoothstep(.935,.996,dot(neck,normalize(vec3(-.347,-.527,.864))));
+      bank*=smoothstep(-.236,.93,dot(N,neck))*487./(27.+n2);
+      irradiance+=vec3(.136,.115,2.766)*bank;
+      // Estimate a slotted uplight on the central fold. Its visible
+      // height follows the incident angle on the curved throat.
+      vec3 uplamp=vec3(.082,.965,18.33)-P;
+      float u2=dot(uplamp,uplamp);
+      uplamp=normalize(uplamp);
+      vec3 axis=normalize(vec3(0.,-.503,.835));
+      float slot=smoothstep(.971,.994,dot(uplamp,axis));
+      slot*=1.-smoothstep(.002,.047,abs(uplamp.x));
+      slot*=(.183+.817*smoothstep(-.19,.721,dot(uplamp,N)))*301./(74.+u2);
+      irradiance+=vec3(.071,.255,5.21)*slot;
       // Grazing banks on each side point across the chest. The local
       // clavicle, deltoid and central fold govern the light boundary.
       vec3 crossLight=vec3(sign(P.x)*1.32,1.17,15.58)-P;
       float c2=dot(crossLight,crossLight);
       crossLight=normalize(crossLight);
       float wash=smoothstep(.632,.93,dot(crossLight,normalize(vec3(-sign(P.x)*.868,-.313,.452))));
-      wash*=smoothstep(-.219,.884,dot(N,crossLight))*233./(44.+c2);
-      irradiance+=vec3(.111,.23,2.966)*wash;
+      wash*=smoothstep(-.219,.884,dot(N,crossLight))*289./(44.+c2);
+      irradiance+=vec3(.083,.199,3.542)*wash;
       vec3 edgeRay=normalize(vec3(18.04,5.071,11.85)-P);
       float edgeSpot=smoothstep(.907,.99,dot(edgeRay,normalize(vec3(.891,-.381,.361))));
       float rimAmt=smoothstep(-.003,.827,dot(N,edgeRay));
@@ -195,6 +205,9 @@ const lighting = /* glsl */ `
       reflected+=vec3(.021,.046,.59)*pow(max(0.,dot(west,R)),21.);
       float ambientAccess=.33+.67*access;
       vec3 bodyLight=diffuseColor.rgb*(irradiance+skyAmbient)*ambientAccess;
+      // Rough beads return a broader, cooler lobe than the dark
+      // coating. Their silhouette stays defined against the chest.
+      bodyLight+=cord*vec3(.001,.016,.041)*smoothstep(-.343,.986,N.x+.43*N.y);
       vec3 wetSky=reflected*brdf*mirrorVisibility;
       vec3 blueWash=bodyLight+.431*wetSky;
       // The copper hoops sit in shadow below the side curls. The bright
@@ -202,12 +215,12 @@ const lighting = /* glsl */ `
       vec3 rimLight=vec3(.183,.732,1.66)*pow(max(0.,dot(R,east)),12.);
       rimLight+=vec3(.14,.182,1.521)*pow(max(0.,dot(R,west)),17.);
       vec3 fittings=brdf*(reflected+rimLight)+vec3(.006,.024,.071);
-      fittings+=vec3(.154,.209,.157)*smoothstep(26.1,29.1,P.y);
+      fittings+=vec3(.098,.211,.099)*smoothstep(26.1,29.1,P.y);
       blueWash=mix(blueWash,fittings,metal);
       // Downward reflections on the bright bottom edge of each hoop.
-      blueWash+=metal*vec3(.098,.051,.026)*smoothstep(-.39,.71,-R.y)*(1.-smoothstep(17.,19.,P.y));
+      blueWash+=metal*mix(vec3(.004,.021,.187),vec3(.045,.077,.11),smoothstep(-.56,.16,P.x))*smoothstep(-.39,.71,-R.y)*(1.-smoothstep(17.,19.,P.y));
       float whiteMark=smoothstep(.14,.298,diffuseColor.g)*(1.-metal);
-      blueWash=mix(blueWash,vec3(.036,.142,.276)*(.69+.31*N.y),whiteMark);
+      blueWash=mix(blueWash,vec3(.028,.246,.442)*(.76-.54*N.y),whiteMark);
       outgoingLight=mix(outgoingLight,blueWash,twilight);
     }
   }

@@ -1,0 +1,143 @@
+{
+  "scope": "Undated, unlocated object study only. Local origin at the centre of the bottom frame edge. Width 2 drawing units, arbitrary scale. All coordinates are estimates.",
+  "obliqueLead": {
+    "id": "relief-sangha",
+    "title": "Framed form with pale yellow surface, oblique view",
+    "publisher": "neelmani07, isha-sangha-frontend on GitHub",
+    "url": "https://github.com/neelmani07/isha-sangha-frontend/blob/9cc7fcf8873684dfcb521746341effcec2a7bdf8/public/images/ashram/devi-linga-bhairavi.webp",
+    "sha256": "617d12e0ef2e2cc9310d5f4a09fe658f0c4454c39188bc1bae2bd7077b1b3b8e",
+    "accessed": "2026-12-14",
+    "captureDate": null,
+    "eventDate": null,
+    "publicationDate": null,
+    "location": "Unconfirmed. Related to the Coimbatore leads by visible form only.",
+    "locator": "1728 × 1152 WebP, lower-right framed relief, right-hand drape and opposite wall of small lamps.",
+    "claims": [
+      "Oblique view shows projection of eyes and ring in front of recessed panel, bronze arm ornaments, three diagonal bands and draped cloth at the right."
+    ],
+    "conflicts": [
+      "No independent site, lens or capture date. Flower strands and apparent coating differ. The right foot of the frame is obscured."
+    ],
+    "rights": "Photographer and reuse terms unknown.",
+    "attribution": "Public copy from neelmani07, original unconfirmed.",
+    "permittedUse": "External visual comparison only. No image pixels retained in assets or renders."
+  },
+  "anchors": {
+    "topLeft": [-1, 2.97, 0],
+    "topRight": [1, 2.97, 0],
+    "footLeft": [-1, 0, 0],
+    "footRight": [1, 0, 0],
+    "upperMark": [0, 3.108, 0.026],
+    "outerLeft": [-1.32, 2.97, 0],
+    "outerRight": [1.32, 2.97, 0],
+    "leftEye": [-0.19, 1.975, 0.354],
+    "rightEye": [0.19, 1.975, 0.354],
+    "ring": [0.152, 1.645, 0.417],
+    "tip": [0, 2.615, 0.191],
+    "highEye": [0, 2.34, 0.328],
+    "red": [0, 2.088, 0.39]
+  },
+  "detailKeys": ["leftEye", "rightEye", "ring", "tip", "highEye", "red"],
+  "frames": {
+    "front": {
+      "source": "prem-devi",
+      "size": [1000, 600],
+      "mode": "front",
+      "registration": {
+        "topLeft": [330, 44],
+        "topRight": [650, 44],
+        "footLeft": [331, 520],
+        "footRight": [649, 520]
+      },
+      "details": [
+        [459, 200],
+        [523, 200],
+        [516, 256],
+        [489, 95],
+        [490, 143],
+        [490, 179]
+      ]
+    },
+    "second": {
+      "source": "devi-sanctum",
+      "size": [1050, 591],
+      "mode": "front",
+      "registration": {
+        "topLeft": [335, 15],
+        "topRight": [717, 15],
+        "footLeft": [335, 583],
+        "footRight": [717, 583]
+      },
+      "details": [
+        [485, 196],
+        [561, 196],
+        [552, 262],
+        [523, 78],
+        [523, 129],
+        [522, 174]
+      ]
+    },
+    "angle": {
+      "source": "relief-sangha",
+      "size": [1080, 720],
+      "mode": "oblique",
+      "registration": {
+        "topLeft": [530, 93],
+        "topRight": [840, 25],
+        "footLeft": [530, 518],
+        "footRight": [840, 585],
+        "upperMark": [657, 34],
+        "outerLeft": [486, 100],
+        "outerRight": [900, 12]
+      },
+      "details": [
+        [607, 224],
+        [668, 221],
+        [656, 282],
+        [650, 117],
+        [641, 161],
+        [638, 205]
+      ]
+    },
+    "check": {
+      "source": "relief-red",
+      "size": [1080, 608],
+      "mode": "front",
+      "registration": {
+        "topLeft": [343, 32],
+        "topRight": [727, 32]
+      },
+      "detailKeys": ["leftEye", "rightEye", "ring", "tip", "highEye"],
+      "details": [
+        [498, 208],
+        [571, 209],
+        [563, 272],
+        [534, 89],
+        [534, 146]
+      ]
+    }
+  },
+  "secondaryLead": {
+    "id": "relief-red",
+    "title": "About Devi, dimly lit frontal view",
+    "publisher": "KrishJ4856 on GitHub, omarchy-linga-bhairavi-theme, crediting Isha — About Devi",
+    "url": "https://github.com/KrishJ4856/omarchy-linga-bhairavi-theme/blob/43fffca091602b2c1ccb3db348becdc1acc8ac23/backgrounds/1-devi-sanctum.jpg",
+    "originalLead": "https://isha.sadhguru.org/linga-bhairavi/global/en/about-devi",
+    "sha256": "3b7aad6fee60fce5b2a9e6d90f36c352657c510525be7dd12f172aeb1592e71d",
+    "accessed": "2026-12-14",
+    "publicationDate": null,
+    "eventDate": null,
+    "captureDate": null,
+    "location": "Unverified on the original page. Comparison restricted to object geometry.",
+    "locator": "3840 × 2160 JPEG, central figure and upper frame edge.",
+    "claims": [
+      "Red surface shows a pair of bright horizontal eyes, circular nose ornament and illuminated upper eye."
+    ],
+    "conflicts": [
+      "Heavy grading or a dark scene can obscure the top edge. The lower extent and the central red mark cannot be marked reliably."
+    ],
+    "rights": "Wallpaper photos explicitly excluded from MIT licence per ASSETS-LICENSE.md in the same revision.",
+    "attribution": "Isha — About Devi per KrishJ4856. Original photographer unconfirmed.",
+    "permittedUse": "External visual check only. No source image distributed."
+  }
+}

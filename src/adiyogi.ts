@@ -248,11 +248,11 @@ const head: Section[] = [
   [31.29, 3.42, 4, -2.25],
   [31.98, 0.09, 0.88, 0.81],
 ]
-const eyeHeight = (x: number) => 21.37 - 0.164 * (x - 2.941) ** 2 - 0.037 * (x - 2.941)
+const eyeHeight = (x: number) => 21.332 - 0.154 * (x - 2.878) ** 2 - 0.021 * (x - 2.878)
 const browHeight = (x: number) => 24.57 - 0.14 * (x - 2.87) ** 2
 const mouthHeight = (x: number) => {
-  const t = sat((x - 0.927) / 1.967)
-  return 16.469 - 0.443 * t * t * (3 - 2 * t) + 0.113 * bell(x - 2.951, 0.345) - 0.047 * bell(x, 0.366)
+  const t = sat((x - 1.301) / 1.224)
+  return 16.342 - 0.337 * t * t * (3 - 2 * t) + 0.103 * bell(x - 2.951, 0.352) - 0.019 * bell(x, 0.423)
 }
 const bridge = [
   [17.16, 0],
@@ -285,10 +285,10 @@ function face(x: number, y: number) {
   const nostril = bell(ellipse, 0.809)
   const rim = bell(ellipse - 1.13, 0.676)
   let z = 0
-  z += orbital * (-1.12 * bell(e - 0.88, 1.54) + 0.113 * bell(e + 1.04, 0.91))
-  z += eye * 1.392 * bell(e - 0.61, 0.838) + 0.045 * bell(e + 0.333, 0.24) * orbital
-  z -= eye * (0.179 * bell(e, 0.124) + 0.055 * bell(e - 1.3, 0.118))
-  z += bell(a - 2.97, 2.85) * 0.436 * bell(b, 1.47)
+  z += orbital * (-0.956 * bell(e - 1.224, 1.807) + 0.142 * bell(e + 1.05, 1.111))
+  z += eye * 1.076 * bell(e - 0.619, 0.994) + 0.078 * bell(e + 0.333, 0.311) * orbital
+  z -= eye * (0.147 * bell(e, 0.117) + 0.013 * bell(e - 1.367, 0.149))
+  z += bell(a - 2.97, 2.85) * 0.365 * bell(b, 1.644)
   z += bell(a - 4.23, 2.31) * 0.483 * bell(y - 18.68, 2.04)
   z -= bell(a - 4.64, 1.69) * 0.11 * bell(y - 16.26, 1.93)
   const rounded = 1 + 0.263 * bell(nasalY - 18.18, 0.616)
@@ -300,22 +300,22 @@ function face(x: number, y: number) {
   z += 0.084 * rim - 0.079 * bell(nasalY - 17.297, 0.124) * bell(a - 0.71, 0.913)
   z += 0.289 * bell(a, 2.31) * bell(y - 16.25, 1.79)
   z += 0.067 * bell(a - 0.464, 0.21) * bell(y - 17.31, 0.37)
-  z += mouth * (0.777 * bell(l - 0.311, 0.394) - 0.141 * bell(l, 0.141))
-  z += 0.723 * bell(a * a, 3.158) * bell(l + 0.313, 0.318)
-  z -= 0.146 * bell(a - 2.918, 0.251) * bell(l, 0.174)
-  z -= 0.212 * bell(l + 0.877, 0.278) * bell(a, 1.691)
+  z += mouth * (0.672 * bell(l - 0.327, 0.438) - 0.083 * bell(l, 0.101))
+  z += 0.834 * bell(a * a, 3.345) * bell(l + 0.311, 0.36)
+  z -= 0.187 * bell(a - 2.904, 0.309) * bell(l, 0.208)
+  z -= 0.255 * bell(l + 0.891, 0.349) * bell(a, 1.925)
   z += 0.246 * bell(y - 13.06, 1.207) * bell(a, 2.66)
   const shade =
     (1 - 0.78 * eye * bell(e, 0.136)) *
-    (1 - 0.17 * orbital * bell(e - 0.89, 1.96)) *
-    (1 - 0.544 * sat(mouth * 2) * bell(l - 0.176, 0.416)) *
-    (1 - 0.388 * sat(mouth * 3) * bell(l, 0.101)) *
+    (1 - 0.088 * orbital * bell(e - 1.394, 1.915)) *
+    (1 - 0.35 * sat(mouth * 2) * bell(l - 0.166, 0.31)) *
+    (1 - 0.41 * sat(mouth * 3) * bell(l, 0.094)) *
     (1 - 0.294 * bell(a - 1.637, 0.25) * bell(nasalY - 17.74, 0.53)) *
     (1 - 0.939 * nostril) *
     (1 + 0.204 * rim) *
-    (1 - 0.26 * bell(l + 1.036, 0.43) * bell(a, 2.12)) *
-    (1 + 0.619 * bell(l + 0.362, 0.341) * bell(a * a, 3.37)) *
-    (1 + 0.394 * eye * bell(e - 0.64, 0.51))
+    (1 - 0.375 * bell(l + 0.875, 0.291) * bell(a, 2.127)) *
+    (1 + 0.52 * bell(l + 0.334, 0.336) * bell(a * a, 3.521)) *
+    (1 + 0.66 * eye * bell(e - 0.718, 0.738))
   return [z, shade]
 }
 
@@ -422,15 +422,15 @@ function torsoPoint(angle: number, y: number): SurfacePoint {
   // The throat flares into a broad clavicular shelf. Deltoid insertion
   // and sternum catch separate glints on either side of the midline.
   const neck =
-    bell(a - y * 0.305, 1.43) * 0.344 * bell(y - 11.58, 4.49) +
-    0.261 * bell(x, 0.81) * bell(y - 10.04, 3.81) -
-    0.217 * bell(x, 0.63) * bell(y - 6.58, 1.03)
+    bell(a - y * 0.305, 1.43) * 0.434 * bell(y - 11.58, 4.49) +
+    0.387 * bell(x, 0.572) * bell(y - 9.017, 3.911) -
+    0.222 * bell(x, 0.881) * bell(y - 6.81, 0.796)
   const collar = 0.19 * bell(y - 0.071 * a - 5.38, 0.78) * bell(a - 6.28, 4.87)
   const chest =
     0.714 * bell(a - 7.81, 4.46) * bell(y - 2.59, 3.36) - 0.207 * bell(x, 1.58) * bell(y - 2.16, 2.99)
   const shoulder =
     0.96 * bell(a - 16.81, 3.27) * bell(y - 3.382, 2.39) -
-    0.672 * bell(a - 14.571 + 0.394 * y, 1.167) * bell(y - 2.103, 3.21)
+    0.923 * bell(a - 14.571 + 0.394 * y, 0.958) * bell(y - 2.103, 3.21)
   return [x, y, z + sat(c * 2) * (neck + collar + chest + shoulder), 1 - 0.19 * sat((y - 9) / 6)]
 }
 function torso(s: Batch) {
@@ -735,7 +735,10 @@ const pavilionZ = 25,
   planScale = 1.52,
   apronEnd = 64,
   rise = 0.103,
-  treads = 6
+  treads = 6,
+  railOffsets = [2.58, 3.18],
+  markerX = -3.856,
+  markerOffset = 5.572
 /** Collision and standing height share the same local axes and stair dimensions. */
 export function adiyogiHeight(x: number, z: number, detailed = true) {
   if (!detailed) return 0
@@ -756,10 +759,12 @@ export function adiyogiBlocked(x: number, z: number, detailed = true) {
   const dx = abs(x) / planScale,
     dz = (z - pavilionZ) / planScale
   if (dx < 5.41 && abs(dz) < 3.78) return true
+  if (abs(x / planScale - markerX) < 0.398 && abs(dz - markerOffset) < 0.396) return true
+  if (dz >= 3.78 && dz < 5.979 && railOffsets.some((a) => abs(dx - a) < 0.188)) return true
   if (abs(dz - 6.46) < 0.22 && dx > 0.325 && dx < 3.33) return true
-  if (dz < 2.7 || dz > 6.38 || dx > 19.18) return false
+  if (dz < 0.14 || dz > 6.38 || dx > 19.18) return false
   for (let i = 0; i < 6; i++)
-    for (let j = 0; j < 3; j++) {
+    for (let j = -2; j < 3; j++) {
       if (abs(dx - 4.82 - 2.76 * i) < 0.48 && abs(dz - 3.23 - 1.29 * j) < 0.48) return true
     }
   return false
@@ -818,45 +823,92 @@ function forecourt(fine: boolean) {
   f.box(podium, 0, top + 0.018, z, 10.2, 0.038, 7.48, 3.5)
   for (const d of [-1, 1]) {
     for (let i = 0; i < 6; i++)
-      for (let j = 0; j < 3; j++) {
+      for (let j = -2; j < 3; j++) {
         const x = d * (4.82 + i * 2.76),
           zz = z + 3.23 + j * 1.29,
-          h = top - min(2 * j, 5) * rise,
+          h = adiyogiHeight(x * planScale, z + (zz - z) * planScale),
           first = f.group.children.length
-        dressed(paving, x, h + 0.221, zz, 0.39, 0.7, 0.4, 0.019)
-        dressed(stairs, x, h + 0.576, zz, 0.428, 0.058, 0.438)
+        // Raised hood and two inward scrolls appear on the dressed
+        // stone posts in the west view. Keep the carving in relief.
+        dressed(paving, x, h + 0.326, zz, 0.39, 0.766, 0.4, 0.019)
+        dressed(stairs, x, h + 0.736, zz, 0.428, 0.054, 0.438)
         if (fine) {
-          f.box(roof, x, h + 0.526, zz, 0.392, 0.017, 0.405)
-          f.box(stairs, x, h + 0.492, zz, 0.407, 0.034, 0.422)
-          f.box(stairs, x, h + 0.264, zz + 0.205, 0.287, 0.39, 0.02)
-          f.box(dark, x, h + 0.264, zz + 0.213, 0.261, 0.357, 0.012)
-          f.box(stairs, x, h + 0.043, zz + 0.201, 0.3, 0.029, 0.019)
-          f.box(paving, x, h + 0.264, zz + 0.216, 0.239, 0.334, 0.018)
-          f.box(stairs, x, h + 0.264, zz + 0.227, 0.181, 0.181, 0.016).rotation.z = PI / 4
-          f.box(paving, x, h + 0.264, zz + 0.235, 0.148, 0.148, 0.018).rotation.z = PI / 4
-          f.ball(stairs, x, h + 0.264, zz + 0.249, 0.066, 0.069, 0.034, 7)
+          f.box(roof, x, h + 0.687, zz, 0.392, 0.014, 0.405)
+          f.box(stairs, x, h + 0.664, zz, 0.407, 0.034, 0.422)
+          f.box(stairs, x, h + 0.032, zz, 0.472, 0.064, 0.466)
+          f.box(stairs, x, h + 0.09, zz, 0.41, 0.041, 0.425)
+          f.box(stairs, x, h + 0.479, zz + 0.205, 0.322, 0.328, 0.02)
+          f.box(dark, x, h + 0.479, zz + 0.213, 0.316, 0.303, 0.012)
+          f.box(paving, x, h + 0.479, zz + 0.216, 0.291, 0.287, 0.018)
+          if (i < 4) {
+            for (const side of [-1, 1]) {
+              const points = [
+                [0, 0.435],
+                [0.083, 0.544],
+                [0.06, 0.587],
+                [0, 0.601],
+              ]
+              const cap = points.map(([u, v]) => new T.Vector3(x + side * u, h + v, zz + 0.234))
+              f.add(new T.TubeGeometry(new T.CatmullRomCurve3(cap), 5, 0.011, 4), stairs)
+              const coil = [
+                [0.008, 0.471],
+                [0.034, 0.402],
+                [0.077, 0.374],
+                [0.121, 0.41],
+                [0.096, 0.447],
+                [0.073, 0.427],
+              ]
+              const path = coil.map(([u, v]) => new T.Vector3(x + side * u, h + v, zz + 0.24))
+              f.add(new T.TubeGeometry(new T.CatmullRomCurve3(path), 8, 0.016, 5), stairs)
+            }
+            f.ball(stairs, x, h + 0.529, zz + 0.229, 0.073, 0.063, 0.026, 7)
+          }
         }
         slim(first, x, zz, 0.67)
       }
-    for (const x of [3.18, 5.05]) {
+    // The outer rails continue past the landing down the side steps.
+    for (const x of railOffsets) {
       const a = x * d
-      for (let i = 0; i < 5; i++) {
-        const zz = z - 2.72 + 1.5 * i
-        f.post(bronze, a, top + 0.315, zz, 0.022, 0.63, 0.019, 8)
+      const stations = [
+        [-2.72, 0],
+        [-1.22, 0],
+        [0.28, 0],
+        [1.78, 0],
+        [3.28, 0],
+        [4.047, 0],
+        [4.93, 2],
+        [5.584, 4],
+      ]
+      for (let i = 0; i < stations.length; i++) {
+        const [along, steps] = stations[i]
+        const zz = z + along
+        const base = top - steps * rise
+        f.post(bronze, a, base + 0.341, zz, 0.022, 0.683, 0.019, 8)
         if (fine) {
-          f.post(bronze, a, top + 0.057, zz, 0.066, 0.052, 0.031, 9)
-          f.post(bronze, a, top + 0.549, zz, 0.031, 0.034, 0.035, 9)
+          f.box(stairs, a, base + 0.054, zz, 0.139, 0.116, 0.138)
+          f.box(paving, a, base + 0.123, zz, 0.151, 0.031, 0.156)
+          f.post(bronze, a, base + 0.147, zz, 0.051, 0.035, 0.031, 9)
+          f.post(bronze, a, base + 0.646, zz, 0.027, 0.031, 0.031, 9)
         }
-        f.ball(bronze, a, top + 0.631, zz, 0.042, 0.059, 0.042, 8)
+        f.post(bronze, a, base + 0.687, zz, 0.026, 0.014, 0.025, 8)
+        if (i === 0) continue
+        const [previous, back] = stations[i - 1]
+        for (const level of [0.231, 0.422, 0.634]) {
+          const r = level > 0.5 ? 0.015 : 0.009
+          f.rod(bronze, [a, top - back * rise + level, z + previous], [a, base + level, zz], r, r, 7)
+        }
       }
-      for (let i = 0; i < 3; i++)
-        f.rod(bronze, [a, top + 0.12 + 0.212 * i, z - 2.72], [a, top + 0.12 + 0.212 * i, z + 3.28], 0.013)
     }
     // The triangular railing sits in front of the steps in both front
     // photographs. Its center is open to keep the existing approach clear.
     const railZ = z + 6.46
     for (let i = 0; i < 3; i++) {
       const xx = d * (0.55 + i * 1.29)
+      if (fine) {
+        dressed(stairs, xx, 0.122, railZ, 0.147, 0.154, 0.151)
+        f.box(paving, xx, 0.191, railZ, 0.163, 0.041, 0.164)
+        f.box(paving, xx, 0.076, railZ, 0.171, 0.041, 0.181)
+      }
       f.lathe(
         bronze,
         xx,
@@ -875,13 +927,13 @@ function forecourt(fine: boolean) {
         10,
       )
       if (i < 2) {
-        for (const h of [0.168, 0.435])
+        for (const h of [0.231, 0.479])
           f.rod(bronze, [xx, h, railZ], [xx + 1.29 * d, h, railZ], 0.012, 0.012, 6)
         if (fine)
           for (const k of [0.25, 0.75]) {
             const cx = xx + 1.29 * k * d
             for (const side of [-1, 1])
-              f.rod(bronze, [cx + side * 0.097, 0.168, railZ], [cx, 0.435, railZ], 0.009, 0.009, 6)
+              f.rod(bronze, [cx + side * 0.097, 0.231, railZ], [cx, 0.479, railZ], 0.009, 0.009, 6)
           }
       }
     }
@@ -908,6 +960,31 @@ function forecourt(fine: boolean) {
           f.box(paving, x, top + 0.882, zz + direction * 0.161, 0.136, 0.811, 0.006)
           f.box(bronze, x, top + 0.882, zz + direction * 0.168, 0.007, 0.786, 0.012)
         }
+        // A shield with a central boss and curling edges is visible on
+        // the two lower plinths. The fine iconography remains uncertain.
+        if (zz > z) {
+          const carving = new T.PlaneGeometry(0.312, 0.278, 24, 23)
+          const pos = carving.attributes.position
+          for (let k = 0; k < pos.count; k++) {
+            const u = pos.getX(k) / 0.156,
+              v = pos.getY(k) / 0.139
+            const a = abs(u),
+              radius = sqrt(u * u + v * v)
+            const angle = Math.atan2(u, v)
+            const petals = bell(radius - 0.68 - 0.116 * cos(angle * 8), 0.138)
+            const border = bell(radius - 0.884, 0.093)
+            const spiral = bell(sqrt((a - 0.287) ** 2 + (v - 0.192) ** 2) - 0.22, 0.118)
+            const mid = bell(u, 0.144) * bell(v - 0.023, 0.409)
+            const flare = bell(v + 0.126 - 0.388 * a, 0.112) * bell(a, 0.421)
+            const lip = bell(v + 0.332 + 0.069 * cos(9 * u), 0.119) * bell(u, 0.441)
+            const height =
+              0.037 * border + 0.03 * spiral + 0.046 * mid + 0.036 * flare + 0.027 * lip + 0.031 * petals
+            pos.setZ(k, (0.037 * bell(radius, 0.59) + height) * sat(7 * (1 - radius)))
+          }
+          carving.computeVertexNormals()
+          f.add(carving, stairs, x, top + 0.23, zz + 0.273)
+          f.box(paving, x, top + 0.23, zz + 0.26, 0.325, 0.285, 0.025)
+        }
         for (const offset of [0.423, 1.363]) dressed(stairs, x, top + offset, zz, 0.353, 0.052, 0.345)
       }
       slim(first, x, zz, 0.75)
@@ -929,6 +1006,80 @@ function forecourt(fine: boolean) {
       ],
       12,
     )
+  }
+  // Western stair marker is visible in both the daylight west view
+  // and the dated January view. The smaller body text is unresolved.
+  {
+    const x = markerX,
+      zz = z + markerOffset
+    const h = adiyogiHeight(x * planScale, z + (zz - z) * planScale)
+    const marker = surface('', 0x182627, 0.584, 0.11)
+    const folded = new T.Shape()
+    folded.moveTo(-0.087, 0.104)
+    folded.lineTo(-0.087, 1.137)
+    folded.bezierCurveTo(-0.087, 1.329, 0.087, 1.329, 0.087, 1.137)
+    folded.lineTo(0.087, 0.104)
+    folded.lineTo(0.069, 0.104)
+    folded.lineTo(0.069, 1.137)
+    folded.bezierCurveTo(0.069, 1.297, -0.069, 1.297, -0.069, 1.137)
+    folded.lineTo(-0.069, 0.104)
+    folded.closePath()
+    const panel = new T.ExtrudeGeometry(folded, {
+      depth: 0.374,
+      bevelSize: 0.004,
+      bevelThickness: 0.003,
+      bevelSegments: 1,
+      curveSegments: fine ? 11 : 4,
+    })
+    f.add(panel, marker, x - 0.187, h, zz).rotation.y = PI / 2
+    for (const d of [-1, 1]) {
+      dressed(stairs, x + 0.131 * d, h + 0.063, zz, 0.091, 0.123, 0.227)
+      f.box(bronze, x + 0.131 * d, h + 0.13, zz, 0.046, 0.015, 0.204)
+    }
+    if (fine) {
+      // Oval cartouche above the legible heading. Each letter is
+      // constructed from short strokes on the face of the curved stand.
+      f.ball(bronze, x, h + 1.072, zz + 0.096, 0.087, 0.092, 0.011, 18)
+      f.ball(paving, x, h + 1.073, zz + 0.101, 0.056, 0.059, 0.012, 18)
+      for (const d of [-1, 1]) {
+        const arc = [
+          [0.121, 1.031],
+          [0.093, 1.114],
+          [0.039, 1.163],
+          [0, 1.165],
+        ]
+        const path = arc.map(([u, v]) => new T.Vector3(x + d * u, h + v, zz + 0.096))
+        f.add(new T.TubeGeometry(new T.CatmullRomCurve3(path), 9, 0.003, 5), gold)
+      }
+      const heading = 'YOGESHWAR LINGA'
+      const glyphs: Record<string, string> = {
+        Y: '002240 2224',
+        O: '103041433414030110',
+        G: '401001031434444222',
+        E: '40000444 0232',
+        S: '400002424404',
+        H: '0004 4044 0242',
+        W: '0004224440',
+        A: '042044 1232',
+        R: '040030414202 2244',
+        L: '000444',
+        I: '0040 2024 0444',
+        N: '04004440',
+      }
+      for (const [i, letter] of [...heading].entries()) {
+        if (letter === ' ') continue
+        const center = x + (i - 7) * 0.0217
+        for (const stroke of glyphs[letter].split(' ')) {
+          const pt = (k: number) => [
+            center + (Number(stroke[k]) - 2) * 0.00381,
+            h + 0.882 - Number(stroke[k + 1]) * 0.0071,
+            zz + 0.094,
+          ]
+          for (let j = 2; j < stroke.length; j += 2) f.rod(gold, pt(j - 2), pt(j), 0.00151, 0.00151, 5)
+        }
+      }
+      f.box(bronze, x, h + 0.823, zz + 0.094, 0.296, 0.003, 0.002)
+    }
   }
   // Broad flat cornice, low cap and finial. Wall treatments remain schematic.
   dressed(dark, 0, top + 1.675, z, 5.65, 0.104, 3.36)
@@ -1004,15 +1155,19 @@ function forecourt(fine: boolean) {
     top + 2.583,
     z,
     [
-      [0.128, 0],
-      [0.096, 0.071],
-      [0.05, 0.103],
-      [0.068, 0.146],
+      [0.086, 0],
+      [0.082, 0.055],
+      [0.072, 0.083],
+      [0.071, 0.14],
+      [0.067, 0.168],
+      [0.052, 0.199],
+      [0.028, 0.219],
       [0, 0.226],
     ],
     15,
   ).scale.y = 1.34
   // The low screen rises slightly over the central figure in sojourn-adiyogi.
+  const wallStart = f.group.children.length
   const contour = new T.Shape()
   contour.moveTo(-1.89, 0)
   contour.lineTo(1.89, 0)
@@ -1046,7 +1201,8 @@ function forecourt(fine: boolean) {
       )
     }
   }
-  f.box(stairs, 0, top + 0.096, z, 3.3, 0.13, 1.5)
+  fitFrom(wallStart, new T.Matrix4().makeScale(0.963, 0.83, 1).setPosition(0, top * 0.17, 0))
+  f.box(stairs, 0, top + 0.049, z, 3.3, 0.082, 1.5)
   f.lathe(
     dark,
     0,
@@ -1087,7 +1243,8 @@ function forecourt(fine: boolean) {
     32,
   )
   f.post(bronze, 0, top + 0.481, z, 0.319, 0.028, 0.319, 32)
-  slim(lingaStart, 0, z, 0.77)
+  slim(lingaStart, 0, z, 0.426)
+  fitFrom(lingaStart, new T.Matrix4().makeScale(1, 0.47, 1).setPosition(0, top * 0.53, 0))
   if (fine) {
     // Seven low-relief figures across the back. Only count, placement
     // and the broad seated forms are resolved in the 2024 photograph.
@@ -1112,45 +1269,127 @@ function forecourt(fine: boolean) {
     })
     for (let i = -3; i <= 3; ++i) {
       const x = 0.489 * i,
-        base = top + 0.253,
+        base = top + 0.139,
         plane = z - 1.009
+      const start = f.group.children.length
+      const lean = [0.007, -0.006, 0.012, 0, 0.002, -0.007, 0.012][i + 3]
+      const raised = i === 1,
+        folded = i === -1 || i === 3
       f.add(casting.clone(), patina, x, base, plane)
-      f.ball(patina, x, base + 0.439, plane + 0.011, 0.053, 0.087, 0.036, 9)
-      f.ball(patina, x + 0.011, base + 0.517, plane + 0.009, 0.035, 0.032, 0.024, 8)
+      f.ball(patina, x + lean, base + 0.439, plane + 0.015, 0.057, 0.085, 0.044, 10)
+      f.ball(patina, x + lean + 0.003, base + 0.519, plane + 0.009, 0.027, 0.029, 0.027, 8)
+      // Raised ridges flank the shoulders and the crossed legs. These
+      // narrow elements pick up a copper reflection in raking light.
       for (const d of [-1, 1]) {
-        const trace = (coordinates: number[][], r: number, m: T.Material) => {
-          const points = coordinates.map(([u, v]) => new T.Vector3(x + d * u, base + v, plane + 0.026))
-          f.add(new T.TubeGeometry(new T.CatmullRomCurve3(points), 9, r, 6), m)
+        const trace = (coordinates: number[][], r: number, m: T.Material, depth = 0.041) => {
+          const points = coordinates.map(([u, v]) => new T.Vector3(x + d * u, base + v, plane + depth))
+          f.add(new T.TubeGeometry(new T.CatmullRomCurve3(points), 8, r, 5), m)
         }
-        const arm =
-          i === 0
+        const elbow = 0.121 + 0.01 * sin(i * 2.7)
+        const arm = raised
+          ? [
+              [0.071, 0.349],
+              [0.121, 0.493],
+              [0.094, 0.573],
+              [0, 0.624],
+            ]
+          : folded
             ? [
-                [0.069, 0.337],
-                [0.142, 0.523],
-                [0.122, 0.644],
-                [0, 0.702],
+                [0.091, 0.342],
+                [elbow, 0.249],
+                [0.093, 0.17],
+                [0, 0.157],
               ]
             : [
-                [0.089, 0.341],
-                [0.115, 0.261],
-                [0.143, 0.162],
-                [0.181, 0.108],
+                [0.09, 0.343],
+                [elbow, 0.262],
+                [0.141, 0.173],
+                [0.181, 0.105],
               ]
         trace(arm, 0.018, patina)
         trace(
           [
-            [0.164, 0.103],
-            [0.107, 0.073],
-            [0.028, 0.046],
-            [-0.057, 0.072],
+            [0.169, 0.104],
+            [0.097, 0.074],
+            [0.024, 0.046],
+            [-0.063, 0.079],
           ],
-          0.014,
+          0.017,
           bronze,
+          0.049,
         )
+        trace(
+          [
+            [0.168, 0.113],
+            [0.109, 0.115],
+            [0.042, 0.091],
+            [0.021, 0.077],
+          ],
+          0.011,
+          patina,
+          0.06,
+        )
+        trace(
+          [
+            [0.047, 0.39],
+            [0.078, 0.335],
+            [0.044, 0.28],
+            [0, 0.243],
+          ],
+          0.007,
+          bronze,
+          0.042,
+        )
+        if ((i + d) % 2 !== 0)
+          trace(
+            [
+              [0.066, 0.343],
+              [0.038, 0.233],
+              [-0.061, 0.139],
+            ],
+            0.009,
+            bronze,
+            0.043,
+          )
       }
+      const scale = raised ? 0.901 : 0.908 + 0.019 * sin(4.831 * i)
+      fitFrom(start, new T.Matrix4().makeScale(1, scale, 1).setPosition(0, base * (1 - scale), 0))
     }
-    dressed(bronze, 0, top + 0.236, z - 0.941, 3.63, 0.054, 0.185)
-    dressed(dark, 0, top + 0.165, z - 0.933, 3.691, 0.091, 0.216)
+    dressed(bronze, 0, top + 0.107, z - 0.941, 3.63, 0.054, 0.185)
+    dressed(dark, 0, top + 0.052, z - 0.933, 3.691, 0.091, 0.216)
+    // Low lamp standards align with the two gaps either side of the
+    // central figure, separate from the larger lamps at the front.
+    for (const side of [-1, 1]) {
+      f.lathe(
+        bronze,
+        side * 0.785,
+        top + 0.082,
+        -0.726 + z,
+        [
+          [0.093, 0],
+          [0.086, 0.032],
+          [0.029, 0.072],
+          [0.021, 0.217],
+          [0.051, 0.264],
+          [0.084, 0.302],
+          [0.041, 0.309],
+          [0, 0.312],
+        ],
+        12,
+      )
+      f.ball(gold, side * 0.785, top + 0.41, z - 0.726, 0.019, 0.043, 0.015, 8)
+      const arch = [
+        [0.066, 0.17],
+        [0.138, 0.291],
+        [0.117, 0.366],
+        [0.063, 0.422],
+        [0, 0.427],
+      ]
+      const points = arch.map(([u, v]) => new T.Vector3(side * u, top + v, z + 2.633))
+      f.add(new T.TubeGeometry(new T.CatmullRomCurve3(points), 9, 0.016, 6), gold)
+      f.ball(gold, side * 0.105, top + 0.247, z + 2.667, 0.026, 0.036, 0.018, 8)
+    }
+    f.ball(gold, 0, top + 0.43, z + 2.64, 0.032, 0.045, 0.025, 8)
     // The open offering bowl sits on a stepped foot in front of the posts.
     f.lathe(
       bronze,
@@ -1197,19 +1436,37 @@ function forecourt(fine: boolean) {
   // In the registered walk view paving fills the low edge of the frame.
   // Use a short overlap with the promenade so the surface has no gap.
   f.box(paving, 0, -0.024, (apronEnd - 16) / 2, 80, 0.14, apronEnd + 16, 3.1)
-  // Low fence, dark against the sculpture. Spacing is approximate.
-  if (fine)
+  // Fine, irregular stem profiles against the lower edge of the bust
+  // are visible from the west and in the January photograph.
+  if (fine) {
+    let previous: number[] | undefined
     for (let i = -85; i <= 85; i++) {
       const a = (i * PI) / 174,
         x = 23.12 * sin(a),
         zz = 12.57 * cos(a)
-      f.post(black, x, 0.52, zz, 0.023, 0.94, 0.018, 5)
-      f.post(black, x, 1.02, zz, 0.052, 0.116, 0.007, 5)
-      if (i < 85) {
-        const b = ((i + 1) * PI) / 174
-        f.rod(black, [x, 0.769, zz], [23.12 * sin(b), 0.769, 12.57 * cos(b)], 0.013, 0.013, 5)
-      }
+      const tilt = 0.041 * sin(3.67 * i) + 0.101 * sin(1.49 * i)
+      const height = 1.061 + 0.106 * sin(1.41 * i) + 0.074 * cos(2.816 * i)
+      const joint = [x + tilt * 0.23, 0.711 + 0.056 * cos(0.452 * i), zz]
+      const tip = [x + tilt, height, zz]
+      f.rod(black, [x, 0.043, zz], joint, 0.014, 0.012, 4)
+      f.rod(black, joint, tip, 0.012, 0.011, 4)
+      f.lathe(
+        black,
+        tip[0],
+        tip[1] - 0.026,
+        zz,
+        [
+          [0.011, 0],
+          [0.046, 0.075],
+          [0.038, 0.115],
+          [0.016, 0.133],
+        ],
+        5,
+      )
+      if (previous) f.rod(black, previous, joint, 0.009, 0.009, 4)
+      previous = joint
     }
+  }
   const result = f.finish()
   result.add(
     shade(0, 0, 64, 35, 0.62, 0.053),
@@ -1293,7 +1550,7 @@ function lighting(root: T.Group, intensity: { value: number }) {
         lampBank*=1.-smoothstep(2.25,2.39,q.y);
         amber+=vec3(1.,.442,.089)*(lampBank*1.31+recessed*exp(-14.*spotDistance)*3.7);
         // Reflected lamp pool on the bronze screen and at the central bowl.
-        float screen=exp(-8.4*abs(dz+1.018))*smoothstep(.837,1.216,q.y)*(1.-smoothstep(1.61,1.86,q.y));
+        float screen=exp(-8.4*abs(dz+1.018))*smoothstep(.776,.955,q.y)*(1.-smoothstep(1.459,1.732,q.y));
         float wick=exp(-26.*length(vec3(q.x,q.y-1.055,dz-2.64)));
         wick+=exp(-34.*length(vec3(q.x-1.34,q.y-1.174,dz-1.42)));
         amber+=vec3(1.,.51,.072)*screen*(1.89+2.07*exp(-2.27*q.x));
@@ -1327,10 +1584,10 @@ function lighting(root: T.Group, intensity: { value: number }) {
         float shadow=exp(-.76*max(0.,q.y-.04)*10.)*exp(-.036*pow(max(0.,q.x-21.),2.));
         float foot=exp(-3.71*max(0.,abs(dz)-6.04));
         float inset=min(1.,abs(q.x-4.82-2.76*clamp(floor((q.x-3.44)/2.76),0.,5.)));
-        float row=clamp(floor((dz-2.585)/1.29),0.,2.);
+        float row=clamp(floor((dz-2.585)/1.29),-2.,2.);
         vec2 toBollard=abs(vec2(inset,dz-3.23-1.29*row));
         float stepContact=exp(-9.7*length(max(vec2(0.),toBollard-vec2(.127,.14))));
-        float stair=1.-.67*stepContact*(1.-smoothstep(.651,.823,q.y+row*.206));
+        float stair=1.-.67*stepContact*(1.-smoothstep(.651,.823,q.y+max(0.,row)*.206));
         outgoingLight*=occlusion*(1.-.48*foot*shadow)*stair*floorAO*ledgeAO*stepAO*joints*canopyContact;
         // Sky strip reflected in the dark bronze railings. The broad, cooler
         // reflection keeps the metal separate from the rough granite.
@@ -1381,16 +1638,49 @@ function lighting(root: T.Group, intensity: { value: number }) {
           float recess=smoothstep(.412,.579,metalness);
           float bowlGlow=exp(-.36*q.x*q.x)*exp(-.17*dz*dz);
           vec3 twilightLight=outgoingLight*vec3(.77,.638,.455);
-          twilightLight*=1.-.683*column;
+          twilightLight*=1.-.326*column;
+          // The three pools visible in front of the shrine extend onto
+          // separate stair treads. Keep the outer railing metal cool.
+          float flags=exp(-.266*max(0.,dz-2.78))*smoothstep(1.22,2.51,dz);
+          float sideGlow=exp(-.761*abs(q.x-2.53)-.307*abs(dz-2.15));
+          float apronFill=exp(-.363*max(0.,q.x-3.61))*exp(-.16*max(0.,dz-2.612));
+          float treadKey=(1.814*flags*exp(-.128*q.x*q.x)+.791*sideGlow+.226*apronFill);
+          vec3 stepBounce=vec3(1.36,.676,.116)*treadKey+vec3(.092,.286,.383)*apronFill;
+          float riser=.363+.637*max(0.,plazaN.y);
+          twilightLight+=stepBounce*diffuseColor.rgb*floorAO*stepAO*stair*riser*(1.-lampMetal)*(1.-smoothstep(1.22,1.41,q.y));
+          twilightLight+=lampMetal*apronFill*(.097*skyStrip+.085*edge*stepBounce+.118*warmEdge*vec3(1.,.651,.267));
+          twilightLight+=vec3(1.088,.509,.091)*column*(.173+.74*max(0.,-sign(plazaP.x)*plazaN.x))*diffuseColor.rgb;
           twilightLight+=vec3(.158,.083,.016)*bowlGlow*(1.-smoothstep(.69,.783,q.y));
           twilightLight*=1.-.84*rear*recess;
-          float key=exp(-.743*q.x*q.x)*exp(-1.56*abs(q.y-1.359));
-          float brushing=.661+.604*fract(22.*diffuseColor.r+13.*diffuseColor.g);
-          twilightLight+=vec3(1.029,.461,.037)*screen*(1.-recess)*(.153+1.075*key)*brushing;
-          twilightLight+=vec3(.162,.063,.017)*rear*recess*pow(1.-max(0.,plazaN.z),3.);
-          twilightLight+=vec3(.341,.126,.019)*exp(-4.52*length(vec3(q.x,q.y-.916,dz-2.64)))*(1.-.916*recess);
+          float key=exp(-1.014*q.x*q.x)*exp(-1.7*abs(q.y-1.282));
+          // Reflections in the raised edges of the figures. Occluded
+          // areas remain in silhouette against the hammered screen.
+          float foldedEdge=pow(max(0.,1.-abs(plazaN.z)),1.79);
+          twilightLight+=rear*recess*vec3(.326,.144,.029)*foldedEdge*(.391+.609*max(0.,plazaN.y));
+          float brushing=.486+.889*fract(22.*diffuseColor.r+13.*diffuseColor.g);
+          twilightLight+=vec3(1.031,.437,.029)*screen*(1.-recess)*(.136+1.118*key)*brushing;
+          twilightLight+=vec3(.162,.063,.017)*rear*recess*pow(1.-clamp(plazaN.z,0.,1.),3.);
+          twilightLight+=vec3(.429,.201,.021)*exp(-4.52*length(vec3(q.x,q.y-.967,dz-2.64)))*(1.-.866*recess);
+          float lampTip=exp(-69.*length(vec3(q.x,q.y-1.128,dz-2.64)));
+          lampTip+=exp(-56.*length(vec3(q.x-.105,q.y-.933,dz-2.667)));
+          float petal=exp(-14.*length(vec3(q.x-.785,q.y-1.086,dz+.726)));
+          twilightLight+=vec3(6.67,1.866,.126)*(lampTip+.317*petal);
           twilightLight+=vec3(.021,.012,.009)*lip;
+          // Split the curved bronze reflection into a dark belly and
+          // two lit edges. The highlights turn with the viewer.
+          float offering=exp(-4.9*max(0.,length(vec2(q.x,dz-2.64))-.239));
+          twilightLight*=1.-.729*offering*smoothstep(.694,.731,q.y)*(1.-smoothstep(.912,.99,q.y));
+          float railLight=smoothstep(2.261,2.562,q.x)*smoothstep(2.191,3.099,dz);
+          twilightLight*=1.-.383*railLight*lampMetal;
+          float crest=smoothstep(3.244,3.399,q.y);
+          twilightLight+=vec3(.103,.082,.064)*crest+vec3(.816,.584,.101)*crest*pow(abs(plazaN.x),4.);
           twilightLight*=1.-.437*exp(-.673*dot(p,p))*smoothstep(.96,1.35,q.y)*(1.-smoothstep(1.66,1.82,q.y))*(1.-rear);
+          float altarAO=exp(-7.89*max(0.,length(p)-.243))*(1.-smoothstep(.758,.805,q.y));
+          twilightLight*=1.-.731*altarAO;
+          if (roughness<.28) {
+            float copperEdge=exp(-9.*abs(.29-R.y))*smoothstep(.31,.89,abs(R.x));
+            twilightLight=twilightLight*.372+copperEdge*vec3(.364,.177,.036);
+          }
           vec3 cap=vec3(.0019,.031,.047)*(.861+.863*max(0.,dot(plazaN,vec3(-.81,.58,.45))));
           twilightLight=mix(twilightLight,cap,roof);
           outgoingLight=mix(outgoingLight,twilightLight,twilight);

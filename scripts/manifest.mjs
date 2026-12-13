@@ -173,6 +173,8 @@ for (const [file, refs] of Object.entries({
     refs,
   )
 }
+entry('scripts/studies/devi-relief.ts', 'Isolated object study at arbitrary scale', 'node scripts/devicourt-relief.mjs', original,
+  ['prem-devi','devi-sanctum','relief-sangha','relief-red'])
 entry('src/spanda-pillars.ts', 'Isolated source-based architectural detail', 'node scripts/spanda-study.mjs', original, ['spanda-garden-photo'])
 for (const path of ['src/terrain.b64', 'src/terrain-motion.b64', 'data/terrain-horizon.json'])
   entry(

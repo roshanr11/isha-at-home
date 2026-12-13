@@ -7,10 +7,10 @@ import { createServer } from 'vite'
 import { open } from './browser.mjs'
 
 const args = process.argv.slice(2)
-const prior = args.includes('--before')
+const prior = args.includes('--before') ? 'a152562' : args.includes('--interim') ? '89d8304' : ''
 const integrated = args.includes('--world')
 const root = process.env.OUT || '.cache/twilight'
-const prefix = prior ? 'before' : 'after'
+const prefix = prior === '89d8304' ? 'interim' : prior ? 'before' : 'after'
 mkdirSync(root, { recursive: true })
 const camera = [[0.4127, 2.1678, 46.0506], [-0.6752, 19.3822, 0], 54.2407]
 const poses = {
@@ -22,6 +22,10 @@ const poses = {
   west: [[-19.35, 1.65, 48.763], [1.193, 15.702, 0], 56.275, 16, 1024, 768, 12],
   front: [[0, 1.65, 49.1], [0.35, 13.99, 0], 44.41, 10, 1100, 618, 12],
   late: [[0, 1.65, 49.1], [0.35, 13.99, 0], 44.41, 19, 870, 489, 12],
+  steps: [[-9.7, 1.736, 37.18], [-5.28, 0.874, 32.1], 43, 10.55, 1024, 680],
+  marker: [[-6.21, 1.736, 35.19], [-5.905, 0.99, 33.512], 48, 12, 850, 738],
+  altar: [[0, 2.35, 31.163], [0, 1.1, 24.18], 30, 18.45, 1100, 718],
+  across: [[-12.49, 1.736, 35.413], [0, 1.71, 24.08], 36, 15.544, 1024, 640],
   close: [[3.15, 1.696, 37], [0, 1.48, 24], 29, 18.45, 960, 540],
 }
 const names = args.filter((s) => !s.startsWith('--'))
@@ -36,7 +40,7 @@ const server = await createServer({
         if (prior)
           for (const f of ['src/adiyogi.ts', 'src/steel.ts'])
             if (id.endsWith('/' + f))
-              return execFileSync('git', ['show', 'a152562:' + f], { encoding: 'utf8' })
+              return execFileSync('git', ['show', prior + ':' + f], { encoding: 'utf8' })
       },
       resolveId(id) {
         if (id === '/sojourn-three.js') return id
@@ -53,14 +57,28 @@ const { instance, page, errors } = await open(1280, 854)
 try {
   if (!integrated) {
     await page.goto(url + 'smoke.html')
-    await page.evaluate(async () => {
+    await page.evaluate(async (current) => {
       const T = await import('/sojourn-three.js')
-      const { adiyogi } = await import('/src/adiyogi.ts')
+      const { adiyogi, adiyogiBlocked, adiyogiHeight } = await import('/src/adiyogi.ts')
       const { atmosphere } = await import('/src/sky.ts')
       const { lens } = await import('/src/lens.ts')
       const scene = new T.Scene()
       const light = atmosphere(scene)
       const intensity = { value: 1 }
+      if (current) {
+        for (const [x, z] of [
+          [-5.861, 33.469],
+          [3.922, 33.4],
+          [-4.833, 32.531],
+          [15.72, 26],
+        ]) {
+          if (!adiyogiBlocked(x, z) || adiyogiBlocked(x, z, false))
+            throw Error('Unexpected court gate at ' + [x, z])
+        }
+        if (adiyogiBlocked(0, 31.163) || adiyogiBlocked(-6.21, 35.19))
+          throw Error('Camera inside collision proxy')
+        if (Math.abs(adiyogiHeight(-5.861, 33.469) - 0.251) > 1e-6) throw Error('Plaque off stair')
+      }
       const bust = adiyogi(intensity)
       const field = new T.Mesh(
         new T.PlaneGeometry(400, 400),
@@ -102,7 +120,7 @@ try {
         else renderer.render(scene, cam)
         return renderer.info.render.triangles
       }
-    })
+    }, !prior)
   }
   for (const name of names.length ? names : ['january']) {
     const pose = poses[name]

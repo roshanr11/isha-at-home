@@ -557,8 +557,8 @@
   {
     "path": "src/steel.ts",
     "kind": "Procedural scene source",
-    "bytes": 12457,
-    "sha256": "a1ff9cff9e7315c9c3f6420a20c64343265aaa0a6b9a8d49355870a2fa66b42d",
+    "bytes": 13241,
+    "sha256": "937c0ec11596bae61d1f216688da9e6cd274c95c888a7b8aebca620d3b22cdcf",
     "generate": "npm run build",
     "rights": "Original project work, supplied as editable source and assets. No third-party image pixels or audio recordings included. No separate public licence granted here.",
     "sources": [
@@ -662,8 +662,8 @@
   {
     "path": "src/adiyogi.ts",
     "kind": "Procedural scene source",
-    "bytes": 59810,
-    "sha256": "1a38a0c706b4290b202857cffa37306ff976acda6ef0f93dd06fb1a129ded77f",
+    "bytes": 71767,
+    "sha256": "b39ebe04120142a14c98a024d6ebdba92db9734b21514e900d072fe1ab053810",
     "generate": "npm run build",
     "rights": "Original project work, supplied as editable source and assets. No third-party image pixels or audio recordings included. No separate public licence granted here.",
     "sources": [
@@ -847,6 +847,20 @@
     "generate": "npm run build",
     "rights": "Original project work, supplied as editable source and assets. No third-party image pixels or audio recordings included. No separate public licence granted here.",
     "sources": []
+  },
+  {
+    "path": "scripts/studies/devi-relief.ts",
+    "kind": "Isolated object study at arbitrary scale",
+    "bytes": 24834,
+    "sha256": "76edbcfcdd9742ec925a2d31ef4a9e50dce22963cbc9f6081dd3a82adb643df4",
+    "generate": "node scripts/devicourt-relief.mjs",
+    "rights": "Original project work, supplied as editable source and assets. No third-party image pixels or audio recordings included. No separate public licence granted here.",
+    "sources": [
+      "prem-devi",
+      "devi-sanctum",
+      "relief-sangha",
+      "relief-red"
+    ]
   },
   {
     "path": "src/spanda-pillars.ts",

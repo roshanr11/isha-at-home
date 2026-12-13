@@ -2232,6 +2232,53 @@
     "register": "data/dating-sources.json"
   },
   {
+    "id": "relief-red",
+    "title": "About Devi, dimly lit frontal view",
+    "publisher": "KrishJ4856 on GitHub, omarchy-linga-bhairavi-theme, crediting Isha — About Devi",
+    "url": "https://github.com/KrishJ4856/omarchy-linga-bhairavi-theme/blob/43fffca091602b2c1ccb3db348becdc1acc8ac23/backgrounds/1-devi-sanctum.jpg",
+    "originalLead": "https://isha.sadhguru.org/linga-bhairavi/global/en/about-devi",
+    "sha256": "3b7aad6fee60fce5b2a9e6d90f36c352657c510525be7dd12f172aeb1592e71d",
+    "accessed": "2026-12-14",
+    "publicationDate": null,
+    "eventDate": null,
+    "captureDate": null,
+    "location": "Unverified on the original page. Comparison restricted to object geometry.",
+    "locator": "3840 × 2160 JPEG, central figure and upper frame edge.",
+    "claims": [
+      "Red surface shows a pair of bright horizontal eyes, circular nose ornament and illuminated upper eye."
+    ],
+    "conflicts": [
+      "Heavy grading or a dark scene can obscure the top edge. The lower extent and the central red mark cannot be marked reliably."
+    ],
+    "rights": "Wallpaper photos explicitly excluded from MIT licence per ASSETS-LICENSE.md in the same revision.",
+    "attribution": "Isha — About Devi per KrishJ4856. Original photographer unconfirmed.",
+    "permittedUse": "External visual check only. No source image distributed.",
+    "register": "data/relief-sources.json"
+  },
+  {
+    "id": "relief-sangha",
+    "title": "Framed form with pale yellow surface, oblique view",
+    "publisher": "neelmani07, isha-sangha-frontend on GitHub",
+    "url": "https://github.com/neelmani07/isha-sangha-frontend/blob/9cc7fcf8873684dfcb521746341effcec2a7bdf8/public/images/ashram/devi-linga-bhairavi.webp",
+    "sha256": "617d12e0ef2e2cc9310d5f4a09fe658f0c4454c39188bc1bae2bd7077b1b3b8e",
+    "accessed": "2026-12-14",
+    "captureDate": null,
+    "eventDate": null,
+    "publicationDate": null,
+    "location": "Unconfirmed. Related to the Coimbatore leads by visible form only.",
+    "locator": "1728 × 1152 WebP, lower-right framed relief, right-hand drape and opposite wall of small lamps.",
+    "claims": [
+      "Oblique view shows projection of eyes and ring in front of recessed panel, bronze arm ornaments, three diagonal bands and draped cloth at the right."
+    ],
+    "conflicts": [
+      "No independent site, lens or capture date. Flower strands and apparent coating differ. The right foot of the frame is obscured."
+    ],
+    "rights": "Photographer and reuse terms unknown.",
+    "attribution": "Public copy from neelmani07, original unconfirmed.",
+    "permittedUse": "External visual comparison only. No image pixels retained in assets or renders.",
+    "register": "data/relief-sources.json"
+  },
+  {
     "id": "retreat-2017",
     "title": "Isha Yoga Center Retreat, June 2017",
     "publisher": "Singapore retreat template, archived by ram-manthry",
