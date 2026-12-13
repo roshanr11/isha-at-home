@@ -366,7 +366,7 @@ function lit(group: T.Group, shell = 0) {
      if(z>13. && y>3.43 && x>2.79 && x<8.72)glow=vec3(1.,.465,.26);
      if(z<2. && z>-2. && x<1.48 && y>.47)pool*=1.32;
      if(z>2.75 && z<8.4 && y<.335 && x<3.15 && axisNormal.y>.8){
-       float posts=length(max(abs(vec2(x-.775,z-6.96))-vec2(.092,.1),0.));
+       float posts=length(max(abs(vec2(x-.643,z-6.96))-vec2(.092,.1),0.));
        float bowl=max(0.,length(vec2(x,z-6.43))-.254);
        float stepEdge=length(max(vec2(x-2.645,z-3.225),0.));
        ao*=1.-.85*exp(-posts*8.)-.62*exp(-bowl*5.)-.74*exp(-stepEdge*9.);
@@ -639,8 +639,8 @@ function glimpse(f: Forms) {
     36,
   )
   for (const s of [-1, 1]) {
-    dress(f, stone, s * 0.775, 0.79, 6.96, 0.184, 0.943, 0.2, 0.008)
-    for (const h of [0.52, 0.804, 0.963, 1.147]) f.ball(bronze, s * 0.775, h, 7.062, 0.026, 0.026, 0.018, 8)
+    dress(f, stone, s * 0.643, 0.79, 6.96, 0.184, 0.943, 0.2, 0.008)
+    for (const h of [0.52, 0.804, 0.963, 1.147]) f.ball(bronze, s * 0.643, h, 7.062, 0.026, 0.026, 0.018, 8)
   }
   for (const sag of [0.223, 0.439, 0.602]) {
     // Solve a*(cosh(halfSpan/a)-1) = sag for each hanging chain.
@@ -648,18 +648,18 @@ function glimpse(f: Forms) {
       hi = 4
     for (let i = 0; i < 18; i++) {
       const a = (lo + hi) * 0.5
-      if (a * (Math.cosh(0.775 / a) - 1) > sag) lo = a
+      if (a * (Math.cosh(0.643 / a) - 1) > sag) lo = a
       else hi = a
     }
     f.rope(
       link,
       Array.from({ length: 15 }, (_, j) => {
-        const x = (0.775 * (j - 7)) / 7
+        const x = (0.643 * (j - 7)) / 7
         return [x, 0.963 - sag + hi * (Math.cosh(x / hi) - 1), 7.076]
       }),
       0.006,
     )
-    const span = 2 * hi * Math.sinh(0.775 / hi)
+    const span = 2 * hi * Math.sinh(0.643 / hi)
     const count = Math.round(span / 0.056)
     for (let k = 0; k < count; k++) {
       const x = hi * Math.asinh((((k + 0.5) / count - 0.5) * span) / hi)
@@ -729,7 +729,11 @@ export function sanctuary() {
     [0, 11.14, 0.64, 1.96, 1.96, 0.31],
     [0, 11.14, 0.64, 1.6, 0.051, 0.92],
     [0, 11.14, 0.64, 0.058, 1.4, 0.94],
-    [0, 0.885, 2.15, 2.91, 0.84, 0.136],
+    [0, 0.75, 2.958, 2.05, 0.54, 0.086],
+    ...[-2, -1, 0, 1, 2].map((i) => [i * 0.28, 0.744, 2.959, 0.187, 0.204, 1.46]),
+    ...[-1, 1].flatMap((s) =>
+      [0, 1, 2, 3, 4, 5, 6, 7, 8].map((i) => [s * 2.48, 0.549, 3.036 - i * 0.53, 0.192, 0.138, 0.963]),
+    ),
     [-6.52, 1.28, 18, 6.7, 4.9, 0.15],
     [6.52, 1.28, 18, 6.7, 4.9, 0.15],
   ]) {

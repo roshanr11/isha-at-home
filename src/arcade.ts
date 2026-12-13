@@ -22,6 +22,11 @@ uniform sampler2D mineral;
 uniform sampler2D mirrorRadiance;
 uniform float mirrorStrength;
 uniform vec2 viewSize;
+// Derivatives inside divergent branches are undefined. The caller computes
+// the sample footprint unconditionally, before choosing a surface finish.
+vec4 stoneSample(vec2 uvStone,float radius){
+ return textureLod(mineral,uvStone,log2(max(1.,radius)));
+}
 float variation(vec2 p){
  vec3 m=fract(vec3(p.xyx)*vec3(.1031,.1030,.0973));
  m+=dot(m,m.yzx+33.33);
@@ -67,7 +72,7 @@ export function illuminate(shader: T.WebGLProgramParametersWithUniforms, o: T.Me
   shader.fragmentShader =
     uniforms +
     shader.fragmentShader
-      .replace('float x=abs(local.x)', 'vec3 solar=outgoingLight; float x=abs(local.x)')
+      .replace('float x=abs(local.x)', 'vec3 solar=outgoingLight; vec3 pixel=fwidth(local); float footprint=length(pixel)*766.; float x=abs(local.x)')
       .replace('#include <opaque_fragment>', (shell ? crown : gallery) + '\n #include <opaque_fragment>')
 }
 
@@ -75,14 +80,14 @@ const gallery = `
  // Grazing highlights across the dressed voussoirs and recessed split faces.
  if(z>9.94 && z<14.3 && y>.325 && x<2.76){
    vec2 coord=abs(axisNormal.x)>.64?local.zy:local.xy;
-   float vein=texture2D(mineral,coord*1.49).g;
-   float salt=texture2D(mineral,coord*.43).r;
-   float ridges=texture2D(mineral,coord*3.2).r;
+   float vein=stoneSample(coord*1.49,footprint*1.49).g;
+   float salt=stoneSample(coord*.43,footprint*0.43).r;
+   float ridges=stoneSample(coord*3.2,footprint*3.2).r;
    float rough=clamp(.19+vein*.98+salt*.51+ridges*.51,.46,1.62);
    float graze=clamp(dot(normalize(vec3(.14,.81,-.48)),axisNormal),-.5,.54);
    if(x<1.92 && x>1.48 && y<1.652 && z<13.311){
      vec2 q=vec2(z*2.52,y*3.1);
-     float split=texture2D(mineral,q*.313+vec2(.007,ridges*.097)).r;
+     float split=stoneSample(q*.313+vec2(.007,ridges*.097),footprint*0.89).r;
      float fracture=max(.084,.87+(vein-.33)*2.73+(ridges-.37)*1.54+(split-.38)*2.94);
      float distant=smoothstep(.13,2.7,z-10.);
      outgoingLight*=rough*fracture*(1.18-.59*distant);
@@ -109,12 +114,16 @@ const gallery = `
      float glow=pow(max(0.,ray.z),9.)+.55*pow(max(0.,ray.y),4.);
      float pool=pow(.5+.5*cos(3.04*local.x),6.);
      outgoingLight*=.31+.57*line;
-     outgoingLight+=lamp*vec3(.73,.248,.067)*(.22*glow+.35*line*(.4+.66*pool));
+     outgoingLight+=lamp*vec3(.83,.318,.078)*(.23*glow+.54*line*(.42+.69*pool));
    }
    if(z>5.82 && z<7.02 && y<.604 && x<.674){
      outgoingLight*=.5;
      outgoingLight+=lamp*vec3(.65,.245,.064)*(.023+.56*pow(max(0.,ray.y),12.)+.22*pow(abs(ray.x),6.));
    }
+ }
+ if(x<2.62 && z<3.39 && y>.381 && y<.56){
+    float lampFall=exp(-7.39*(2.432-x)*(2.432-x));
+    outgoingLight+=lamp*vec3(1.83,.754,.169)*lampFall;
  }
  if(y>.7 && y<3.13 && x>1.99 && x<3.05 && z<13.75 && z>10.75){
     float wash=pow(max(0.,axisNormal.z),2.)*exp(-2.2*(x-2.28)*(x-2.28));
@@ -122,7 +131,7 @@ const gallery = `
  }
  if(y>.3 && y<.35 && z<14.47 && z>5. && x<2.1){
    float falloff=1.-.48*smoothstep(11.3,14.46,z);
-   float gleam=texture2D(mineral,local.xz*.67).g;
+   float gleam=stoneSample(local.xz*.67,footprint*0.67).g;
    outgoingLight*=falloff*(.85+.45*gleam);
  }
 
@@ -152,11 +161,11 @@ const gallery = `
      vec2 p=local.xz/vec2(1.42,1.82);
      vec2 id=floor(p+.5);
      vec2 q=abs(fract(p)-.5);
-     vec2 fw=min(fwidth(p),.16);
+     vec2 fw=min(pixel.xz/vec2(1.42,1.82),.16);
      float edge=min(q.x,q.y);
      float aa=.001+min(fw.x,fw.y)*.31;
      float grout=.23*(1.-smoothstep(.0001,.002+aa,edge))*.002/(aa+.0006);
-     float quartz=texture2D(mineral,local.xz*.196+id*.173).g;
+     float quartz=stoneSample(local.xz*.196+id*.173,footprint*0.196).g;
      float wear=.78+.72*quartz+.082*(variation(id)-.5);
      surfaceColor=mix(original,walkway?vec3(.326,.242,.183):vec3(.48,.436,.352),.81)*wear*(1.-grout);
      if(walkway){
@@ -189,9 +198,9 @@ const gallery = `
      surfaceColor=mix(vec3(.37,.142,.071),original,.56);
      incidence=vec3(.81,.514,.227);
      float nearest=min(abs(z-20.42),min(abs(z-16.83),abs(z-11.99)));
-     float wash=exp(-1.09*nearest*nearest*pow(.52+.52*y,2.)-1.48*(y-2.41)*(y-2.41));
-     direct*=.65+.52*wash;
-     fill=.48+.88*wash;
+     float wash=exp(-1.32*nearest*nearest*pow(.52+.52*y,2.)-2.48*(y-2.64)*(y-2.64));
+     direct*=.53+1.36*wash;
+     fill=.43+1.22*wash;
    }else if(carving){
      incidence=vec3(1.,.681,.213);
      surfaceColor=mix(original,original*vec3(1.25,1.35,1.61),.91);
@@ -199,8 +208,8 @@ const gallery = `
      direct*=.55;
    }else if(pillar || (x<3.29 && y>3.5)){
      vec2 slab=abs(axisNormal.y)>.5 ? local.xz : vec2((local.x+.98*local.z)*.814,local.y);
-     vec3 vein=texture2D(mineral,slab*.54).rgb;
-     vec3 mica=texture2D(mineral,slab*1.191+vein.rg*.057).rgb;
+     vec3 vein=stoneSample(slab*.54,footprint*0.54).rgb;
+     vec3 mica=stoneSample(slab*1.191+vein.rg*.057,footprint*1.191).rgb;
      float stain=vein.r;
      surfaceColor=mix(original,vec3(.312,.269,.242),.49)*(.74+.75*stain);
      float flowing=exp(-10.*abs(y-3.094))+.89*exp(-6.8*abs(y-.261));
@@ -212,9 +221,9 @@ const gallery = `
      surfaceColor+=.011*vec3(.79,.821,1.);
      surfaceColor+=vec3(.092,.092,.096)*smoothstep(.52,.71,mica.r);
      if(y<3.12){
-       float streak=texture2D(mineral,slab*vec2(1.3,.14)+.2*vein.r).g;
+       float streak=stoneSample(slab*vec2(1.3,.14)+.2*vein.r,footprint*0.707).g;
        surfaceColor*=.77+.79*streak;
-       float wash=texture2D(mineral,slab*.21+mica.rg*.03).r;
+       float wash=stoneSample(slab*.21+mica.rg*.03,footprint*0.21).r;
        surfaceColor*=.66+.82*wash;
      }
      bounceHue=vec3(1.,.487,.341);
@@ -243,16 +252,16 @@ const gallery = `
      if(tiles<.058 && x>3.237){
        float gap=abs(fract((x-3.17)/.315)-.5);
        float darkBed=smoothstep(.457,.505,gap);
-       float mottled=texture2D(mineral,local.xz*.51).g;
+       float mottled=stoneSample(local.xz*.51,footprint*0.51).g;
        mottled*=.63+.61*variation(vec2(floor((x-3.17)/.315),floor((z-9.96)/1.876)));
        surfaceColor=mix(original,vec3(.477,.241,.165),.69)*(.84+.51*mottled);
        surfaceColor*=1.-.65*darkBed;
        returned+=.13;
-       fill=2.23;
+       fill=2.33;
        bounceHue=vec3(1.,.619,.468);
      }
    }else if(y<.28 && x>2.775 && x<2.93){
-     float face=texture2D(mineral,vec2(z*.69,y*.96)).r;
+     float face=stoneSample(vec2(z*.69,y*.96),footprint*0.8).r;
      surfaceColor=vec3(.32,.252,.194)*(.7+face);
      returned+=.14;
    }else if(x>3.3 && x<5.4 && z>24.4 && z<25.92){
@@ -263,6 +272,12 @@ const gallery = `
      fill=.58;
    }
    if(x>3.2 && z<11.54 && y>.26)fill=.19;
+   if(x>2.79 && x<2.924 && abs(axisNormal.x)>.98 && y<.263){
+     float u=fract(z*.762);
+     float wear=stoneSample(vec2(.77*z,.88*y),footprint*0.81).r;
+     surfaceColor*=.62+wear;
+     returned+=.19*(.56+.54*smoothstep(.003,.015,min(u,1.-u)));
+   }
    float occ=.18+.82*smoothstep(.01,.78,sky);
    vec3 warm=incidence*direct+bounceHue*(returned*1.33+fill*occ);
    vec3 artificial=lamp*(surfaceColor*warm+gloss*vec3(1.,.59,.228));
@@ -270,13 +285,13 @@ const gallery = `
    vec3 total=artificial+daytime;
    if(path){
      vec2 p=local.xz;
-     float wear=texture2D(mineral,p*.37).g;
-     float patina=texture2D(mineral,p*.143+wear*.061).g;
-     vec2 pores=texture2D(mineral,p*1.15).rg;
+     float wear=stoneSample(p*.37,footprint*0.37).g;
+     float patina=stoneSample(p*.143+wear*.061,footprint*0.143).g;
+     vec2 pores=stoneSample(p*1.15,footprint*1.15).rg;
      vec2 grid=p/vec2(1.42,1.82);
      vec2 under=abs(fract(grid)-.5);
      float crack=min(under.x,under.y);
-     float width=clamp(.5*min(fwidth(grid.x),fwidth(grid.y)),.0005,.012);
+     float width=clamp(.5*min(pixel.x/1.42,pixel.z/1.82),.0005,.012);
      float joint=1.-smoothstep(.0003,.0012+width,crack);
      float polish=clamp(.88+(patina-.28)*2.61+(wear-.302)*2.12,.24,1.541);
      total*=clamp(.82+.36*patina+.28*pores.x,.58,1.26)*(1.-joint*.15);
@@ -307,21 +322,21 @@ const crown = `
  #ifdef FLIP_SIDED
  if(y>1.84 && y<9.86){
    vec2 p=vec2(atan(local.x,-local.z)*11.13,y);
-   float noise=texture2D(mineral,p*.34).g;
+   float noise=stoneSample(p*.34,footprint*0.34).g;
    float h=(y+.009*noise)/.081;
    float course=abs(fract(h)-.5);
    float mortar=smoothstep(.39,.49,course);
    float joint=smoothstep(.42,.5,abs(fract(p.x/.277+.5*mod(floor(h),2.))-.5));
    float burn=variation(vec2(floor(h),floor(p.x/.277)));
-   float textureValue=.76+.38*noise+.28*burn-.17*mortar-.06*joint;
-   vec3 terracotta=mix(vec3(1.301,.179,.028),vec3(2.47,.633,.098),smoothstep(2.49,6.58,y));
+   float textureValue=.74+.41*noise+.29*burn-.21*mortar-.06*joint;
+   vec3 terracotta=mix(vec3(1.341,.129,.022),vec3(2.41,.477,.063),smoothstep(2.93,6.78,y));
    outgoingLight=(solar*.37+lamp*terracotta*textureValue)*(.91+.06*sin(3.1*y));
  }else if(y<1.84 && y>.05 && z<1.){
     vec2 q=vec2(atan(local.x,-local.z)*24.,y*4.1);
     q.x+=mod(floor(q.y),2.)*.48;
     vec2 e=abs(fract(q)-.5);
     float joints=smoothstep(.429,.49,max(e.x,e.y));
-    float level=(.45+.89*variation(floor(q)))*(.31+.93*(1.-smoothstep(.25,1.61,y)));
+    float level=(.61+.98*variation(floor(q)))*(.31+.93*(1.-smoothstep(.25,1.61,y)));
     outgoingLight=lamp*vec3(.482,.165,.047)*(level+.432*joints)+solar*.23;
  }
  #else
@@ -331,9 +346,9 @@ const crown = `
    vec3 p=local*.268;
    vec3 weight=pow(abs(n),vec3(3.));
    weight/=dot(weight,vec3(1.));
-   float fleck=dot(weight,vec3(texture2D(mineral,p.yz).g,texture2D(mineral,p.xz).g,texture2D(mineral,p.xy).g));
-   float age=dot(weight,vec3(texture2D(mineral,p.yz*.31).g,texture2D(mineral,p.xz*.31).g,texture2D(mineral,p.xy*.31).g));
-   float highlight=pow(max(0.,dot(n,normalize(vec3(sign(local.x)*.58,.72,.698)))),9.);
+   float fleck=dot(weight,vec3(stoneSample(p.yz,footprint*0.268).g,stoneSample(p.xz,footprint*0.268).g,stoneSample(p.xy,footprint*0.268).g));
+   float age=dot(weight,vec3(stoneSample(p.yz*.31,footprint*0.083).g,stoneSample(p.xz*.31,footprint*0.083).g,stoneSample(p.xy*.31,footprint*0.083).g));
+   float highlight=pow(max(0.,dot(vec3(abs(n.x),n.yz),normalize(vec3(.58,.72,.698)))),9.);
    float shade=.65+.35*smoothstep(3.,8.,y);
    vec3 flood=mix(vec3(1.44,.284,.067),vec3(1.79,.946,.174),highlight);
    float grain=.57+.54*fleck+.38*age;

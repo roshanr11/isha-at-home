@@ -1,0 +1,389 @@
+{
+  "reference": "dh-night-axial",
+  "digest": "82cfc85ea1a7a950eb5f450ab05a5a23c4066f461415ddf86837e90c3f778107",
+  "renders": [
+    "renders/2026-12-14/axial.png",
+    "renders/realism/first-bake.png",
+    "renders/realism/approach.png"
+  ],
+  "units": "Mean 8-bit sRGB, rounded. Regions in pixels from the upper left, exclusive lower-right edge.",
+  "regions": [
+    {
+      "name": "dome",
+      "box": [
+        420,
+        145,
+        522,
+        208
+      ],
+      "reference": [
+        240,
+        169,
+        84
+      ],
+      "previous": [
+        233,
+        174,
+        88
+      ],
+      "firstBake": [
+        238,
+        208,
+        140
+      ],
+      "revised": [
+        234,
+        176,
+        96
+      ]
+    },
+    {
+      "name": "capital",
+      "box": [
+        96,
+        127,
+        176,
+        148
+      ],
+      "reference": [
+        106,
+        51,
+        36
+      ],
+      "previous": [
+        134,
+        86,
+        52
+      ],
+      "firstBake": [
+        93,
+        51,
+        27
+      ],
+      "revised": [
+        90,
+        51,
+        44
+      ]
+    },
+    {
+      "name": "left shaft",
+      "box": [
+        119,
+        192,
+        147,
+        422
+      ],
+      "reference": [
+        72,
+        34,
+        34
+      ],
+      "previous": [
+        169,
+        109,
+        66
+      ],
+      "firstBake": [
+        112,
+        64,
+        33
+      ],
+      "revised": [
+        76,
+        42,
+        37
+      ]
+    },
+    {
+      "name": "right shaft",
+      "box": [
+        778,
+        172,
+        797,
+        398
+      ],
+      "reference": [
+        114,
+        58,
+        40
+      ],
+      "previous": [
+        168,
+        108,
+        65
+      ],
+      "firstBake": [
+        113,
+        65,
+        33
+      ],
+      "revised": [
+        107,
+        62,
+        47
+      ]
+    },
+    {
+      "name": "inner shaft",
+      "box": [
+        623,
+        260,
+        644,
+        380
+      ],
+      "reference": [
+        195,
+        127,
+        69
+      ],
+      "previous": [
+        165,
+        110,
+        68
+      ],
+      "firstBake": [
+        183,
+        152,
+        109
+      ],
+      "revised": [
+        186,
+        140,
+        98
+      ]
+    },
+    {
+      "name": "roof",
+      "box": [
+        826,
+        122,
+        987,
+        183
+      ],
+      "reference": [
+        133,
+        59,
+        36
+      ],
+      "previous": [
+        121,
+        52,
+        23
+      ],
+      "firstBake": [
+        42,
+        5,
+        2
+      ],
+      "revised": [
+        104,
+        45,
+        32
+      ]
+    },
+    {
+      "name": "near relief",
+      "box": [
+        896,
+        270,
+        950,
+        330
+      ],
+      "reference": [
+        223,
+        198,
+        131
+      ],
+      "previous": [
+        208,
+        166,
+        112
+      ],
+      "firstBake": [
+        236,
+        217,
+        187
+      ],
+      "revised": [
+        224,
+        194,
+        146
+      ]
+    },
+    {
+      "name": "side wall",
+      "box": [
+        850,
+        265,
+        864,
+        330
+      ],
+      "reference": [
+        192,
+        89,
+        43
+      ],
+      "previous": [
+        136,
+        42,
+        13
+      ],
+      "firstBake": [
+        229,
+        120,
+        59
+      ],
+      "revised": [
+        190,
+        73,
+        29
+      ]
+    },
+    {
+      "name": "side aisle",
+      "box": [
+        827,
+        381,
+        897,
+        436
+      ],
+      "reference": [
+        228,
+        191,
+        122
+      ],
+      "previous": [
+        215,
+        166,
+        108
+      ],
+      "firstBake": [
+        245,
+        228,
+        192
+      ],
+      "revised": [
+        231,
+        192,
+        132
+      ]
+    },
+    {
+      "name": "walkway",
+      "box": [
+        345,
+        409,
+        645,
+        520
+      ],
+      "reference": [
+        176,
+        99,
+        50
+      ],
+      "previous": [
+        177,
+        92,
+        51
+      ],
+      "firstBake": [
+        227,
+        190,
+        133
+      ],
+      "revised": [
+        179,
+        102,
+        56
+      ]
+    },
+    {
+      "name": "low center",
+      "box": [
+        343,
+        548,
+        652,
+        595
+      ],
+      "reference": [
+        137,
+        74,
+        46
+      ],
+      "previous": [
+        187,
+        101,
+        57
+      ],
+      "firstBake": [
+        200,
+        153,
+        96
+      ],
+      "revised": [
+        125,
+        64,
+        40
+      ]
+    },
+    {
+      "name": "near shadow",
+      "box": [
+        764,
+        555,
+        856,
+        590
+      ],
+      "reference": [
+        45,
+        21,
+        24
+      ],
+      "previous": [
+        178,
+        92,
+        50
+      ],
+      "firstBake": [
+        201,
+        154,
+        96
+      ],
+      "revised": [
+        58,
+        24,
+        18
+      ]
+    },
+    {
+      "name": "opening",
+      "box": [
+        415,
+        271,
+        547,
+        344
+      ],
+      "reference": [
+        165,
+        83,
+        40
+      ],
+      "previous": [
+        132,
+        84,
+        49
+      ],
+      "firstBake": [
+        136,
+        91,
+        55
+      ],
+      "revised": [
+        153,
+        96,
+        62
+      ]
+    }
+  ]
+}

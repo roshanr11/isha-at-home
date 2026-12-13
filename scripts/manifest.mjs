@@ -66,17 +66,47 @@ entry(
 )
 for (const file of fs.readdirSync('public/materials').sort()) {
   const atlas = file === 'arcade.webp'
+  const transport = ['court.webp', 'bounce.webp'].includes(file)
+  const authored = ['gneiss.webp', 'figures.webp'].includes(file)
+  const foliage = ['woodland.webp', 'coconut.webp', 'twig.webp', 'pasture.webp', 'tilth.webp'].includes(
+    file,
+  )
   entry(
     'public/materials/' + file,
-    atlas ? 'Area light visibility, occlusion and open-sky atlas' : 'Generated material',
-    atlas
-      ? 'node scripts/cycles/export.mjs && .venv/bin/python scripts/bake.py'
-      : '.venv/bin/python scripts/materials.py',
-    original,
+    authored
+      ? 'AI-generated illustrative material master'
+      : transport
+        ? 'Direct irradiance, diffuse bounce and visibility'
+        : atlas
+          ? 'Area light visibility, occlusion and open-sky atlas'
+          : 'Generated material',
+    authored
+      ? 'Use the checked-in WebP master and see research/realism.md'
+      : transport
+        ? 'node scripts/cycles/export.mjs && .venv/bin/python scripts/transport.py'
+        : foliage
+          ? '.venv/bin/python scripts/generate-canopy.py'
+          : atlas
+            ? 'node scripts/cycles/export.mjs && .venv/bin/python scripts/bake.py'
+            : '.venv/bin/python scripts/materials.py',
+    authored
+      ? 'Generated specifically for this model. No source photo pixels. Illustrative, no evidence status.'
+      : original,
   )
 }
+entry('src/relief.b64', 'Shallow displacement samples', 'node scripts/relief.mjs', original)
+entry(
+  'src/lighting.json',
+  'Bake mesh digest and batch offsets',
+  'node scripts/cycles/export.mjs && .venv/bin/python scripts/transport.py',
+  original,
+)
 for (const [file, refs] of Object.entries({
   dhyanalinga: ['dh-night-axial', 'dh-portal-close', 'ta-dhyanalinga'],
+  masonry: ['dh-night-axial', 'ta-dhyanalinga'],
+  arcade: ['dh-night-axial'],
+  lens: [],
+  floor: [],
   nandi: ['dh-tour-2026'],
   workshop: ['ta-construction'],
   devi: ['devi-ritual', 'osm-campus'],
@@ -114,8 +144,8 @@ for (const path of ['data/landmarks.json', 'data/routes.json'])
     '© OpenStreetMap contributors, ODbL 1.0. See research/geo.md and research/isha-tour-MIT.txt.',
     ['osm-anchor', 'osm-campus'],
   )
-for (const path of ['scripts/cycles/render.py', 'scripts/cycles/lens.py'])
-  entry(path, 'Offline renderer', 'sh scripts/cycles/build.sh', original, [
+for (const path of ['scripts/cycles/render.py', 'scripts/cycles/lens.py', 'scripts/cycles/detail.py'])
+  entry(path, 'Offline renderer', 'See research/cycles-detail.md', original, [
     'dh-night-axial',
     'dh-portal-close',
   ])
@@ -139,8 +169,11 @@ record(
   renders.map((n) => ({
     path: 'renders/' + n,
     sha256: digest('renders/' + n),
-    type:
-      n.startsWith('cycles/') && !n.includes('review') ? 'Cycles reconstruction' : 'WebGL reconstruction',
+    type: n.startsWith('realism/ai-')
+      ? 'AI-generated appearance study, not a rendered frame or archival photograph'
+      : n.startsWith('cycles/') && !n.includes('review')
+        ? 'Cycles reconstruction'
+        : 'WebGL reconstruction',
   })),
 )
 console.log(
