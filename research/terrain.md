@@ -57,3 +57,20 @@ The 870 × 489 test renders isolate terrain, before building and planting occlus
 | North, Adiyogi, azimuth 353.6° | [Before](../renders/terrain/2026-12-14-north-before.png) | [After](../renders/terrain/2026-12-14-north-after.png) |
 
 Highest-value next checks are to compare the unclipped N10/N11 E076 GLO-30 tiles, independently test against SRTM, and acquire eye-level west-facing photographs from several known locations in the Dhyanalinga approach. Do not fill the missing northern relief with invented hills.
+
+## Field, woodland and district-margin pass
+
+The [first early view](../renders/06-meadow-before.png) at 09:00 IST showed repeated circular leaf clusters and a bright yellow plane, with angular solid crowns on the edge of the clearing. I replaced the foreground vegetation with four deterministically drawn varieties of tapering grass and seed heads. Crossed blades pick up changes in ground colour, local density and shade. The ground is now a continuous vertex-coloured surface. Its patchy green, red-earth and dried-grass mix extends past the camera area. The finer surface samples are concentrated near the approach. A grass-base occlusion layer, broader tree-base shading, canopy cutouts, uneven woodland margins and low scrub softened the transition to the mountain. A pass with stronger edge brightening produced light fringes. The [revised early view](../renders/06-meadow.png) uses milder edge correction.
+
+The 1995 layout and colours are **illustrative**. These are original generated textures and arrangements. Neither the tree species, the rows suggesting surrounding agriculture, the clearing nor its suitability as an actual gathering ground have been verified for that year. Background blocks are static context. The grass field is swapped out when the approach appears. Grass and distant trees use crossed cutouts that remain recognizable as planes up close. The model does not resolve individual stem collisions.
+
+The exclusion regions around public landmarks and paths were sampled against all eight current route polylines with a 2 m buffer beyond each path edge. No route left the woodland exclusion regions. The early and revised 1000 × 600 frames used Chromium with WebGL 2 on SwiftShader, view 0 and the same camera. The reported frame counts changed from 313,691 triangles and 23 draw calls to 283,505 triangles and 26 draw calls. No timing claim follows from these counts. Further profiling on a GPU is needed.
+
+The [Adiyogi context frame](../renders/adiyogi/2026-12-14/in-context.png) revealed a thin gap below the far right ridge around image column 820 at 870 × 489. A vertical skirt now closes exposed mesh edges at the district clip, leaving measured elevations intact. The [recheck](../renders/terrain/2026-12-14-margin.png) shows continuous terrain. The surface-only 360-sample angular check still passes with unchanged residuals. The skirt is an occlusion aid and cannot supply missing geographic data outside the clip.
+
+Recreate the two revised frames with the development server running.
+
+```sh
+SITE=http://localhost:5173/ node scripts/capture.mjs 06-meadow 'date=1995-01-01&hour=9'
+SITE=http://localhost:5173/ node scripts/capture.mjs terrain/2026-12-14-margin 'v=6&hour=10' 870 489
+```

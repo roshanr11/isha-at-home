@@ -118,5 +118,34 @@ export function terrain(): THREE.Group {
   const group = new THREE.Group()
   group.name = 'dem-velliangiri'
   group.add(hills)
+  // The source is clipped at the district boundary. Some disjoint sections
+  // sit behind low saddles. Seal exposed edges vertically so they cannot
+  // appear as floating slivers of hillside. Do not extrapolate a ridge.
+  const edges = new Set<number>()
+  const indices = geometry.index!.array
+  for (let i = 0; i < indices.length; i++) {
+    const a = indices[i], b = indices[i % 3 === 2 ? i - 2 : i + 1]
+    if (!edges.delete(b * count + a)) edges.add(a * count + b)
+  }
+  const wallP: number[] = [], wallN: number[] = [], wallC: number[] = [], wallUV: number[] = []
+  function edgePoint(i: number, bottom = false) {
+    wallP.push(positions[3 * i], bottom ? -300 : positions[3 * i + 1], positions[3 * i + 2])
+    wallN.push(normals[3 * i], normals[3 * i + 1], normals[3 * i + 2])
+    wallC.push(colours[3 * i], colours[3 * i + 1], colours[3 * i + 2])
+    wallUV.push(uv[2 * i], uv[2 * i + 1] + (bottom ? 1 : 0))
+  }
+  for (const pair of edges) {
+    const a = Math.floor(pair / count), b = pair % count
+    edgePoint(b); edgePoint(a); edgePoint(a, true)
+    edgePoint(b); edgePoint(a, true); edgePoint(b, true)
+  }
+  const wall = new THREE.BufferGeometry()
+  wall.setAttribute('position', new THREE.Float32BufferAttribute(wallP, 3))
+  wall.setAttribute('normal', new THREE.Float32BufferAttribute(wallN, 3))
+  wall.setAttribute('color', new THREE.Float32BufferAttribute(wallC, 3))
+  wall.setAttribute('uv', new THREE.Float32BufferAttribute(wallUV, 2))
+  const skirt = new THREE.Mesh(wall, material)
+  skirt.name = 'Clipped district margin'
+  group.add(skirt)
   return group
 }

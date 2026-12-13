@@ -2,7 +2,7 @@ import * as T from 'three'
 import {V,PI} from './forms'
 export function atmosphere(scene:T.Scene){
  const hemi=new T.HemisphereLight(0xfff7ef,0xbaa18e,1.4),sun=new T.DirectionalLight(0xffebcb,2.95)
- sun.castShadow=true;sun.shadow.mapSize.setScalar(innerWidth<700?1024:2048)
+ sun.castShadow=true;sun.shadow.mapSize.setScalar(innerWidth<700?768:1536)
  Object.assign(sun.shadow.camera,{left:-37,right:37,top:37,bottom:-37,near:3,far:240})
  sun.shadow.normalBias=.035;sun.shadow.bias=-.00017;sun.shadow.radius=2.3
  scene.add(sun,sun.target,hemi);scene.fog=new T.FogExp2(0xf3e4cf,.00024)
@@ -35,8 +35,8 @@ export function atmosphere(scene:T.Scene){
   uniforms.warm.value.set(night?0x030201:0xffcb86)
   uniforms.light.value.copy(dir)
   scene.fog!.color.copy(uniforms.rim.value);(scene.fog as T.FogExp2).density=mist?.0018:.00024
-  hemi.intensity=night?.52:1.22+high*.54;hemi.color.set(night?0x819ec2:0xfff8ee)
-  sun.intensity=night?.34:wet?.55:1.37+high*1.7;sun.color.set(night?0xbcd6ff:0xff9d54).lerp(new T.Color(0xfff1dd),night?0:high)
+  hemi.intensity=night?1.11:1.22+high*.54;hemi.color.set(night?0x91b3e6:0xfff8ee)
+  sun.intensity=night?.73:wet?.55:1.37+high*1.7;sun.color.set(night?0xc1d8ff:0xff9d54).lerp(new T.Color(0xfff1dd),night?0:high)
   sun.position.copy(focus).addScaledVector(dir,105);sun.target.position.copy(focus)
  }
 }

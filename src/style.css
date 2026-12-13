@@ -123,3 +123,5 @@ label{margin:20px 0;display:block}.options{display:grid;grid-template-columns:re
  #place{font-size:37px}#tag{font-size:9px}.caption{padding-bottom:6px}.timeline{padding-top:5px}
  #tools{display:none}#pair{top:67px}
 }
+.map span{bottom:auto;right:auto;top:10px;left:10px}
+.plaza .vignette{background:linear-gradient(180deg,#090704b5,transparent 21%,transparent 61%,#0c09052b 74%,#0b0704b8 90%,#0d0906ed),linear-gradient(35deg,#171109b0,transparent 44%)}

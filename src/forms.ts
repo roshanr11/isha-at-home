@@ -5,7 +5,8 @@ export function random(seed:number){return ()=>{seed=(Math.imul(1664525,seed)+10
 const loader=new T.TextureLoader(), maps=new Map<string,T.Texture>()
 export function texture(file:string){
  if(!maps.has(file)){
-  const t=loader.load('/materials/'+file+'.webp')
+  const url='/materials/'+file+'.webp'
+  const t=loader.load((globalThis as typeof globalThis & {localMaterials?:Record<string,string>}).localMaterials?.[url]??url)
   t.colorSpace=T.SRGBColorSpace;t.wrapS=t.wrapT=T.RepeatWrapping;t.anisotropy=4;maps.set(file,t)
  }
  return maps.get(file)!

@@ -14,7 +14,7 @@ const day=(s:string|null,def:string)=>s&&/^\d{4}-\d\d-\d\d$/.test(s)&&s>=start&&
 let date=day(q.get('date'),end),past=day(q.get('past'),'1995-01-01'),idx=Math.round(num('v',0,0,views.length-1))
 let hour=num('hour',views[idx].hour,0,23.99),wipe=num('compare',0,0,.97),speed=1
 let panel='',playTimer=0,mist=q.get('mist')==='1',highlight=q.get('changes')==='1',quiet=false,wide=idx>=6&&idx<=8
-let mode=views[idx].fly?'fly':'walk',selected=views[idx].id,festival=false
+let mode=views[idx].fly?'fly':'walk',selected=views[idx].id,festival=q.get('festival')==='1'
 const canvas=$<HTMLCanvasElement>('world')
 const noGL=q.get('map')==='1'||!canvas.getContext('webgl2',{antialias:true,preserveDrawingBuffer:true,alpha:false})
 const w=noGL?null:create(canvas)
@@ -23,7 +23,7 @@ cam.rotation.order='YXZ'
 let pivot=views[idx].aim.clone()
 function setPose(i:number){
  const v=views[i];idx=i;selected=v.id
- cam.position.copy(v.eye);cam.lookAt(v.aim);pivot.copy(v.aim)
+ cam.position.copy(v.eye);cam.lookAt(v.aim);cam.rotation.set(cam.rotation.x,cam.rotation.y,0,"YXZ");pivot.copy(v.aim)
  cam.fov=v.fov+(innerWidth/innerHeight<.74&&!v.fly?Math.min(35,(.95-innerWidth/innerHeight)*58):0)
  cam.updateProjectionMatrix();mode=v.fly?'fly':'walk'
 }
@@ -65,23 +65,26 @@ ${button('restore',Focus,'Show controls')}
 const slider=$<HTMLInputElement>('timeline')
 let toastTimer=0
 function notify(s:string){$('toast').textContent=s;$('toast').hidden=false;clearTimeout(toastTimer);toastTimer=window.setTimeout(()=>$('toast').hidden=true,3400)}
-function pose(){return [...cam.position.toArray(),cam.rotation.x,cam.rotation.y,cam.fov].map(v=>+v.toFixed(8)).join(',')}
+function pose(){return [...cam.position.toArray(),cam.rotation.x,cam.rotation.y,cam.fov].join(',')}
 function address(){
- const link=new URL(location.pathname,location.origin)
- for(const [k,v] of Object.entries({date,v:idx,cam:pose(),hour,mode,compare:wipe,past,changes:+highlight,mist:+mist}))link.searchParams.set(k,String(v))
+ const link=new URL(location.href);link.search='';link.hash=''
+ for(const [k,v] of Object.entries({date,v:idx,cam:pose(),hour,mode,compare:wipe,past,changes:+highlight,mist:+mist,festival:+festival}))link.searchParams.set(k,String(v))
  if(noGL)link.searchParams.set('map','1')
  return link.href
 }
 const heading=()=>-cam.rotation.y*180/Math.PI
+let lastFrame=""
 let pending=false,isMoving=false,settle=0
 function paint(){
  pending=false
- w?.draw(date,hour,wipe,past,mist,isMoving,highlight)
+ const frame=[phase(date).id,hour,wipe,phase(past).id,mist,isMoving,highlight,pose(),innerWidth,innerHeight,festival,date==='2017-02-24',past==='2017-02-24'].join("/")
+ if(frame!==lastFrame)w?.draw(date,hour,wipe,past,mist,isMoving,highlight,festival)
+ lastFrame=frame
  if(noGL){
   $('fallback').hidden=false
   $('fallback').innerHTML=mapSVG(date,cam.position.x,cam.position.z,heading(),wide)+'<div>Map mode · <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a></div>'
  }
- if(!isMoving)history.replaceState(null,'',address())
+ if(!isMoving&&location.protocol!=='file:')history.replaceState(null,'',address())
  document.body.dataset.ready='true'
 }
 function draw(moving=false){
@@ -107,20 +110,23 @@ function update(){
  $('now').textContent=String(asYear(date));$('divider').style.left=wipe*100+'%'
  $('drag').ariaValueNow=String(Math.round(wipe*100))
  $('safe').hidden=mode!=='walk'||!blocked(date,cam.position.x,cam.position.z)
- $('festival').hidden=!festival||!['msr-1995','adiyogi','msr-2026'].includes(e.id)
+ $('festival').hidden=!festival||!(date.startsWith('1995')||date==='2017-02-24'||date==='2026-02-15')
  $('festival').textContent=e.id==='msr-1995'?'First gathering · Layout unverified':e.id==='adiyogi'?'Mahashivratri · Unveiling, 24 Feb 2017':'Mahashivratri · Announced for 18:00 IST'
  $('ui').classList.toggle('flat',noGL)
+ $('ui').classList.toggle('plaza',selected==='adiyogi')
 }
 function close(){
  $('drawer').hidden=$('scrim').hidden=true;panel=''
  $('bottom').inert=$('tools').inert=document.querySelector('header')!.inert=false
 }
 function visit(i:number){
+ $('toast').hidden=true
  setPose(i);hour=views[i].hour
  wide=i>=6&&i<=8;close();update();draw()
  if(!visible(date,selected))notify('Site only at this date. Open History for the next change.')
 }
 function change(d:string){
+ $('toast').hidden=true
  date=day(d,date);update();draw()
  if(panel==='map')open('map')
 }
@@ -149,7 +155,7 @@ function settings(){
  ${bookmark()?'<button id="load" class="line">Restore bookmark</button>':''}
  <button class="line" id="hide">${icon(EyeOff)}Quiet mode · H</button>
  <label class="row"><input type="checkbox" id="highlight" ${highlight?'checked':''}>Outline additions since ${human(past)}</label>
- <label class="row"><input type="checkbox" id="fest" ${festival?'checked':''}>Show festival notes at festival stops</label>
+ <label class="row"><input type="checkbox" id="fest" ${festival?'checked':''}>Festival layer · select a festival date</label>
  <button class="line" data-panel="credits">Evidence & credits ${icon(ChevronRight)}</button>`
 }
 function sunPanel(){
@@ -182,9 +188,9 @@ function open(id:string){
   $('share').onclick=async()=>{try{await navigator.clipboard.writeText(address());notify('View link copied')}catch{const t=document.createElement('input');t.value=address();$('share').after(t);t.select()}}
   $('hide').onclick=toggleQuiet
   $('save').onclick=()=>{try{localStorage.setItem('isha-view',address());open('settings');notify('View saved on this device')}catch{notify('Local storage unavailable')}}
-  if(bookmark())$('load').onclick=()=>{const url=new URL(bookmark()!);if(url.origin===location.origin)location.assign(url.href)}
+  if(bookmark())$('load').onclick=()=>{const url=new URL(bookmark()!);if(url.origin===location.origin&&url.pathname===location.pathname&&url.protocol===location.protocol)location.assign(url.href)}
   $('highlight').onchange=()=>{highlight=!highlight;draw()}
-  $('fest').onchange=()=>{festival=!festival;update();if(festival)open('history')}
+  $('fest').onchange=()=>{festival=!festival;update();draw();if(festival)open('history')}
  }
 }
 $('content').onclick=ev=>{
@@ -318,4 +324,4 @@ window.onblur=()=>keys.clear()
 window.onresize=()=>{w?.resize();draw()}
 update()
 if(noGL)draw()
-else T.DefaultLoadingManager.onLoad=()=>draw()
+else T.DefaultLoadingManager.onLoad=()=>{lastFrame='';draw()}

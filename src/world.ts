@@ -6,7 +6,7 @@ import {gardens,woodland} from './grove'
 import {atmosphere} from './sky'
 import {field,paths} from './grounds'
 import {devi,deviHeight,deviBlocked} from './devi'
-import {adiyogi,adiyogiHeight,adiyogiBlocked} from './adiyogi'
+import {unveiling,adiyogi,adiyogiHeight,adiyogiBlocked} from './adiyogi'
 import {campus,campusBlocked,campusHeight} from './campus'
 import {nandi} from './nandi'
 import {toYaw} from './geo'
@@ -50,11 +50,12 @@ export function create(canvas:HTMLCanvasElement){
  const trees=place('dhyanalinga',gardens()),early=field(),remote=woodland(),mountains=terrain()
  scene.add(temple,first,trees,base.group,remote,mountains,early)
  const context=campus(),routes=paths(),bull=place('nandi',nandi()),deity=place('devi',devi(illumination)),bust=place('adiyogi',adiyogi(illumination))
- scene.add(routes,context,deity,bust,bull)
+ const garland=place('adiyogi',unveiling())
+ scene.add(routes,context,deity,bust,bull,garland)
  const hardware=renderer.getContext(),dbg=hardware.getExtension('WEBGL_debug_renderer_info')
  const gpu=dbg?hardware.getParameter(dbg.UNMASKED_RENDERER_WEBGL):'unknown'
  const low=/swiftshader|llvmpipe/i.test(gpu)
- let prev='',shadow='',scale=1
+ let shadow='',scale=1
  function resize(moving=false){
   scale=moving?(low?.48:.85):Math.min(devicePixelRatio,innerWidth<700?1.3:1.6)
   cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix()
@@ -73,10 +74,10 @@ export function create(canvas:HTMLCanvasElement){
   }
   return ray.ray.intersectPlane(new T.Plane(new V(0,1,0),0),new V())
  }
- function draw(date:string,hour:number,compare=0,past='1995-01-01',mist=false,moving=false,highlight=false){
+ function draw(date:string,hour:number,compare=0,past='1995-01-01',mist=false,moving=false,highlight=false,festival=false){
   if(moving!== (scale<.95))resize(moving)
   const day=hour>=6&&hour<18
-  renderer.shadowMap.enabled=day&&innerWidth>=570&&!(moving&&low)
+  renderer.shadowMap.enabled=true
   illumination.value=day?.16:1
   const {x,z,y}=cam.position
   const cx=Math.round(x/12)*12,cz=Math.round(z/12)*12
@@ -91,16 +92,16 @@ export function create(canvas:HTMLCanvasElement){
    bull.visible=modern&&nearby(bull,300)
    deity.visible=active(d,'devi')&&nearby(deity,440)
    bust.visible=active(d,'adiyogi')
+   garland.visible=festival&&d==='2017-02-24'
    context.visible=routes.visible=modern
    for(const c of context.children)c.visible=modern&&nearby(c,420)
    for(const c of routes.children){
     const p=c.userData.center
     c.visible=!p||Math.hypot(x-p[0],z-p[1])<(low?104:166)
    }
-   const key=[phase(d).id,cx,cz,hour].join('/')
+   const key=[phase(d).id,cx,cz,hour,garland.visible].join('/')
    if(renderer.shadowMap.enabled&&key!==shadow){renderer.shadowMap.needsUpdate=true;shadow=key}
-   const status=[d,hour,compare,mist,scale,highlight].join('-')
-   if(prev!==status)prev=status
+
    if(highlight&&d===date){
     for(const [o,id] of [[temple,'temple'],[first,'core'],[bull,'context'],[deity,'devi'],[bust,'adiyogi'],[context,'context']] as const){
      if(o.visible&&!active(past,id)){
@@ -117,7 +118,7 @@ export function create(canvas:HTMLCanvasElement){
    renderer.setScissor(0,0,innerWidth*compare,innerHeight);renderer.setScissorTest(true);paint(past);renderer.setScissorTest(false)
    if(renderer.shadowMap.enabled)shadow=''
   }
-  Object.assign(window,{stats:{gpu,triangles:renderer.info.render.triangles,drawCalls:renderer.info.render.calls,...renderer.info.memory,active:scene.children.filter(s=>s.visible&&s.name).map(s=>s.name)}})
+  Object.assign(window,{stats:{gpu,triangles:renderer.info.render.triangles,drawCalls:renderer.info.render.calls,...renderer.info.memory,garland:garland.visible,active:scene.children.filter(s=>s.visible&&s.name).map(s=>s.name)}})
  }
  return {cam,draw,resize,renderer,scene,pick}
 }

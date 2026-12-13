@@ -74,18 +74,114 @@ export function gardens(){
  return grove(82,plants,beds)
 }
 export function woodland(){
- const r=random(361),f=new Forms(),leaves=new Cards(),positions:T.Matrix4[]=[],colors:T.Color[]=[]
- for(let i=0;i<4100;i++){
-  const x=r()*1810-780,z=r()*1760-840
-  if(x>-72&&x<344&&z>-430&&z<191||x>240&&x<736&&z>130&&z<1130) continue
-  const h=5+r()*12
-  f.post(bark,x,h*.29,z,h*.041,h*.58,h*.018,5)
-  const col=new T.Color(0x405022).multiplyScalar(.55+1.4*r())
-  positions.push(new T.Matrix4().makeScale(h*.46,h*.39,h*.44).setPosition(x,h*.64,z))
-  colors.push(col)
-  if(x*x+z*z<450**2)for(let j=0;j<4;j++)leaves.put(x,h*.66,z,r()*PI,r()*6,r()*PI,h*1.28,h*1.28,col.clone().multiplyScalar(3))
+ // Distant foliage stays outside the modeled public route. Crossed cutouts
+ // preserve crown edges at a distance with fewer triangles than solid shells.
+ const r=random(361),g=new T.Group()
+ const canvas=document.createElement('canvas')
+ canvas.width=1024;canvas.height=512
+ const ctx=canvas.getContext('2d')!
+ const limb=(x:number,y:number,x2:number,y2:number,width:number,color:string)=>{
+  ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x2,y2);ctx.lineWidth=width;ctx.strokeStyle=color;ctx.stroke()
  }
- const m=new T.InstancedMesh(new T.IcosahedronGeometry(1,0),new T.MeshLambertMaterial(),positions.length)
- positions.forEach((p,i)=>{m.setMatrixAt(i,p);m.setColorAt(i,colors[i])})
- const group=f.finish();group.add(m,leaves.build());return group
+ for(let slot=0;slot<8;slot++){
+  const u=slot%4*256+128,v=(slot>>2)*256
+  ctx.save();ctx.beginPath();ctx.rect(u-127,v,254,256);ctx.clip()
+  const dy=v+128+r()*40,dx=u+r()*13-6.5
+  limb(u,v+256,dx,dy,slot===7?6:10,'#4f4032')
+  if(slot===7){
+   const y=v+65
+   limb(dx,dy,dx+1,y,5,'#504331')
+   for(let j=0;j<24;j++){
+    const side=j%2?1:-1,s=side*(30+r()*90),h=10+r()*90
+    for(let k=0;k<28;k++){
+     const t=k/28,a=dx+s*t,b=y-h*t+t*t*(20+j*4)
+     limb(a,b,a+side*6,b+8+r()*20,4,j%3?'#596538':'#3d4d2a')
+    }
+   }
+  }else{
+   const lobes:number[][]=[]
+   for(let j=0;j<19;j++){
+    const t=(j+1)/20
+    const angle=j*2.4,amp=(.65+r()*.35)*(1-.32*t)
+    const x=dx+Math.sin(angle)*amp*93,y=v+151-109*t+r()*28
+    limb(dx,dy+22*r(),x,y,2+r()*4,'#453925')
+    lobes.push([x,y,t])
+   }
+   for(const [x,y,t] of lobes){
+    const k=slot%3===2?1.23:.92
+    for(let i=0;i<104;i++){
+     const theta=r()*2*PI,radius=r()**.6*32
+     const px=x+Math.sin(theta)*radius,py=y+Math.cos(theta)*radius*.78
+     const lum=k*(.39+.31*t+.54*r()+(y-py)*.007)
+     ctx.beginPath();ctx.ellipse(px,py,3+r()*9,2+r()*6,r(),0,PI*2)
+     ctx.fillStyle='rgb('+76*lum+','+96*lum+','+56*lum+')';ctx.fill()
+    }
+   }
+  }
+  ctx.restore()
+ }
+ const tex=new T.CanvasTexture(canvas);tex.colorSpace=T.SRGBColorSpace
+ const material=new T.MeshLambertMaterial({map:tex,alphaTest:.25,alphaToCoverage:true})
+ // Counteract the dark fringe at the boundary of minified alpha cutouts.
+ material.onBeforeCompile=shader=>{
+  shader.fragmentShader=shader.fragmentShader.replace('#include <map_fragment>',
+   '#include <map_fragment>\ndiffuseColor.rgb *= 1.0 + 0.34 * (1.0 - diffuseColor.a);')
+ }
+ const positions:number[]=[],normal:number[]=[],uv:number[]=[],colors:number[]=[]
+ const feet:number[][]=[]
+ function plant(x:number,z:number,h:number,palm=false){
+  if(x>-72&&x<355&&z>-466&&z<222||x>220&&x<746&&z>105&&z<1180)return
+  const w=h*(palm?.62:.75+r()*.45),rot=r()*PI
+  const color=new T.Color(0xe6f1ff).multiplyScalar(.79+r()*.52)
+  for(let j=0;j<2;j++){
+   const a=rot+j*PI*.5,s=palm?7:Math.floor(r()*7)
+   const u=(s%4)*.25,v=s<4?.5:0
+   for(const index of [0,1,3,1,2,3,0,3,1,1,3,2]){
+    const m=index===1||index===2?.5:-.5,b=index>=2?1:0
+    positions.push(x+Math.cos(a)*m*w,b*h-.036,z+Math.sin(a)*m*w)
+    colors.push(color.r,color.g,color.b);normal.push(0,1,0)
+    uv.push(u+(m+.5)*.25,v+b*.5)
+   }
+  }
+  feet.push([x,z,w])
+ }
+ // Irregular forest margin, with a lower skirt on the edge of the meadow.
+ for(let i=0;i<4140;i++){
+  const x=r()*1570-505,z=r()*1850-765
+  if(x>350&&x<770&&z<100||x>45&&x<216&&z>230&&z<608)continue
+  const wet=.55+.22*Math.sin(x*.04+.52*Math.cos(z*.07))+.18*Math.sin(z*.083)
+  if(r()>.43+wet*.72)continue
+  plant(x,z,(4+r()*12)*(.6+.55*wet))
+ }
+ for(let i=0;i<880;i++){
+  const z=r()*660-330,x=-76-r()*145-(12+9*Math.sin(z*.087)+16*Math.sin(z*.03))
+  plant(x,z,.93+r()**1.6*(Math.min(18,-x*.117))*(.79+.28*Math.sin(z*.034)+.19*Math.sin(z*.165)))
+ }
+ // Interpretive block planting outside public paths and their safety margins.
+ for(const [x,z,cols,rows] of [[363,-307,26,20],[54,245,12,28],[785,134,15,51]])
+  for(let i=0;i<cols;i++)for(let j=0;j<rows;j++){
+   if(r()>.1)plant(x+i*10+r(),z+j*11+r(),8+5*r(),true)
+  }
+ // Transitional scrub below the main canopy breaks up the hard line of trunks.
+ for(let i=0;i<320;i++){
+  const z=r()*465-245
+  plant(-75-r()*39-12*(1+Math.sin(z*.16)),z,1.92+r()*4.61)
+ }
+ const geo=new T.BufferGeometry()
+ geo.setAttribute('position',new T.Float32BufferAttribute(positions,3))
+ geo.setAttribute('normal',new T.Float32BufferAttribute(normal,3))
+ geo.setAttribute('uv',new T.Float32BufferAttribute(uv,2))
+ geo.setAttribute('color',new T.Float32BufferAttribute(colors,3))
+ material.vertexColors=true
+ const trees=new T.Mesh(geo,material)
+ trees.castShadow=true
+ g.add(trees)
+ // Soft occlusion under each crown, including in the low-cost shadow mode.
+ const smudge=shade(0,0,1,1,.57)
+ const shadows=new T.InstancedMesh(smudge.geometry,smudge.material,feet.length)
+ const matrix=new T.Matrix4(),s=new V()
+ feet.forEach(([x,z,w],i)=>shadows.setMatrixAt(i,
+   matrix.makeRotationX(-PI/2).scale(s.set(w*2.32,w*2.32,1)).setPosition(x,.013,z)))
+ g.add(shadows)
+ return g
 }

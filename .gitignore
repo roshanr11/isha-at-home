@@ -5,3 +5,4 @@ dist/
 *.local
 .tmp*
 __pycache__/
+release/

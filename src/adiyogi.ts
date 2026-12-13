@@ -457,3 +457,18 @@ export function adiyogi(intensity={value:.16}):T.Group {
   lighting(group,intensity)
   return group
 }
+
+// The later Tamil account recalls a rudraksha garland on unveiling night.
+// The bead scale and drape are illustrative. Keep this separate from the
+// dark necklace visible in the undated photos of the finished sculpture.
+export function unveiling(){
+ const f=new Forms()
+ const seed=new T.MeshStandardMaterial({color:0x9f5426,roughness:.92})
+ const cord=new T.MeshStandardMaterial({color:0xcb854a,roughness:.72})
+ for(const s of [-1,1]){
+  const curve=new T.CatmullRomCurve3([[7.1,8.33,5.65],[6.1,6.55,9.38],[4.12,4.43,10.88],[1.99,3.11,11.11],[0,2.68,11.28]].map(([x,y,z])=>new T.Vector3(s*x,y,z)))
+  f.add(new T.TubeGeometry(curve,68,.095,7),cord)
+  curve.getSpacedPoints(32).slice(s===1?1:0).forEach(p=>f.ball(seed,p.x,p.y,p.z,.19,.17,.194,10))
+ }
+ const group=f.finish();group.name='Unveiling garland';return group
+}

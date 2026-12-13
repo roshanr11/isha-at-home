@@ -57,14 +57,14 @@ export function credits(){
  ${cite(sources.map(s=>s.id))}`
 }
 export function mapSVG(date:string,x:number,z:number,heading:number,wide=false){
- const w=wide?1310:425, ox=wide?300:72,oz=wide?480:220
+ const w=wide?1480:512, ox=wide?338:92,oz=wide?480:270
  const path=(pts:number[][])=>pts.map(p=>p.join(',')).join(' ')
  return `<svg viewBox="${-ox} ${-oz} ${w} ${w*.89}" role="img" aria-label="Campus map, true north up" class="carto">
  <rect x="${-ox}" y="${-oz}" width="${w}" height="${w}" fill="#253d33"/>
  <g stroke="#52614b" fill="none" stroke-width="${w*.0022}">${Array.from({length:18},(_,i)=>`<path d="M${-355+12*i} -490 Q${-74+i*16} -211 ${-184+i*12} -38 T${-210+i*17} 760"/>`).join('')}</g>
  ${date===end?routes.map(r=>`<polyline points="${path(r.points)}" fill="none" stroke="#b09b76" stroke-width="${Math.max(w/240,r.width)}" stroke-linecap="round"/>`).join(''):''}
  ${inventory.map(l=>l.x===null||!visible(date,l.id)||!views.find(v=>v.id===l.id)?'':`<circle cx="${l.x}" cy="${l.z}" r="${w/107}" fill="#f7d193"/>`).join('')}
- ${(wide?['adiyogi','dhyanalinga','sarpa','spanda']:['devi','dhyanalinga','nandi','sarpa','suryakund','spanda','alayam']).map(id=>{const l=site(id);return visible(date,id)?`<text x="${l.x!+w/66}" y="${l.z!+(id==='nandi'?16:-5)}" fill="#fff1d8" font-size="${w/33}">${l.name}</text>`:''}).join('')}
+ ${(wide?['adiyogi','dhyanalinga','sarpa','spanda']:['devi','dhyanalinga','nandi','sarpa','suryakund','spanda','alayam']).map(id=>{const l=site(id);return visible(date,id)?`<text text-anchor="${id==='alayam'?'end':'start'}" x="${l.x!+(id==='alayam'?-1:1)*w/66}" y="${l.z!+(id==='nandi'?20:id==='devi'?17:-6)}" fill="#fff1d8" font-size="${w/33}">${l.name}</text>`:''}).join('')}
  <g transform="translate(${x} ${z}) rotate(${heading}) scale(${w/320})"><circle r="10" fill="#e79744"/><path fill="#fff" d="M0 -9L6 6L0 3L-6 6Z"/></g>
  <text x="${w-ox-w*.06}" y="${w*.09-oz}" fill="#ffefce" font-size="${w/28}">N</text>
  </svg>`
