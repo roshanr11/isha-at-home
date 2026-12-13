@@ -1780,6 +1780,41 @@
     "type": "WebGL reconstruction"
   },
   {
+    "path": "renders/registration/trace-aisle.png",
+    "sha256": "e3b59764b2c239d1ccedd35066c70b77a4a815c140f6c188c16da50b533ea12f",
+    "type": "WebGL reconstruction"
+  },
+  {
+    "path": "renders/registration/trace-high.png",
+    "sha256": "f9ccf63c98e3e3b5027463f52b510ce7fdeedcbd3fd47255cb50c7a094fdf16f",
+    "type": "WebGL reconstruction"
+  },
+  {
+    "path": "renders/registration/trace-low.png",
+    "sha256": "0371a896408ae1d14369c268cd59bd031ae86e58a1f3035c8aa91d81ee3dced1",
+    "type": "WebGL reconstruction"
+  },
+  {
+    "path": "renders/registration/trace-return.png",
+    "sha256": "c18507d9b41dff2f0da939c4e97fb411b9418cf15aab2f5329bd867e6e6c3742",
+    "type": "WebGL reconstruction"
+  },
+  {
+    "path": "renders/registration/trace-seat.png",
+    "sha256": "fc48db9efeb93682d400f6bf1213382f63794e7397bf8e9374e580b22aa33d33",
+    "type": "WebGL reconstruction"
+  },
+  {
+    "path": "renders/registration/trace-through.png",
+    "sha256": "81befe6ee7c5d8a217b6e147ea852ba93ba62325a8fdc3bce5d5c2620cd02959",
+    "type": "WebGL reconstruction"
+  },
+  {
+    "path": "renders/registration/trace-wide.png",
+    "sha256": "513b6e65a2cf90c67e958726b8e86db769c161e35355eba939dfd4ed6294fec6",
+    "type": "WebGL reconstruction"
+  },
+  {
     "path": "renders/serpent-gate/adorned.jpg",
     "sha256": "e97104f2185b13ac9e571baf85de0e153b6d3781da38129294ff81a0b93bdcab",
     "type": "WebGL reconstruction"

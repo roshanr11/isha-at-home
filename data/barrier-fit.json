@@ -1,0 +1,285 @@
+{
+  "section": {
+    "halfSpan": 0.655525,
+    "near": 6.679668,
+    "far": 5.361137,
+    "postTop": 1.259365,
+    "square": 0.147687,
+    "vesselCenter": 6.069982,
+    "vesselLip": 0.487799,
+    "vesselRadius": 0.391579
+  },
+  "records": [
+    {
+      "source": "dh-reverse09",
+      "size": [
+        1920,
+        1080
+      ],
+      "ties": {
+        "post-x0": {
+          "target": 87,
+          "model": 78.812,
+          "delta": -8.188
+        },
+        "top-y0": {
+          "target": 668,
+          "model": 669.142,
+          "delta": 1.142
+        },
+        "foot-y0": {
+          "target": 808,
+          "model": 796.44,
+          "delta": -11.56
+        },
+        "post-x1": {
+          "target": 187,
+          "model": 188.332,
+          "delta": 1.332
+        },
+        "top-y1": {
+          "target": 666,
+          "model": 661.3,
+          "delta": -4.7
+        },
+        "foot-y1": {
+          "target": 781,
+          "model": 773.022,
+          "delta": -7.978
+        },
+        "post-x2": {
+          "target": 258,
+          "model": 254.742,
+          "delta": -3.258
+        },
+        "top-y2": {
+          "target": 673,
+          "model": 669.282,
+          "delta": -3.718
+        },
+        "foot-y2": {
+          "target": 808,
+          "model": 796.858,
+          "delta": -11.142
+        },
+        "post-x3": {
+          "target": 339,
+          "model": 343.045,
+          "delta": 4.045
+        },
+        "top-y3": {
+          "target": 668,
+          "model": 661.408,
+          "delta": -6.592
+        },
+        "foot-y3": {
+          "target": 782,
+          "model": 773.344,
+          "delta": -8.656
+        },
+        "bowl-x": {
+          "target": 208,
+          "model": 210.261,
+          "delta": 2.261
+        },
+        "bowl-y": {
+          "target": 767,
+          "model": 762.988,
+          "delta": -4.012
+        },
+        "bowl-width": {
+          "target": 94,
+          "model": 98.152,
+          "delta": 4.152
+        }
+      },
+      "rmsCoordinatePx": 6.384
+    },
+    {
+      "source": "dh-portal-close",
+      "size": [
+        1344,
+        756
+      ],
+      "ties": {
+        "Lpost-x": {
+          "target": 593,
+          "model": 596.654,
+          "delta": 3.654
+        },
+        "Lrear-x": {
+          "target": 604,
+          "model": 604.954,
+          "delta": 0.954
+        },
+        "Lrear-y": {
+          "target": 446,
+          "model": 437.756,
+          "delta": -8.244
+        },
+        "Lpost-top": {
+          "target": 341,
+          "model": 346.546,
+          "delta": 5.546
+        },
+        "Lfoot-y": {
+          "target": 461,
+          "model": 454.63,
+          "delta": -6.37
+        },
+        "Lwidth": {
+          "target": 17.6,
+          "model": 17.082,
+          "delta": -0.518
+        },
+        "Rpost-x": {
+          "target": 747,
+          "model": 748.562,
+          "delta": 1.562
+        },
+        "Rrear-x": {
+          "target": 735,
+          "model": 737.603,
+          "delta": 2.603
+        },
+        "Rrear-y": {
+          "target": 446,
+          "model": 437.618,
+          "delta": -8.382
+        },
+        "Rpost-top": {
+          "target": 341,
+          "model": 346.506,
+          "delta": 5.506
+        },
+        "Rfoot-y": {
+          "target": 461,
+          "model": 454.45,
+          "delta": -6.55
+        },
+        "Rwidth": {
+          "target": 17.6,
+          "model": 17.038,
+          "delta": -0.562
+        },
+        "dish-width": {
+          "target": 89,
+          "model": 84.873,
+          "delta": -4.127
+        },
+        "dish-y": {
+          "target": 430,
+          "model": 428.324,
+          "delta": -1.676
+        }
+      },
+      "rmsCoordinatePx": 4.831
+    },
+    {
+      "source": "dh-inner-wide",
+      "size": [
+        1000,
+        600
+      ],
+      "ties": {
+        "Lpost-x": {
+          "target": 421,
+          "model": 425.04,
+          "delta": 4.04
+        },
+        "Lrear-x": {
+          "target": 435,
+          "model": 439.193,
+          "delta": 4.193
+        },
+        "Lrear-y": {
+          "target": 537,
+          "model": 541.516,
+          "delta": 4.516
+        },
+        "Lpost-top": {
+          "target": 454,
+          "model": 450.286,
+          "delta": -3.714
+        },
+        "Lfoot-y": {
+          "target": 572,
+          "model": 570.657,
+          "delta": -1.343
+        },
+        "Lwidth": {
+          "target": 17.0,
+          "model": 17.525,
+          "delta": 0.525
+        },
+        "Rpost-x": {
+          "target": 572,
+          "model": 574.96,
+          "delta": 2.96
+        },
+        "Rrear-x": {
+          "target": 556,
+          "model": 560.807,
+          "delta": 4.807
+        },
+        "Rrear-y": {
+          "target": 537,
+          "model": 541.516,
+          "delta": 4.516
+        },
+        "Rpost-top": {
+          "target": 454,
+          "model": 450.286,
+          "delta": -3.714
+        },
+        "Rfoot-y": {
+          "target": 572,
+          "model": 570.657,
+          "delta": -1.343
+        },
+        "Rwidth": {
+          "target": 17.0,
+          "model": 17.525,
+          "delta": 0.525
+        },
+        "dish-width": {
+          "target": 79,
+          "model": 82.654,
+          "delta": 3.654
+        },
+        "dish-y": {
+          "target": 534,
+          "model": 535.675,
+          "delta": 1.675
+        }
+      },
+      "rmsCoordinatePx": 3.322
+    }
+  ],
+  "seated": [
+    {
+      "source": "dh-seated",
+      "support": "approximate visible side",
+      "photo": [
+        746,
+        286
+      ],
+      "model": [
+        758.14,
+        294.66
+      ]
+    },
+    {
+      "source": "dh-seated",
+      "support": "approximate visible side",
+      "photo": [
+        624,
+        287
+      ],
+      "model": [
+        627.28,
+        290.75
+      ]
+    }
+  ]
+}

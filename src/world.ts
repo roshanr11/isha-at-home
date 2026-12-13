@@ -1,6 +1,7 @@
 import { forecourt, forecourtBlocked } from './forecourt'
 import { chamberLight, perimeterLamps } from './chamber'
 import { reflection } from './floor'
+import { offeringVisibility } from './inside'
 import { sparseLight, backLight } from './scans'
 import { lens } from './lens'
 import * as T from 'three'
@@ -209,6 +210,7 @@ export function create(canvas: HTMLCanvasElement) {
         o.visible=era==='basin' || (era==='gallery'?arcade:
           modern && (era!=='festoon' || (!backLight.value && !lampStudy)))
       }
+      offeringVisibility.value.set(+modern,+(modern && !backLight.value && !lampStudy))
       lamps.visible = lampStudy && modern && !day
       chamberLight.value = lamps.visible ? 1 : 0
       sparseLight.value=chamber && !arcade ? 1:0

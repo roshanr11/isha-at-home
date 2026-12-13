@@ -48,6 +48,14 @@ vec3 atmosphereInHall(vec3 source, vec3 p, vec3 eye) {
   float cloud=columnLight(p,eye,vec3(2.02,2.95,.15),vec3(1.77,3.23,3.49),.0);
   float beam=columnLight(p,eye,vec3(1.74,3.36,-1.33),vec3(.79,2.96,.63),-.28);
   beam+=columnLight(p,eye,vec3(1.83,3.05,1.18),vec3(.97,3.22,.769),.36);
-  float scattering=cloud*.584+beam*2.61;
-  return source*exp(-.367*scattering)+scattering*vec3(1.112,.829,.548);
+  // Vary the optical depth with a field in the same local frame. A
+  // differential haze streak should move against the dome during travel.
+  vec3 delta=p-eye;
+  float t=clamp((1.84-eye.x)*sign(delta.x)/max(.001,abs(delta.x)),.0,1.);
+  vec3 locationOnRay=eye+t*delta;
+  FaceSample roll=sampleFace(3,locationOnRay.zy*.274,0.,.004);
+  FaceSample grain=sampleFace(0,locationOnRay.zy*vec2(.461,.708),0.,.009);
+  float swirl=clamp(.517+.34*roll.reflectance.g+.133*grain.reflectance.g,.42,1.65);
+  float scattering=(cloud*.396+beam*1.68)*swirl;
+  return source*exp(-.367*scattering)+scattering*vec3(1.124,.716,.356);
 }

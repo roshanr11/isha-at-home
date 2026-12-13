@@ -65,6 +65,12 @@ entry(
   original,
 )
 for (const file of fs.readdirSync('public/materials').sort()) {
+  if(['hall.webp','offerings.webp'].includes(file)) {
+    entry('public/materials/'+file,file==='hall.webp'?'Chamber visibility at four surface charts':'Separate visibility of temporary vessels and flowers',
+      'node scripts/cycles/export.mjs && .venv/bin/python scripts/bake-chamber.py',original,
+      ['prem-inner','sojourn-side','dh-reverse09','dh-seated'])
+    continue
+  }
   if(file==='devicourt.webp') {
     entry('public/materials/'+file,'Static courtyard transport and occlusion',
         'node scripts/devicourt.mjs geometry && .venv/bin/python scripts/bake-devicourt.py',original,
@@ -108,6 +114,9 @@ for (const file of fs.readdirSync('public/materials').sort()) {
       : original,
   )
 }
+entry('data/barrier-fit.json','Post, chain and vessel registration','OPENBLAS_NUM_THREADS=1 .venv/bin/python scripts/fit-barrier.py > data/barrier-fit.json',original,
+  ['dh-portal-close','dh-reverse09','dh-inner-wide','dh-seated'])
+entry('data/chamber-light.json','Static transport checks','sh scripts/rebuild-gallery.sh',original,['prem-inner','sojourn-side','dh-reverse09','dh-seated'])
 entry('data/seated-check.json','Oblique chamber check','OPENBLAS_NUM_THREADS=1 .venv/bin/python scripts/test-seated.py > data/seated-check.json',original,['dh-seated'])
 entry('data/chamber-initial.json','Single-view camera estimates','At d984045 run scripts/fit-basin.py',original,['prem-inner','sojourn-side','dh-reverse09'])
 entry('scripts/scans/catalog.json','CC0 asset input hashes','See research/scan-survey.md',original,['cc0-rock-surface','cc0-granite-tile','cc0-sandstone-blocks-05','cc0-red-plaster-weathered'])
@@ -124,6 +133,7 @@ entry(
 )
 for (const [file, refs] of Object.entries({
   dhyanalinga: ['dh-inner-wide', 'dh-night-axial', 'dh-portal-close', 'ta-dhyanalinga'],
+  cords: ['dh-portal-close','dh-reverse09','dh-inner-wide','dh-seated'],
   inside: ['prem-inner','sojourn-side','dh-reverse09'],
   basin: ['prem-inner','sojourn-side','dh-reverse09','ta-dhyanalinga'],
   alcoves: ['prem-inner','prem-2013','sojourn-side'],

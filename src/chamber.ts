@@ -1,5 +1,6 @@
 // The undated wide photograph shows a different lamp arrangement from the
 // view under the arch. It is a separate study, available only at the endpoint.
+import { section as rail } from '../data/barrier-fit.json'
 import * as T from 'three'
 import { Forms, random, surface } from './forms'
 export const chamberLight = { value: 0 }
@@ -14,20 +15,20 @@ export function perimeterLamps() {
   // separate from the permanent model, as do the perimeter lamps.
   for(let i=0;i<33;i++){
     const t=Math.PI*i/32
-    flowers.ball(burgundy, .52*Math.cos(t), 3.747+.421*Math.sin(t), .324, .075, .083, .091, 7)
+    flowers.ball(burgundy, .52*Math.cos(t), 3.752+.473*Math.sin(t), .162, .075, .083, .091, 7)
   }
   for(const s of [-1,1]){
     for(let j=0;j<61;j++) {
       const u=j/60
-      const y=3.799-u*3.22
+      const y=3.799-u*2.052
       const x=.542+.011*Math.sin(3.1*j)+.203*smoothFall(u)
-      flowers.ball(rng()>.13?petals:burgundy,s*x,y,.26+.97*u,.056+.019*rng(),.067,.061,6)
+      flowers.ball(rng()>.13?petals:burgundy,s*x,y,.21+.574*u,.056+.019*rng(),.067,.061,6)
     }
   }
   function smoothFall(u:number){return Math.pow(u,2.1)}
   for(let k=0;k<153;k++){
-    const a=rng()*6.2832, r=.441*Math.sqrt(rng())
-    flowers.ball(rng()>.26?petals:burgundy,r*Math.cos(a),.536+.053*rng(),6.43+r*Math.sin(a),.036,.026,.028,5)
+    const a=rng()*6.2832, r=.323*Math.sqrt(rng())
+    flowers.ball(rng()>.26?petals:burgundy,r*Math.cos(a),rail.vesselLip-.026+.04*rng(),rail.vesselCenter+r*Math.sin(a),.036,.026,.028,5)
   }
   const bulbs: number[] = []
   const add = (x: number, y: number, z: number, radius: number) => bulbs.push(x, y, z, radius)
@@ -43,12 +44,12 @@ export function perimeterLamps() {
   }
   for (const sign of [-1, 1]) {
     for (let i = 0; i < 17; i++) {
-      add(sign * .91, .376, 4 + i * .186, .019)
-      add(sign * 2.589, .513, 3.172 - i * .273, .037)
+      add(sign * .944, .37, 3.976 + i * .192, .016)
+      add(sign * 2.772, .494, 2.552 - i * .306, .027)
     }
-    for (let i = 0; i <= 14; i++) add(sign * (.45 + .151 * i), .471, 3.257, .028)
-    for (let i = 0; i <= 13; i++) add(sign * (.043 + .064 * i), .372, 7.16, .015)
-    for (let i = 0; i < 26; i++) add(sign * .932, .337, 4.12 + i * .115, .013)
+    for (let i = 0; i <= 14; i++) add(sign * (.741 + .133 * i), .485, 2.722, .026)
+    for (let i = 0; i <= 7; i++) add(sign * (.052 + .114 * i), .369, 7.096, .015)
+
   }
   const count = bulbs.length / 4
   const group = flowers.finish()

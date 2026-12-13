@@ -3,6 +3,7 @@ import { assignLighting, illuminate } from './arcade'
 import { colonnade, edgeDetails, dress } from './masonry'
 import { portal } from './portal'
 import { niches, ventedShell } from './alcoves'
+import { barrier } from './cords'
 import { basin, pool } from './basin'
 import { interior } from './inside'
 import * as T from 'three'
@@ -12,7 +13,6 @@ import {
   stone,
   dark,
   black,
-  bronze,
   gold,
   brick,
   surface,
@@ -334,60 +334,6 @@ function passage(f: Forms) {
   f.post(dark, 0, 0.356, 10.46, 0.109, 0.007, 0.113, 20).scale.x = 1.65
   f.post(stone, 0, 0.36, 10.46, 0.083, 0.005, 0.087, 20).scale.x = 1.73
   portal(f)
-}
-function barrier(f: Forms) {
-  const link = surface('', 0x704426, .54, .6)
-  // The barrier hangs in three catenaries over the shallow metal basin.
-  f.lathe(
-    link,
-    0,
-    0.322,
-    6.43,
-    [
-      [0, 0],
-      [0.21, 0],
-      [0.28, 0.045],
-      [0.43, 0.14],
-      [0.495, 0.232],
-      [0.49, 0.25],
-      [0.46, 0.246],
-      [0.41, 0.173],
-      [0.35, 0.115],
-      [0, 0.061],
-    ],
-    36,
-  )
-  for (const s of [-1, 1]) {
-    dress(f, stone, s * 0.643, 0.79, 6.96, 0.184, 0.943, 0.2, 0.008)
-    for (const h of [0.52, 0.804, 0.963, 1.147]) f.ball(bronze, s * 0.643, h, 7.062, 0.026, 0.026, 0.018, 8)
-  }
-  for (const sag of [0.223, 0.439, 0.602]) {
-    // Solve a*(cosh(halfSpan/a)-1) = sag for each hanging chain.
-    let lo = 0.1,
-      hi = 4
-    for (let i = 0; i < 18; i++) {
-      const a = (lo + hi) * 0.5
-      if (a * (Math.cosh(0.643 / a) - 1) > sag) lo = a
-      else hi = a
-    }
-    f.rope(
-      link,
-      Array.from({ length: 15 }, (_, j) => {
-        const x = (0.643 * (j - 7)) / 7
-        return [x, 0.963 - sag + hi * (Math.cosh(x / hi) - 1), 7.076]
-      }),
-      0.006,
-    )
-    const span = 2 * hi * Math.sinh(0.643 / hi)
-    const count = Math.round(span / 0.056)
-    for (let k = 0; k < count; k++) {
-      const x = hi * Math.asinh((((k + 0.5) / count - 0.5) * span) / hi)
-      const y = 0.963 - sag + hi * (Math.cosh(x / hi) - 1)
-      const mesh = f.add(new T.TorusGeometry(0.015, 0.004, 4, 10), link, x, y, 7.076)
-      mesh.scale.x = 2.06
-      mesh.rotation.set(k % 2 ? 1.117 : -0.371, 0, Math.atan(Math.sinh(x / hi)), 'ZXY')
-    }
-  }
 }
 export function sanctuary() {
   const f = new Forms()

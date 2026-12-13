@@ -1,0 +1,44 @@
+{
+  "geometry": "4ef4df322881f755f4a9616dabb37278398238efabe7e640ae5979d0e5126201",
+  "chartSize": 640,
+  "check": {
+    "floor": {
+      "samples": 277452,
+      "mean": [
+        0.88842,
+        0.91109,
+        0.8282
+      ]
+    },
+    "bank": {
+      "samples": 409600,
+      "mean": [
+        0.60853,
+        0.86534,
+        0.66107
+      ]
+    },
+    "coil": {
+      "samples": 198746,
+      "mean": [
+        0.67502,
+        0.94293,
+        0.79372
+      ]
+    },
+    "wall": {
+      "samples": 362052,
+      "mean": [
+        0.85338,
+        0.77802,
+        0.78568
+      ]
+    }
+  },
+  "stages": [
+    "basin",
+    "drum",
+    "offerings",
+    "festoon"
+  ]
+}

@@ -12,7 +12,7 @@
     "path": "public/materials/arcade.webp",
     "kind": "Area light visibility, occlusion and open-sky atlas",
     "bytes": 337610,
-    "sha256": "22b4d589b62d02f630f54b6779e10c48dfd02bdfacf5c6f890f2ed0ba9218d57",
+    "sha256": "65151b97d77894b47d3b533fee18666c53937a2d58208c08c54bcf17b1844356",
     "generate": "node scripts/cycles/export.mjs && .venv/bin/python scripts/bake.py",
     "rights": "Original project work, supplied as editable source and assets. No third-party image pixels or audio recordings included. No separate public licence granted here.",
     "sources": []
@@ -38,8 +38,8 @@
   {
     "path": "public/materials/bounce.webp",
     "kind": "Direct irradiance, diffuse bounce and visibility",
-    "bytes": 962448,
-    "sha256": "ab5a67f6256c1a97e5fd857658915efda5b566be7a4525f01268081b6f420311",
+    "bytes": 962088,
+    "sha256": "45bfb59676f0be1df23a181158ce1bf1b60c20d08780d133357d39c77111f1e9",
     "generate": "node scripts/cycles/export.mjs && .venv/bin/python scripts/transport.py",
     "rights": "Original project work, supplied as editable source and assets. No third-party image pixels or audio recordings included. No separate public licence granted here.",
     "sources": []
@@ -74,8 +74,8 @@
   {
     "path": "public/materials/court.webp",
     "kind": "Direct irradiance, diffuse bounce and visibility",
-    "bytes": 242474,
-    "sha256": "b071ed3adab70bad6e0dc64aab8a9078766c7f4cfe5214952f4d459044c519fd",
+    "bytes": 242414,
+    "sha256": "34f1eb1239f1a259e20fc0c2f97c349df044675301fe8e83347051a7d66a6435",
     "generate": "node scripts/cycles/export.mjs && .venv/bin/python scripts/transport.py",
     "rights": "Original project work, supplied as editable source and assets. No third-party image pixels or audio recordings included. No separate public licence granted here.",
     "sources": []
@@ -120,6 +120,20 @@
     "generate": ".venv/bin/python scripts/materials.py",
     "rights": "Original project work, supplied as editable source and assets. No third-party image pixels or audio recordings included. No separate public licence granted here.",
     "sources": []
+  },
+  {
+    "path": "public/materials/hall.webp",
+    "kind": "Chamber visibility at four surface charts",
+    "bytes": 461492,
+    "sha256": "e652fbcadf051fb61643bb8bcfbd25f7d55453d65534283b56052713668df724",
+    "generate": "node scripts/cycles/export.mjs && .venv/bin/python scripts/bake-chamber.py",
+    "rights": "Original project work, supplied as editable source and assets. No third-party image pixels or audio recordings included. No separate public licence granted here.",
+    "sources": [
+      "prem-inner",
+      "sojourn-side",
+      "dh-reverse09",
+      "dh-seated"
+    ]
   },
   {
     "path": "public/materials/leaves.webp",
@@ -174,6 +188,20 @@
       "cc0-granite-tile",
       "cc0-sandstone-blocks-05",
       "cc0-red-plaster-weathered"
+    ]
+  },
+  {
+    "path": "public/materials/offerings.webp",
+    "kind": "Separate visibility of temporary vessels and flowers",
+    "bytes": 148592,
+    "sha256": "74d6d9caae3c4529128558f12d1b59ba0c2396614368eabe31ccecd65efe2858",
+    "generate": "node scripts/cycles/export.mjs && .venv/bin/python scripts/bake-chamber.py",
+    "rights": "Original project work, supplied as editable source and assets. No third-party image pixels or audio recordings included. No separate public licence granted here.",
+    "sources": [
+      "prem-inner",
+      "sojourn-side",
+      "dh-reverse09",
+      "dh-seated"
     ]
   },
   {
@@ -240,6 +268,34 @@
     "sources": []
   },
   {
+    "path": "data/barrier-fit.json",
+    "kind": "Post, chain and vessel registration",
+    "bytes": 5847,
+    "sha256": "309377b405b61342dea68289dde845c2bc1a9a96521abdef8a9c7085c9ec387d",
+    "generate": "OPENBLAS_NUM_THREADS=1 .venv/bin/python scripts/fit-barrier.py > data/barrier-fit.json",
+    "rights": "Original project work, supplied as editable source and assets. No third-party image pixels or audio recordings included. No separate public licence granted here.",
+    "sources": [
+      "dh-portal-close",
+      "dh-reverse09",
+      "dh-inner-wide",
+      "dh-seated"
+    ]
+  },
+  {
+    "path": "data/chamber-light.json",
+    "kind": "Static transport checks",
+    "bytes": 677,
+    "sha256": "33d4966b28eb4ce37ec6089ceb2546c54a4639dd7cd2046e5d4cfaff85cc7a7d",
+    "generate": "sh scripts/rebuild-gallery.sh",
+    "rights": "Original project work, supplied as editable source and assets. No third-party image pixels or audio recordings included. No separate public licence granted here.",
+    "sources": [
+      "prem-inner",
+      "sojourn-side",
+      "dh-reverse09",
+      "dh-seated"
+    ]
+  },
+  {
     "path": "data/seated-check.json",
     "kind": "Oblique chamber check",
     "bytes": 2337,
@@ -280,8 +336,8 @@
   {
     "path": "src/minerals.glsl",
     "kind": "Material sampling and approximate volumetric integration",
-    "bytes": 2498,
-    "sha256": "d64afda0a3cbc8f901229ffb327de8b8e049a4b9162a58e8e535cee6b015a3e9",
+    "bytes": 2998,
+    "sha256": "3104b6a188f3a2924addfb8d97ead80503c285bf33ec3146244ef3ee7a2f59a7",
     "generate": "npm run build",
     "rights": "Original project work, supplied as editable source and assets. No third-party image pixels or audio recordings included. No separate public licence granted here.",
     "sources": [
@@ -306,8 +362,8 @@
   {
     "path": "src/sanctum.glsl",
     "kind": "Interior radiance and finish models",
-    "bytes": 13607,
-    "sha256": "334615667fa1cd1b36a0d1969b14ef6eb1c116753ee50cc0ceba59c30f5cd391",
+    "bytes": 18013,
+    "sha256": "b5d637c62c3a50fc9a8f5fd68036842aa435768716f5896598ae5f40cbe7d7ed",
     "generate": "npm run build",
     "rights": "Original project work, supplied as editable source and assets. No third-party image pixels or audio recordings included. No separate public licence granted here.",
     "sources": [
@@ -339,8 +395,8 @@
   {
     "path": "src/lighting.json",
     "kind": "Bake mesh digest and batch offsets",
-    "bytes": 728,
-    "sha256": "f7ff3a6b9ee282d9366761b50431e5737d391b1fdf3be4cefe82f1c4b5319bc8",
+    "bytes": 729,
+    "sha256": "45ed09cdaf7f7f1bb4301d744db885739dc124851680a04782daa3027b2d8e2d",
     "generate": "node scripts/cycles/export.mjs && .venv/bin/python scripts/transport.py",
     "rights": "Original project work, supplied as editable source and assets. No third-party image pixels or audio recordings included. No separate public licence granted here.",
     "sources": []
@@ -348,8 +404,8 @@
   {
     "path": "src/dhyanalinga.ts",
     "kind": "Procedural scene source",
-    "bytes": 19387,
-    "sha256": "d5d2a6ee1b97fb4135068f3f5e2d5ac4c79ee3db471f66087094a6900f037c96",
+    "bytes": 17814,
+    "sha256": "822d7d7df6ebcd73d88be09e09b148287ba4f9d374fc2dc6411c20254c6097bf",
     "generate": "npm run build",
     "rights": "Original project work, supplied as editable source and assets. No third-party image pixels or audio recordings included. No separate public licence granted here.",
     "sources": [
@@ -360,10 +416,24 @@
     ]
   },
   {
+    "path": "src/cords.ts",
+    "kind": "Procedural scene source",
+    "bytes": 2380,
+    "sha256": "3002c512b70229609b55e25439032d0167814dbfb88b6b42610373f30eae0bb2",
+    "generate": "npm run build",
+    "rights": "Original project work, supplied as editable source and assets. No third-party image pixels or audio recordings included. No separate public licence granted here.",
+    "sources": [
+      "dh-portal-close",
+      "dh-reverse09",
+      "dh-inner-wide",
+      "dh-seated"
+    ]
+  },
+  {
     "path": "src/inside.ts",
     "kind": "Procedural scene source",
-    "bytes": 1584,
-    "sha256": "c5ed1a9d3001057bceeff795ce80c7b4c5faa667bef026a22ed75b80d750e56f",
+    "bytes": 1965,
+    "sha256": "7804e81379a7df3da05e8777093389792b69469bf814b31aab6bcd033e8a1305",
     "generate": "npm run build",
     "rights": "Original project work, supplied as editable source and assets. No third-party image pixels or audio recordings included. No separate public licence granted here.",
     "sources": [
@@ -714,8 +784,8 @@
   {
     "path": "src/chamber.ts",
     "kind": "Procedural scene source",
-    "bytes": 4169,
-    "sha256": "a3b627f429e8afb4209c94d6f633bd1c7a676475e23685e7342d8aaf80fe5008",
+    "bytes": 4184,
+    "sha256": "e0c725f27cf22fec38f4c74ad21b5ed6c9b5c95d171d8eb97ea5713a44e2b0f1",
     "generate": "npm run build",
     "rights": "Original project work, supplied as editable source and assets. No third-party image pixels or audio recordings included. No separate public licence granted here.",
     "sources": [

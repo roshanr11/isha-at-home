@@ -3,7 +3,25 @@
 varying vec3 station, originalNormal, sourceEye;
 uniform float lampRows, lamp;
 uniform int finishId;
-uniform sampler2D crystal;
+uniform sampler2D crystal, hallLight, offeringLight;
+uniform vec2 offeringVisibility;
+
+// Coefficients are measured on four surface charts at their true scale.
+// Red is key visibility, green is the free fraction of a short diffuse
+// hemisphere and blue is the visibility of the light near the entrance.
+vec3 hallAccess(vec2 q,vec2 cell,float footprint) {
+  vec2 st=clamp(q,vec2(.005),vec2(.995));
+  return textureLod(hallLight,(st+cell)*.5,clamp(log2(max(1.,footprint)),0.,2.48)).rgb;
+}
+vec3 ceremony(vec2 q,float halfSheet,float footprint) {
+  if(offeringVisibility.x<.5 || max(abs(q.x-.5),abs(q.y-.5))>.5)return vec3(1.);
+  vec2 uv=vec2(q.x,(clamp(q.y,.006,.994)+halfSheet)*.5);
+  vec3 a=textureLod(offeringLight,uv,clamp(log2(max(1.,footprint)),0.,2.4)).rgb;
+  return mix(vec3(1.),a,offeringVisibility.xxy);
+}
+float irradiance(vec3 e) {
+  return .052+.229*e.g*e.g+.541*e.r+.178*e.b;
+}
 
 float mottling(vec2 p) {
   vec3 m=fract(vec3(p.xyx)*vec3(.1031,.1030,.0973));
@@ -76,7 +94,9 @@ vec3 interiorRadiance(vec3 sun,vec3 base) {
   float stand=boxEdge(p.xz-vec2(0.,3.174),vec2(.667,.726));
   float wick=nearestWick(p.xz);
   float halo=exp(-12.*wick)*(1.-low);
-  float domeBeam=exp(-.16*(p.x*p.x+(p.z-.53)*(p.z-.53)));
+  float domeBeam=exp(-.162*(p.x*p.x+(p.z-.4)*(p.z-.4)));
+  vec2 shelf=vec2(p.x+3.6,p.z+3.05)/7.2;
+  float lobeSize=texel*.117;
   if(finishId==0) {
     // Burnished black stone. Slight spatial variation in the slope
     // produces an elongated crown reflection and dark grazing flanks.
@@ -93,8 +113,19 @@ vec3 interiorRadiance(vec3 sun,vec3 base) {
     result=(dark*lap*patina+refl+.043*warm*sides+edge*vec3(.17,.104,.064))*join;
     result+=crown*crown*vec3(.292,.179,.08);
     result*=mix(1.,.018+.81*smoothstep(.0,.62,-N.z+.54*N.y),low);
-    if(backLight>.5)result=vec3(.019,.008,.0037)*patina+vec3(1.62,.91,.33)*edge*.056;
-    if(lampRows>.5)result*=vec3(.38,.196,.085);
+    if(low>.5){
+      float rimLight=max(0.,dot(N,normalize(vec3(-.093,.925,.37))));
+      result=vec3(.003,.0024,.0018)*patina+vec3(1.895,1.72,1.267)*pow(rimLight,4.6);
+      result+=vec3(.759,.604,.436)*pow(max(0.,N.z),14.);
+    }else if(backLight>.5)result=vec3(.0065,.002,.00076)*patina+vec3(.816,.38,.068)*edge*.056;
+    else {
+      float rimSpot=exp(-15.*abs(N.x-.783))*max(.0,N.z);
+      float sideGlow=.038+.127*rimSpot;
+      result*=.838+.248*grain;
+      result+=sideGlow*warm*pow(abs(N.x),4.)*smoothstep(1.71,2.3,h);
+    }
+    if(lampRows>.5)result=(result*.235+vec3(.032,.0092,.0043))*(.53+.48*grain);
+    if(distant>.1)result*=mix(vec3(1.),vec3(1.92,.728,.339),distant);
     return result*(.91+.093*grain)*(1.+distant*.34);
   } else if(finishId==2 || finishId==1 || finishId==8) {
     bool coil=finishId==2;
@@ -123,8 +154,19 @@ vec3 interiorRadiance(vec3 sun,vec3 base) {
       float darkLip=1.-hood*.67*max(.0,.62-N.y);
       result*=sideShade*ringShade*polish*darkLip;
       result+=vec3(.147,.089,.023)*pow(top,11.)*grain*ringShade;
-      if(backLight>.5)result*=vec3(.171,.131,.087)*(.79+.32*grain);
-      if(lampRows>.5)result*=vec3(.332,.174,.113);
+      if(h>1.57 && top>.24){
+        vec2 onLip=(p.xz+vec2(1.8,1.73))/vec2(3.6,4.4);
+        vec3 flux=hallAccess(onLip,vec2(0.,1.),texel*.21);
+        vec3 clothShade=ceremony(onLip,1.,texel*.21);
+        float patination=1.-.548*exp(-57.*abs(r-.526))*grain;
+        float edgeWear=.766+.23*grain+.17*clamp((broad.r-.26)*4.,-.8,1.);
+        float recess=1.-.273*exp(-57.*abs(r-1.172+.018*broad.g));
+        float vis=irradiance(flux)*(.43+.57*clothShade.b);
+        result*=mix(1.,vis*edgeWear*recess*patination,smoothstep(.24,.79,top));
+      }
+      if(backLight>.5)result*=vec3(.146,.107,.052)*(.77+.33*grain);
+      if(lampRows>.5)result*=vec3(.486,.19,.11);
+      if(distant>.1)result*=mix(vec3(1.),vec3(2.41,.778,.276),distant);
     }else if(wire) {
       result=metal*.83+vec3(.124,.053,.027)*(.55+.55*patina)+emitter*.84;
     }else{
@@ -133,18 +175,25 @@ vec3 interiorRadiance(vec3 sun,vec3 base) {
       float spark=pow(.5+.5*cos(az*4.257+1.1*ray.y),8.)*exp(-3.6*abs(ray.y-.43));
       result=metal*.342+emitter*1.27+f0*(.016+.34*horizon+spark*2.17+halo*.21)*warm;
       result*=smoothstep(-1.,.396,N.y)*.94+.06;
+      if(abs(p.x)>.7&&abs(p.x)<1.15&&p.z>2.894&&h<.62){
+        float band=pow(1.-min(1.,abs(ray.y-.36)),19.);
+        float curved=pow(max(.0,dot(ray,normalize(vec3(.2,.884,-.3)))),11.);
+        result=metal*.117+warm*f0*(.013+band*.42+curved*6.7)+emitter*1.9;
+      }
       if(backLight>.5)result*=.31;
     }
     if(low>.5) {
-      float rim=pow(top,6.)+pow(max(.0,-N.z),5.);
-      result=result*vec3(.023,.04,.059)+vec3(.513,.431,.33)*rim*domeBeam*grain;
+      float rim=pow(top,7.)*smoothstep(1.583,1.724,h)+.043*pow(max(.0,N.z),5.);
+      result=result*vec3(.009,.014,.023)+vec3(1.581,1.372,.937)*rim*domeBeam*grain;
     }
     return result*(.55+.45*scale);
   } else if(finishId==3) {
     float folds=1.+.046*sin(269.*p.x+h*.8)+.057*sin(h*142.+p.x*7.);
     float hem=1.-.49*exp(-43.*abs(h-1.608));
     result=vec3(1.97,1.352,.613)*(.57+.773*direct)*folds*hem*patina;
-    if(backLight>.5)return result*vec3(.406,.136,.014);
+    if(backLight>.5)return result*vec3(.551,.13,.008);
+    if(lampRows>.5)return result*vec3(2.71,1.24,.31);
+    if(distant>.0)return result*mix(vec3(1.),vec3(1.46,.721,.224),distant);
     return result*mix(1.,.049+1.1*max(0.,-N.z),low)*(.58+.42*scale);
   } else if(finishId==4) return vec3(.006,.002,.001);
   else if(finishId==5) {
@@ -158,7 +207,8 @@ vec3 interiorRadiance(vec3 sun,vec3 base) {
     vec3 pool=vec3(.094,.057,.026)*(.56+.447*patina);
     vec3 reflected=mix(vec3(.333,.167,.098)*(.64+.24*top),vec3(.022,.013,.011),body);
     result=mix(pool,reflected,Fresnel*ripple)+vec3(.23,.09,.011)*halo;
-    result*=.44+.56*surround;
+    vec3 flux=hallAccess(shelf,vec2(1.,0.),lobeSize);
+    result*= (.44+.56*surround)*(.21+.79*irradiance(flux));
   } else if(finishId==6 || finishId==7) {
     float shade=1.-.77*exp(-10.*max(.0,r-1.491));
     vec3 c=finishId==6 ? vec3(.856,.483,.211) : vec3(.302,.152,.061);
@@ -171,7 +221,14 @@ vec3 interiorRadiance(vec3 sun,vec3 base) {
     FaceSample slab=sampleFace(1,fract(st*.78),0.,texel/974.);
     result*=mix(vec3(1.),slab.reflectance,.389);
     if (h>.48 && p.z>2.2)result*=.925;
-    if(backLight>.5)result*=vec3(.38,.31,.186);
+    vec3 flux=hallAccess(shelf,vec2(1.,0.),lobeSize);
+    vec3 extra=ceremony(shelf,0.,lobeSize);
+    float vis=irradiance(flux)*(.176+.21*extra.g+.614*extra.r)*(.32+.68*extra.b);
+    result*=mix(.801,vis,top);
+    result+=vec3(.51,.149,.012)*halo*top;
+    if(backLight>.5)result*=vec3(.318,.238,.112);
+    if(lampRows>.5)result*=vec3(2.406,1.32,.54);
+    if(distant>.0)result*=mix(vec3(1.),vec3(2.73,1.03,.337),distant);
   } else if(finishId==9) {
     // Fractured granite and the darker inset pavement share a laying
     // direction. Respect each slab's edges instead of stamping source grout.
@@ -194,42 +251,63 @@ vec3 interiorRadiance(vec3 sun,vec3 base) {
     float inlay=1.-step(5.21,abs((cell.x+.5)*tile.x));
     inlay*=1.-step(5.14,abs((cell.y+.5)*tile.y-.121));
     float stripe=1.-smoothstep(.061,.081,abs(channel-.075));
-    float shadow=1.-.877*exp(-5.87*max(0.,min(stand,channel)));
-    vec2 column=vec2(abs(p.x)-.643,p.z-6.96);
-    float post=boxEdge(column,vec2(.092,.109));
-    shadow*=1.-.77*exp(-9.*max(.0,post));
-    shadow*=1.-.85*exp(-9.*max(.0,length(p.xz-vec2(.0,6.43))-.2));
-    vec2 axis=vec2(abs(p.x)-.643-.21*(p.z-6.96),p.z-6.96);
-    shadow*=1.-.746*exp(-11.*max(0.,abs(axis.x)-.091))*smoothstep(-.12,.12,axis.y)*exp(-2.4*abs(axis.y));
-    float vessels=length(vec2(abs(p.x)-.922,p.z-3.125));
-    shadow*=1.-(1.-low)*.912*exp(-15.*max(0.,vessels-.19));
+    vec3 flux=hallAccess(.5+p.xz/23.,vec2(0.),texel*.0366);
+    vec3 extra=ceremony(shelf,0.,lobeSize);
+    float shadeVessels=.085+.713*extra.r+.202*extra.g;
+    float shadow=irradiance(flux)*shadeVessels*(1.-.484*exp(-7.43*max(0.,min(stand,channel))));
     float sunbeam=exp(-.121*(p.x*p.x+.61*(p.z+4.41)*(p.z+4.41)));
     float spill=exp(-.197*(p.x*p.x+.69*(p.z-6.88)*(p.z-6.88)));
     float pool=exp(-.051*((p.x+5.81)*(p.x+5.81)+(p.z+.93)*(p.z+.93)));
-    float fall=.47+.861*sunbeam+.84*spill+1.081*pool;
-    vec3 c=mix(vec3(.667,.312,.094),vec3(.314,.154,.047),inlay);
+    float peripheral=1.-.721*smoothstep(5.95,11.4,r);
+    float fall=.371+1.31*sunbeam+1.1*spill+.975*pool;
+    fall*=peripheral*(.79+.66*smoothstep(.123,.54,broad.r));
+    vec3 c=mix(vec3(.615,.284,.098),vec3(.392,.187,.052),inlay);
     vec3 bounce=c*fall+.814*vec3(.91,.56,.194)*stripe;
-    result=bounce*fleck*(1.-.94*grout+.37*cut);
+    result=bounce*fleck*(1.-1.01*grout+.239*cut);
     vec3 reflected=reflect(-V,ng);
     float brushed=spot(reflected,vec3(.012,.591,-.643),21.);
     result+=.198*brushed*warm*(.54+.47*grain);
     result+=lobe(ng,V,L,gleam,vec3(.057))*vec3(3.66,1.87,.687);
     result+=.34*halo*amber+sun*day*.16;
-    result*=shadow*(1.-.6*smoothstep(9.87,10.91,r));
+    result*=shadow*(1.-.34*smoothstep(9.87,10.91,r));
+    if(low>.5)result+=.536*warm*length(flux.rg)*domeBeam*fleck;
+    if(stand<.32)result*=1.-.54*exp(-15.*max(.0,stand));
     if(lampRows>.5){
       float trail=exp(-2.46*abs(p.z-7.17))*exp(-3.65*max(.0,abs(p.x)-.92));
       float line=exp(-9.24*abs(abs(p.x)-.945))*exp(-.68*abs(p.z-5.766));
-      result*=vec3(1.87,1.15,.68);
+      result*=vec3(1.49,.91,.376);
+      float spark=pow(.5+.5*cos((p.x+.052)*55.115),5.);
+      result+=vec3(5.65,2.54,.67)*trail*spark*exp(-abs(p.z-7.1)*3.51);
       result+=vec3(1.54,.636,.126)*grain*(trail+.673*line);
     }
     if (backLight>.5)result*=vec3(.8,.606,.431);
-    if(distant>.0)result=mix(result,result*vec3(2.09,1.231,.39)+vec3(.287,.071,.004),distant);
+    if(distant>.0)result=mix(result,result*vec3(2.57,1.248,.292)+vec3(.315,.066,.001)*shadow,distant);
+  } else if(finishId==18) {
+    float d=exp(-5.*max(0.,h-.322));
+    float exposure=clamp(.53-.4*N.z+.31*N.y-.23*N.x,.075,1.19);
+    float stain=1.-.31*exp(-14.*abs(h-.35))*grain;
+    vec3 surface=vec3(.399,.242,.143)*(.53+.57*grain)*stain;
+    surface*=vec3(1.04,.84,.651)*(.537+exposure*.61)*(1.-.327*d);
+    if(lampRows>.5)surface*=vec3(1.499,.937,.575)+vec3(1.97,.63,.051)*d;
+    if(distant>.0)surface*=mix(vec3(1.),vec3(1.319,.639,.307),distant);
+    return surface*mix(1.,.014,low);
+  } else if(finishId==19) {
+    float polished=spot(ray,vec3(.19,.793,.418),63.);
+    return (vec3(.038,.014,.007)*(.42+.54*direct)+polished*warm*1.32)*mix(1.,.017,low);
+  } else if(finishId==20) {
+    float horizon=pow(max(.0,1.-abs(ray.y)),11.);
+    float ring=pow(.5+.5*sin(7.*atan(ray.x,ray.z)),7.);
+    float glint=spot(ray,vec3(.09,.983,-.17),12.);
+    vec3 simple=vec3(.068,.023,.007)*grain*(.25+.71*direct);
+    simple+=vec3(.849,.371,.129)*(.287*horizon*ring+1.84*glint+.213*pow(top,6.));
+    return simple*mix(1.,.011,low);
   } else if(finishId==10) {
     return base*vec3(1.913,.958,.499)*(.73+.795*direct)*(.63+.37*scale)*(1.-.83*backLight);
   } else if(finishId==11) {
     return vec3(24.3,9.1,1.17);
   } else if(finishId==12) {
-    return vec3(.37,.286,.053)*(.424+direct*1.58+.39*fine.g)*(.82+.46*scale);
+    float leaves=.71+1.31*fine.r+.364*sin(127.*p.y+.79*sin(p.x*169.));
+    return vec3(.354,.274,.027)*(.228+direct*2.38+.32*fine.g)*(.82+.39*scale)*leaves;
   } else {
     // Ring of 27 recessed cells. Shade the returns according to their
     // true distance behind the stone face and the overhead lintel.
@@ -261,7 +339,11 @@ vec3 interiorRadiance(vec3 sun,vec3 base) {
       float block=.37+.76*mottling(floor(id))+1.49*mortar;
       result=vec3(.161,.068,.022)*block*grain*(.52+1.04*recess)*soffit*chips;
     } else result=vec3(.423,.217,.106)*salt*(.43+top*.67+.28*recess);
-    result*=.92+.156*sin(strips.x*.85);
+    vec2 drum=vec2(.5+strips.x/(6.2831853*11.04),(p.y-.3)/1.79);
+    vec3 flux=hallAccess(drum,vec2(1.),texel*.171);
+    result*=.91+.23*sin(strips.x*.85)+.151*cos(strips.x*.297);
+    result*=.52+.384*flux.r+.563*flux.g+.197*flux.b;
+    if(low>.5)result+=.023*warm*grain;
     result+=day*sun*.136;
     result*=mix(vec3(1.),vec3(.459,.447,.333),backLight);
     result*=mix(vec3(1.),vec3(1.6,.936,.341),distant);

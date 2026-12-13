@@ -7,11 +7,17 @@ export default defineConfig({
       generateBundle() {
         for (const fileName of [
           'SPEC.md',
+          'research/skyline-audit.svg',
+          'research/survey-plan.svg',
           ...readdirSync('research')
             .filter((n) => /\.(md|txt)$/.test(n))
             .map((n) => 'research/' + n),
           ...[
             'routes',
+            'barrier-fit',
+            'chamber-fit',
+            'seated-check',
+            'gallery-fit',
             'plan',
             'landmarks',
             'geo-sources',
