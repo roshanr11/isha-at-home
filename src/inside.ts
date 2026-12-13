@@ -1,12 +1,13 @@
 import * as T from 'three'
 import { texture } from './forms'
 import { chamberLight } from './chamber'
+import { minerals } from './scans'
 import response from './sanctum.glsl?raw'
 
 // Ordinary amber light, the sparse low-light photograph and the special
 // perimeter arrangement are three distinct studies. These are not dates of
 // installation. Interior transport is local to the moving scene in metres.
-export const sparseLight = { value: 0 }
+
 const ids = ['shaft','brass','copper','linen','flute','water','coping','stand','relic','slab',
   'flowers','flame','leaves','ashlar','lintel','vent','niche','sill']
 export function interior(m:T.MeshStandardMaterial, light:{value:number}) {
@@ -17,7 +18,6 @@ export function interior(m:T.MeshStandardMaterial, light:{value:number}) {
     Object.assign(shader.uniforms,{
       finishId:{value:id},
       lampRows:chamberLight,
-      sparseLight,
       lamp:light,
       crystal:{value:texture('gneiss')},
     })
@@ -29,8 +29,9 @@ export function interior(m:T.MeshStandardMaterial, light:{value:number}) {
         sourceEye=transpose(mat3(modelMatrix))*(cameraPosition-modelMatrix[3].xyz);`,
       )
     shader.fragmentShader = response+'\n'+shader.fragmentShader.replace(
-      '#include <opaque_fragment>',`outgoingLight=interiorRadiance(outgoingLight,diffuseColor.rgb);
+      '#include <opaque_fragment>',`outgoingLight=atmosphereInHall(interiorRadiance(outgoingLight,diffuseColor.rgb),station,sourceEye);
       #include <opaque_fragment>`,
     )
+    minerals(shader)
   }
 }

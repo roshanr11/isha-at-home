@@ -1,7 +1,7 @@
 import { forecourt, forecourtBlocked } from './forecourt'
 import { chamberLight, perimeterLamps } from './chamber'
 import { reflection } from './floor'
-import { sparseLight } from './inside'
+import { sparseLight, backLight } from './scans'
 import { lens } from './lens'
 import * as T from 'three'
 import { workshop, workshopBlocked } from './workshop'
@@ -177,6 +177,7 @@ export function create(canvas: HTMLCanvasElement) {
     wet = false,
     lampStudy = false,
     solarDate?: string,
+    backStudy=false,
   ) {
     if (moving !== scale < 0.95) resize(moving)
     const day = hour >= 6 && hour < 18
@@ -202,8 +203,11 @@ export function create(canvas: HTMLCanvasElement) {
         arcade = active(d, 'gallery')
       const chamber=active(d,'basin')
       temple.visible=chamber && nearby(temple,500)
+      backLight.value=backStudy && modern && !day ? 1:0
       for(const o of axis.children) {
-        o.visible = o.userData.era==='basin' || (o.userData.era==='gallery'?arcade:modern)
+        const era=o.userData.era
+        o.visible=era==='basin' || (era==='gallery'?arcade:
+          modern && (era!=='festoon' || (!backLight.value && !lampStudy)))
       }
       lamps.visible = lampStudy && modern && !day
       chamberLight.value = lamps.visible ? 1 : 0
@@ -287,7 +291,7 @@ export function create(canvas: HTMLCanvasElement) {
         wet,
       )
       if (low && moving && !compare && !wet && !highlight) {
-        drag(scene, cam, [key,d,mist,lampStudy,festival,coarse].join('/'))
+        drag(scene, cam, [key,d,mist,lampStudy,festival,backStudy,coarse].join('/'))
       } else {
         drag.clear()
         if (film && !(low && moving)) film(scene, cam, day)

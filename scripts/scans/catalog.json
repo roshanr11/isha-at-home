@@ -1,0 +1,110 @@
+[
+  {
+    "slug": "rock_surface",
+    "authors": "Amal Kumar",
+    "dimensionsM": 2,
+    "rights": "CC0-1.0",
+    "title": "https://polyhaven.com/a/rock_surface",
+    "files": [
+      {
+        "url": "https://raw.githubusercontent.com/chobitsX/Twinverse/8eea85f965115ab41f256b68cd62720650857d3b/assets/textures/woodland89/rock_surface_diff_1k.jpg",
+        "bytes": 886291,
+        "sha256": "07edda2bbe4715b01aae2e4bac9f21f204cf4aae37b4733ef01de33281e5e60e",
+        "path": "repos/chobitsX/Twinverse/assets/textures/woodland89/rock_surface_diff_1k.jpg"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/chobitsX/Twinverse/8eea85f965115ab41f256b68cd62720650857d3b/assets/textures/woodland89/rock_surface_nor_gl_1k.jpg",
+        "bytes": 1152344,
+        "sha256": "c645af7f6a20bf77421765e6f998873834821e1950a3a0a21c5ee9ced32cecc1",
+        "path": "repos/chobitsX/Twinverse/assets/textures/woodland89/rock_surface_nor_gl_1k.jpg"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/chobitsX/Twinverse/8eea85f965115ab41f256b68cd62720650857d3b/assets/textures/woodland89/rock_surface_arm_1k.jpg",
+        "bytes": 775175,
+        "sha256": "8de45a3aa0be70f8baf5c609603bb6bba0274ee4eb8c8e47dad455258d5d7f2d",
+        "path": "repos/chobitsX/Twinverse/assets/textures/woodland89/rock_surface_arm_1k.jpg"
+      }
+    ]
+  },
+  {
+    "slug": "granite_tile",
+    "authors": "Charlotte Baglioni",
+    "dimensionsM": 2.3,
+    "rights": "CC0-1.0",
+    "title": "https://polyhaven.com/a/granite_tile",
+    "files": [
+      {
+        "url": "https://raw.githubusercontent.com/Calinou/godot-palace-2000/38c70e7b87c696b4fa30aa76b7b8c9036bbd11e3/polyhaven/granite_tile_diff_2k.jpg",
+        "bytes": 2938829,
+        "sha256": "758f9b1cdce11bc6f6a805cdea18fb789639befe40608020ab6087c5c1cba1e5",
+        "path": "repos/Calinou/godot-palace-2000/polyhaven/granite_tile_diff_2k.jpg"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/Calinou/godot-palace-2000/38c70e7b87c696b4fa30aa76b7b8c9036bbd11e3/polyhaven/granite_tile_nor_gl_2k.jpg",
+        "bytes": 2486724,
+        "sha256": "53a80f10b8a8b38ac6551e4a838d1ef77602e74858dfb2364f96be5450c3bc11",
+        "path": "repos/Calinou/godot-palace-2000/polyhaven/granite_tile_nor_gl_2k.jpg"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/Calinou/godot-palace-2000/38c70e7b87c696b4fa30aa76b7b8c9036bbd11e3/polyhaven/granite_tile_arm_2k.jpg",
+        "bytes": 3017037,
+        "sha256": "d3f326fdddbc57341c15bb7f3dbb93a851d5625709b9aecf70f490c66618f23b",
+        "path": "repos/Calinou/godot-palace-2000/polyhaven/granite_tile_arm_2k.jpg"
+      }
+    ]
+  },
+  {
+    "slug": "sandstone_blocks_05",
+    "authors": "Rob Tuytel",
+    "dimensionsM": 3,
+    "rights": "CC0-1.0",
+    "title": "https://polyhaven.com/a/sandstone_blocks_05",
+    "files": [
+      {
+        "url": "https://raw.githubusercontent.com/berkdemirokk/midnight-syndicate/2aaee500f11faccff7808552e2190f8adc31a544/game/assets/textures/cc0/sandstone_blocks_05/basecolor.jpg",
+        "bytes": 2302231,
+        "sha256": "46c0be03ddf94e2eee4cc4ce3aa5526dedfcb85f41e78ea95017640164596602",
+        "path": "repos/berkdemirokk/midnight-syndicate/game/assets/textures/cc0/sandstone_blocks_05/basecolor.jpg"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/berkdemirokk/midnight-syndicate/2aaee500f11faccff7808552e2190f8adc31a544/game/assets/textures/cc0/sandstone_blocks_05/normal.jpg",
+        "bytes": 4187323,
+        "sha256": "df63ca75c87476f8ba0c6a3fab3fb841d590da2e5877a753815f20e1f091da1e",
+        "path": "repos/berkdemirokk/midnight-syndicate/game/assets/textures/cc0/sandstone_blocks_05/normal.jpg"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/berkdemirokk/midnight-syndicate/2aaee500f11faccff7808552e2190f8adc31a544/game/assets/textures/cc0/sandstone_blocks_05/roughness.jpg",
+        "bytes": 803972,
+        "sha256": "b610b74693219169f970fba609376ab8a449c2e3b515d5ec3d2269fe080bcf33",
+        "path": "repos/berkdemirokk/midnight-syndicate/game/assets/textures/cc0/sandstone_blocks_05/roughness.jpg"
+      }
+    ]
+  },
+  {
+    "slug": "red_plaster_weathered",
+    "authors": "Amal Kumar",
+    "dimensionsM": null,
+    "rights": "CC0-1.0",
+    "title": "https://polyhaven.com/a/red_plaster_weathered",
+    "files": [
+      {
+        "url": "https://raw.githubusercontent.com/berkdemirokk/midnight-syndicate/2aaee500f11faccff7808552e2190f8adc31a544/assets_src/third_party/facade_photo_cc0/red_plaster_weathered_diff_1k.jpg",
+        "bytes": 710340,
+        "sha256": "b49519d865609f137b1796114234183f512d936a51989b74a17a67b47d3bf668",
+        "path": "repos/berkdemirokk/midnight-syndicate/assets_src/third_party/facade_photo_cc0/red_plaster_weathered_diff_1k.jpg"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/berkdemirokk/midnight-syndicate/2aaee500f11faccff7808552e2190f8adc31a544/assets_src/third_party/facade_photo_cc0/red_plaster_weathered_nor_gl_1k.jpg",
+        "bytes": 581562,
+        "sha256": "72ee053a5ea8a0e9c9a33bd6d84ab576cb218961c62f97b08804c3e19f824d5f",
+        "path": "repos/berkdemirokk/midnight-syndicate/assets_src/third_party/facade_photo_cc0/red_plaster_weathered_nor_gl_1k.jpg"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/berkdemirokk/midnight-syndicate/2aaee500f11faccff7808552e2190f8adc31a544/assets_src/third_party/facade_photo_cc0/red_plaster_weathered_rough_1k.jpg",
+        "bytes": 597697,
+        "sha256": "89422e3f798cb011289f1a6117b6b3c9234ff9fb14ea18a83947f81f57aeafba",
+        "path": "repos/berkdemirokk/midnight-syndicate/assets_src/third_party/facade_photo_cc0/red_plaster_weathered_rough_1k.jpg"
+      }
+    ]
+  }
+]

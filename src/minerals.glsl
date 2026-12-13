@@ -1,0 +1,53 @@
+// WebGL uses the bottom left corner. The compiler writes rows from the
+// top so the upper half is rock, then granite. The lower half holds split
+// stone and red weathering. At mip level four a full edge texel remains.
+uniform sampler2D tintSheet, reliefSheet;
+uniform float sparseLight, backLight;
+struct FaceSample {
+  vec3 reflectance;
+  vec2 tilt;
+  float roughness;
+};
+FaceSample sampleFace(int mat, vec2 st, float panelNumber, float scalePx) {
+  bool single=mat==0||mat==3;
+  float edge=single?768.:384.;
+  vec2 origin=vec2(mat==1||mat==3?768.:0.,mat<2?768.:0.);
+  if(!single)origin+=384.*vec2(mod(floor(panelNumber),2.),1.-mod(floor(panelNumber*.5),2.));
+  float region=edge-32.;
+  vec2 coord=(origin+16.+region*(single?fract(st):clamp(st,0.,1.)))/1536.;
+  float target=log2(max(1.,scalePx*region));
+  float level=min(4.,target);
+  vec3 tint=textureLod(tintSheet,coord,level).rgb;
+  vec3 packedSample=textureLod(reliefSheet,coord,level).rgb;
+  // sRGB is decoded in hardware for diffuse. Vector and roughness channels
+  // remain linear. Filter fine relief towards the pixel's geometric normal.
+  float fade=1.-smoothstep(3.1,5.8,target);
+  vec3 mean=mat==0?vec3(.161,.12,.085):mat==1?vec3(.078,.078,.08):
+           mat==2?vec3(.475,.371,.263):vec3(.301,.135,.085);
+  vec3 normalizedTint=mix(vec3(1.),clamp(tint/mean,vec3(.066),vec3(3.4)),fade);
+  return FaceSample(normalizedTint,(2.*packedSample.rg-1.)*fade,packedSample.b);
+}
+// Closed-form line integral of a Gaussian with a finite segment cutoff.
+// The source shape and its placement are illustrative. Move the eye and the
+// brightest part shifts against the masonry and stops at the central stone.
+float columnLight(vec3 p, vec3 eye, vec3 center, vec3 radius, float slope) {
+  vec3 a=p-center, b=eye-p;
+  a.z-=slope*a.y;
+  b.z-=slope*b.y;
+  a/=radius;
+  b/=radius;
+  float farEnd=max(length(b),.001);
+  vec3 D=b/farEnd;
+  float along=dot(-a,D);
+  vec3 offset=a+along*D;
+  float segment=smoothstep(-1.79,1.79,along)*smoothstep(-1.79,1.79,farEnd-along);
+  return exp(-dot(offset,offset))*segment;
+}
+vec3 atmosphereInHall(vec3 source, vec3 p, vec3 eye) {
+  if(backLight<.5)return source;
+  float cloud=columnLight(p,eye,vec3(2.02,2.95,.15),vec3(1.77,3.23,3.49),.0);
+  float beam=columnLight(p,eye,vec3(1.74,3.36,-1.33),vec3(.79,2.96,.63),-.28);
+  beam+=columnLight(p,eye,vec3(1.83,3.05,1.18),vec3(.97,3.22,.769),.36);
+  float scattering=cloud*.584+beam*2.61;
+  return source*exp(-.367*scattering)+scattering*vec3(1.112,.829,.548);
+}

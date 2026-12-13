@@ -3,7 +3,7 @@ import { assignLighting, illuminate } from './arcade'
 import { colonnade, edgeDetails, dress } from './masonry'
 import { portal } from './portal'
 import { niches, ventedShell } from './alcoves'
-import { basin } from './basin'
+import { basin, pool } from './basin'
 import { interior } from './inside'
 import * as T from 'three'
 import {
@@ -25,7 +25,7 @@ import {
 const clay = surface('plaster', 0xfff3d9),
   ashlar = surface('basalt')
 const lampFire = new T.MeshBasicMaterial({ color: 0xffda76 })
-export function dome() {
+export function dome(detailed = false) {
   const f = new Forms()
   // Rise over the shoulder, not a spherical cap. Elliptic section pending surveys.
   const profile = Array.from({ length: 53 }, (_, i) => {
@@ -62,7 +62,7 @@ export function dome() {
     [2.06, 11.67, 0.15],
   ])
     ring(r, h, d, h < 1.9 ? dark : clay)
-  niches(f)
+  if (detailed) niches(f)
   // Underside of the central fitting in the wide view. The rounded surface
   // is visible in projection, but its attachment and depth are uncertain.
   const mounting = surface('', 0x321b16, .83)
@@ -424,17 +424,17 @@ export function sanctuary() {
   passage(f)
   const g = f.finish()
   for(const child of g.children) child.userData.era='gallery'
-  const bronzeWork = new Forms(), offerings = new Forms()
-  basin(bronzeWork,offerings)
+  const bronzeWork = new Forms(), offerings = new Forms(), festoon = new Forms()
+  basin(bronzeWork,offerings,festoon)
   barrier(bronzeWork)
-  for(const [forms,era] of [[bronzeWork,'basin'],[offerings,'offerings']] as const){
+  for(const [forms,era] of [[bronzeWork,'basin'],[offerings,'offerings'],[festoon,'festoon']] as const){
     for(const m of [...forms.finish().children]){
       m.userData.era=era
       g.add(m)
     }
   }
   lit(g)
-  const cap=dome()
+  const cap=dome(true)
   cap.userData.era='basin'
   g.add(cap)
   // Luminous finial and restrained halation, projected at their actual depths.
@@ -456,8 +456,9 @@ export function sanctuary() {
     [0, 11.14, 0.64, 1.96, 1.96, 0.31],
     [0, 11.14, 0.64, 1.6, 0.051, 0.92],
     [0, 11.14, 0.64, 0.058, 1.4, 0.94],
-    [0,.718,3.99,.321,.293,.206],
-    ...[-1,1].flatMap(s=>Array.from({length:9},(_,i)=>[s*2.721,.558,3.361-i*.736,.176,.162,.847])),
+    [0,.718,pool.trayZ,.321,.293,.206],
+    ...[-1,1].flatMap(s=>Array.from({length:9},(_,i)=>[s*pool.sideX,.537,pool.endZ*(1-i*.25),.187,.165,.723])),
+    ...[-1,1].flatMap(s=>Array.from({length:4},(_,i)=>[s*(.965+.439*i),.56,pool.endZ,.208,.19,.84])),
     [-6.52, 1.28, 18, 6.7, 4.9, 0.15],
     [6.52, 1.28, 18, 6.7, 4.9, 0.15],
   ]) {
@@ -495,11 +496,12 @@ export function core() {
   const f = new Forms()
   f.lathe(black, 0, 0, 0, [
     [0, 0],
-    [0.57, 0],
-    [0.57, 3.6],
-    [0.54, 3.8],
-    [0.38, 4.02],
-    [0, 4.14],
+    [.51, 0],
+    [.51, 3.699],
+    [.469, 3.891],
+    [.34, 4.062],
+    [.16, 4.166],
+    [0, 4.191],
   ])
   return f.finish()
 }

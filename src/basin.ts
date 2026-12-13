@@ -7,6 +7,17 @@
 import * as T from 'three'
 import { Forms, PI, random, surface, tile } from './forms'
 import { dress } from './masonry'
+import { section as fit } from '../data/chamber-fit.json'
+
+const topOfPool=fit.copingTop
+const lip=fit.lipY, stem=fit.shaftRadius
+export const pool = {
+  width:fit.poolHalfWidth, depth:fit.poolHalfDepth, cap:topOfPool,
+  padX:1.69, padZ:1.752, padY:fit.coilFootY,
+  trayZ:3.174, trayX:.667, trayD:.726,
+  sideX:fit.poolHalfWidth-.121, endZ:fit.poolHalfDepth-.121,
+}
+
 
 type Finish = 'shaft' | 'brass' | 'copper' | 'linen' | 'flute' | 'water' |
  'coping' | 'stand' | 'relic' | 'slab' | 'flowers' | 'flame' | 'leaves'
@@ -37,9 +48,9 @@ const metalRing=finish('relic',0x976640,.38,.67)
 function coils(f: Forms) {
   for(let i=0;i<7;i++){
     const top=i===6, foot=i===0
-    const r=1.488 + (i<4?.003*i:.015+.023*(i-4)) + (foot?.012:0)
-    const ext=i<4 ? 0 : .824 + .037*(i-4)
-    const bed=.459+i*.1562
+    const r=fit.coilRadius+(fit.lipRadius-fit.coilRadius)*i/6+(foot?.009:0)
+    const ext=i<4 ? 0 : .827 + .038*(i-4)
+    const step=(lip-fit.coilFootY)/7,bed=fit.coilFootY+i*step
     const profile=[
       [.05,.0],[r-.143,.0],[r-.073,.003],[r-.038,.012],[r-.016,.029],
       [r-.004,.05],[r,.076],[r-.003,.102],[r-.016,.123],[r-.032,.139],
@@ -59,7 +70,7 @@ function coils(f: Forms) {
       const spread=Math.sin(u)*projection*ext*.26
       const drift=.0032*(Math.sin(3*u+i*.28)+.8*Math.cos(u*7+i*.187))
       const weight=Math.max(0, Math.min(1,(Math.hypot(x,z)-.56)/.84))
-      a.setXYZ(j,x+spread*weight,a.getY(j)+drift*amplitude,z+ext*projection*weight)
+      a.setXYZ(j,x+spread*weight,a.getY(j)*step/.157+drift*amplitude,z+ext*projection*weight)
     }
     g.computeVertexNormals()
     // Average the seam so grazing reflections do not split at the spout.
@@ -86,7 +97,8 @@ function coils(f: Forms) {
   const n=36, wall = new T.PlaneGeometry(1,1,n,sections.length-1)
   const p=wall.attributes.position
   for(let j=0;j<sections.length;j++) {
-    const [z,y,w,h]=sections[j]
+    const [z0,y0,w,h]=sections[j]
+    const z=z0*.949, y=y0+lip-1.547
     for(let i=0;i<=n;i++) {
       const t=2*PI*i/n, q=Math.cos(t)
       const drop=.45*Math.min(1,Math.max(0,(z-2.45)/.21))
@@ -96,23 +108,23 @@ function coils(f: Forms) {
   wall.computeVertexNormals()
   copper.side=T.DoubleSide
   f.add(wall,copper)
-  f.ball(flute,0,1.559,2.645,.042,.041,.018,18).rotation.x=.46
+  f.ball(flute,0,lip+.012,2.51,.042,.041,.018,18).rotation.x=.46
   for(const s of [-1,1]) {
-    f.ball(brass,s*.151,1.66,2.506,.021,.024,.031,12)
-    f.ball(flute,s*.16,1.661,2.519,.013,.013,.019,12)
+    f.ball(brass,s*.151,lip+.113,2.378,.021,.024,.031,12)
+    f.ball(flute,s*.16,lip+.114,2.391,.013,.013,.019,12)
   }
 }
 
 function stoneAndDrape(f:Forms) {
   f.lathe(shaft,0,0,0,[
-    [0,1.365],[.56,1.365],[.57,1.447],[.57,3.641],
+    [0,lip-.19],[stem-.01,lip-.19],[stem,lip-.123],[stem,4.191-stem*.965],
     ...Array.from({length:22},(_,i)=>{
       const a=PI*(i+1)/44
-      return [.57*Math.cos(a),3.641+.55*Math.sin(a)]
+      return [stem*Math.cos(a),4.191-stem*.965*(1-Math.sin(a))]
     })],112)
   for(let i=0;i<7;i++){
-    const r=i===0?.571:.57
-    const y=1.584+.338*i
+    const r=stem+(i===0?.001:0)
+    const y=lip+.028+fit.ringPitch*i
     f.lathe(metalRing,0,y,0,[[r-.003,-.009],[r+.004,-.008],[r+.006,-.004],
       [r+.007,.005],[r+.003,.008],[r-.002,.009]],84)
   }
@@ -124,8 +136,8 @@ function stoneAndDrape(f:Forms) {
   for(let j=0;j<=8;j++)for(let i=0;i<=112;i++){
     const t=i/112*2*PI, v=j/8
     const gather=Math.exp(-10*(1-Math.cos(t)))
-    const r=.583+.003*Math.sin(4*PI*v+.88*Math.sin(3*t))+.004*Math.sin(PI*v)
-    const y=2.362+.164*(.5-v)+.042*(1-gather)-.021*Math.sin(t*2+.2)+.006*Math.cos(t*6.4+v)
+    const r=stem+.013+.003*Math.sin(4*PI*v+.88*Math.sin(3*t))+.004*Math.sin(PI*v)
+    const y=lip+.849+.163*(.5-v)-.069*gather-.021*Math.sin(t*2+.2)+.006*Math.cos(t*6.4+v)
     wp.setXYZ(j*113+i,r*Math.sin(t),y,r*Math.cos(t))
   }
   wrap.computeVertexNormals()
@@ -138,8 +150,8 @@ function stoneAndDrape(f:Forms) {
       const a=k/17,b=j/19
       const sag=.017*Math.sin(a*6.8+s)+.009*Math.sin(a*17)
       const x=s*(.048+b*.009)+(.126+.043*b)*(a-.5)+.01*Math.sin(b*4.9+a)
-      const y=2.423-b*.855+Math.pow(b,7)*sag
-      const z=.596+.019*s+.006*Math.cos(b*7)+.011*Math.cos(12*a+b)+.061*b**6
+      const y=lip+.844-b*.829+Math.pow(b,7)*sag
+      const z=stem+.032+.019*s+.006*Math.cos(b*7)+.011*Math.cos(12*a+b)+.061*b**6
       p.setXYZ(j*18+k,x,y,z)
     }
     net.computeVertexNormals()
@@ -153,20 +165,22 @@ function surround(f: Forms) {
   f.add(floor,deck,0,.322,0).rotation.x=-PI/2
   // Raised stone coping, interior support and exposed water. The water itself
   // is horizontal, the underlying dark bed is physically lower than the lip.
-  const width=5.694, back=-2.74, front=3.48, band=.242, mid=(front+back)/2
+  const width=pool.width*2, back=-pool.depth, front=pool.depth, band=.242, mid=0
+  const edgeY=(topOfPool+.318)/2, edgeH=topOfPool-.318
   f.box(base,0,.35,mid,width-.28,.061,front-back-.25,2.32)
   f.add(new T.PlaneGeometry(width-.445,front-back-.439),water,0,.426,mid).rotation.x=-PI/2
   for(const s of [-1,1]) {
-    dress(f,stone,s*(width-band)*.5,.3945,mid,band,.155,front-back,.007,1.36,.57)
-    dress(f,stone,0,.3945,s>0?front-band*.5:back+band*.5,width-2*band-.003,.155,band,.007,1.44,.56)
+    dress(f,stone,s*(width-band)*.5,edgeY,mid,band,edgeH,front-back,.007,1.36,.57)
+    dress(f,stone,0,edgeY,s>0?front-band*.5:back+band*.5,width-2*band-.003,edgeH,band,.007,1.44,.56)
   }
-  dress(f,base,0,.427,.246,3.522,.119,4.141,.008,1.91,.436)
-  dress(f,stone,0,.474,.246,3.488,.021,4.102,.004,1.65,.64)
+  const top=pool.padY
+  dress(f,base,0,top-.073,0,pool.padX*2,.094,pool.padZ*2,.008,1.91,.436)
+  dress(f,stone,0,top-.014,0,pool.padX*2-.015,.028,pool.padZ*2-.015,.004,1.65,.64)
   // A narrow transverse stand links the near bank to the offering vessels.
-  dress(f,base,0,.464,3.932,1.35,.286,1.664,.017,1.2,.27)
-  dress(f,base,0,.594,3.932,1.39,.048,1.725,.011,.97,.3)
+  dress(f,base,0,.46,pool.trayZ,1.303,.279,1.418,.017,1.2,.27)
+  dress(f,base,0,.594,pool.trayZ,pool.trayX*2,.048,pool.trayD*2,.011,.97,.3)
   for(let i=-6;i<=6;i++)
-    f.ball(stone,.101*i,.599,4.797,.033,.018,.012,6)
+    f.ball(stone,.101*i,.599,3.899,.033,.018,.012,6)
 }
 
 // Thin-rimmed offerings are visible from above and through the opening.
@@ -199,7 +213,7 @@ function floating(f:Forms) {
   const rng=random(3012)
   const rose=[0xda5267,0xc63756,0xe88086,0xffaba3,0x982740].map(c=>finish('flowers',c,.81))
   const points=rose.map(()=>[] as number[])
-  for(let j=0;j<137;j++) {
+  for(let j=0;j<203;j++) {
     const side=rng()>.5?1:-1
     const x=side*(1.632+rng()*.95),z=-2.4+5.505*rng()
     const bias=.28+.75*Math.abs(Math.sin(z*2.28+side*.72))
@@ -207,9 +221,9 @@ function floating(f:Forms) {
     const count=5+Math.floor(rng()*19)
     for(let i=0;i<count;i++){
       const a=x+.36*(rng()+rng()-1), b=z+.67*(rng()+rng()-1)
-      if(Math.abs(a)>2.602 || b>3.24 || b< -2.5 || (Math.abs(a)<1.76 && b<2.311 && b> -1.81)) continue
+      if(Math.abs(a)>2.605 || Math.abs(b)>2.531 || (Math.abs(a)<pool.padX && Math.abs(b)<pool.padZ)) continue
       const y=.427+rng()**2*.015
-      const angle=rng()*6.28, r=.021+.039*rng()
+      const angle=rng()*6.28, r=.027+.043*rng()
       const dst=points[Math.floor(rng()*rose.length)]
       for(let k=0;k<4;k++){
         const push=(t:number)=>dst.push(a+r*Math.sin(t),y+r*(.037+.29*rng()),b+r*.76*Math.cos(t))
@@ -229,27 +243,30 @@ function floating(f:Forms) {
   }
 }
 
-export function basin(core: Forms, arrangements: Forms) {
+export function basin(core: Forms, arrangements: Forms, festoon: Forms) {
   surround(core)
   coils(core)
   stoneAndDrape(core)
-  diya(core,0,.618,3.978,true,1.26)
+  diya(core,0,.618,pool.trayZ,true,1.26)
   for(const s of [-1,1]){
-    for(let j=0;j<9;j++)diya(arrangements,s*2.721,.473,3.35-j*.736,true)
-    for(let j=0;j<4;j++)diya(arrangements,s*(1.064+.532*j),.473,3.35,true)
-    for(let j=0;j<3;j++)diya(arrangements,s*.336,.618,3.556+j*.419,true,.88)
-    const bowl=arrangements.lathe(brass,s*.918,.326,3.856,[
+    for(let j=0;j<9;j++)diya(arrangements,s*pool.sideX,pool.cap,pool.endZ*(1-j*.25),true)
+    for(let j=0;j<4;j++)diya(arrangements,s*(.965+.439*j),pool.cap,pool.endZ,true)
+    for(let j=0;j<3;j++)diya(arrangements,s*.336,.618,pool.trayZ+(j-1)*.349,true,.88)
+    const bowl=arrangements.lathe(brass,s*.922,.326,3.035,[
       [0,0],[.118,0],[.157,.019],[.209,.132],[.197,.204],[.161,.219],[.164,.24],
       [.177,.247],[.186,.264],[.162,.264],[.154,.242],[.139,.216],[.166,.178],[.15,.085],[0,.03],
-    ],28)
+    ],36)
     bowl.scale.y=1.08
-    garland(arrangements,[[0,4.211,.032],[s*.323,4.121,.047],[s*.548,3.903,.053],
-      [s*.61,3.58,.07],[s*.612,2.34,.107],[s*.656,1.592,.165]],s+71,.044)
-    garland(arrangements,[[0,1.691,2.26],[s*.288,1.596,2.263],[s*.581,1.437,2.128],
-      [s*.63,1.139,2.13],[s*.619,.777,2.146],[s*.664,.477,2.285]],s+912,.041)
-    garland(arrangements,[[s*.55,.646,3.148],[s*.431,.65,3.511],[s*.672,.637,3.903],
-      [s*.456,.643,4.209],[s*.613,.648,4.552],[s*.58,.577,4.816],[s*.582,.36,4.82]],s+212,.036)
+    // The wreath follows the crown and drapes past the two shoulders.
+    garland(festoon,[[0,4.224,.028],[s*.312,4.136,.045],[s*.497,3.921,.075],
+      [s*.549,3.641,.079],[s*.551,2.512,.084],[s*.584,lip+.035,.139]],s+71,.045)
+    // Rest against the top of the projecting head and drop under gravity.
+    garland(festoon,[[0,lip+.237,1.988],[s*.226,lip+.19,2.011],[s*.466,lip+.061,1.979],
+      [s*.582,lip-.036,1.926],[s*.639,1.198,1.873],[s*.627,.778,1.876],
+      [s*.666,.455,1.852]],s+912,.046)
+    garland(festoon,[[s*.557,.648,2.48],[s*.466,.652,2.718],[s*.654,.642,3.118],
+      [s*.48,.645,3.424],[s*.604,.649,3.726],[s*.618,.575,3.92],[s*.619,.338,3.93]],s+212,.036)
   }
-  for(const z of [3.556,4.388])diya(arrangements,0,.618,z,true,.88)
+  for(const z of [pool.trayZ-.349,pool.trayZ+.349])diya(arrangements,0,.618,z,true,.88)
   floating(arrangements)
 }

@@ -1,0 +1,159 @@
+{
+  "source": "dh-seated",
+  "size": [
+    800,
+    533
+  ],
+  "eye": [
+    -6.5697753,
+    1.502299,
+    7.1325864
+  ],
+  "aim": [
+    0.0797504,
+    1.6597548,
+    0.0742903
+  ],
+  "vfov": 68.3123479,
+  "controlResidualPx": {
+    "crown": 0.41,
+    "left": -0.04,
+    "right": 0.22,
+    "ring1": 0.82,
+    "ring2": -1.17,
+    "ring4": -1.11,
+    "ring5": -0.06,
+    "ring6": 0.01,
+    "ring7": 0.1,
+    "clothx": -0.39,
+    "clothy": 0.17,
+    "tipx": 0.03,
+    "tipy": 7.83,
+    "top of lipx": -0.41,
+    "top of lipy": 0.49,
+    "footx": 1.58,
+    "footy": -2.47
+  },
+  "independentChecks": [
+    {
+      "name": "left pool vertex",
+      "photo": [
+        234,
+        321
+      ],
+      "projection": [
+        235.99,
+        314.95
+      ],
+      "delta": [
+        1.99,
+        -6.05
+      ]
+    },
+    {
+      "name": "nearest rim partly obscured",
+      "photo": [
+        396,
+        346
+      ],
+      "projection": [
+        381.09,
+        344.57
+      ],
+      "delta": [
+        -14.91,
+        -1.43
+      ]
+    },
+    {
+      "name": "near cord post top",
+      "photo": [
+        746,
+        286
+      ],
+      "projection": [
+        793.76,
+        295.34
+      ],
+      "delta": [
+        47.76,
+        9.34
+      ]
+    },
+    {
+      "name": "far cord post top",
+      "photo": [
+        624,
+        287
+      ],
+      "projection": [
+        797.8,
+        291.43
+      ],
+      "delta": [
+        173.8,
+        4.43
+      ]
+    },
+    {
+      "name": "vessel rim",
+      "photo": [
+        479,
+        331
+      ],
+      "projection": [
+        474.72,
+        324.13
+      ],
+      "delta": [
+        -4.28,
+        -6.87
+      ]
+    },
+    {
+      "name": "dais front",
+      "photo": [
+        541,
+        321
+      ],
+      "projection": [
+        527.94,
+        327.28
+      ],
+      "delta": [
+        -13.06,
+        6.28
+      ]
+    },
+    {
+      "name": "rear sill at central section",
+      "photo": [
+        396,
+        265
+      ],
+      "projection": [
+        395.59,
+        262.26
+      ],
+      "delta": [
+        -0.41,
+        -2.74
+      ]
+    },
+    {
+      "name": "wall foot at central section",
+      "photo": [
+        396,
+        301
+      ],
+      "projection": [
+        395.58,
+        295.18
+      ],
+      "delta": [
+        -0.42,
+        -5.82
+      ]
+    }
+  ]
+}

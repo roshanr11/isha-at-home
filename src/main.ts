@@ -189,6 +189,7 @@ function paint() {
     phase(date).id,
     solarDate,
     idx === 19,
+    idx === 21,
     hour,
     month,
     rain,
@@ -205,7 +206,7 @@ function paint() {
     past === '2017-02-24',
   ].join('/')
   if (frame !== lastFrame || rain)
-    w?.draw(date, hour, wipe, past, mist, isMoving, highlight, festival, month, rain, idx === 19, solarDate)
+    w?.draw(date, hour, wipe, past, mist, isMoving, highlight, festival, month, rain, idx === 19, solarDate, idx === 21)
   clearTimeout(showerTimer)
   if (rain && !reduce.matches && !noGL && !document.hidden)
     showerTimer = window.setTimeout(() => draw(), 55)

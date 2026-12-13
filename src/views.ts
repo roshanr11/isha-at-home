@@ -2,7 +2,10 @@ import { Vector3 } from 'three'
 import landmarks from '../data/landmarks.json'
 import { toYaw } from './geo'
 import fit from '../data/gallery-fit.json'
+import seated from '../data/seated-check.json'
 import chamber from '../data/chamber-fit.json'
+const overhead = chamber['prem-inner']
+const side = chamber['sojourn-side']
 const reverse = chamber['dh-reverse09']
 export const site = (id: string) => landmarks.find((p) => p.id === id)!
 export function at(id: string, x: number, y: number, z: number) {
@@ -45,8 +48,8 @@ export const views = [
   // Archive study inside the ordinary walk boundary. Fly mode never
   // changes the visitor path or implies access to the photo position.
   view('dhyanalinga', 'Chamber lamps', [0, 1.25533712, 11.07878651], [0, 4.7347103, 0], 64.00345087, 20, true),
-  view('dhyanalinga','Above the water', [0,6.2884584,8.96175],[0,1.6112731266,0],55.07318,20,true),
-  view('dhyanalinga','Copper coils',[-5.56873,1.27939,0],[0,2.49452826,0],60.37015,20,true),
+  view('dhyanalinga','Above the water', overhead.eye,overhead.aim,overhead.vfov,20,true),
+  view('dhyanalinga','Copper coils',side.eye,side.aim,side.vfov,20,true),
   view('nandi','From the palm grove',[-10.15,1.554,13.536],[.917,2.326,0],24.81480851,8.6925),
   view('dhyanalinga','September 2009', reverse.eye,reverse.aim,reverse.vfov,23.2275,true),
   view('dhyanalinga','Sarva Dharma pillar',[4.039,1.741,40.317],[0,2.168,37.984],65.967,16.8796),
@@ -54,4 +57,5 @@ export const views = [
   view('suryakund','Falling water',[14.2523,4.80715,.59777],[8.67273,.73289,1.72418],44.133,12.62,true),
   view('suryakund','Pool and steps',[12.59734,-.15,14.99206],[9.01835,-1.16145,9.06182],55.15,10,true),
   view('adiyogi','January twilight',[.4127,2.1678,46.0506],[-.6752,19.3822,0],54.2407,18.45,true),
+  view('dhyanalinga','From the cells',seated.eye,seated.aim,seated.vfov,20,true),
 ]

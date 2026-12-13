@@ -163,3 +163,11 @@ for slug in sys.argv[1:] or maps:
     print(slug, 'verified')
 
 ```
+
+## Shipped map processing
+
+`npm ci --prefix scripts/scans` installs the optional CPU compiler separately from the runtime. `node scripts/scans/compile.mjs` validates every length and SHA-256 in [the input register](../scripts/scans/catalog.json), fetching only missing inputs. `node scripts/scans/compile.mjs --check` rebuilds in memory and compares output bytes. Use Node 24.22.3 and the recorded Sharp lockfile on Linux x64 for the same encoder. `MATERIAL_OUTPUT=.cache/scan-test` keeps experimental maps outside the build.
+
+The texture pair has 1536 × 1536 samples. Each quarter contains a continuous patch or four individual stones. Coordinates are aligned between the colour and data maps. The 16-pixel borders wrap continuous surfaces and extend the edge of cut stones through four mip levels. The GLSL decoder uses linear unsigned tangent XY in red and green with roughness in blue, lossless WebP and no sRGB conversion on the data texture. The diffuse sheet is sRGB. Diffuse colour is normalized by approximate mean before tinting. Material selection and strength are interpretive.
+
+The sandstone JPEG had a marked directional bias. Its mean X and Y on the test face near (860,460) were about 156/255. A power of 1.4 followed by normalizing the full vector centered both components to within one code before quantization. This is a correction inferred from the data, with no technical characterization of the original processing pipeline. The complete rock patch also supplies a neutral wear mask, retaining the legacy filename gneiss.webp so that existing solids and offline scripts use the replacement. The filename makes no claim about the stone species. The AI-generated gneiss master is present only in earlier revisions. The six illustrative reliefs are still generated.

@@ -11,8 +11,8 @@
   {
     "path": "public/materials/arcade.webp",
     "kind": "Area light visibility, occlusion and open-sky atlas",
-    "bytes": 337614,
-    "sha256": "64e9847887d06be4abb848ffeaef44b853b31a0b8b9c896e13bb921c280c052e",
+    "bytes": 337610,
+    "sha256": "22b4d589b62d02f630f54b6779e10c48dfd02bdfacf5c6f890f2ed0ba9218d57",
     "generate": "node scripts/cycles/export.mjs && .venv/bin/python scripts/bake.py",
     "rights": "Original project work, supplied as editable source and assets. No third-party image pixels or audio recordings included. No separate public licence granted here.",
     "sources": []
@@ -38,8 +38,8 @@
   {
     "path": "public/materials/bounce.webp",
     "kind": "Direct irradiance, diffuse bounce and visibility",
-    "bytes": 962668,
-    "sha256": "c801b83d7f49eab77ed2454fa5adcc3b69b2428fbc51b7b49d2efa538b3523f2",
+    "bytes": 962448,
+    "sha256": "ab5a67f6256c1a97e5fd857658915efda5b566be7a4525f01268081b6f420311",
     "generate": "node scripts/cycles/export.mjs && .venv/bin/python scripts/transport.py",
     "rights": "Original project work, supplied as editable source and assets. No third-party image pixels or audio recordings included. No separate public licence granted here.",
     "sources": []
@@ -74,8 +74,8 @@
   {
     "path": "public/materials/court.webp",
     "kind": "Direct irradiance, diffuse bounce and visibility",
-    "bytes": 242486,
-    "sha256": "00d7b032b659cd2c6fdf8354762a6e8769138d4211334007183dd8768d031ab8",
+    "bytes": 242474,
+    "sha256": "b071ed3adab70bad6e0dc64aab8a9078766c7f4cfe5214952f4d459044c519fd",
     "generate": "node scripts/cycles/export.mjs && .venv/bin/python scripts/transport.py",
     "rights": "Original project work, supplied as editable source and assets. No third-party image pixels or audio recordings included. No separate public licence granted here.",
     "sources": []
@@ -103,12 +103,14 @@
   },
   {
     "path": "public/materials/gneiss.webp",
-    "kind": "AI-generated illustrative material master",
-    "bytes": 707470,
-    "sha256": "f66e3b533a0575cfba49658c1a322a56b6303bb11ab14b933ed9b3b664e6fde5",
-    "generate": "Use the checked-in WebP master and see research/realism.md",
-    "rights": "Generated specifically for this model. No source photo pixels. Illustrative, no evidence status.",
-    "sources": []
+    "kind": "Rock macrograin mask",
+    "bytes": 555786,
+    "sha256": "4f8d0162d995946efadea6fcf4c25b845de354377220698fd5caf92688cab57b",
+    "generate": "npm ci --prefix scripts/scans && node scripts/scans/compile.mjs",
+    "rights": "CC0 1.0, Poly Haven. Amal Kumar. Processed material examples from outside the site. See research/scan-survey.md.",
+    "sources": [
+      "cc0-rock-surface"
+    ]
   },
   {
     "path": "public/materials/granite.webp",
@@ -145,6 +147,34 @@
     "generate": ".venv/bin/python scripts/materials.py",
     "rights": "Original project work, supplied as editable source and assets. No third-party image pixels or audio recordings included. No separate public licence granted here.",
     "sources": []
+  },
+  {
+    "path": "public/materials/mineral-data.webp",
+    "kind": "Aligned OpenGL normal XY and roughness atlas",
+    "bytes": 3207566,
+    "sha256": "b70364b606451b267826fd148529b2872c09b4b8f522a28353d6d58981e22a1c",
+    "generate": "npm ci --prefix scripts/scans && node scripts/scans/compile.mjs",
+    "rights": "CC0 1.0, Poly Haven. Amal Kumar, Charlotte Baglioni, Rob Tuytel. Processed material examples from outside the site. See research/scan-survey.md.",
+    "sources": [
+      "cc0-rock-surface",
+      "cc0-granite-tile",
+      "cc0-sandstone-blocks-05",
+      "cc0-red-plaster-weathered"
+    ]
+  },
+  {
+    "path": "public/materials/mineral-tint.webp",
+    "kind": "Calibrated sRGB material atlas",
+    "bytes": 623342,
+    "sha256": "d7c488c3c8f1d2ee84c4170afe745736cbdb689aae659cf0fb9a760c46c760ed",
+    "generate": "npm ci --prefix scripts/scans && node scripts/scans/compile.mjs",
+    "rights": "CC0 1.0, Poly Haven. Amal Kumar, Charlotte Baglioni, Rob Tuytel. Processed material examples from outside the site. See research/scan-survey.md.",
+    "sources": [
+      "cc0-rock-surface",
+      "cc0-granite-tile",
+      "cc0-sandstone-blocks-05",
+      "cc0-red-plaster-weathered"
+    ]
   },
   {
     "path": "public/materials/palm.webp",
@@ -210,10 +240,61 @@
     "sources": []
   },
   {
-    "path": "data/chamber-fit.json",
-    "kind": "Three chamber cameras and residuals",
+    "path": "data/seated-check.json",
+    "kind": "Oblique chamber check",
+    "bytes": 2337,
+    "sha256": "dd6ee29c53e10e417c276af94208dad1e98b7736e472f29e61393cf4064a9e36",
+    "generate": "OPENBLAS_NUM_THREADS=1 .venv/bin/python scripts/test-seated.py > data/seated-check.json",
+    "rights": "Original project work, supplied as editable source and assets. No third-party image pixels or audio recordings included. No separate public licence granted here.",
+    "sources": [
+      "dh-seated"
+    ]
+  },
+  {
+    "path": "data/chamber-initial.json",
+    "kind": "Single-view camera estimates",
     "bytes": 3094,
     "sha256": "4a6f8504dd80b4172bd869d1422f34da845abaf541af789284d4f2a8764d9aef",
+    "generate": "At d984045 run scripts/fit-basin.py",
+    "rights": "Original project work, supplied as editable source and assets. No third-party image pixels or audio recordings included. No separate public licence granted here.",
+    "sources": [
+      "prem-inner",
+      "sojourn-side",
+      "dh-reverse09"
+    ]
+  },
+  {
+    "path": "scripts/scans/catalog.json",
+    "kind": "CC0 asset input hashes",
+    "bytes": 5716,
+    "sha256": "13b46471c10374e42f2a6f6d382089cbc278782e63ff757576423858c9c2872c",
+    "generate": "See research/scan-survey.md",
+    "rights": "Original project work, supplied as editable source and assets. No third-party image pixels or audio recordings included. No separate public licence granted here.",
+    "sources": [
+      "cc0-rock-surface",
+      "cc0-granite-tile",
+      "cc0-sandstone-blocks-05",
+      "cc0-red-plaster-weathered"
+    ]
+  },
+  {
+    "path": "src/minerals.glsl",
+    "kind": "Material sampling and approximate volumetric integration",
+    "bytes": 2498,
+    "sha256": "d64afda0a3cbc8f901229ffb327de8b8e049a4b9162a58e8e535cee6b015a3e9",
+    "generate": "npm run build",
+    "rights": "Original project work, supplied as editable source and assets. No third-party image pixels or audio recordings included. No separate public licence granted here.",
+    "sources": [
+      "prem-inner",
+      "sojourn-side",
+      "dh-reverse09"
+    ]
+  },
+  {
+    "path": "data/chamber-fit.json",
+    "kind": "Three chamber cameras and residuals",
+    "bytes": 4939,
+    "sha256": "cd814abb611438cee6fba9b56b6b26f34fe201485b5dfaf180a900731706d1e8",
     "generate": "OPENBLAS_NUM_THREADS=1 .venv/bin/python scripts/fit-basin.py > data/chamber-fit.json",
     "rights": "Original project work, supplied as editable source and assets. No third-party image pixels or audio recordings included. No separate public licence granted here.",
     "sources": [
@@ -225,8 +306,8 @@
   {
     "path": "src/sanctum.glsl",
     "kind": "Interior radiance and finish models",
-    "bytes": 10154,
-    "sha256": "c741fd185209dea36e6b3bab2af72d13c39efe7145fa40d43ae8ec1897815d00",
+    "bytes": 13607,
+    "sha256": "334615667fa1cd1b36a0d1969b14ef6eb1c116753ee50cc0ceba59c30f5cd391",
     "generate": "npm run build",
     "rights": "Original project work, supplied as editable source and assets. No third-party image pixels or audio recordings included. No separate public licence granted here.",
     "sources": [
@@ -259,7 +340,7 @@
     "path": "src/lighting.json",
     "kind": "Bake mesh digest and batch offsets",
     "bytes": 728,
-    "sha256": "9ec014fa9a81a36a63a33c1488e40b3c69863b12679d1c34f04b4a765a34ae06",
+    "sha256": "f7ff3a6b9ee282d9366761b50431e5737d391b1fdf3be4cefe82f1c4b5319bc8",
     "generate": "node scripts/cycles/export.mjs && .venv/bin/python scripts/transport.py",
     "rights": "Original project work, supplied as editable source and assets. No third-party image pixels or audio recordings included. No separate public licence granted here.",
     "sources": []
@@ -267,8 +348,8 @@
   {
     "path": "src/dhyanalinga.ts",
     "kind": "Procedural scene source",
-    "bytes": 19155,
-    "sha256": "328c35fc97fdf766c280921015a66342ca49b279566942c278ee8f5ce863a5cd",
+    "bytes": 19387,
+    "sha256": "d5d2a6ee1b97fb4135068f3f5e2d5ac4c79ee3db471f66087094a6900f037c96",
     "generate": "npm run build",
     "rights": "Original project work, supplied as editable source and assets. No third-party image pixels or audio recordings included. No separate public licence granted here.",
     "sources": [
@@ -281,8 +362,8 @@
   {
     "path": "src/inside.ts",
     "kind": "Procedural scene source",
-    "bytes": 1550,
-    "sha256": "b524aef9e0d4c1bc94a6a03cdc0c75ab897acd05e7f43ef12fdb93a16b162c2c",
+    "bytes": 1584,
+    "sha256": "c5ed1a9d3001057bceeff795ce80c7b4c5faa667bef026a22ed75b80d750e56f",
     "generate": "npm run build",
     "rights": "Original project work, supplied as editable source and assets. No third-party image pixels or audio recordings included. No separate public licence granted here.",
     "sources": [
@@ -294,8 +375,8 @@
   {
     "path": "src/basin.ts",
     "kind": "Procedural scene source",
-    "bytes": 11132,
-    "sha256": "d1ab60f61c7610c1186c7dc1d884dd69fc689473db0d436f478ed354321a7d32",
+    "bytes": 12075,
+    "sha256": "aefce103a6bbe5577a2be644f52ca88a45fa40645e8177d51a19b5c1a0d1fa3f",
     "generate": "npm run build",
     "rights": "Original project work, supplied as editable source and assets. No third-party image pixels or audio recordings included. No separate public licence granted here.",
     "sources": [
@@ -321,13 +402,30 @@
   {
     "path": "src/outer-gate.ts",
     "kind": "Procedural scene source",
-    "bytes": 28544,
-    "sha256": "40fd55f0c7f2f5ccfcd8ff012902093b9d25ad80d430264e93e832ec58fed26a",
+    "bytes": 29722,
+    "sha256": "25d8ec97cc693f871ea1ecf27fbb031afaaad1f6b563bc55b30f883a4647309c",
     "generate": "npm run build",
     "rights": "Original project work, supplied as editable source and assets. No third-party image pixels or audio recordings included. No separate public licence granted here.",
     "sources": [
       "prem-pillar",
-      "prem-2013"
+      "prem-2013",
+      "ta-dhyanalinga",
+      "dh-post19",
+      "ta-corpus"
+    ]
+  },
+  {
+    "path": "src/scans.ts",
+    "kind": "Procedural scene source",
+    "bytes": 798,
+    "sha256": "477da2d75b83dc8c8408b20aea9c707a7011e5dfb989e88681234de7ce8845af",
+    "generate": "npm run build",
+    "rights": "Original project work, supplied as editable source and assets. No third-party image pixels or audio recordings included. No separate public licence granted here.",
+    "sources": [
+      "cc0-rock-surface",
+      "cc0-granite-tile",
+      "cc0-sandstone-blocks-05",
+      "cc0-red-plaster-weathered"
     ]
   },
   {
@@ -377,8 +475,8 @@
   {
     "path": "src/arcade.ts",
     "kind": "Procedural scene source",
-    "bytes": 27612,
-    "sha256": "2614f3f7d408ac1a7ea8b920dc2c486832e0b8e67dc0ad768831444851503175",
+    "bytes": 29400,
+    "sha256": "2bde29b53953c083e22b1bf30c2c988a0869fc59e63a4feea22a9487f359105d",
     "generate": "npm run build",
     "rights": "Original project work, supplied as editable source and assets. No third-party image pixels or audio recordings included. No separate public licence granted here.",
     "sources": [

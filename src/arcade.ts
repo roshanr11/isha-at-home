@@ -1,6 +1,7 @@
 import { chamberLight } from './chamber'
 import { specular, strength, viewSize } from './floor'
 import * as T from 'three'
+import { minerals } from './scans'
 import { texture } from './forms'
 import baked from './lighting.json'
 import fit from '../data/gallery-fit.json'
@@ -83,7 +84,8 @@ export function illuminate(shader: T.WebGLProgramParametersWithUniforms, o: T.Me
     uniforms +
     shader.fragmentShader
       .replace('float x=abs(local.x)', 'vec3 solar=outgoingLight; vec3 pixel=fwidth(local); float footprint=length(pixel)*766.; float x=abs(local.x)')
-      .replace('#include <opaque_fragment>', (shell ? crown : gallery) + '\n #include <opaque_fragment>')
+      .replace('#include <opaque_fragment>', (shell ? crown : gallery) + '\n outgoingLight=atmosphereInHall(outgoingLight,local,eyeLocal);\n #include <opaque_fragment>')
+  minerals(shader)
 }
 
 const gallery = `
@@ -480,17 +482,44 @@ const crown = `
  if(y>1.84 && y<9.86){
    vec2 p=vec2(atan(local.x,-local.z)*11.13,y);
    float noise=stoneSample(p*.34,footprint*0.34).g;
-   float h=(y+.009*noise)/.081;
+   float radius=length(local.xz);
+   float sectorWidth=max(.02,radius/11.13);
+   float rise=asin(clamp((y-1.84)/7.98,.002,.997));
+   // Use meridian distance rather than height to avoid a stretched
+   // checker at the top of the flattened brick vault.
+   float arcHeight=rise*(7.98+1.545*rise*rise/(1.+.58*rise*rise));
+   vec2 strip=vec2(p.x*sectorWidth,arcHeight);
+   FaceSample patchScan=sampleFace(3,vec2(p.x*.261,arcHeight*.32),0.,footprint/2464.);
+   FaceSample fineScan=sampleFace(0,strip*.73,0.,footprint/1049.);
+   float scarNoise=stoneSample(vec2(p.x*.149,y*.55),footprint*.426).g;
+   float weather=clamp(.26+.57*patchScan.reflectance.g+.17*fineScan.reflectance.r,.42,1.72);
+   float h=(arcHeight+.011*noise+.019*scarNoise)/.073;
    float course=abs(fract(h)-.5);
-   float mortar=smoothstep(.39,.49,course);
-   float joint=smoothstep(.42,.5,abs(fract(p.x/.277+.5*mod(floor(h),2.))-.5));
-   float burn=variation(vec2(floor(h),floor(p.x/.277)));
-   float textureValue=.74+.41*noise+.29*burn-.21*mortar-.06*joint;
-   vec3 terracotta=mix(vec3(1.251,.073,.002),vec3(2.03,.324,.013),smoothstep(2.93,6.78,y));
-   outgoingLight=(solar*.37+lamp*terracotta*textureValue)*(.91+.06*sin(3.1*y));
-   float scar=fract((y+.028*noise)*1.38);
-   outgoingLight*=.99-.22*exp(-scar*27.);
-   outgoingLight*=.92+.19*stoneSample(p*vec2(.3,.92),footprint*.64).g;
+   float alias=1.-smoothstep(16.,68.,footprint);
+   float mortar=smoothstep(.396,.494,course)*alias;
+   float run=variation(vec2(floor(h),.72));
+   float count=floor(sectorWidth*255.);
+   float bed=atan(local.x,-local.z)*count*.15915494+.46*mod(floor(h),2.)+run*.27;
+   float joint=smoothstep(.42,.498,abs(fract(bed)-.5));
+   float burn=variation(vec2(floor(h),floor(bed)));
+   float textureValue=.79+.154*noise+.22*burn+.1*run-.249*mortar-.154*joint*alias;
+   float sheen=.963+patchScan.tilt.y*1.55+fineScan.tilt.y*.62;
+   float scar=fract((arcHeight+.021*noise)*1.38);
+   textureValue*=weather*sheen*(.983-.269*exp(-scar*42.)+.247*exp(-63.*abs(.962-scar)));
+   float overhead=smoothstep(2.41,7.04,y);
+   float rear=exp(-.021*local.x*local.x)*smoothstep(.7,7.,-z);
+   float broad=exp(-.031*pow(abs(p.x+2.68),2.));
+   float band=exp(-1.87*abs(y-5.841));
+   float fill=.745+.137*noise+.14*scarNoise+.49*rear*overhead+.36*broad*band+.132*overhead;
+   vec3 terracotta=mix(vec3(.303,.087,.022),vec3(.381,.128,.049),overhead);
+   float entry=smoothstep(10.59,16.2,length(eyeLocal.xz));
+   vec3 amber=mix(vec3(1.),vec3(3.41,2.246,1.133),entry);
+   vec3 bounced=terracotta*fill*(.63+.37*lamp)*amber;
+   outgoingLight=textureValue*(bounced+.15*solar*(1.-lamp));
+   if(backLight>.5){
+     float relief=.42+.55*exp(-.025*z*z);
+     outgoingLight=vec3(.251,.116,.044)*mix(1.,textureValue,.4)*relief;
+   }
    if(lampRows>.5) {
       // Angles measured around the central axis. Grazing light broadens
       // across successive horizontal brick courses above each second bay.
@@ -500,14 +529,14 @@ const crown = `
       if(abs(sector)<1.)offset=2.;
       float reach=smoothstep(2.14,6.75,y);
       float taper=1.-smoothstep(5.51,9.16,y);
-      float spread=.083+.461*reach;
+      float spread=.064+.492*reach;
       float fall=exp(-1.54*offset*offset/(spread*spread));
-      float key=(.123+fall*4.27*taper+.059*reach)*(.67+.91*noise);
+      float key=(.113+fall*5.32*taper+.087*reach)*(.613+1.07*noise);
       float scratch=stoneSample(p*vec2(.42,2.01),footprint*.76).g;
-      float radiance=(.43+.79*scratch+.45*noise)*mix(textureValue,1.,.39)*(1.-.084*mortar);
+      float radiance=(.43+.79*scratch+.45*noise)*mix(textureValue,1.,.11)*(1.-.084*mortar);
       float rib=exp(-64.*abs(fract((y-.31)*1.54+noise*.062)-.51));
       radiance*=1.-.37*rib;
-      outgoingLight=key*vec3(1.,.378,.062)*radiance;
+      outgoingLight=key*vec3(1.,.325,.037)*radiance;
       outgoingLight+=vec3(.53,.166,.017)*exp(-6.1*abs(y-2.066));
    }
  }else if(y<1.84 && y>.05 && z<1.){
@@ -522,6 +551,11 @@ const crown = `
    outgoingLight+=lamp*vec3(.917,.236,.041);
  }
  if(lampRows>.5 && y<2.07)outgoingLight*=vec3(.24,.194,.093);
+ if(sparseLight>.5) {
+   float spill=.23+1.35*exp(-.144*(local.z-1.681)*(local.z-1.681));
+   outgoingLight*=vec3(.021,.037,.058)*spill;
+ }
+
  #else
  if(z<0. && y>.28 && y<1.934){
    // Irregular dressed courses under the ring. The bays are recessed

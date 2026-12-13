@@ -13,6 +13,11 @@ const height = 14 * 0.3048
 const gate = -3.6
 const left = -0.98,
   right = 0.9
+// Lower step projects from (88,389) to the left frame edge near row 435.
+// Shared local frame for the step nosings, sloping rail and walk boundary.
+const stair = { x: -4.54, z: 2.59, a: Math.atan2(0.313, 0.95) }
+const along = cos(stair.a),
+  cross = sin(stair.a)
 const panelLength = 0.906
 const leaves = [
   { x: left + 0.061, angle: -79, side: 1 },
@@ -37,7 +42,11 @@ export function pillarBlocked(x: number, z: number) {
   }
   if (x < -6.304 && x > -7.196 && q > -4.13 && q < 3.733) return true
   if (x < -6.814 && x > -17.92 && q > -2.109 && q < 3.508) return true
-  if (q > 2.502 && q < 3.764 && x < -1.921 && x > -7.04) return true
+  const dx = x - stair.x,
+    dz = q - stair.z
+  const t = dx * along + dz * cross,
+    n = dz * along - dx * cross
+  if (t > -2.255 && t < 2.874 && n < 1.429 && n > (t < -0.218 ? 0.671 : -0.265)) return true
   return false
 }
 
@@ -634,13 +643,46 @@ function paving() {
     const t = (j + 0.5) / 252 - 0.5
     f.box(drain, 1.02 + t * dx, 0.033, 2.302 + t * dz, 0.023, 0.007, 0.05).rotation.y = -angle
   }
-  const ash = stone(1.54, 1.73, 1.969)
-  for (let j = 0; j < 3; j++) {
-    const depth = 0.723 - 0.225 * j
-    block(f, ash, -4.485, 0.086 + j * 0.068, 3.409 - depth * 0.5, 4.776, 0.157 + j * 0.136, depth, 0.013)
-    block(f, ash, -4.486, 0.157 + j * 0.134, 3.398 - depth, 4.778, 0.043, 0.098, 0.008)
-  }
   return f.finish()
+}
+
+// Three treads terminate partway along the stone balustrade. The first
+// tread is broad, with the two upper nosings set progressively closer.
+function stairRun(light: Stone, coarse = false) {
+  const f = new Forms(),
+    ash = stone(1.792, 2.045, 2.281)
+  if (!coarse) {
+    for (const [front, top] of [
+      [0, 0.16],
+      [0.487, 0.322],
+      [0.759, 0.462],
+    ]) {
+      const depth = 0.996 - front
+      block(f, ash, 1.315, (top + 0.012) / 2, front + depth / 2, 2.63, top - 0.012, depth, 0.012)
+      block(f, ash, 1.315, top - 0.023, front, 2.645, 0.046, 0.062, 0.007)
+    }
+  }
+  const ledge = -2.011,
+    span = 4.641
+  f.box(ashWall(), ledge + span / 2, 0.421, 1.058, span, 0.838, 0.276)
+  if (!coarse) {
+    for (let j = 0; j < 7; j++) {
+      block(f, light, ledge + 0.044 + (j * (span - 0.093)) / 6, 1.342, 1.046, 0.141, 1.032, 0.152)
+    }
+    for (let j = 0; j < 3; j++) {
+      block(f, light, ledge + span / 2, 1.136 + j * 0.259, 1.046, span, 0.121, 0.105)
+    }
+  } else f.box(light, ledge + span / 2, 1.222, 1.046, span, 0.789, 0.129)
+  const result = f.finish()
+  for (const mesh of result.children as T.Mesh[]) {
+    const pos = mesh.geometry.attributes.position
+    for (let i = 0; i < pos.count; i++) {
+      if (pos.getY(i) > 0.7) pos.setY(i, pos.getY(i) + 0.112 * (pos.getX(i) - ledge))
+    }
+  }
+  result.rotation.y = -stair.a
+  result.position.set(stair.x, 0, stair.z)
+  return result
 }
 
 // The 2011 view resolves the dark serpentine fringe on the nearest pier.
@@ -720,22 +762,16 @@ function coveredPassage() {
   const truss = surface('bark', 0x836453)
   // Boundary, low solid plinth and horizontal stone bars.
   const back = -6.779
-  f.box(shadow, back, 0.382, -0.37, 0.377, 0.791, 7.23, 1.301)
-  block(f, edge, back, 0.801, -0.37, 0.429, 0.072, 7.223)
+  f.box(shadow, back, 0.382, -0.528, 0.377, 0.791, 6.914, 1.301)
+  block(f, edge, back, 0.801, -0.53, 0.429, 0.072, 6.91)
   for (let j = 0; j <= 4; j++) {
-    const z = 3.101 - 1.642 * j
+    const z = 2.89 - 1.59 * j
     block(f, posts, back, 1.173, z, 0.353, 0.811, 0.346)
     block(f, edge, back, 1.565, z, 0.333, 0.127, 0.321)
   }
   for (let j = 0; j < 3; j++) {
-    block(f, edge, back, 1.002 + j * 0.225, -0.194, 0.163, 0.143, 6.611)
+    block(f, edge, back, 1.002 + j * 0.225, -0.302, 0.163, 0.143, 6.405)
   }
-  // The visible railing turns towards the approach beside the steps.
-  f.box(ashWall(), -4.572, 0.426, 3.401, 4.68, 0.842, 0.304)
-  for (let j = 0; j < 5; j++) {
-    block(f, light, -6.803 + j * 1.099, 1.287, 3.389, 0.168, 0.986, 0.173)
-  }
-  for (let j = 0; j < 3; j++) block(f, light, -4.624, 1.062 + j * 0.264, 3.389, 4.451, 0.126, 0.109)
   const y = 4.57
   // A run of three bays is visible in recession. Keep the exterior open
   // beyond the final post and avoid reconstructing the hidden destination.
@@ -760,6 +796,7 @@ function coveredPassage() {
       if (y > 2.68) pos.setY(i, y - 0.092 * (pos.getZ(i) - 0.664) * min(1, (y - 2.68) / 0.35))
     }
   }
+  result.add(stairRun(light))
   return result
 }
 function ashWall() {
@@ -780,12 +817,11 @@ function distantCourt() {
   f.box(slate, -0.04, 3.42, gate - 0.247, 1.89, 0.579, 0.284)
   f.box(wall, 1.03, -0.056, 2.58, 16.02, 0.155, 13.24, 3.74)
   f.box(wall, -6.779, 0.745, -0.37, 0.377, 1.49, 7.23)
-  f.box(wall, -4.597, 0.728, 3.401, 4.68, 1.488, 0.304)
   f.box(wall, -12.17, 0.362, 0.708, 10.68, 0.684, 5.073)
   f.box(pale, -12.17, 2.534, -1.746, 10.728, 3.87, 0.26)
   for (let j = 0; j < 4; j++) f.box(pale, -7.218 - j * 3.287, 2.539, 2.688, 0.744, 3.818, 0.75)
   f.box(wall, -12.137, 4.667, 0.671, 11.079, 0.318, 5.175).rotation.x = 0.092
-  return f.finish()
+  return f.finish().add(stairRun(pale, true))
 }
 
 export function stambha() {

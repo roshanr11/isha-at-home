@@ -87,7 +87,7 @@ try {
               ...details,
               problem: 'archive camera outside entrance channel',
             })
-          } else if (['Copper coils','September 2009'].includes(view.name)) {
+          } else if (['Copper coils','September 2009','From the cells'].includes(view.name)) {
             check(Math.hypot(u,v)>4 && Math.hypot(u,v)<10.67 && y>1, {...details,problem:'lateral chamber camera'})
           } else if(view.name==='Stone courses') {
             check(Math.abs(u)<8.4 && v<2 && v> -10.4 && y> -8.5 && y< -1,{...details,problem:'camera outside north tank'})

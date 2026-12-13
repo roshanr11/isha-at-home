@@ -71,9 +71,17 @@ for (const file of fs.readdirSync('public/materials').sort()) {
         ['devi-roof','dh-campus-aerial'])
     continue
   }
+  if(['gneiss.webp','mineral-tint.webp','mineral-data.webp'].includes(file)){
+    const refs=['cc0-rock-surface','cc0-granite-tile','cc0-sandstone-blocks-05','cc0-red-plaster-weathered']
+    const only=file==='gneiss.webp'
+    entry('public/materials/'+file,only?'Rock macrograin mask':file.includes('tint')?'Calibrated sRGB material atlas':'Aligned OpenGL normal XY and roughness atlas',
+      'npm ci --prefix scripts/scans && node scripts/scans/compile.mjs',
+      'CC0 1.0, Poly Haven. Amal Kumar'+(only?'':', Charlotte Baglioni, Rob Tuytel')+'. Processed material examples from outside the site. See research/scan-survey.md.',only?refs.slice(0,1):refs)
+    continue
+  }
   const atlas = file === 'arcade.webp'
   const transport = ['court.webp', 'bounce.webp'].includes(file)
-  const authored = ['gneiss.webp', 'figures.webp'].includes(file)
+  const authored = file === 'figures.webp'
   const foliage = ['woodland.webp', 'coconut.webp', 'twig.webp', 'pasture.webp', 'tilth.webp'].includes(
     file,
   )
@@ -100,6 +108,10 @@ for (const file of fs.readdirSync('public/materials').sort()) {
       : original,
   )
 }
+entry('data/seated-check.json','Oblique chamber check','OPENBLAS_NUM_THREADS=1 .venv/bin/python scripts/test-seated.py > data/seated-check.json',original,['dh-seated'])
+entry('data/chamber-initial.json','Single-view camera estimates','At d984045 run scripts/fit-basin.py',original,['prem-inner','sojourn-side','dh-reverse09'])
+entry('scripts/scans/catalog.json','CC0 asset input hashes','See research/scan-survey.md',original,['cc0-rock-surface','cc0-granite-tile','cc0-sandstone-blocks-05','cc0-red-plaster-weathered'])
+entry('src/minerals.glsl','Material sampling and approximate volumetric integration','npm run build',original,['prem-inner','sojourn-side','dh-reverse09'])
 entry('data/chamber-fit.json', 'Three chamber cameras and residuals', 'OPENBLAS_NUM_THREADS=1 .venv/bin/python scripts/fit-basin.py > data/chamber-fit.json', original, ['prem-inner','sojourn-side','dh-reverse09'])
 entry('src/sanctum.glsl','Interior radiance and finish models','npm run build',original,['prem-inner','sojourn-side','dh-reverse09'])
 entry('data/gallery-fit.json', 'Fitted approach and gallery dimensions', '.venv/bin/python scripts/fit-gallery.py and see research/registration.md', original, ['dh-night-axial'])
@@ -115,7 +127,8 @@ for (const [file, refs] of Object.entries({
   inside: ['prem-inner','sojourn-side','dh-reverse09'],
   basin: ['prem-inner','sojourn-side','dh-reverse09','ta-dhyanalinga'],
   alcoves: ['prem-inner','prem-2013','sojourn-side'],
-  'outer-gate': ['prem-pillar','prem-2013'],
+  'outer-gate': ['prem-pillar','prem-2013','ta-dhyanalinga','dh-post19','ta-corpus'],
+  scans: ['cc0-rock-surface','cc0-granite-tile','cc0-sandstone-blocks-05','cc0-red-plaster-weathered'],
   solar: [],
   portal: ['dh-night-axial','dh-portal-close'],
   masonry: ['dh-night-axial', 'ta-dhyanalinga'],
