@@ -1,0 +1,59 @@
+# Velliangiri surface and skyline
+
+**Produced using Copernicus WorldDEM-30 © DLR e.V. 2010–2014 and © Airbus Defence and Space GmbH 2014–2018 provided under COPERNICUS by the European Union and ESA. All rights reserved.**
+
+## What is observed
+
+On 14 December 2026 in India, the cloud proxy denied direct access to Copernicus GLO-30 and Mapzen's SRTM-derived Skadi tiles on S3. I reviewed the [AWS registry](https://github.com/awslabs/open-data-registry/blob/main/datasets/copernicus-dem.yaml), the [Mapzen source documentation](https://github.com/tilezen/joerd/blob/master/docs/data-sources.md) and [attribution guide](https://github.com/tilezen/joerd/blob/master/docs/attribution.md). SRTM was not used. A search for Coimbatore elevation in public projects led to [a district extract of GLO-30](https://github.com/mathirvishnu0711/Crop_Suitability_QGIS/blob/592f4d7477881d3dbdd5361c5be3decdfde98f73/data/processed/terrain/elevation_30m.tif) available via GitHub, recorded as `dem-velliangiri`. The repository README describes an earlier Terrarium tile. Its [manifest](https://github.com/mathirvishnu0711/Crop_Suitability_QGIS/blob/592f4d7477881d3dbdd5361c5be3decdfde98f73/dataset_manifest.csv) identifies the replacement Copernicus grid and the [processing record](https://github.com/mathirvishnu0711/Crop_Suitability_QGIS/blob/592f4d7477881d3dbdd5361c5be3decdfde98f73/scripts/phase2_correction/03_terrain.py) shows that the elevation band keeps its UTM source heights. We use only the underlying Copernicus elevation values. The [licence link](https://dataspace.copernicus.eu/explore-data/data-collections/copernicus-contributing-missions/collections-description/COP-DEM) comes from the registry. Its landing page was not accessible for direct review here.
+
+The raster captures a steep spur close to the west of the visitor precinct. At roughly 500 m due west, it is already about 87 m above the origin. A rough eye point at [52, 1.65, −25] m near Dhyanalinga sees the highest sampled silhouette at 16.66° elevation, azimuth 279° true. Due north from [585.5, 1.65, 645] m in the Adiyogi plaza the modeled crest is at 6.35°, about 7.3 km away. These are model predictions, not surveyed camera measurements. The data do not establish which visible point, if any, corresponds to the named Seventh Hill. No summit label has been inferred from apparent height.
+
+## How to reproduce
+
+From the project root with Python 3.12 and the project virtual environment, run
+
+```sh
+.venv/bin/python -m pip install -r scripts/terrain-requirements.txt
+.venv/bin/python scripts/generate-terrain.py
+.venv/bin/python scripts/fit-skyline.py
+node scripts/test-terrain.mjs
+```
+
+The generator verifies the source GeoTIFF against SHA-256 before reading it. The cache path is `.cache/terrain/cbe.tif`. Keep the raw raster outside the source archive. The generator, skyline fit and render test all ran on the cloud machine. Two runs with NumPy 2.3.5 and 2.5.5 produced the same packed surface. The browser needs only the bundled mesh.
+
+| File | SHA-256 |
+| --- | --- |
+| District GeoTIFF | `1b1ccc9d682e7657cfb8e27131ee32e51dc1b3a7eeb4a74e1239f1a4952016e3` |
+| src/terrain.b64 | `590c0c81f3a0e5134b2ce087c979bda1c2362d2d28ade7f514926ad11180c570` |
+| data/terrain-horizon.json | `abf91ba543772c2280afc9af0433624cd673736c3cfcd6110d8aef4082f13e6d` |
+
+### Coordinates and concessions
+
+- Horizontal locations use the same local WGS84 linearization as `src/geo.ts`, origin 10.9778° N, 76.7351° E, +X east, +Z south. Rasterio reads the projected EPSG:32643 source at 30.653 m spacing. Pyproj maps a true-north grid onto it for bilinear height sampling.
+- The 30 m grid follows the native spacing approximately. The elevation baseline is the raster at the origin, 477.10 m. Copernicus GLO-30 normally uses EGM2008 orthometric heights. The district file has no vertical CRS, so absolute datum inheritance is assumed. A tangent-plane Earth curvature correction subtracts distance squared divided by twice the Earth radius. Refraction is omitted.
+- The terrain occupies valid observations within a 24 km square. No-data and implausible sub-100 m edge samples are masked. Northern coverage has a gap across the district boundary. Partial edge triangles can remain. The surface includes canopy and buildings. To avoid their collision with the architecture, a level patch slightly below campus surfaces blends into the surrounding observations over 330 m. Flattening bounds are X −360 to 1020, Z −1000 to 1520. Sloped campus paths would require better local ground data.
+- A weighted Delatin mesh concentrates detail at the closest spur. The 28,552 vertices and 55,721 triangles use 10 cm height quantization. Quantization precision is unrelated to source accuracy. Procedural crown texture, slope-based rock and vegetation colouring and a cool atmospheric tint are illustrative. The same relief is used across the timeline, without claiming historical land cover.
+- The rendered mesh was tested against its pre-triangulation height field at 360 bearings, every two degrees at each of two positions. The mean absolute difference was 0.015°, maximum 0.284°. This measures simplification and angular sampling effects only. It cannot validate the underlying geography.
+
+## Comparison with external photographs
+
+The file `scripts/fit-skyline.py` holds manually observed coordinates and no photograph. It projects the one-degree segmented ridge through a pinhole camera with the principal point at frame center, zero roll, no distortion, and the fixed Adiyogi check position. The crest was measured on either side of the sculpture. Positive errors place the predicted ridge lower than observed.
+
+| Reference | Calibration | Visible samples | Mean absolute vertical error | Maximum |
+| --- | --- | ---: | ---: | ---: |
+| [kovai-front](https://github.com/sp-muthu10/Explore-Kovai/blob/90955535c52a0330dae666441d7e225031655713/public/images/Isha%20Yoga%20Center.jpg), 870 × 489 | Initial, due north, pitch 14°, focal length 580 px | 14 | 9.72 px | 23.73 px |
+| Same view | Local fit, azimuth 353.59°, pitch 14.37°, focal length 598.65 px | 14 | 3.41 px | 8.38 px |
+| [ridge-holdout](https://github.com/ashoksumaniya/landing-page/blob/6eea0e409d185693fec435967a180362ab21750e/images/wallpaper-717.jpeg), 1920 × 1080 | Independent crop, same assumed azimuth, pitch 18.56°, focal length 1193 px | 18 | 15.79 px | 69.22 px |
+
+The second photograph used the sculpture's apparent shoulder span ratio 1178/591 to transfer focal length, then a base row near 987 px, eye height 1.65 m and provisional distance 47.7 m to estimate pitch. Its skyline points were excluded from fitting. It is another frontal view with uncertain position. The largest discrepancy is on the far right where the photograph shows a more sustained rise. The ridge-only optimum is one possible solution and cannot determine the sculpture's axis. In particular, the origin, leveling, differing crops, obscured center, possible retouching and asymmetric gaps in district coverage make a physical lens claim unjustified. The foreground monument takes precedence for the actual travel camera.
+
+### Repeated render inspection
+
+The 870 × 489 test renders isolate terrain, before building and planting occlusion. The first west pass exposed a uniformly bright mineral patch across the closest spur. The first north pass washed the distant escarpment nearly into the sky. The revision moves exposed-rock thresholds toward steep slopes, adds deterministic overlapping crowns at metre scale, and cools distant atmospheric scattering. The paired views retain identical geometry and test lenses. The closest texture repeats, and the tree line lacks measured canopy profiles.
+
+| View | Before | After |
+| --- | --- | --- |
+| West, Dhyanalinga, azimuth 277° | [Before](../renders/terrain/2026-12-14-west-before.png) | [After](../renders/terrain/2026-12-14-west-after.png) |
+| North, Adiyogi, azimuth 353.6° | [Before](../renders/terrain/2026-12-14-north-before.png) | [After](../renders/terrain/2026-12-14-north-after.png) |
+
+Highest-value next checks are to compare the unclipped N10/N11 E076 GLO-30 tiles, independently test against SRTM, and acquire eye-level west-facing photographs from several known locations in the Dhyanalinga approach. Do not fill the missing northern relief with invented hills.

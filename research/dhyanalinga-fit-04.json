@@ -1,0 +1,292 @@
+{
+  "source": "dh-night-axial",
+  "size": [
+    1000,
+    600
+  ],
+  "frame": "Dhyanalinga local metres before campus rotation",
+  "guess": [
+    0,
+    1.85,
+    31.6,
+    2.5,
+    -0.2,
+    0,
+    79.5
+  ],
+  "landmarks": [
+    {
+      "id": "col-1-left-base",
+      "xyz": [
+        -3.04,
+        0.26,
+        25.84
+      ],
+      "uv": [
+        146,
+        464
+      ],
+      "holdout": false
+    },
+    {
+      "id": "col-1-left-neck",
+      "xyz": [
+        -3.04,
+        3.04,
+        25.84
+      ],
+      "uv": [
+        146,
+        159
+      ],
+      "holdout": false
+    },
+    {
+      "id": "col-1-right-base",
+      "xyz": [
+        3.04,
+        0.26,
+        25.84
+      ],
+      "uv": [
+        783,
+        464
+      ],
+      "holdout": false
+    },
+    {
+      "id": "col-1-right-neck",
+      "xyz": [
+        3.04,
+        3.04,
+        25.84
+      ],
+      "uv": [
+        783,
+        159
+      ],
+      "holdout": false
+    },
+    {
+      "id": "col-2-left-base",
+      "xyz": [
+        -3.04,
+        0.26,
+        20.29
+      ],
+      "uv": [
+        305,
+        399
+      ],
+      "holdout": false
+    },
+    {
+      "id": "col-2-left-neck",
+      "xyz": [
+        -3.04,
+        3.04,
+        20.29
+      ],
+      "uv": [
+        305,
+        224
+      ],
+      "holdout": false
+    },
+    {
+      "id": "col-2-right-base",
+      "xyz": [
+        3.04,
+        0.26,
+        20.29
+      ],
+      "uv": [
+        640,
+        399
+      ],
+      "holdout": false
+    },
+    {
+      "id": "col-2-right-neck",
+      "xyz": [
+        3.04,
+        3.04,
+        20.29
+      ],
+      "uv": [
+        640,
+        224
+      ],
+      "holdout": false
+    },
+    {
+      "id": "col-3-left-base",
+      "xyz": [
+        -3.04,
+        0.26,
+        14.74
+      ],
+      "uv": [
+        365,
+        374
+      ],
+      "holdout": false
+    },
+    {
+      "id": "col-3-left-neck",
+      "xyz": [
+        -3.04,
+        3.04,
+        14.74
+      ],
+      "uv": [
+        365,
+        250
+      ],
+      "holdout": false
+    },
+    {
+      "id": "col-3-right-base",
+      "xyz": [
+        3.04,
+        0.26,
+        14.74
+      ],
+      "uv": [
+        579,
+        374
+      ],
+      "holdout": false
+    },
+    {
+      "id": "col-3-right-neck",
+      "xyz": [
+        3.04,
+        3.04,
+        14.74
+      ],
+      "uv": [
+        579,
+        250
+      ],
+      "holdout": false
+    },
+    {
+      "id": "col-4-left-base",
+      "xyz": [
+        -3.04,
+        0.26,
+        9.19
+      ],
+      "uv": [
+        399,
+        362
+      ],
+      "holdout": true
+    },
+    {
+      "id": "col-4-left-neck",
+      "xyz": [
+        -3.04,
+        3.04,
+        9.19
+      ],
+      "uv": [
+        399,
+        264
+      ],
+      "holdout": true
+    },
+    {
+      "id": "col-4-right-base",
+      "xyz": [
+        3.04,
+        0.26,
+        9.19
+      ],
+      "uv": [
+        544,
+        362
+      ],
+      "holdout": true
+    },
+    {
+      "id": "col-4-right-neck",
+      "xyz": [
+        3.04,
+        3.04,
+        9.19
+      ],
+      "uv": [
+        544,
+        264
+      ],
+      "holdout": true
+    },
+    {
+      "id": "crown",
+      "xyz": [
+        0,
+        9.82,
+        0
+      ],
+      "uv": [
+        475,
+        134
+      ],
+      "holdout": true
+    },
+    {
+      "id": "finial",
+      "xyz": [
+        0,
+        11.48,
+        0
+      ],
+      "uv": [
+        475,
+        108
+      ],
+      "holdout": true
+    },
+    {
+      "id": "arch-extrados",
+      "xyz": [
+        0,
+        2.939,
+        13.335
+      ],
+      "uv": [
+        475,
+        269
+      ],
+      "holdout": true
+    },
+    {
+      "id": "cobra",
+      "xyz": [
+        0,
+        4.4055,
+        13.26
+      ],
+      "uv": [
+        475,
+        211
+      ],
+      "holdout": true
+    }
+  ],
+  "camera": {
+    "eye": [
+      0,
+      1.85,
+      31.6
+    ],
+    "target": [
+      1.37,
+      1.71,
+      0
+    ],
+    "vfov": 53
+  }
+}

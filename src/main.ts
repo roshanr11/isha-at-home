@@ -1,11 +1,13 @@
-import {at,create} from './world'
+import {create} from './world'
+import {views} from './views'
 import * as T from 'three'
 const w=create(document.querySelector('canvas')!)
 const q=new URLSearchParams(location.search)
+const v=views[Number(q.get('v'))||0]
 function paint(){
- w.cam.position.copy(at('dhyanalinga',Number(q.get('x')),1.85,31.6))
- w.cam.lookAt(at('dhyanalinga',1.37,1.71,0))
- w.draw(q.get('date')||'2026-12-14',Number(q.get('hour')||'20'),Number(q.get('compare')))
+ w.cam.position.copy(v.eye)
+ w.cam.lookAt(v.aim);w.cam.fov=v.fov;w.cam.updateProjectionMatrix()
+ w.draw(q.get('date')||'2026-12-14',Number(q.get('hour')||v.hour),Number(q.get('compare')))
  document.body.dataset.ready='true'
 }
 T.DefaultLoadingManager.onLoad=paint

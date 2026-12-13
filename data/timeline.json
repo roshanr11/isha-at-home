@@ -1,0 +1,244 @@
+[
+  {
+    "id": "selection",
+    "date": "1993",
+    "precision": "year",
+    "title": "Searching for land",
+    "type": "site selection",
+    "description": "A Tamil biography traces the story from classes in Coimbatore in 1989 to a 1993 decision to find land. The search extended across four states before the choice of the Velliangiri foothills.",
+    "uncertainty": "The brief places acquisition in 1993. The biography reports registration in 1994. No deed was available.",
+    "sources": [
+      "ta-biography",
+      "ta-foundation",
+      "brief"
+    ],
+    "leads": [
+      "isha-birth",
+      "isha-retro"
+    ],
+    "confidence": "documented",
+    "status": "documented"
+  },
+  {
+    "id": "wholeness",
+    "date": "1994",
+    "precision": "year",
+    "title": "The 90-day Wholeness program",
+    "type": "program",
+    "description": "Tamil accounts place the centre’s first class in 1994. An indexed Wholeness retrospective describes a thatched shed at Isha Yoga Center that year.",
+    "uncertainty": "The video description gives no location, size or removal date for the shed. The Foundation itself is dated to 1992.",
+    "sources": [
+      "ta-biography",
+      "ta-foundation",
+      "brief",
+      "yt-1994"
+    ],
+    "leads": [
+      "isha-retro",
+      "isha-path"
+    ],
+    "confidence": "documented",
+    "status": "documented"
+  },
+  {
+    "id": "msr-1995",
+    "date": "1995",
+    "precision": "year",
+    "title": "An early Mahashivratri gathering",
+    "type": "festival",
+    "description": "The brief dates the first gathering to 1995. A retrospective published in January 2026 looks back over 31 years of celebrations at Isha.",
+    "uncertainty": "The anniversary count is consistent with 1995. The exact date and location relative to the future dome remain unverified.",
+    "sources": [
+      "brief",
+      "yt-msr"
+    ],
+    "leads": [
+      "isha-msr",
+      "isha-path"
+    ],
+    "confidence": "unknown",
+    "status": "unverified"
+  },
+  {
+    "id": "stone",
+    "date": "1996",
+    "precision": "year",
+    "title": "The stone arrives",
+    "type": "delivery",
+    "leads": [
+      "isha-path"
+    ],
+    "sources": [
+      "ta-biography"
+    ],
+    "description": "A Tamil biography places the arrival of the stone for Dhyanalinga in 1996, three years before consecration.",
+    "uncertainty": "No delivery date, storage position or construction stage can be recovered from this account.",
+    "status": "documented",
+    "confidence": "documented"
+  },
+  {
+    "id": "dhyanalinga",
+    "date": "1999-06-24",
+    "precision": "day",
+    "title": "Dhyanalinga consecration",
+    "type": "consecration",
+    "description": "The Dhyanalinga entry in Tamil Wikipedia places the end of a three-year consecration process on 24 June 1999. A biography gives 23 June.",
+    "uncertainty": "The timeline uses 24 June, consistent with the site-specific article and brief. The one-day conflict remains open. The dome completion date is unknown.",
+    "sources": [
+      "ta-dhyanalinga",
+      "ta-biography",
+      "brief"
+    ],
+    "leads": [
+      "isha-encounter",
+      "isha-dome",
+      "isha-fusion",
+      "isha-path",
+      "tour-locales"
+    ],
+    "confidence": "documented",
+    "status": "documented"
+  },
+  {
+    "id": "opening",
+    "date": "1999-11-23",
+    "precision": "day",
+    "title": "The doors open",
+    "type": "public opening",
+    "leads": [
+      "isha-encounter"
+    ],
+    "sources": [
+      "ta-dhyanalinga",
+      "ta-biography"
+    ],
+    "description": "The dedicated Tamil article dates the dedication to 23 November 1999. A biography describes this as the day the public could enter.",
+    "uncertainty": "The two accounts may share sources. The exact threshold and paving in place that November are unknown.",
+    "status": "documented",
+    "confidence": "documented"
+  },
+  {
+    "id": "devi",
+    "date": "2010-01-30",
+    "precision": "day",
+    "title": "Linga Bhairavi",
+    "type": "consecration",
+    "description": "A Tamil biography dates Linga Bhairavi’s consecration to 30 January 2010. A separate account of Thaipusam describes devotees carrying trays of sprouted grains to the centre.",
+    "uncertainty": "The day comes from one secondary account. The procession’s year and the original courtyard are unresolved.",
+    "sources": [
+      "ta-biography",
+      "ta-corpus",
+      "brief"
+    ],
+    "leads": [
+      "isha-devi",
+      "isha-architecture",
+      "tour-locales"
+    ],
+    "confidence": "documented",
+    "status": "documented"
+  },
+  {
+    "id": "adiyogi",
+    "date": "2017-02-24",
+    "precision": "day",
+    "title": "Unveiling of Adiyogi",
+    "type": "unveiling",
+    "description": "On Mahashivratri, Narendra Modi unveiled the 112-foot face of Adiyogi in Coimbatore. His speech also places Yogeshwar Linga here that day.",
+    "uncertainty": "The archived speech establishes the unveiling. It leaves the construction sequence, pavilion, paving and stage layout unresolved.",
+    "sources": [
+      "pm-2017",
+      "ta-adiyogi",
+      "news-adiyogi",
+      "news-2017"
+    ],
+    "leads": [
+      "isha-adiyogi",
+      "isha-msr"
+    ],
+    "confidence": "corroborated",
+    "status": "documented"
+  },
+  {
+    "id": "closure-report",
+    "date": "2020-03-21",
+    "precision": "day",
+    "title": "A temporary closure",
+    "type": "publication",
+    "description": "A Coimbatore headline on 21 March reports that Isha Yoga Centre would remain closed through 31 March. The architecture stays visible during this interruption to visits.",
+    "uncertainty": "The date marks the published report. The exact closure and reopening dates are unknown.",
+    "sources": [
+      "news-closure"
+    ],
+    "leads": [],
+    "confidence": "documented",
+    "status": "documented"
+  },
+  {
+    "id": "msr-2026",
+    "date": "2026-02-15",
+    "precision": "day",
+    "type": "festival",
+    "title": "Mahashivratri at Adiyogi",
+    "description": "The 2026 invitation announces a 6 pm start in India. The festival listings mention music and an offering at Yogeshwara Linga.",
+    "uncertainty": "The exact campus and stage arrangement need confirmation from the original footage.",
+    "sources": [
+      "yt-2026"
+    ],
+    "leads": [
+      "isha-msr"
+    ],
+    "status": "documented",
+    "confidence": "documented"
+  },
+  {
+    "id": "kalabhairava",
+    "date": "2026-03-03",
+    "precision": "day",
+    "title": "Kalabhairava Sthapana",
+    "type": "ceremony",
+    "description": "A later description dates Kalabhairava Sthapana to 3 March. A report published the next day names Isha Yoga Center. Volunteer preparations appear in January listings.",
+    "uncertainty": "The ceremony does not establish when construction ended or when visitors could enter.",
+    "sources": [
+      "yt-kala",
+      "brief"
+    ],
+    "leads": [
+      "isha-kalabhairava"
+    ],
+    "confidence": "documented",
+    "status": "documented"
+  },
+  {
+    "id": "kala-hours",
+    "date": "2026-03-05",
+    "precision": "day",
+    "type": "publication",
+    "title": "Arati throughout the day",
+    "description": "The published schedule for Kalabhairava Sthanam lists arati at 6 am, noon and 6 pm. Announced visiting hours ran from 6 am to 8 pm.",
+    "uncertainty": "This schedule reflects the March 2026 announcement. Hours may have changed.",
+    "sources": [
+      "yt-hours"
+    ],
+    "leads": [],
+    "status": "documented",
+    "confidence": "documented"
+  },
+  {
+    "id": "devi-arati",
+    "date": "2026-11-25",
+    "precision": "day",
+    "type": "publication",
+    "title": "A full moon at Linga Bhairavi",
+    "description": "A November report describes Maha Arati at Linga Bhairavi in Coimbatore on Kartika Purnima, the full moon of Kartika.",
+    "uncertainty": "The marker is the publication date. The precise time of the ritual and the camera position are unknown.",
+    "sources": [
+      "yt-devi"
+    ],
+    "leads": [
+      "isha-devi"
+    ],
+    "status": "documented",
+    "confidence": "documented"
+  }
+]

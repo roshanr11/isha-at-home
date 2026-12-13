@@ -1,0 +1,796 @@
+[
+  {
+    "id": "brief",
+    "title": "Isha Yoga Center through time",
+    "publisher": "Project brief supplied by the user",
+    "url": "SPEC.md",
+    "accessed": "2026-12-14",
+    "publicationDate": null,
+    "eventDate": null,
+    "captureDate": null,
+    "location": "Isha Yoga Center, Coimbatore, Tamil Nadu, India",
+    "locator": "Part 2 · Geography and architecture / Make time a property of the world",
+    "claims": [
+      "Inventory and provisional dates to investigate. The brief asks for independent verification."
+    ],
+    "rights": "Project documentation supplied for this work. No archival media included.",
+    "status": "read",
+    "sha256": "50b0e5ff367c746c7814a973303e77feb937b27fef8e234e0e73c1209bf8d283",
+    "attribution": "Project brief",
+    "permittedUse": "Requirements and research leads",
+    "conflicts": []
+  },
+  {
+    "id": "isha-tour",
+    "title": "Google Maps virtual tour of Isha Yoga Center",
+    "publisher": "Isha Foundation",
+    "url": "https://isha.sadhguru.org/en/blog/article/google-maps-virtual-tour-isha-yoga-center",
+    "accessed": null,
+    "publicationDate": null,
+    "eventDate": null,
+    "captureDate": null,
+    "location": null,
+    "locator": null,
+    "claims": [],
+    "rights": "Unassessed. Link only.",
+    "status": "lead",
+    "question": "Find the panorama dates and identify the approach from two independent viewpoints.",
+    "attribution": null,
+    "permittedUse": "Reference link only",
+    "conflicts": []
+  },
+  {
+    "id": "isha-welcome",
+    "title": "Welcome to Isha Yoga Center, Coimbatore",
+    "publisher": "Isha Foundation",
+    "url": "https://isha.sadhguru.org/en/center/welcome-isha-yoga-center-coimbatore",
+    "accessed": null,
+    "publicationDate": null,
+    "eventDate": null,
+    "captureDate": null,
+    "location": null,
+    "locator": null,
+    "claims": [],
+    "rights": "Unassessed. Link only.",
+    "status": "lead",
+    "question": "Check visitor paths, public areas and current daily schedule.",
+    "attribution": null,
+    "permittedUse": "Reference link only",
+    "conflicts": []
+  },
+  {
+    "id": "isha-center",
+    "title": "Isha Yoga Center, Coimbatore",
+    "publisher": "Isha Foundation",
+    "url": "https://isha.sadhguru.org/en/center/isha-yoga-center-coimbatore",
+    "accessed": null,
+    "publicationDate": null,
+    "eventDate": null,
+    "captureDate": null,
+    "location": null,
+    "locator": null,
+    "claims": [],
+    "rights": "Unassessed. Link only.",
+    "status": "lead",
+    "question": "Locate maps and dated photos. Distinguish present routes from earlier ones.",
+    "attribution": null,
+    "permittedUse": "Reference link only",
+    "conflicts": []
+  },
+  {
+    "id": "isha-birth",
+    "title": "The birth of Isha Yoga Center",
+    "publisher": "Isha Foundation",
+    "url": "https://isha.sadhguru.org/en/sadhguru/mission/the-birth-of-isha-yoga-center",
+    "accessed": null,
+    "publicationDate": null,
+    "eventDate": null,
+    "captureDate": null,
+    "location": null,
+    "locator": null,
+    "claims": [],
+    "rights": "Unassessed. Link only.",
+    "status": "lead",
+    "question": "Separate attributed memories of the land search from dated acquisition records.",
+    "attribution": null,
+    "permittedUse": "Reference link only",
+    "conflicts": []
+  },
+  {
+    "id": "isha-retro",
+    "title": "Lustful for life • 20 years in retrospect",
+    "publisher": "Isha Foundation",
+    "url": "https://isha.sadhguru.org/en/wisdom/sadhguru-spot/lustful-for-life-20-years-in-retrospect",
+    "accessed": null,
+    "publicationDate": null,
+    "eventDate": null,
+    "captureDate": null,
+    "location": null,
+    "locator": null,
+    "claims": [],
+    "rights": "Unassessed. Link only.",
+    "status": "lead",
+    "question": "Look for a recollection of the 1994 Wholeness program and shelters.",
+    "attribution": null,
+    "permittedUse": "Reference link only",
+    "conflicts": []
+  },
+  {
+    "id": "isha-path",
+    "title": "Path of the divine • Swami Gurubiksha",
+    "publisher": "Isha Foundation",
+    "url": "https://isha.sadhguru.org/en/blog/article/path-of-divine-swami-gurubiksha",
+    "accessed": null,
+    "publicationDate": null,
+    "eventDate": null,
+    "captureDate": null,
+    "location": null,
+    "locator": null,
+    "claims": [],
+    "rights": "Unassessed. Link only.",
+    "status": "lead",
+    "question": "Check volunteer accounts of early buildings and identify the narrator and period.",
+    "attribution": null,
+    "permittedUse": "Reference link only",
+    "conflicts": []
+  },
+  {
+    "id": "isha-encounter",
+    "title": "Encounter the enlightened",
+    "publisher": "Isha Foundation",
+    "url": "https://isha.sadhguru.org/en/sadhguru/mystic/encounter-the-enlightened",
+    "accessed": null,
+    "publicationDate": null,
+    "eventDate": null,
+    "captureDate": null,
+    "location": null,
+    "locator": null,
+    "claims": [],
+    "rights": "Unassessed. Link only.",
+    "status": "lead",
+    "question": "Check whether this dates the consecration or the opening of Dhyanalinga.",
+    "attribution": null,
+    "permittedUse": "Reference link only",
+    "conflicts": []
+  },
+  {
+    "id": "isha-msr",
+    "title": "Over three decades of Mahashivratri celebrations",
+    "publisher": "Isha Foundation",
+    "url": "https://isha.sadhguru.org/mahashivratri/shiva/over-3-decades-mahashivratri-celebrations/",
+    "accessed": null,
+    "publicationDate": null,
+    "eventDate": null,
+    "captureDate": null,
+    "location": null,
+    "locator": null,
+    "claims": [],
+    "rights": "Unassessed. Link only.",
+    "status": "lead",
+    "question": "Identify the first gathering, venue changes, pandemic years and captioned archive photos.",
+    "attribution": null,
+    "permittedUse": "Reference link only",
+    "conflicts": []
+  },
+  {
+    "id": "isha-fusion",
+    "title": "Dhyanalinga architecture • Fusion of shapes",
+    "publisher": "Isha Foundation",
+    "url": "https://isha.sadhguru.org/en/sadhguru/mystic/dhyanalinga-architecture-fusion-of-shapes",
+    "accessed": null,
+    "publicationDate": null,
+    "eventDate": null,
+    "captureDate": null,
+    "location": null,
+    "locator": null,
+    "claims": [],
+    "rights": "Unassessed. Link only.",
+    "status": "lead",
+    "question": "Check which thresholds and structures belong to which phase.",
+    "attribution": null,
+    "permittedUse": "Reference link only",
+    "conflicts": []
+  },
+  {
+    "id": "isha-dome",
+    "title": "Dhyanalinga architecture • The dome",
+    "publisher": "Isha Foundation",
+    "url": "https://isha.sadhguru.org/en/sadhguru/mystic/dhyanalinga-architecture-dome",
+    "accessed": null,
+    "publicationDate": null,
+    "eventDate": null,
+    "captureDate": null,
+    "location": null,
+    "locator": null,
+    "claims": [],
+    "rights": "Unassessed. Link only.",
+    "status": "lead",
+    "question": "Verify profile, engineering dimensions and construction dates independently.",
+    "attribution": null,
+    "permittedUse": "Reference link only",
+    "conflicts": []
+  },
+  {
+    "id": "isha-architecture",
+    "title": "Architecture and spirituality",
+    "publisher": "Isha Foundation",
+    "url": "https://isha.sadhguru.org/en/wisdom/article/architecture-and-spirituality",
+    "accessed": null,
+    "publicationDate": null,
+    "eventDate": null,
+    "captureDate": null,
+    "location": null,
+    "locator": null,
+    "claims": [],
+    "rights": "Unassessed. Link only.",
+    "status": "lead",
+    "question": "Separate design intention from measurable construction features.",
+    "attribution": null,
+    "permittedUse": "Reference link only",
+    "conflicts": []
+  },
+  {
+    "id": "isha-devi",
+    "title": "Visit Devi • Linga Bhairavi, Coimbatore",
+    "publisher": "Isha Foundation",
+    "url": "https://isha.sadhguru.org/linga-bhairavi/global/en/visit-devi/linga-bhairavi-coimbatore",
+    "accessed": null,
+    "publicationDate": null,
+    "eventDate": null,
+    "captureDate": null,
+    "location": null,
+    "locator": null,
+    "claims": [],
+    "rights": "Unassessed. Link only.",
+    "status": "lead",
+    "question": "Check the site identity, consecration date and publicly visible plan.",
+    "attribution": null,
+    "permittedUse": "Reference link only",
+    "conflicts": []
+  },
+  {
+    "id": "isha-adiyogi",
+    "title": "112 feet Adiyogi",
+    "publisher": "Isha Foundation",
+    "url": "https://isha.sadhguru.org/en/center/consecrated-spaces/112-feet-adiyogi",
+    "accessed": null,
+    "publicationDate": null,
+    "eventDate": null,
+    "captureDate": null,
+    "location": null,
+    "locator": null,
+    "claims": [],
+    "rights": "Unassessed. Link only.",
+    "status": "lead",
+    "question": "Check inauguration, dimensions and location against an independent record in Coimbatore.",
+    "attribution": null,
+    "permittedUse": "Reference link only",
+    "conflicts": []
+  },
+  {
+    "id": "isha-kalabhairava",
+    "title": "Kalabhairava Sthapana by Sadhguru",
+    "publisher": "Isha Foundation",
+    "url": "https://isha.sadhguru.org/en/wisdom/audio/kalabhairava-sthapana-by-sadhguru",
+    "accessed": null,
+    "publicationDate": null,
+    "eventDate": null,
+    "captureDate": null,
+    "location": null,
+    "locator": null,
+    "claims": [],
+    "rights": "Unassessed. Link only.",
+    "status": "lead",
+    "question": "Locate the event and verify what, if anything, was physically built.",
+    "attribution": null,
+    "permittedUse": "Reference link only",
+    "conflicts": []
+  },
+  {
+    "id": "tour-locales",
+    "title": "Isha Yoga Center • 3D Virtual Tour, language files",
+    "publisher": "sadhgurum on GitHub",
+    "url": "https://github.com/sadhgurum/isha-tour/tree/8bebdcdd4e1d4c55d083ce67f398fefa4ab0f937/src/locales",
+    "accessed": "2026-12-14",
+    "publicationDate": null,
+    "eventDate": null,
+    "captureDate": null,
+    "location": "Coimbatore, Tamil Nadu, India",
+    "locator": "README.md, src/locales/{en,ta,hi}.json → places.dhyanalinga, places.bhairavi and places.adiyogi",
+    "claims": [
+      "Tour descriptions suggest 1999 for completion of Dhyanalinga and 2010 for the Devi consecration. These claims lack event-specific citations."
+    ],
+    "rights": "Repository marked MIT. No model code or media copied.",
+    "status": "read",
+    "attribution": "sadhgurum, Claude credited for the model and code",
+    "permittedUse": "Research lead only",
+    "conflicts": [
+      "Translations differ on the wording of the dome, skylight and entrance sequence. The README cautions that most locales are machine-translated. The three versions count as a single source."
+    ],
+    "sha256": {
+      "en.json": "e2b13ef40ddabf966101dc23f5775c6868fa965d972d5015f7cfced8a439c7ec",
+      "ta.json": "d2a34e49fb05053a0d85807a57b46b428db41a3c7eaf38d44a06350ad88b552b",
+      "hi.json": "6745184fb77020ba8f8a340427b1c38e7468b85f7a4569e7bc2cfe4799d93b88",
+      "README.md": "2e09c01393b004ba0cb5076735e6789da1ddaf0ee15474ed821a4b8650d285a4"
+    }
+  },
+  {
+    "id": "pm-2017",
+    "title": "PM’s speech at the unveiling of the 112-foot Adiyogi",
+    "publisher": "Office of the Prime Minister of India, transcript archived by Harsha Devulapalli",
+    "url": "https://github.com/HarshaDevulapalli/indian-pm-speeches/blob/4f053fda67d6f6be1fe728376f63975f33b15d6b/narendramodi/444_24_Feb_2017_PMs_speech_at_unveiling_of_112_feet_statue_of_Adiyogi_%E2%80%93_The_Shiva_.txt",
+    "accessed": "2026-12-14",
+    "publicationDate": null,
+    "eventDate": "2017-02-24",
+    "captureDate": null,
+    "location": "Coimbatore, Tamil Nadu, India",
+    "locator": "Archive item 444. Search the opening for Coimbatore and the 112-feet passage for Yogeshwar Linga. The final social-post text mentions the unveiling.",
+    "claims": [
+      "The archive dates the speech to 24 February 2017. The speaker identifies Coimbatore and Mahashivratri and refers to the unveiling at an Isha event.",
+      "The speech describes the 112-foot face of Adiyogi and Yogeshwar Linga together. It gives no precise dimensions or location for the linga."
+    ],
+    "rights": "Link only. Copyright in the transcript has not been assessed.",
+    "status": "read",
+    "attribution": "Narendra Modi, archived transcript of the speech. Collection README attributes the text to pmindia.gov.in.",
+    "permittedUse": "Historical facts and reference link only",
+    "conflicts": [
+      "Encoding errors affect the closing salutation. The archive date comes from its file title. The original government webpage was unavailable for comparison."
+    ],
+    "sha256": "37dbe1e197e78d96d0a0835d80102eff297321b12acbd98f77817b3016f4123c"
+  },
+  {
+    "id": "kovai-front",
+    "title": "Adiyogi and lit pavilion, frontal view",
+    "publisher": "Explore-Kovai on GitHub",
+    "url": "https://github.com/sp-muthu10/Explore-Kovai/blob/90955535c52a0330dae666441d7e225031655713/public/images/Isha%20Yoga%20Center.jpg",
+    "accessed": "2026-12-14",
+    "publicationDate": null,
+    "eventDate": null,
+    "captureDate": null,
+    "location": "Coimbatore attributed by Explore-Kovai src/data/places.ts, isha-yoga-center entry",
+    "locator": "public/images/Isha Yoga Center.jpg",
+    "camera": "Near frontal, approximately north if the bust faces south.",
+    "claims": [
+      "Centered bust in front of a ridge. Wide stairs ascend to a low roof with a small central dome.",
+      "No verified capture time. Lighting could have been edited."
+    ],
+    "rights": "Photographer and rights unknown. Link only.",
+    "status": "viewed",
+    "attribution": "sp-muthu10 repository. No photographer credit identified.",
+    "permittedUse": "Reference link only. No processing or redistribution.",
+    "conflicts": [],
+    "sha256": "2c4a3c0af3bb014430f40a5321468c623e7dddb9d398efe65d059e0387a5ff26",
+    "repositoryDate": "2026-03-06"
+  },
+  {
+    "id": "kovai-angle",
+    "title": "Adiyogi, oblique view",
+    "publisher": "Explore-Kovai on GitHub",
+    "url": "https://github.com/sp-muthu10/Explore-Kovai/blob/90955535c52a0330dae666441d7e225031655713/public/images/Isha.jpg",
+    "accessed": "2026-12-14",
+    "publicationDate": null,
+    "eventDate": null,
+    "captureDate": null,
+    "location": "Possible Coimbatore. No caption or EXIF establishes the site.",
+    "locator": "public/images/Isha.jpg",
+    "camera": "Oblique, camera bearing unconfirmed.",
+    "claims": [
+      "Oblique view with pavilion at frame right. The image is too small for fine detail."
+    ],
+    "rights": "Photographer and rights unknown. Link only.",
+    "status": "viewed",
+    "attribution": "sp-muthu10 repository. No photographer credit identified.",
+    "permittedUse": "Reference link only. No processing or redistribution.",
+    "conflicts": [],
+    "sha256": "cb6af538adf004774ed2424df1d3c69b36180dd95024f28cd830d05b1c37db9d",
+    "repositoryDate": "2026-03-06"
+  },
+  {
+    "id": "kovai-trail",
+    "title": "Mountain path and summit",
+    "publisher": "Explore-Kovai on GitHub",
+    "url": "https://github.com/sp-muthu10/Explore-Kovai/blob/90955535c52a0330dae666441d7e225031655713/public/images/Velliangiri-temple.webp",
+    "accessed": "2026-12-14",
+    "publicationDate": null,
+    "eventDate": null,
+    "captureDate": null,
+    "location": "Velliangiri Hills attributed by Explore-Kovai src/data/places.ts, velliangiri-hills entry.",
+    "locator": "public/images/Velliangiri-temple.webp",
+    "camera": "Unknown, on a slope far above the valley floor.",
+    "claims": [
+      "Shows a mountain path. A campus skyline cannot be derived from this image."
+    ],
+    "rights": "Photographer and rights unknown. Link only.",
+    "status": "viewed",
+    "attribution": "sp-muthu10 repository. No photographer credit identified.",
+    "permittedUse": "Reference link only. No processing or redistribution.",
+    "conflicts": [],
+    "sha256": "60497f622bfa789c6f0dca8a9b2490a4250e27fe4afb91376fa36acc39dc1468"
+  },
+  {
+    "id": "news-adiyogi",
+    "title": "Coverage of the Coimbatore Adiyogi bust",
+    "publisher": "India News Headlines, therohk dataset via NAV-ON-WINDOWS",
+    "url": "https://github.com/NAV-ON-WINDOWS/india-analyzer/blob/686faba0b84fe9bd3a4cbfcf7ec70011324f8c9f/dataset.zip",
+    "accessed": "2026-12-14",
+    "publicationDate": "2018-03-05",
+    "eventDate": null,
+    "captureDate": null,
+    "location": "Coimbatore, Tamil Nadu, India",
+    "locator": "Inside dataset.zip, india-news-headlines.csv line 2849043 counting the header, city.coimbatore",
+    "claims": [
+      "A Coimbatore headline specifies a height of 112 ft for the bust. The headline does not supply an unveiling date."
+    ],
+    "rights": "Link only. Publisher rights remain with the original newspaper.",
+    "status": "read",
+    "attribution": "India News Headlines, city.coimbatore category. Headline only, full article unavailable.",
+    "permittedUse": "Reference link and factual summary only",
+    "conflicts": [
+      "The reported publication day is separate from any event date."
+    ],
+    "sha256": "b23972a09b471a1c7147cfd7fed71a43a830b4cb6b83819ed34500fa8bb88a18"
+  },
+  {
+    "id": "news-closure",
+    "title": "Report of temporary closure at Isha Yoga Centre",
+    "publisher": "India News Headlines, therohk dataset via NAV-ON-WINDOWS",
+    "url": "https://github.com/NAV-ON-WINDOWS/india-analyzer/blob/686faba0b84fe9bd3a4cbfcf7ec70011324f8c9f/dataset.zip",
+    "accessed": "2026-12-14",
+    "publicationDate": "2020-03-21",
+    "eventDate": null,
+    "captureDate": null,
+    "location": "Coimbatore, Tamil Nadu, India",
+    "locator": "Inside dataset.zip, india-news-headlines.csv line 3281600 counting the header, city.coimbatore",
+    "claims": [
+      "A Coimbatore headline reports the centre would remain closed through 31 March. The report does not establish when it closed or reopened."
+    ],
+    "rights": "Link only. Publisher rights remain with the original newspaper.",
+    "status": "read",
+    "attribution": "India News Headlines, city.coimbatore category. Headline only, full article unavailable.",
+    "permittedUse": "Reference link and factual summary only",
+    "conflicts": [
+      "The reported publication day is separate from any event date."
+    ],
+    "sha256": "b23972a09b471a1c7147cfd7fed71a43a830b4cb6b83819ed34500fa8bb88a18"
+  },
+  {
+    "id": "news-msr",
+    "title": "Preparations for Mahashivratri in Coimbatore",
+    "publisher": "India News Headlines, therohk dataset via NAV-ON-WINDOWS",
+    "url": "https://github.com/NAV-ON-WINDOWS/india-analyzer/blob/686faba0b84fe9bd3a4cbfcf7ec70011324f8c9f/dataset.zip",
+    "accessed": "2026-12-14",
+    "publicationDate": "2019-03-01",
+    "eventDate": null,
+    "captureDate": null,
+    "location": "Coimbatore, Tamil Nadu, India",
+    "locator": "Inside dataset.zip, india-news-headlines.csv line 3089035 counting the header, city.coimbatore",
+    "claims": [
+      "A Coimbatore headline announces a presidential visit to Isha Yoga’s Mahashivratri celebration. It does not establish attendance or the stage location."
+    ],
+    "rights": "Link only. Publisher rights remain with the original newspaper.",
+    "status": "read",
+    "attribution": "India News Headlines, city.coimbatore category. Headline only, full article unavailable.",
+    "permittedUse": "Reference link and factual summary only",
+    "conflicts": [
+      "The reported publication day is separate from any event date."
+    ],
+    "sha256": "b23972a09b471a1c7147cfd7fed71a43a830b4cb6b83819ed34500fa8bb88a18"
+  },
+  {
+    "id": "ta-corpus",
+    "title": "TamilRing58M • Isha Yoga Center and Dhyanalinga passages",
+    "publisher": "TamilCorpus, ajithalbus on GitHub",
+    "url": "https://github.com/ajithalbus/TamilCorpus/tree/c92f371464e028cd43ddad87b8de74180bb224a4/files",
+    "accessed": "2026-12-14",
+    "publicationDate": null,
+    "repositoryDate": "2018-03-01",
+    "eventDate": null,
+    "captureDate": null,
+    "location": "Velliangiri foothills, Coimbatore, Tamil Nadu, India",
+    "locator": "TamilRing58M, one-based lines 40 (character 83878), 35506 (3303), 103652–103653, 112484–112489, 299632–299635 and 299643. Retrieval steps in research/history.md.",
+    "claims": [
+      "Line 299632 describes a search for land in four states and subsequent registration at the Velliangiri foothills. No reliable numeric date survives.",
+      "Lines 112484 and 299633 distinguish June consecration from a November public opening. Line 299633 puts the stone arrival three years before the June event.",
+      "Lines 112486–112489 and 299634–299635 describe a brick and lime roof, meditation recesses, carved monolithic pillar, and six reliefs in the outside hall, three per side.",
+      "Line 299643 places Linga Bhairavi consecration in January. Line 35506 describes a procession with sprouted grains for Thaipusam at the Coimbatore centre.",
+      "Line 103653 identifies Spanda Hall and Adiyogi Alayam as meditation halls, with Rejuvenation and a Theerthakund also mentioned. Line 40 describes the outdoor Adiyogi separately."
+    ],
+    "rights": "Content attributed to Tamil Wikipedia and The Hindu Tamil. Rights and dates of individual texts are unresolved.",
+    "status": "read",
+    "attribution": "TamilCorpus by ajithalbus. Descriptions translated and summarized for this project.",
+    "permittedUse": "Reference link and factual summaries only",
+    "conflicts": [
+      "Digits and some Tamil characters were lost during corpus preparation. Numeric event dates cannot be recovered from these extracts. Article boundaries and original bylines are missing."
+    ],
+    "sha256": "6524d8839ecc9195192f37573fc648fdb99061287b94d4e259e1f11dd3f3ac05"
+  },
+  {
+    "publisher": "Tamil Wikipedia contributors via velkadamban/Tamil-Corpus",
+    "url": "https://github.com/velkadamban/Tamil-Corpus/blob/06b477783a6a99891e205c66a0c01f2a776c6119/Articles/Wikipedia/TamilWiki.7z",
+    "accessed": "2026-12-14",
+    "publicationDate": null,
+    "repositoryDate": "2024-06-13",
+    "eventDate": null,
+    "captureDate": null,
+    "location": "Coimbatore, Tamil Nadu, India",
+    "rights": "CC BY-SA 4.0 according to the archive README. Factual summaries only.",
+    "status": "read",
+    "attribution": "Tamil Wikipedia contributors. Tamil-Corpus snapshot through 1 June 2024.",
+    "permittedUse": "Link and factual summary",
+    "sha256": "30d7f36fc75e52d0e31db8e050c3c60ce835ea44bba0840b0bd9d479430f002d",
+    "id": "ta-dhyanalinga",
+    "title": "தியானலிங்கம் • Dhyanalinga",
+    "locator": "TamilWiki.7z → Tamil Wiki.txt, UTF-8 raw byte offset 42480419. See research/history.md.",
+    "claims": [
+      "The three-year consecration process concluded on 24 June 1999. Dedication followed on 23 November 1999.",
+      "The chamber is described as ellipsoidal and 76 ft across, with a 13 ft 9 in monolithic linga and 3 × 4 × 4 ft meditation niches.",
+      "The 14 ft single-stone pillar carries religious emblems. The outer hall has six wall reliefs, three on either side."
+    ],
+    "conflicts": [
+      "The Tamil biography gives 23 June for the consecration and assigns the 76 ft dimension to height. The dedicated article explicitly says diameter.",
+      "The reference to a process after 1995 says nothing about the first festival."
+    ]
+  },
+  {
+    "publisher": "Tamil Wikipedia contributors via velkadamban/Tamil-Corpus",
+    "url": "https://github.com/velkadamban/Tamil-Corpus/blob/06b477783a6a99891e205c66a0c01f2a776c6119/Articles/Wikipedia/TamilWiki.7z",
+    "accessed": "2026-12-14",
+    "publicationDate": null,
+    "repositoryDate": "2024-06-13",
+    "eventDate": null,
+    "captureDate": null,
+    "location": "Coimbatore, Tamil Nadu, India",
+    "rights": "CC BY-SA 4.0 according to the archive README. Factual summaries only.",
+    "status": "read",
+    "attribution": "Tamil Wikipedia contributors. Tamil-Corpus snapshot through 1 June 2024.",
+    "permittedUse": "Link and factual summary",
+    "sha256": "30d7f36fc75e52d0e31db8e050c3c60ce835ea44bba0840b0bd9d479430f002d",
+    "id": "ta-biography",
+    "title": "ஜக்கி வாசுதேவ் • Jaggi Vasudev",
+    "locator": "TamilWiki.7z → Tamil Wiki.txt, UTF-8 raw byte offset 252818850. See research/history.md.",
+    "claims": [
+      "After classes in Coimbatore in 1989, the account places the land search decision in 1993, registration of a 13-acre parcel and a first campus class in 1994.",
+      "It dates the arrival of the stone to 1996, completion of consecration to 23 June 1999 and public opening to 23 November.",
+      "It describes the roof as brick and lime and dates Linga Bhairavi consecration to 30 January 2010."
+    ],
+    "conflicts": [
+      "A later paragraph dates the centre to 1992. A separate article places the Foundation in 1992 and the centre in 1994. The legal transfer date is unresolved.",
+      "The Dhyanalinga article differs on the 23 vs 24 June date and names 76 ft as diameter."
+    ]
+  },
+  {
+    "publisher": "Tamil Wikipedia contributors via velkadamban/Tamil-Corpus",
+    "url": "https://github.com/velkadamban/Tamil-Corpus/blob/06b477783a6a99891e205c66a0c01f2a776c6119/Articles/Wikipedia/TamilWiki.7z",
+    "accessed": "2026-12-14",
+    "publicationDate": null,
+    "repositoryDate": "2024-06-13",
+    "eventDate": null,
+    "captureDate": null,
+    "location": "Coimbatore, Tamil Nadu, India",
+    "rights": "CC BY-SA 4.0 according to the archive README. Factual summaries only.",
+    "status": "read",
+    "attribution": "Tamil Wikipedia contributors. Tamil-Corpus snapshot through 1 June 2024.",
+    "permittedUse": "Link and factual summary",
+    "sha256": "30d7f36fc75e52d0e31db8e050c3c60ce835ea44bba0840b0bd9d479430f002d",
+    "id": "ta-foundation",
+    "title": "ஈஷா அறக்கட்டளை • Isha Foundation",
+    "locator": "TamilWiki.7z → Tamil Wiki.txt, UTF-8 raw byte offset 101743199. See research/history.md.",
+    "claims": [
+      "This account distinguishes the Foundation in 1992 from the yoga centre in 1994. It refers to the campus in the Velliangiri foothills.",
+      "It lists Spanda Hall, Adiyogi Alayam, Dhyanalinga, Theerthakund and Rejuvenation."
+    ],
+    "conflicts": [
+      "The description of 150 acres refers to the wider site. The initial parcel and later campus cannot share an assumed boundary."
+    ]
+  },
+  {
+    "publisher": "Tamil Wikipedia contributors via velkadamban/Tamil-Corpus",
+    "url": "https://github.com/velkadamban/Tamil-Corpus/blob/06b477783a6a99891e205c66a0c01f2a776c6119/Articles/Wikipedia/TamilWiki.7z",
+    "accessed": "2026-12-14",
+    "publicationDate": null,
+    "repositoryDate": "2024-06-13",
+    "eventDate": null,
+    "captureDate": null,
+    "location": "Coimbatore, Tamil Nadu, India",
+    "rights": "CC BY-SA 4.0 according to the archive README. Factual summaries only.",
+    "status": "read",
+    "attribution": "Tamil Wikipedia contributors. Tamil-Corpus snapshot through 1 June 2024.",
+    "permittedUse": "Link and factual summary",
+    "sha256": "30d7f36fc75e52d0e31db8e050c3c60ce835ea44bba0840b0bd9d479430f002d",
+    "id": "ta-adiyogi",
+    "title": "ஆதியோகி சிவன் சிலை • Adiyogi Shiva statue",
+    "locator": "TamilWiki.7z → Tamil Wiki.txt, UTF-8 raw byte offset 391108267. See research/history.md.",
+    "claims": [
+      "This entry identifies Coimbatore, a 112-foot height, Mahashivratri and an unveiling by the prime minister on 24 February 2017."
+    ],
+    "conflicts": [
+      "The summary does not provide construction dates. Its sources are missing in this text-only export."
+    ]
+  },
+  {
+    "id": "news-2017",
+    "title": "Music and dancing at Isha",
+    "publisher": "India News Headlines, therohk dataset via NAV-ON-WINDOWS",
+    "url": "https://github.com/NAV-ON-WINDOWS/india-analyzer/blob/686faba0b84fe9bd3a4cbfcf7ec70011324f8c9f/dataset.zip",
+    "accessed": "2026-12-14",
+    "publicationDate": "2017-02-25",
+    "eventDate": null,
+    "captureDate": null,
+    "location": "Coimbatore, Tamil Nadu, India",
+    "locator": "Inside dataset.zip, india-news-headlines.csv line 2588870 counting the header, city.coimbatore",
+    "claims": [
+      "A headline the day after the unveiling describes song and dance at Isha. The performance location and staging are unspecified."
+    ],
+    "rights": "Link only. Publisher rights remain with the original newspaper.",
+    "status": "read",
+    "attribution": "India News Headlines, city.coimbatore category. Headline only, full article unavailable.",
+    "permittedUse": "Reference link and factual summary only",
+    "conflicts": [
+      "The reported publication day is separate from any event date."
+    ],
+    "sha256": "b23972a09b471a1c7147cfd7fed71a43a830b4cb6b83819ed34500fa8bb88a18"
+  },
+  {
+    "id": "yt-1994",
+    "title": "Wholeness retrospective • metadata",
+    "publisher": "Sadhguru channel metadata indexed by kanthkaushikkrishna11",
+    "url": "https://github.com/kanthkaushikkrishna11/sadhguru-wisdom/blob/be223f43011da2d04d326570777b0dc4b85ebd8e/data/content.json#L7941-L7948",
+    "accessed": "2026-12-14",
+    "publicationDate": "2026-07-14",
+    "eventDate": "1994",
+    "captureDate": null,
+    "location": "Isha Yoga Center",
+    "locator": "data/content.json → videos, zero-based entries 249. Publication dates as indexed, in UTC. No footage inspected.",
+    "videoPages": [
+      "https://www.youtube.com/watch?v=H97zcniZUTQ"
+    ],
+    "claims": [
+      "A retrospective title specifies a 90-day program. The indexed description mentions a thatched shed at Isha Yoga Center in 1994."
+    ],
+    "rights": "Video and thumbnail rights unassessed. Link only.",
+    "status": "read",
+    "attribution": "Sadhguru on YouTube, metadata via sadhguru-wisdom",
+    "permittedUse": "Reference link and factual summary of metadata only",
+    "conflicts": [
+      "The description gives no scale or placement of the shelter."
+    ],
+    "sha256": "2ef08f721e6d04911fa54e50c375fd0217c73d01f64916274f4ccc31f67d2324"
+  },
+  {
+    "id": "yt-msr",
+    "title": "Mahashivratri over 31 years • metadata",
+    "publisher": "Sadhguru channel metadata indexed by kanthkaushikkrishna11",
+    "url": "https://github.com/kanthkaushikkrishna11/sadhguru-wisdom/blob/be223f43011da2d04d326570777b0dc4b85ebd8e/data/content.json#L12569-L12576",
+    "accessed": "2026-12-14",
+    "publicationDate": "2026-01-29",
+    "eventDate": null,
+    "captureDate": null,
+    "location": "Isha, exact site unspecified",
+    "locator": "data/content.json → videos, zero-based entries 605, 540, 625. Publication dates as indexed, in UTC. No footage inspected.",
+    "videoPages": [
+      "https://www.youtube.com/watch?v=9a6ag1J7UG8",
+      "https://www.youtube.com/watch?v=A9QdXyyAw8M",
+      "https://www.youtube.com/watch?v=8ZWgXYVpn4Y"
+    ],
+    "claims": [
+      "The 2026 metadata describes a retrospective spanning 31 years and another about the first two gatherings."
+    ],
+    "rights": "Video and thumbnail rights unassessed. Link only.",
+    "status": "read",
+    "attribution": "Sadhguru on YouTube, metadata via sadhguru-wisdom",
+    "permittedUse": "Reference link and factual summary of metadata only",
+    "conflicts": [
+      "A 1995 beginning is consistent with elapsed years. Inclusive festival counts and the absence of a stated year leave this uncertain."
+    ],
+    "sha256": "2ef08f721e6d04911fa54e50c375fd0217c73d01f64916274f4ccc31f67d2324"
+  },
+  {
+    "id": "yt-2026",
+    "title": "Mahashivratri and Adiyogi • metadata",
+    "publisher": "Sadhguru channel metadata indexed by kanthkaushikkrishna11",
+    "url": "https://github.com/kanthkaushikkrishna11/sadhguru-wisdom/blob/be223f43011da2d04d326570777b0dc4b85ebd8e/data/content.json#L12621-L12628",
+    "accessed": "2026-12-14",
+    "publicationDate": "2026-01-28",
+    "eventDate": "2026-02-15",
+    "captureDate": null,
+    "location": "Adiyogi, exact campus not named in the extracts",
+    "locator": "data/content.json → videos, zero-based entries 609, 552, 520, 534. Publication dates as indexed, in UTC. No footage inspected.",
+    "videoPages": [
+      "https://www.youtube.com/watch?v=8ZulLCP-6K0",
+      "https://www.youtube.com/watch?v=VJWToJhJ5vQ",
+      "https://www.youtube.com/watch?v=Lul9ivPlUG4",
+      "https://www.youtube.com/watch?v=RNxMmk9bJ_g"
+    ],
+    "claims": [
+      "Announcement for 15 February 2026, 6 pm IST, in the presence of Adiyogi. Other entries mention an offering at Yogeshwara Linga and music."
+    ],
+    "rights": "Video and thumbnail rights unassessed. Link only.",
+    "status": "read",
+    "attribution": "Sadhguru on YouTube, metadata via sadhguru-wisdom",
+    "permittedUse": "Reference link and factual summary of metadata only",
+    "conflicts": [
+      "The entries do not settle the site visually, show the footprint or specify all performance times."
+    ],
+    "sha256": "2ef08f721e6d04911fa54e50c375fd0217c73d01f64916274f4ccc31f67d2324"
+  },
+  {
+    "id": "yt-kala",
+    "title": "Kalabhairava Sthapana • metadata",
+    "publisher": "Sadhguru channel metadata indexed by kanthkaushikkrishna11",
+    "url": "https://github.com/kanthkaushikkrishna11/sadhguru-wisdom/blob/be223f43011da2d04d326570777b0dc4b85ebd8e/data/content.json#L9371-L9378",
+    "accessed": "2026-12-14",
+    "publicationDate": "2026-05-14",
+    "eventDate": "2026-03-03",
+    "captureDate": null,
+    "location": "Isha Yoga Center",
+    "locator": "data/content.json → videos, zero-based entries 359, 488, 613. Publication dates as indexed, in UTC. No footage inspected.",
+    "videoPages": [
+      "https://www.youtube.com/watch?v=Gjf8fidg3pQ",
+      "https://www.youtube.com/watch?v=0RgC2zcEATM",
+      "https://www.youtube.com/watch?v=e9iW2_7X-qs"
+    ],
+    "claims": [
+      "A May upload dates the Sthapana to 3 March. March and January metadata associate the ceremony and preparations with Isha Yoga Center."
+    ],
+    "rights": "Video and thumbnail rights unassessed. Link only.",
+    "status": "read",
+    "attribution": "Sadhguru on YouTube, metadata via sadhguru-wisdom",
+    "permittedUse": "Reference link and factual summary of metadata only",
+    "conflicts": [
+      "The year follows the publication sequence. Earlier use, completion and opening dates remain unresolved."
+    ],
+    "sha256": "2ef08f721e6d04911fa54e50c375fd0217c73d01f64916274f4ccc31f67d2324"
+  },
+  {
+    "id": "yt-hours",
+    "title": "Announced hours at Kalabhairava Sthanam • metadata",
+    "publisher": "Sadhguru channel metadata indexed by kanthkaushikkrishna11",
+    "url": "https://github.com/kanthkaushikkrishna11/sadhguru-wisdom/blob/be223f43011da2d04d326570777b0dc4b85ebd8e/data/content.json#L11009-L11016",
+    "accessed": "2026-12-14",
+    "publicationDate": "2026-03-05",
+    "eventDate": null,
+    "captureDate": null,
+    "location": "Kalabhairava Sthanam",
+    "locator": "data/content.json → videos, zero-based entries 485. Publication dates as indexed, in UTC. No footage inspected.",
+    "videoPages": [
+      "https://www.youtube.com/watch?v=3MW0qtrTp4k"
+    ],
+    "claims": [
+      "A 5 March 2026 publication announces 6 am to 8 pm hours and arati daily at 6 am, noon and 6 pm."
+    ],
+    "rights": "Video and thumbnail rights unassessed. Link only.",
+    "status": "read",
+    "attribution": "Sadhguru on YouTube, metadata via sadhguru-wisdom",
+    "permittedUse": "Reference link and factual summary of metadata only",
+    "conflicts": [
+      "This dates the announcement only. The source does not guarantee future opening hours."
+    ],
+    "sha256": "2ef08f721e6d04911fa54e50c375fd0217c73d01f64916274f4ccc31f67d2324"
+  },
+  {
+    "id": "yt-devi",
+    "title": "Linga Bhairavi Maha Arati • metadata",
+    "publisher": "Sadhguru channel metadata indexed by kanthkaushikkrishna11",
+    "url": "https://github.com/kanthkaushikkrishna11/sadhguru-wisdom/blob/be223f43011da2d04d326570777b0dc4b85ebd8e/data/content.json#L5211-L5218",
+    "accessed": "2026-12-14",
+    "publicationDate": "2026-11-25",
+    "eventDate": null,
+    "captureDate": null,
+    "location": "Coimbatore, Tamil Nadu, India",
+    "locator": "data/content.json → videos, zero-based entries 39. Publication dates as indexed, in UTC. No footage inspected.",
+    "videoPages": [
+      "https://www.youtube.com/watch?v=LLClhiaJaGY"
+    ],
+    "claims": [
+      "A November upload describes participation in Maha Arati at Linga Bhairavi on Kartika Purnima in Coimbatore."
+    ],
+    "rights": "Video and thumbnail rights unassessed. Link only.",
+    "status": "read",
+    "attribution": "Sadhguru on YouTube, metadata via sadhguru-wisdom",
+    "permittedUse": "Reference link and factual summary of metadata only",
+    "conflicts": [
+      "The upload date does not establish the time of the ceremony."
+    ],
+    "sha256": "2ef08f721e6d04911fa54e50c375fd0217c73d01f64916274f4ccc31f67d2324"
+  }
+]

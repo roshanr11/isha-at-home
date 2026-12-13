@@ -218,7 +218,7 @@ export function sanctuary(){
  }
  glimpse(f)
  const gate=new Forms();threshold(gate)
- for(const piece of gate.group.children){
+ for(const piece of gate.group.children as T.Mesh[]){
   const crest=piece.position.y>3.7 || piece.geometry instanceof T.TubeGeometry || piece.geometry instanceof T.LatheGeometry
   piece.scale.multiply(new T.Vector3(crest?.64:.762,crest?1.02:.744,1))
   piece.position.x*=crest?.64:.762;piece.position.y=crest?(piece.position.y-3.91)*1.02+2.85:piece.position.y*.744;piece.position.z-=1.01

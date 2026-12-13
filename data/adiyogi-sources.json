@@ -1,0 +1,45 @@
+[
+  {
+    "id": "guru-2019",
+    "title": "Adiyogi behind a seated speaker at a decorated stage",
+    "publisher": "Siddhiamup / IshaFoundation on GitHub",
+    "url": "https://github.com/Siddhiamup/IshaFoundation/blob/41f34a0169b8fdea427037a64b4f35780424992d/Images/imgi_13_1652128648-guru-purnima-2019-1.jpg",
+    "accessed": "2026-12-14",
+    "publicationDate": null,
+    "captureDate": null,
+    "eventDate": null,
+    "location": "Likely Coimbatore based on foreground features and ridge. Unconfirmed.",
+    "camera": "Nearly straight on, approximately north if the sculpture faces south.",
+    "locator": "Images/imgi_13_1652128648-guru-purnima-2019-1.jpg",
+    "status": "viewed",
+    "claims": [
+      "A near-frontal view clarifies the closed eyelids, compact gold-coloured earrings, fluted crown, slender crescent and white forehead mark.",
+      "A seated figure blocks part of the chin and neck. Temporary stage details have been excluded from the ordinary-day model."
+    ],
+    "conflicts": ["The filename suggests Guru Purnima 2019. The capture date has not been established, so this image does not determine a historical state."],
+    "attribution": "Photographer unknown. Hosted by Siddhiamup.",
+    "rights": "Unknown. No imagery included.",
+    "permittedUse": "Visual reference and link only.",
+    "sha256": "01311ac636d9cbca41cff4eb68308c4e7fcf33c4fb95b50dcf7faeb3de08fe38"
+  },
+  {
+    "id": "kovai-square",
+    "title": "Adiyogi, steps and forecourt from the side of the central axis",
+    "publisher": "Adithya-027 / coimbatore-tourism-in-web on GitHub",
+    "url": "https://github.com/Adithya-027/coimbatore-tourism-in-web/blob/0d31504a0067b88e56099abe2e8655ee83ed98b7/src/assets/isha.jpg",
+    "accessed": "2026-12-14",
+    "publicationDate": null,
+    "captureDate": null,
+    "eventDate": null,
+    "location": "Coimbatore implied by site context. Pavilion and sculpture agree with kovai-front.",
+    "camera": "Off-axis, looking slightly east of north if the sculpture faces south.",
+    "locator": "src/assets/isha.jpg",
+    "status": "viewed",
+    "claims": ["A distinct check on relative projected sizes of the sculpture and platform. The pavilion shifts right against the torso from this angle."],
+    "conflicts": ["No verified location metadata, capture date or optical parameters."],
+    "attribution": "Photographer unknown. Hosted by Adithya-027.",
+    "rights": "Unknown. No imagery included.",
+    "permittedUse": "Visual reference and link only.",
+    "sha256": "8974e737016c85e2fbc0f6ebad07c4c360d930430d88b02d7225e0ed32952abe"
+  }
+]

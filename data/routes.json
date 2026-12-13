@@ -1,0 +1,394 @@
+[
+  {
+    "id": "sarpa-adiyogi",
+    "width": 4,
+    "points": [
+      [
+        213.5,
+        145.5
+      ],
+      [
+        216.5,
+        148.8
+      ],
+      [
+        219.5,
+        166.5
+      ],
+      [
+        252.5,
+        198.5
+      ],
+      [
+        308.5,
+        226.5
+      ],
+      [
+        394.5,
+        288.5
+      ],
+      [
+        467.5,
+        364.5
+      ],
+      [
+        533.5,
+        452.5
+      ],
+      [
+        552.5,
+        473.5
+      ],
+      [
+        540.5,
+        578.5
+      ],
+      [
+        540.5,
+        625.5
+      ],
+      [
+        558.5,
+        650.5
+      ],
+      [
+        585.5,
+        700.5
+      ]
+    ],
+    "description": "Approximate western pedestrian path to the southern edge of the plaza. The road crossing at Sarpa is inferred.",
+    "lengthMetres": 721,
+    "source": "osm-campus",
+    "sources": [
+      "osm-campus",
+      "osm-anchor",
+      "osm"
+    ],
+    "osmWays": [
+      1532382010
+    ],
+    "confidence": "inferred from geometry",
+    "widthConfidence": "illustrative",
+    "period": "modern",
+    "constructionDate": null
+  },
+  {
+    "id": "promenade",
+    "width": 12,
+    "points": [
+      [
+        600.5,
+        1112.5
+      ],
+      [
+        585.5,
+        1061.5
+      ],
+      [
+        580.5,
+        1038.5
+      ],
+      [
+        582.5,
+        860.5
+      ],
+      [
+        585.5,
+        700.5
+      ]
+    ],
+    "description": "South approach to the plaza.",
+    "lengthMetres": 414.7,
+    "source": "osm-campus",
+    "sources": [
+      "osm-campus",
+      "osm-anchor",
+      "osm"
+    ],
+    "osmWays": [
+      553623269
+    ],
+    "confidence": "inferred from geometry",
+    "widthConfidence": "illustrative",
+    "period": "modern",
+    "constructionDate": null
+  },
+  {
+    "id": "sarpa-nandi",
+    "width": 5,
+    "points": [
+      [
+        213.5,
+        145.5
+      ],
+      [
+        210.5,
+        142.2
+      ],
+      [
+        191.5,
+        98.5
+      ],
+      [
+        165.5,
+        33.5
+      ],
+      [
+        154.5,
+        19.5
+      ],
+      [
+        135.5,
+        16.5
+      ],
+      [
+        117.5,
+        13.5
+      ],
+      [
+        101.5,
+        8.5
+      ],
+      [
+        91.5,
+        6.5
+      ],
+      [
+        87.5,
+        -10.5
+      ],
+      [
+        88.5,
+        -21.5
+      ]
+    ],
+    "description": "From Sarpa Vasal around the south edge of the ponds to the west side of Nandi.",
+    "lengthMetres": 232.9,
+    "source": "osm-campus",
+    "sources": [
+      "osm-campus",
+      "osm-anchor",
+      "osm"
+    ],
+    "osmWays": [],
+    "confidence": "illustrative",
+    "widthConfidence": "illustrative",
+    "period": "modern",
+    "constructionDate": null
+  },
+  {
+    "id": "nandi-devi",
+    "width": 3,
+    "points": [
+      [
+        91.5,
+        6.5
+      ],
+      [
+        75.5,
+        8.5
+      ],
+      [
+        54.5,
+        12.5
+      ],
+      [
+        9.5,
+        8.5
+      ],
+      [
+        -0.5,
+        -7.5
+      ]
+    ],
+    "description": "Proposed southerly approach around the temple precinct to the Devi forecourt.",
+    "lengthMetres": 101.5,
+    "source": "osm-campus",
+    "sources": [
+      "osm-campus",
+      "osm-anchor",
+      "osm"
+    ],
+    "osmWays": [],
+    "confidence": "illustrative",
+    "widthConfidence": "illustrative",
+    "period": "modern",
+    "constructionDate": null
+  },
+  {
+    "id": "nandi-suryakund",
+    "width": 4,
+    "points": [
+      [
+        88.5,
+        -21.5
+      ],
+      [
+        93.5,
+        -26.5
+      ],
+      [
+        104.5,
+        -25.5
+      ],
+      [
+        111.5,
+        -18.5
+      ],
+      [
+        135.5,
+        -15.5
+      ],
+      [
+        164.5,
+        -9.5
+      ],
+      [
+        170.5,
+        -9
+      ]
+    ],
+    "description": "Approximate bridge alignment from the north side of Nandi to the bathing complex.",
+    "lengthMetres": 87.8,
+    "source": "osm-campus",
+    "sources": [
+      "osm-campus",
+      "osm-anchor",
+      "osm"
+    ],
+    "osmWays": [],
+    "confidence": "illustrative",
+    "widthConfidence": "illustrative",
+    "period": "modern",
+    "constructionDate": null
+  },
+  {
+    "id": "nandi-spanda",
+    "width": 4,
+    "points": [
+      [
+        88.5,
+        -21.5
+      ],
+      [
+        85.5,
+        -46.5
+      ],
+      [
+        89.5,
+        -62.5
+      ],
+      [
+        95.5,
+        -99.5
+      ],
+      [
+        101.5,
+        -134.5
+      ],
+      [
+        107.5,
+        -171.5
+      ],
+      [
+        146.5,
+        -200.5
+      ]
+    ],
+    "description": "Northern walk toward the southwest side of Spanda Hall.",
+    "lengthMetres": 200.7,
+    "source": "osm-campus",
+    "sources": [
+      "osm-campus",
+      "osm-anchor",
+      "osm"
+    ],
+    "osmWays": [],
+    "confidence": "illustrative",
+    "widthConfidence": "illustrative",
+    "period": "modern",
+    "constructionDate": null
+  },
+  {
+    "id": "chandrakund",
+    "width": 3,
+    "points": [
+      [
+        89.5,
+        -62.5
+      ],
+      [
+        75.5,
+        -67.5
+      ],
+      [
+        52.5,
+        -71.5
+      ]
+    ],
+    "description": "Illustrative connection to the bathing entrance. Location of the turn needs field confirmation.",
+    "lengthMetres": 38.2,
+    "source": "osm-campus",
+    "sources": [
+      "osm-campus",
+      "osm-anchor",
+      "osm"
+    ],
+    "osmWays": [],
+    "confidence": "illustrative",
+    "widthConfidence": "illustrative",
+    "period": "modern",
+    "constructionDate": null
+  },
+  {
+    "id": "bhiksha",
+    "width": 4,
+    "points": [
+      [
+        107.5,
+        -171.5
+      ],
+      [
+        120.5,
+        -209.5
+      ],
+      [
+        130.5,
+        -261.5
+      ],
+      [
+        140.5,
+        -279.5
+      ],
+      [
+        165.5,
+        -294.5
+      ],
+      [
+        222.5,
+        -301.5
+      ],
+      [
+        244.5,
+        -304.5
+      ],
+      [
+        244.5,
+        -338.5
+      ]
+    ],
+    "description": "Walk north beside Spanda Hall. The final approach to the dining hall porch is inferred.",
+    "lengthMetres": 256.5,
+    "source": "osm-campus",
+    "sources": [
+      "osm-campus",
+      "osm-anchor",
+      "osm"
+    ],
+    "osmWays": [],
+    "confidence": "illustrative",
+    "widthConfidence": "illustrative",
+    "period": "modern",
+    "constructionDate": null
+  }
+]

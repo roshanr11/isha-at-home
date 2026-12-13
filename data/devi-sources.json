@@ -1,0 +1,74 @@
+[
+  {
+    "id": "devi-ritual",
+    "title": "Ritual photograph with square basin, filename dated 20100128",
+    "publisher": "Siddhiamup on GitHub, Isha Foundation website study",
+    "url": "https://github.com/Siddhiamup/IshaFoundation/blob/41f34a0169b8fdea427037a64b4f35780424992d/Images/imgi_11_1625550524-mysticmainpage20100128chi0110-e.jpg",
+    "accessed": "2026-12-14",
+    "publicationDate": null,
+    "eventDate": null,
+    "captureDate": null,
+    "location": null,
+    "locator": "Images/imgi_11_1625550524-mysticmainpage20100128chi0110-e.jpg, foreground and stone floor behind the seated subject",
+    "claims": [
+      "The photo shows a square metallic basin in pale stone paving, a dark inclined shaft wrapped in red, suspended red garlands and a stepped surface behind it.",
+      "The filename suggests 28 January 2010. The place, event and date require a caption or independent archival confirmation."
+    ],
+    "rights": "Photographer and rights holder unknown. The publicly accessible copy does not establish a redistribution licence.",
+    "status": "read",
+    "sha256": "06530219377fcf6effd38d21a7f4cdd002ec9162cf4a18c6c71a02c9815f3137",
+    "attribution": "Isha Foundation website study by Siddhiamup. Original credit pending.",
+    "permittedUse": "Reference link only. No photo included and no geometry derived.",
+    "conflicts": [
+      "A similar basin is described in the secondary tour. The partial view cannot establish site identity or the consecration date."
+    ]
+  },
+  {
+    "id": "devi-sanctum",
+    "title": "Linga Bhairavi, frontal shrine photograph and wallpaper source credits",
+    "publisher": "KrishJ4856 on GitHub, image attributed to Travel + Leisure Asia",
+    "url": "https://github.com/KrishJ4856/omarchy-linga-bhairavi-theme/blob/43fffca091602b2c1ccb3db348becdc1acc8ac23/ASSETS-LICENSE.md",
+    "accessed": "2026-12-14",
+    "publicationDate": null,
+    "eventDate": null,
+    "captureDate": null,
+    "location": "Coimbatore per credited article URL, direct confirmation pending",
+    "locator": "Wallpaper 2, backgrounds/2-devi-black-form.jpg. The SHA-256 below identifies the photograph.",
+    "claims": [
+      "Close frontal framing shows a red drape with narrow gold borders, alternating pale and red flowers, a dark surround and small wall lamps.",
+      "The repository credits a Travel + Leisure Asia article about Coimbatore. The photograph gives no exterior dimensions."
+    ],
+    "rights": "Photographs explicitly excluded from the software licence. Third-party rights retained.",
+    "status": "read",
+    "sha256": "beeaaed4ff42f704d933d7555036e4fef5931d9b74bc827e7a9d08b60fa94888",
+    "attribution": "Travel + Leisure Asia via KrishJ4856. Original photographer and rights pending.",
+    "permittedUse": "Reference link only. No reproduction.",
+    "conflicts": [
+      "The shrine colour and garland arrangement vary across the set. No permanent exterior placement follows from them."
+    ],
+    "originalLead": "https://www.travelandleisureasia.com/in/destinations/india/linga-bhairavi-devi-temple-coimbatore/"
+  },
+  {
+    "id": "devi-puzzle",
+    "title": "Dhyana, Sacred Puzzles and Consecrated Wisdom",
+    "publisher": "rahulkashyap31 on GitHub",
+    "url": "https://github.com/rahulkashyap31/OIsha-Dhyanlinga-Puzzle-Game/blob/0a9ea174f7d5ec65d9ea6aa80ba1d2ac170a2570/README.md",
+    "accessed": "2026-12-14",
+    "publicationDate": null,
+    "eventDate": "2010",
+    "captureDate": null,
+    "location": "Isha Yoga Center, Velliangiri foothills",
+    "locator": "README.md, Linga Bhairavi Facts",
+    "claims": [
+      "A fan project associates the consecration with 2010 and mentions Navaratri and Suvasini Pooja."
+    ],
+    "rights": "No reuse rights assumed.",
+    "status": "read",
+    "sha256": "eec2c4d2bf239982d327d332b39578b490c9391c9ff6e7de93c437b225672d31",
+    "attribution": "rahulkashyap31, OIsha Dhyanlinga Puzzle Game",
+    "permittedUse": "Bibliographic lead only.",
+    "conflicts": [
+      "The statement lacks a primary citation. It cannot establish independent corroboration of the year or month."
+    ]
+  }
+]
