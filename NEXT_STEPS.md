@@ -1,6 +1,6 @@
 # Next work in order of visible impact
 
-**Resume here.** Run the app from the bundled branch, then reproduce [the threshold](renders/registration/ashlar-through.png) at 1344 × 756 with `?v=2&hour=20`. Compare the outer left jamb against the full source linked in [photo views](data/photo-views.json). Correct the outward stone response in `src/arcade.ts` first. Hold camera and exposure fixed and check the axial and reverse cameras for regressions. Rebuild geometry-dependent lighting with `sh scripts/rebuild-gallery.sh` if mesh inputs change. The next independent measurement is the outer dome shoulder and finial in `dh-brick-frame`. Use [the current audit](ACCURACY_AUDIT.md) for later work.
+**Resume here.** Reproduce the [updated threshold](renders/registration/rake-through.png) at 1344 × 756 with `?v=2&hour=20` and the [approach](renders/registration/rake-aisle.png) at 1000 × 600 with `?v=0&hour=20`. Verify the [baseline measurements](research/threshold-light.md) first. Check the width and taper of the arch against the outer jamb and threshold endpoints in `dh-portal-close`. The outer blocks still end too far inside the image. Preserve the distant view while testing a wider front return in `src/portal.ts`. Rebuild geometry-dependent lighting with `sh scripts/rebuild-gallery.sh` after mesh edits. Then measure the outer dome shoulder and finial in `dh-brick-frame`.
 
 ## Longer-term research list
 

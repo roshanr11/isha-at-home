@@ -2,11 +2,13 @@
 
 ## Latest integrated checkpoint
 
+The [threshold lighting review](research/threshold-light.md) records the revision after `f37e566`. See the [approach](renders/registration/rake-aisle.png), [lateral](renders/registration/rake-lateral.png) and [threshold](renders/registration/rake-through.png) images. The first three pairs in Compare.html use these updated renders. The other five pairs document earlier work. The repository was pushed to `main` after the original empty-repository setup.
+
 Open the standalone viewer in a WebGL 2 browser. In the hosted version try `?v=0&hour=20`, `?v=2&hour=20`, `?v=23&date=2009-09-04`, `?v=30&date=2022-05-29` and `?v=32&hour=11`. For a fixed-camera historical comparison use `?v=0&hour=20&compare=0.5&past=1995-01-01`. The [18 photo links](data/photo-views.json) lead to source records. All 3D pictures are rendered reconstructions.
 
 The [entrance study](research/registration.md), [dated archive](research/early-audit.md), [south approach](research/promenade.md), [Devi light transport](research/devi-detail.md), [Adiyogi control points](research/adiyogi-detail.md) and [streaming tests](research/startup.md) supersede earlier evaluations below. The manuscript and earlier captures are preserved. The viewer has 33 cameras and 34 timeline events. The campus, especially the early years, is still incomplete. See the [audit](ACCURACY_AUDIT.md) before using a view as evidence.
 
-Local branch `work`. The new work starts from the verified `a26948a` checkout. Use the tip of the bundled branch for the integrated viewer. The complete archive revision is in `release/revision.txt`. The Git bundle contains every local checkpoint. Nothing has been pushed, merged or published.
+Local branch `work`. The new work starts from the verified `a26948a` checkout. Use the tip of the bundled branch for the integrated viewer. The complete archive revision is in `release/revision.txt`. The Git bundle contains every local checkpoint. The ZIP and bundle are local release products.
 
 ## Restore and start
 

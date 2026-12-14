@@ -1880,6 +1880,21 @@
     "type": "WebGL reconstruction"
   },
   {
+    "path": "renders/registration/granite-1.png",
+    "sha256": "3e914bdbff471b133ac5eac40e63c563a3e5a084a9cb8331f43e392c7d992ac8",
+    "type": "WebGL reconstruction"
+  },
+  {
+    "path": "renders/registration/granite-2.png",
+    "sha256": "32e55ed33ce80e47dce2c31f79d07ebfc0d9ba814c96eba1cee2f8e2686da405",
+    "type": "WebGL reconstruction"
+  },
+  {
+    "path": "renders/registration/granite-aisle.png",
+    "sha256": "2135d422dc9ce0e2b0bd6e422647e479f19aab527c6aa1ae68756828e9d85715",
+    "type": "WebGL reconstruction"
+  },
+  {
     "path": "renders/registration/lateral-before.png",
     "sha256": "01f6c20a832a07bb30381a2969dd54f96b483e925e943c6c416ce1fd6a9cf631",
     "type": "WebGL reconstruction"
@@ -1915,6 +1930,21 @@
     "type": "WebGL reconstruction"
   },
   {
+    "path": "renders/registration/rake-aisle.png",
+    "sha256": "90518c3d98d34d85da146b94109126cc02d8df46b666cbd3a8e573b701acb143",
+    "type": "WebGL reconstruction"
+  },
+  {
+    "path": "renders/registration/rake-lateral.png",
+    "sha256": "d137995a0b88d444f14fff7dda9f2b67e62df10c2c9235746cc7245a26851a6a",
+    "type": "WebGL reconstruction"
+  },
+  {
+    "path": "renders/registration/rake-through.png",
+    "sha256": "c9675a388ca9d11ce6d6d0917e2713b7a025bcd1a2351c81a2b7e2d89121815b",
+    "type": "WebGL reconstruction"
+  },
+  {
     "path": "renders/registration/rear-first.png",
     "sha256": "eed3eca225a4a9034104fa746a301c272dc023672e6d3dad036362ba045a4a98",
     "type": "WebGL reconstruction"
@@ -1942,6 +1972,26 @@
   {
     "path": "renders/registration/south-first.png",
     "sha256": "cd46eab65ea28787dff041ffc23400cf3ce8a90f41d10b0986236fad154c2d9a",
+    "type": "WebGL reconstruction"
+  },
+  {
+    "path": "renders/registration/spill-aisle.png",
+    "sha256": "5517eac10b9c4979fa046b8cb0dec65deb2d0fe6fbc381fff40238e763d42833",
+    "type": "WebGL reconstruction"
+  },
+  {
+    "path": "renders/registration/spill-early.png",
+    "sha256": "6b3d4283d11142d2ee906ed4139a8e1eefc681127d8c06be0f5fa6f6f637a760",
+    "type": "WebGL reconstruction"
+  },
+  {
+    "path": "renders/registration/spill-lateral.png",
+    "sha256": "839992e91fd949feb7f3ffc2594a103da96ab9d0415c5a2406a48ce6ecd8ad19",
+    "type": "WebGL reconstruction"
+  },
+  {
+    "path": "renders/registration/spill-rear.png",
+    "sha256": "7799e01527796733a8bf76fe60ce2bc65ea080dea12d51ad4126f4b526f38504",
     "type": "WebGL reconstruction"
   },
   {

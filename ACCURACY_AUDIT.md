@@ -4,7 +4,7 @@
 
 | Area | Strongest result | Largest remaining discrepancies |
 |---|---|---|
-| [Dhyanalinga](research/registration.md) | Twelve shaft junctions improved from 10.71 to 2.72 px radial RMS on the fitted 1000 × 600 view. Checks include the near arch and reverse view. | The outer jamb is too bright, paving joints too regular and the copper return too sharp from above. |
+| [Dhyanalinga](research/registration.md) | Twelve shaft junctions improved from 10.71 to 2.72 px radial RMS on the fitted 1000 × 600 view. Checks include the near arch and reverse view. | [Lighting and joint spacing improved](research/threshold-light.md). The outer return remains narrow, the dome lacks small irregular details and the copper return looks too sharp from above. |
 | [Devi](research/devi-detail.md) | Rebuilt stone courses and indirect lighting. Six [before and after angles](renders/devi-detail) and both sides of 30 January 2010 are saved. | Entrance depth, scale and lamp positions remain inferred. A few bright brick-edge pixels persist at night. |
 | [Adiyogi](research/adiyogi-detail.md) | South view landmark RMS decreased from 11.36 to 8.69 pixels on the tuning photograph. | Jewellery still projects low. The mountain is too saturated and the tree belt incomplete. |
 

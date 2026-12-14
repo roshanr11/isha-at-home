@@ -7,12 +7,12 @@ const doc = new URL('../release/Compare.html', import.meta.url)
 const html = readFileSync(doc, 'utf8')
 const ids = ['approach', 'lateral', 'threshold', 'chamber', 'opening', 'devi', 'south', 'adiyogi']
 const files = [
+  'registration/rake-aisle',
   'registration/ashlar-aisle',
-  '2026-12-14/axial',
+  'registration/rake-lateral',
   'registration/taper-lateral',
-  '2026-12-14/lateral',
+  'registration/rake-through',
   'registration/ashlar-through',
-  '2026-12-14/threshold',
   'registration/ashlar-wide',
   'realism/wide-before',
   'realism/opening-after',

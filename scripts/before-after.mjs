@@ -4,9 +4,9 @@ import assert from 'node:assert/strict'
 
 const plaza = 'adiyogi/2026-12-14/registration'
 const views = [
-  ['approach', 'Approach', '2026-12-14/axial', 'registration/ashlar-aisle'],
-  ['lateral', 'Lateral', '2026-12-14/lateral', 'registration/taper-lateral'],
-  ['threshold', 'Threshold', '2026-12-14/threshold', 'registration/ashlar-through'],
+  ['approach', 'Approach', 'registration/ashlar-aisle', 'registration/rake-aisle'],
+  ['lateral', 'Lateral', 'registration/taper-lateral', 'registration/rake-lateral'],
+  ['threshold', 'Threshold', 'registration/ashlar-through', 'registration/rake-through'],
   ['chamber', 'Chamber', 'realism/wide-before', 'registration/ashlar-wide'],
   ['opening', 'Opening · 1999', 'realism/opening-before', 'realism/opening-after'],
   ['devi', 'Devi', 'devi-detail/front-before.jpg', 'devi-detail/front-after.jpg'],

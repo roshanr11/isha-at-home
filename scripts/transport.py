@@ -96,7 +96,12 @@ def area(eye,aim,power,radius,cone,reach,n=8):
 
 for s in (-1,1):
     for z0,flux in [(12.54,41),(17.78,62),(23.36,73),(29.26,2.5)]:
-        area((s*(4.56 if z0==23.36 else 4.97),3.39,z0),(s*3.65,.08,z0+.86),flux,.105,.18,10,12)
+        # The nearest shadows in dh-night-axial run back along the kerb.
+        # A source above the outer aisle threw them across the centre instead.
+        near = z0 == 23.36
+        area((s*(4.21 if near else 4.97),3.39,z0),
+             (s*(3.57 if near else 3.65),.08,z0+.86),
+             flux,.157 if near else .105,.18,10,12)
         area((s*5.82,3.16,z0),(s*5.9,3.8,z0),3.1,.38,-.12,4)
     for z0 in reversed(profile['reliefCenters']):
         reach=wall_inset(z0)

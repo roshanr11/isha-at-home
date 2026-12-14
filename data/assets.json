@@ -2,8 +2,8 @@
   {
     "path": "public/arrival.jpg",
     "kind": "Loading image from default WebGL camera",
-    "bytes": 92095,
-    "sha256": "a2c9b27a29e361eff0bbbc29f4f64c152573b63cd936216ff5eb77d7962da984",
+    "bytes": 81280,
+    "sha256": "2d3e7ba18d70248051089347c6c7806c3117fb63457975837b1911ae66ac6fbd",
     "generate": "npm run build && node scripts/first-view.mjs",
     "rights": "Original project work, supplied as editable source and assets. No third-party image pixels or audio recordings included. No separate public licence granted here.",
     "sources": []
@@ -38,8 +38,8 @@
   {
     "path": "public/materials/bounce.webp",
     "kind": "Direct irradiance, diffuse bounce and visibility",
-    "bytes": 962382,
-    "sha256": "6f3ac2626c363a273cf2a868ee15e100ac8cf101bd40e81bd3ebfe11ba8a5c05",
+    "bytes": 962298,
+    "sha256": "3c31fab32571916fa0714097e03c087f7d41e6b8d4e896674ed2f6fb483d4a36",
     "generate": "node scripts/cycles/export.mjs && .venv/bin/python scripts/transport.py",
     "rights": "Original project work, supplied as editable source and assets. No third-party image pixels or audio recordings included. No separate public licence granted here.",
     "sources": []
@@ -76,8 +76,8 @@
   {
     "path": "public/materials/court.webp",
     "kind": "Direct irradiance, diffuse bounce and visibility",
-    "bytes": 248774,
-    "sha256": "961b20c460dc3de06c3f1423cb5dcfc8204c9b1c9bea7c5b986cf479bdc9bb6d",
+    "bytes": 248210,
+    "sha256": "536414254941415c54996df3a1e23d15c369f6b96e2b5459ba8ba340cfb19295",
     "generate": "node scripts/cycles/export.mjs && .venv/bin/python scripts/transport.py",
     "rights": "Original project work, supplied as editable source and assets. No third-party image pixels or audio recordings included. No separate public licence granted here.",
     "sources": []
@@ -626,8 +626,8 @@
   {
     "path": "src/arcade.ts",
     "kind": "Procedural scene source",
-    "bytes": 29456,
-    "sha256": "49a0a8919f73ce06d37ac4171dec1f97a355ddb814824ce854d13f907344ae02",
+    "bytes": 32684,
+    "sha256": "b09793b780acd776b729c1ea249f6beca90d2a389d531d4cbfe2e5307e17007e",
     "generate": "npm run build",
     "rights": "Original project work, supplied as editable source and assets. No third-party image pixels or audio recordings included. No separate public licence granted here.",
     "sources": [
